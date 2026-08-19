@@ -28,6 +28,7 @@ legata a una dimensione fissa.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import torch
@@ -56,6 +57,16 @@ class GlobalNetworkSpec:
     # DeepSeek-V4): permette a una testa di non attendere quasi nulla invece di essere
     # costretta a distribuire tutto il peso fra i token disponibili.
     attention_sink: bool = False
+    # Probabilita' di scartare un intero ramo residuo dei blocchi globali durante
+    # l'addestramento (profondita' stocastica, Huang et al. 2016). A 0 la rete e'
+    # identica a prima. Serve come regolarizzazione dove il rapporto fra parametri e
+    # giorni indipendenti e' il limite dominante, e in piu' fa *scendere* il tempo per
+    # passo perche' il ramo scartato non viene calcolato.
+    drop_path: float = 0.0
+    # Valore iniziale del vettore per canale che scala l'uscita di ogni ramo residuo
+    # (LayerScale, CaiT, arXiv:2103.17239). A 0 il vettore non esiste e non ci sono
+    # parametri in piu'; un valore tipico e' 1e-4.
+    layer_scale_init: float = 0.0
     # Riduzione ulteriore dei token per il ramo a contesto compresso (HCA). Con 0 il ramo
     # non esiste. Con 4, a patch 8, i 33x51 token del dominio diventano 9x13: un contesto
     # quasi globale a un sedicesimo del costo di attenzione.
@@ -76,6 +87,12 @@ class GlobalNetworkSpec:
             raise ValueError(f"blocks deve essere positivo: {self.blocks}")
         if not 0.0 <= self.dropout < 1.0:
             raise ValueError(f"dropout fuori range [0, 1): {self.dropout}")
+        if not 0.0 <= self.drop_path < 1.0:
+            raise ValueError(f"drop_path fuori range [0, 1): {self.drop_path}")
+        if self.layer_scale_init < 0.0:
+            raise ValueError(
+                f"layer_scale_init non puo' essere negativo: {self.layer_scale_init}"
+            )
         if self.hca_pool < 0 or self.hca_pool == 1:
             raise ValueError(
                 f"hca_pool deve essere 0 (ramo assente) o almeno 2: {self.hca_pool}"
@@ -97,6 +114,12 @@ class GlobalBlock(nn.Module):
     farne. Sono le due operazioni che una convoluzione non fa: la prima perche' i suoi
     pesi non dipendono dal contenuto, la seconda perche' i suoi canali si mescolano solo
     entro un intorno.
+
+    I due rami residui (attenzione e percorso denso) possono essere scalati per canale
+    (LayerScale) e scartati per intero durante l'addestramento (profondita' stocastica).
+    L'ordine e' ramo -> LayerScale -> DropPath -> somma residua. L'iniezione di posizione
+    resta fuori da entrambi: non e' un ramo che elabora informazione ma il modo in cui la
+    posizione entra nei token, e scartarla renderebbe l'attenzione cieca all'ordine.
     """
 
     def __init__(
@@ -106,6 +129,8 @@ class GlobalBlock(nn.Module):
         mlp_ratio: float,
         dropout: float,
         attention_sink: bool = False,
+        drop_path: float = 0.0,
+        layer_scale_init: float = 0.0,
     ) -> None:
         super().__init__()
         # Posizione iniettata da una convoluzione invece che da una tabella assoluta:
@@ -133,19 +158,86 @@ class GlobalBlock(nn.Module):
             nn.Linear(nascosti, channels),
         )
 
+        self.drop_path = float(drop_path)
+        # LayerScale e' la generalizzazione per canale di una scelta gia' presa e
+        # motivata in questo repository: `GlobalContextNet.output_conv` e
+        # `GlobalContextNet.hca_merge` sono entrambi inizializzati a zero
+        # (`_initialize_output_bias` e il ramo `if spec.hca_pool`) proprio perche' un
+        # contributo nuovo debba guadagnarsi il suo peso invece di partire pieno. Qui la
+        # stessa idea diventa un vettore per canale, cosi' ogni canale di ogni ramo
+        # residuo cresce alla velocita' che gli serve.
+        if layer_scale_init > 0.0:
+            self.layer_scale_attention = nn.Parameter(
+                torch.full((channels,), float(layer_scale_init))
+            )
+            self.layer_scale_dense = nn.Parameter(
+                torch.full((channels,), float(layer_scale_init))
+            )
+        else:
+            self.register_parameter("layer_scale_attention", None)
+            self.register_parameter("layer_scale_dense", None)
+
+    def _residuo(
+        self,
+        token: torch.Tensor,
+        calcola_ramo: Callable[[torch.Tensor], torch.Tensor],
+        scala: nn.Parameter | None,
+    ) -> torch.Tensor:
+        """Somma al residuo il ramo, eventualmente scalato e stocasticamente scartato.
+
+        Il ramo arriva come funzione e non come tensore gia' calcolato perche' con lotto
+        1 - il caso reale di questo progetto - un ramo scartato non deve essere calcolato
+        affatto: e' da qui che viene il risparmio di tempo per passo, che la versione con
+        maschera moltiplicativa non ottiene. Con lotto maggiore di 1 la scorciatoia non
+        vale (i campioni scartati sono in generale un sottoinsieme), quindi si usa la
+        maschera per campione, che e' la semantica corretta del caso generale.
+        """
+        if self.training and self.drop_path > 0.0:
+            sopravvivenza = 1.0 - self.drop_path
+            lotto = token.shape[0]
+            if lotto == 1:
+                if torch.rand((), device=token.device).item() < self.drop_path:
+                    return token
+                ramo = calcola_ramo(token)
+                if scala is not None:
+                    ramo = ramo * scala
+                return token + ramo / sopravvivenza
+            ramo = calcola_ramo(token)
+            if scala is not None:
+                ramo = ramo * scala
+            forma = (lotto,) + (1,) * (token.ndim - 1)
+            maschera = (
+                torch.rand(forma, device=token.device, dtype=token.dtype)
+                >= self.drop_path
+            ).to(token.dtype)
+            return token + ramo * maschera / sopravvivenza
+
+        ramo = calcola_ramo(token)
+        if scala is not None:
+            ramo = ramo * scala
+        return token + ramo
+
     def forward(self, features: torch.Tensor) -> torch.Tensor:
         features = features + self.position(features)
 
         lotto, canali, altezza, larghezza = features.shape
         token = features.flatten(2).transpose(1, 2)
 
-        normalizzati = self.norm_attention(token)
-        chiavi = normalizzati
-        if self.sink is not None:
-            chiavi = torch.cat([self.sink.expand(lotto, -1, -1), normalizzati], dim=1)
-        attesi, _ = self.attention(normalizzati, chiavi, chiavi, need_weights=False)
-        token = token + attesi
-        token = token + self.dense(self.norm_dense(token))
+        def attenzione(ingresso: torch.Tensor) -> torch.Tensor:
+            normalizzati = self.norm_attention(ingresso)
+            chiavi = normalizzati
+            if self.sink is not None:
+                chiavi = torch.cat(
+                    [self.sink.expand(ingresso.shape[0], -1, -1), normalizzati], dim=1
+                )
+            attesi, _ = self.attention(normalizzati, chiavi, chiavi, need_weights=False)
+            return attesi
+
+        token = self._residuo(token, attenzione, self.layer_scale_attention)
+        token = self._residuo(
+            token, lambda ingresso: self.dense(self.norm_dense(ingresso)),
+            self.layer_scale_dense,
+        )
 
         return token.transpose(1, 2).reshape(lotto, canali, altezza, larghezza)
 
@@ -171,7 +263,7 @@ class GlobalContextNet(nn.Module):
         self.blocks = nn.ModuleList(
             GlobalBlock(
                 spec.embed_channels, spec.heads, spec.mlp_ratio, spec.dropout,
-                spec.attention_sink,
+                spec.attention_sink, spec.drop_path, spec.layer_scale_init,
             )
             for _ in range(spec.blocks)
         )
@@ -179,7 +271,7 @@ class GlobalContextNet(nn.Module):
             self.hca = nn.ModuleList(
                 GlobalBlock(
                     spec.embed_channels, spec.heads, spec.mlp_ratio, spec.dropout,
-                    spec.attention_sink,
+                    spec.attention_sink, spec.drop_path, spec.layer_scale_init,
                 )
                 for _ in range(spec.hca_blocks)
             )

@@ -469,6 +469,17 @@ class ModelConfig(_Base):
     # modo denso fra loro. 0 spegne il ramo. Spento per default finche' non e' misurato.
     hca_pool: Annotated[int, Field(ge=0, le=16)] = 0
     hca_blocks: Annotated[int, Field(ge=1, le=6)] = 1
+    # Profondita' stocastica sui rami residui dei blocchi globali: in addestramento un
+    # ramo viene scartato con questa probabilita' e il resto riscalato per 1/(1-p), cosi'
+    # il valore atteso dell'uscita non cambia fra addestramento e valutazione. A 0 la rete
+    # e' identica a prima. Il ramo scartato non viene calcolato, quindi con lotto 1 la
+    # regolarizzazione fa anche *scendere* il tempo per passo, invece di costare.
+    drop_path: Annotated[float, Field(ge=0.0, lt=1.0)] = 0.0
+    # LayerScale (CaiT, arXiv:2103.17239): vettore per canale che moltiplica l'uscita di
+    # ogni ramo residuo, inizializzato a questo valore. 0 spegne la tecnica e non aggiunge
+    # parametri; un valore tipico e' 1e-4. E' la generalizzazione per canale
+    # dell'inizializzazione a zero gia' usata per `output_conv` e `hca_merge`.
+    layer_scale_init: Annotated[float, Field(ge=0.0, le=1.0)] = 0.0
 
     @model_validator(mode="after")
     def _nucleo_globale_coerente(self) -> Self:
@@ -557,6 +568,35 @@ class TrainingConfig(_Base):
     # nome di chi ha vinto scritto nei metadati del checkpoint. Costa una passata di
     # validazione in piu' per epoca, cioe' pochi punti percentuali del tempo di un'epoca.
     ema_decay: Annotated[float, Field(ge=0.0, lt=1.0)] = 0.0
+    # Epoche consecutive senza miglioramento della validazione dopo le quali la corsa si
+    # ferma. 0 la disattiva. Misurato sulla corsa del 18-19 agosto, 357 canali: migliore
+    # all'epoca 11 con -3.2448, poi la validazione peggiora a ogni epoca fino a -2.8068
+    # mentre l'addestramento continua a scendere. Le 8 epoche successive al minimo sono
+    # costate 2.9 ore e non potevano produrre alcun checkpoint, perche' il salvataggio
+    # avviene solo quando la validazione migliora. Con pazienza 4 la corsa si sarebbe
+    # fermata all'epoca 15, conservando lo stesso checkpoint.
+    early_stopping_patience: Annotated[int, Field(ge=0)] = 4
+    # Deviazione standard del rumore gaussiano aggiunto alle caratteristiche durante il solo
+    # addestramento, in unita' di deviazione standard: le caratteristiche sono standardizzate,
+    # quindi 0.05 significa il 5% della variabilita' del canale. 0 lo spegne.
+    #
+    # Non e' un'euristica ma un risultato dimostrato: addestrare con rumore sull'ingresso
+    # equivale, al primo ordine, a una regolarizzazione di Tikhonov che penalizza la
+    # sensibilita' della previsione all'ingresso (Bishop, Neural Computation 7(1), 1995,
+    # DOI 10.1162/neco.1995.7.1.108). Penalizza cioe' esattamente il modo in cui una rete
+    # memorizza un campione piccolo: reagendo a dettagli irripetibili.
+    #
+    # E' anche l'unica forma di aumento dei dati fisicamente lecita qui. Riflessioni e
+    # rotazioni sono escluse perche' invertono l'orientazione del piano e produrrebbero
+    # cicloni con rotazione oraria attorno a un minimo di pressione, che nell'emisfero nord
+    # non esistono; mixup e' escluso perche' la media di due stati atmosferici non e' uno
+    # stato atmosferico e la miscela di due gaussiane non e' una gaussiana.
+    #
+    # Il rumore raggiunge tutti i canali, invarianti statici compresi. E' voluto: impedisce
+    # alla rete di agganciarsi al valore esatto dell'orografia di una cella, che nel periodo
+    # di addestramento identifica quella cella in modo univoco. Resta da misurare se
+    # escludere i canali statici faccia meglio.
+    input_noise_std: Annotated[float, Field(ge=0.0)] = 0.0
     lr_schedule: Literal["constant", "cosine"] = "constant"
     # Frazione dei passi totali spesa a salire dal passo nullo a quello pieno.
     warmup_fraction: Annotated[float, Field(ge=0.0, lt=0.5)] = 0.05

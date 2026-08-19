@@ -1,0 +1,158 @@
+# Configurazione del periodo storico lungo: 2002 - 2026.
+#
+# A che serve. Il vincolo dominante del progetto e' la dimensione del campione: con il
+# periodo 2022-2026 il fold piu' ricco ha 4471 finestre di addestramento, e le finestre
+# adiacenti condividono 20 slot su 21, quindi i giorni davvero indipendenti sono circa 1500
+# contro i 2 milioni di parametri della rete. La letteratura misura che questo e' il limite
+# vero: Cheon et al. 2024 (arXiv:2402.08185) quadruplicano i campioni ERA5 con medie
+# sfasate e l'RMSE della temperatura a 24 ore scende da 0,588 a 0,488 K, e concludono che la
+# dimensione totale del campione conta piu' della vicinanza climatica del periodo.
+#
+# Perche' e' un file separato e non un'estensione di esteso.yaml.
+# Finche' i GRIB dal 2002 al 2021 non sono scaricati e ingeriti, un periodo che comincia nel
+# 2002 marcherebbe come inutilizzabili gli slot mancanti e sposterebbe tutti i confini dei
+# fold: `esteso.yaml` smetterebbe di riprodurre le misure fatte. Tenendo store e catalogo
+# distinti, il download puo' durare giorni senza togliere nulla a cio' che funziona.
+#
+# Uso: solo per scaricare e ingerire, finche' il periodo non e' completo.
+#   python scripts/download_era5.py --config configs/storico.yaml --dry-run
+#   python scripts/download_era5.py --config configs/storico.yaml --from-month 2021-01 --to-month 2021-12
+#   python scripts/ingest_era5.py --config configs/storico.yaml
+#
+# Attenzione allo spazio su disco, misurato il 19 agosto 2026: i GRIB costano 5,30 GB per
+# anno di questo elenco di variabili, quindi i venti anni da aggiungere sono circa 106 GB, e
+# lo store Zarr corrispondente altri 2,59 GB per anno. Con 190 GB liberi il download entra,
+# l'ingestione dell'intero periodo lascia un margine sottile: conviene ingerire a ondate e
+# cancellare i GRIB dei mesi gia' ingeriti, che sono ricostruibili scaricandoli di nuovo.
+#
+# Tempo di scaricamento, stimato dal manifest delle 216 richieste gia' registrate: 242
+# secondi in media per file, 60 file per anno, cioe' circa 4 ore per anno e 80 ore per venti
+# anni. Il CDS accetta una richiesta per volta e il download e' ripartibile: se si
+# interrompe, rilanciarlo riprende dai file mancanti.
+
+region:
+  name: euro_atlantic
+  north: 75.0
+  west: -40.0
+  south: 10.0
+  east: 60.0
+  grid: 0.25
+
+time:
+  start: "2002-01-01"
+  end: "2026-08-11"
+  slot_hours: [6, 12, 18]
+  accum_window_hours: 8
+
+# Identiche a configs/esteso.yaml, ordine compreso: un elenco diverso produrrebbe uno store
+# che quella configurazione non puo' leggere, e l'ordine determina la posizione dei canali.
+variables:
+  instantaneous:
+    - 2m_temperature
+    - 2m_dewpoint_temperature
+    - mean_sea_level_pressure
+    - 10m_u_component_of_wind
+    - 10m_v_component_of_wind
+    - total_cloud_cover
+    - snow_depth
+  accumulated:
+    - total_precipitation
+    - snowfall
+  pressure:
+    - {variable: geopotential, level: 500}
+    - {variable: temperature, level: 500}
+    - {variable: temperature, level: 850}
+    - {variable: specific_humidity, level: 700}
+  static:
+    - land_sea_mask
+    - geopotential
+    - high_vegetation_cover
+    - low_vegetation_cover
+    - lake_cover
+    - standard_deviation_of_orography
+    - anisotropy_of_sub_gridscale_orography
+    - angle_of_sub_gridscale_orography
+    - slope_of_sub_gridscale_orography
+    - standard_deviation_of_filtered_subgrid_orography
+
+targets:
+  - name: t2m
+    head: gaussian
+  - name: tp
+    head: hurdle
+    threshold: 0.0001
+  - name: sf
+    head: fraction_of
+    reference: tp
+
+features:
+  tendency_lags: [1, 3, 9]
+  include_wind_speed: true
+  include_time_encoding: true
+  include_static: true
+  include_latitude_encoding: true
+  topographic_radii: [2, 6]
+
+windows:
+  input_slots: 21
+  output_slots: 9
+
+split:
+  mode: rolling
+  # Su 24 anni la stessa geometria produrrebbe piu' di ottanta fold, ognuno con un blocco di
+  # test di 90 giorni. Non e' un problema da risolvere adesso: il fold da usare si scegliera'
+  # quando i dati ci saranno, e sara' l'ultimo, quello con la storia piu' lunga.
+  initial_train_days: 330
+  val_days: 60
+  test_days: 90
+  step_days: 90
+  expanding: true
+  n_folds: null
+  gap_slots: 30
+  train_fraction: 0.7
+  val_fraction: 0.15
+
+model:
+  architecture: global
+  base_channels: 48
+  depth: 3
+  blocks_per_level: 2
+  dropout: 0.0
+  variant: conv
+  anchor_diurnal: true
+  occurrence_anchor_logit: 0.0
+
+training:
+  seed: 1234
+  epochs: 20
+  batch_size: 1
+  crop_size: null
+  samples_per_epoch: 512
+  windows_per_batch: 1
+  learning_rate: 0.0003
+  lr_schedule: constant
+  warmup_fraction: 0.05
+  weight_decay: 0.00001
+  grad_clip_norm: 1.0
+  num_workers: 0
+  loss_weights:
+    gaussian: 1.0
+    precip_occurrence: 0.5
+    precip_amount: 1.0
+    snow_fraction: 0.5
+    spectral: 0.0
+
+paths:
+  data_root: datasets
+  # I GRIB stanno nella stessa cartella degli altri: i nomi contengono anno e mese, quindi
+  # non collidono, e i mesi dal 2022 in avanti risultano gia' presenti e vengono saltati.
+  raw_subdir: raw
+  # Store e catalogo distinti, perche' il periodo e' diverso.
+  zarr_name: era5_slots_storico.zarr
+  static_name: era5_static.zarr
+  tables_subdir: tables_storico
+  artifacts_subdir: artifacts
+
+download:
+  max_retries: 3
+  retry_backoff_seconds: 30

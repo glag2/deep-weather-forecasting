@@ -52,6 +52,7 @@ __all__ = [
     "MediaEsponenziale",
     "OptimError",
     "build_optimizer",
+    "gruppi_di_decadimento",
     "ortogonalizza",
     "split_parameters",
 ]
@@ -340,12 +341,46 @@ class HybridOptimizer(torch.optim.Optimizer):
         self.adamw.load_state_dict(state_dict["adamw"])
 
 
+def gruppi_di_decadimento(
+    parametri: Iterable[Tensor], weight_decay: float
+) -> list[dict[str, Any]]:
+    """Separa i parametri che vanno decaduti da quelli che non devono esserlo.
+
+    Decadere i bias e i pesi delle normalizzazioni e' un errore: quei pesi fissano la scala
+    delle attivazioni, e tirarli verso zero la comprime invece di limitare la complessita'
+    del modello. Il criterio e' il numero di dimensioni, lo stesso che `split_parameters`
+    usa gia' per decidere che cosa non e' ortogonalizzabile: le matrici hanno due
+    dimensioni o piu', norme e bias una sola.
+
+    A `weight_decay` prossimo a zero la distinzione non si vedeva, ed e' per questo che il
+    difetto e' rimasto: con 1e-5 il decadimento su una norma sposta il peso di una parte su
+    centomila per passo. Ai valori usati per i transformer di visione, dove il decadimento
+    tipico e' 0,05, la stessa riga cambia il risultato.
+
+    Un gruppo vuoto non viene emesso: `torch.optim` lo accetta, ma poi comparirebbe nello
+    stato dell'ottimizzatore e nei log come un gruppo senza parametri.
+    """
+    decadibili = [p for p in parametri if p.requires_grad]
+    matrici = [p for p in decadibili if p.ndim >= 2]
+    scale = [p for p in decadibili if p.ndim < 2]
+    gruppi: list[dict[str, Any]] = []
+    if matrici:
+        gruppi.append({"params": matrici, "weight_decay": weight_decay})
+    if scale:
+        gruppi.append({"params": scale, "weight_decay": 0.0})
+    return gruppi
+
+
 def build_optimizer(
     network: nn.Module, *, kind: str, lr: float, weight_decay: float
 ) -> torch.optim.Optimizer:
     """Costruisce l'ottimizzatore richiesto dalla configurazione."""
     if kind == "adamw":
-        return torch.optim.AdamW(network.parameters(), lr=lr, weight_decay=weight_decay)
+        return torch.optim.AdamW(
+            gruppi_di_decadimento(network.parameters(), weight_decay),
+            lr=lr,
+            weight_decay=weight_decay,
+        )
     if kind != "cmuon":
         raise OptimError(f"Ottimizzatore sconosciuto: {kind}")
 
@@ -357,5 +392,9 @@ def build_optimizer(
     muon = CMuon(gruppi, lr=lr, weight_decay=weight_decay)
     # Lo stesso learning rate su entrambi i rami e' voluto: la riscalatura di CMuon serve
     # proprio a rendere le due ampiezze di aggiornamento comparabili.
-    adamw = torch.optim.AdamW(resto, lr=lr, weight_decay=weight_decay)
+    # `resto` raccoglie per costruzione le norme, i bias e i due estremi della rete: i primi
+    # due non vanno decaduti, e senza la ripartizione lo sarebbero.
+    adamw = torch.optim.AdamW(
+        gruppi_di_decadimento(resto, weight_decay), lr=lr, weight_decay=weight_decay
+    )
     return HybridOptimizer(muon, adamw)

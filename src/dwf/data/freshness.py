@@ -15,10 +15,12 @@ stima prudente, dichiarandolo.
 from __future__ import annotations
 
 import json
+import re
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import polars as pl
@@ -102,6 +104,87 @@ def query_availability(
         from datetime import timedelta
 
         return Availability(oggi - timedelta(days=FALLBACK_LATENCY_DAYS), "estimated", adesso)
+
+
+RIGA_DATA_FINALE = re.compile(
+    r"^(?P<prefisso>[ \t]*end:[ \t]*)(?P<apice>[\"']?)(?P<data>\d{4}-\d{2}-\d{2})(?P=apice)"
+    r"(?P<resto>[ \t]*(?:#.*)?)$",
+    re.MULTILINE,
+)
+
+
+def sostituisci_data_finale(testo: str, nuova_fine: date) -> str:
+    """Riscrive la sola riga `end:` di una configurazione, lasciando intatto il resto.
+
+    Si opera sul testo e non sull'albero YAML perche' ricaricare e riscrivere il file con
+    `yaml.dump` cancellerebbe i commenti, e in questa configurazione i commenti sono la
+    documentazione delle misure: valgono piu' della comodita' di scrivere una riga.
+
+    L'espressione e' ancorata a inizio e fine riga e accetta la data con o senza apici,
+    conservando la forma trovata e un eventuale commento in coda. Se le righe candidate non
+    sono esattamente una la funzione si rifiuta di scegliere, perche' indovinare quale sia
+    la data del periodo fra due somiglianti e' il tipo di errore che si scopre mesi dopo,
+    quando i fold non tornano piu'.
+    """
+    occorrenze = RIGA_DATA_FINALE.findall(testo)
+    if len(occorrenze) != 1:
+        raise FreshnessError(
+            f"Attese esattamente una riga `end: YYYY-MM-DD` da riscrivere, trovate "
+            f"{len(occorrenze)}: la configurazione va aggiornata a mano."
+        )
+
+    def rimpiazza(corrispondenza: re.Match[str]) -> str:
+        apice = corrispondenza.group("apice")
+        return (
+            f"{corrispondenza.group('prefisso')}{apice}{nuova_fine.isoformat()}{apice}"
+            f"{corrispondenza.group('resto')}"
+        )
+
+    return RIGA_DATA_FINALE.sub(rimpiazza, testo, count=1)
+
+
+def extend_end_date(
+    percorso_config: Path, availability: Availability, *, inizio: date
+) -> date | None:
+    """Porta `time.end` alla frontiera pubblicata, e restituisce la data scritta.
+
+    Restituisce `None` se non c'e' nulla da fare, cioe' se la configurazione e' gia'
+    allineata o piu' avanti della frontiera.
+
+    Il periodo resta un valore scritto nel file, non una data calcolata a ogni avvio: due
+    esecuzioni a settimane di distanza devono vedere lo stesso periodo, altrimenti i confini
+    dei fold si spostano sotto i piedi e i checkpoint diventano incomparabili. Avanzare la
+    frontiera e' quindi un'azione dichiarata, non un effetto collaterale.
+
+    La data arriva da un servizio remoto e viene trattata come non fidata: si scrive solo se
+    e' successiva a quella configurata e successiva all'inizio del periodo. Una frontiera
+    che tornasse indietro accorcerebbe il periodo e cancellerebbe silenziosamente dei fold.
+    """
+    if not availability.is_authoritative:
+        raise FreshnessError(
+            "La frontiera e' stimata e non dichiarata dal catalogo: non si riscrive la "
+            "configurazione su una stima. Riprovare quando il catalogo CDS risponde."
+        )
+    nuova = availability.end_date
+    if nuova <= inizio:
+        raise FreshnessError(
+            f"La frontiera dichiarata ({nuova}) non e' successiva all'inizio del periodo "
+            f"({inizio}): la configurazione non viene toccata."
+        )
+
+    testo = percorso_config.read_text(encoding="utf-8")
+    corrispondenza = RIGA_DATA_FINALE.search(testo)
+    if corrispondenza is None:
+        raise FreshnessError(
+            f"Nessuna riga `end: YYYY-MM-DD` in {percorso_config}: "
+            "la configurazione va aggiornata a mano."
+        )
+    attuale = date.fromisoformat(corrispondenza.group("data"))
+    if nuova <= attuale:
+        return None
+
+    percorso_config.write_text(sostituisci_data_finale(testo, nuova), encoding="utf-8")
+    return nuova
 
 
 @dataclass(frozen=True, slots=True)
@@ -257,8 +340,10 @@ __all__ = [
     "Availability",
     "FreshnessError",
     "MonthStatus",
+    "extend_end_date",
     "month_statuses",
     "pending_months",
     "query_availability",
+    "sostituisci_data_finale",
     "summarize_freshness",
 ]

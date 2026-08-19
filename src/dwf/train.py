@@ -59,6 +59,13 @@ class EpochRecord:
     val_loss: float
     seconds: float
     components: dict[str, float] = field(default_factory=dict)
+    # Gli stessi termini misurati sulla validazione. Senza di questi la cronologia dice
+    # *che* il modello sovradatta ma non *dove*: nella corsa del 18-19 agosto la perdita
+    # di validazione peggiorava di 0,44 dopo l'epoca 11 mentre tutti i termini di
+    # addestramento continuavano a scendere, e non era possibile sapere quale bersaglio
+    # se ne andasse. La passata di validazione li calcola comunque, quindi registrarli
+    # non costa tempo di calcolo.
+    val_components: dict[str, float] = field(default_factory=dict)
 
 
 @dataclass
@@ -68,6 +75,24 @@ class FoldResult:
     best_val_loss: float
     checkpoint: Path
     history: list[EpochRecord]
+    # Vero se la corsa si e' fermata prima di `epochs` perche' la validazione non
+    # migliorava piu'. Serve a chi legge il risultato: un addestramento di 12 epoche su 20
+    # richieste non e' un errore da indagare se e' stato l'arresto anticipato a decidere.
+    stopped_early: bool = False
+
+
+def deve_fermarsi(epoca: int, epoca_migliore: int, pazienza: int) -> bool:
+    """La corsa puo' fermarsi perche' la validazione non migliora piu'?
+
+    La regola sta in una funzione a se' perche' e' l'unica parte dell'arresto anticipato
+    che si puo' sbagliare in silenzio: con `>` invece di `>=` la pazienza vale una epoca in
+    piu' del dichiarato, e nessun addestramento fallirebbe per farlo notare.
+
+    Con `pazienza` a zero l'arresto e' disattivato e la corsa arriva sempre in fondo.
+    """
+    if pazienza <= 0:
+        return False
+    return epoca - epoca_migliore >= pazienza
 
 
 def fold_dir(config: Config, fold: int) -> Path:
@@ -121,6 +146,8 @@ def build_network(
                 attention_sink=config.model.attention_sink,
                 hca_pool=config.model.hca_pool,
                 hca_blocks=config.model.hca_blocks,
+                drop_path=config.model.drop_path,
+                layer_scale_init=config.model.layer_scale_init,
             ),
             layout,
         )
@@ -240,12 +267,16 @@ def run_epoch(
     scheduler: torch.optim.lr_scheduler.LRScheduler | None = None,
     channels_last: bool = False,
     media: MediaEsponenziale | None = None,
+    rumore_ingresso: float = 0.0,
 ) -> tuple[float, dict[str, float]]:
     """Una passata completa; se `optimizer` e' None esegue solo la valutazione.
 
     Con `channels_last` gli ingressi vengono riordinati come i pesi: se la rete e' in
     quel formato e il lotto no, PyTorch converte a ogni convoluzione e il vantaggio
     misurato si perde.
+
+    `rumore_ingresso` agisce soltanto quando si allena: in validazione falserebbe la misura
+    che decide quale checkpoint conservare, e la renderebbe diversa a ogni esecuzione.
     """
     allena = optimizer is not None
     network.train(allena)
@@ -261,6 +292,13 @@ def run_epoch(
                 caratteristiche = caratteristiche.contiguous(
                     memory_format=torch.channels_last
                 )
+            if allena and rumore_ingresso > 0.0:
+                # Solo le caratteristiche: i bersagli e i riferimenti restano esatti, perche'
+                # sono cio' contro cui si misura l'errore. Il rumore va sull'ingresso, non
+                # sulla verita'.
+                caratteristiche = caratteristiche + torch.randn_like(
+                    caratteristiche
+                ) * rumore_ingresso
             bersagli, riferimenti = split_baselines(batch)
             previsione = layout.apply_anchor(network(caratteristiche), riferimenti)
             perdita = criterion(previsione, bersagli)
@@ -376,6 +414,8 @@ def train_fold(
     cronologia: list[EpochRecord] = []
     migliore = float("inf")
     epoca_migliore = -1
+    pazienza = config.training.early_stopping_patience
+    fermata_anticipata = False
     checkpoint = destinazione
     # Calcolata una volta sola: descrive i dati di questa corsa, che non cambiano
     # mentre la corsa e' in atto.
@@ -401,8 +441,9 @@ def train_fold(
             config.training.grad_clip_norm, output_layout, scheduler,
             channels_last=config.training.channels_last,
             media=media,
+            rumore_ingresso=config.training.input_noise_std,
         )
-        perdita_val, _ = run_epoch(
+        perdita_val, componenti_val = run_epoch(
             network, loader_val, criterion, None, None, output_layout,
             channels_last=config.training.channels_last,
         )
@@ -412,12 +453,15 @@ def train_fold(
         pesi_scelti = "grezzi"
         if media is not None:
             with media.applicata(network):
-                perdita_media, _ = run_epoch(
+                perdita_media, componenti_media = run_epoch(
                     network, loader_val, criterion, None, None, output_layout,
                     channels_last=config.training.channels_last,
                 )
             if perdita_media < perdita_val:
                 perdita_val = perdita_media
+                # Anche la scomposizione deve venire dai pesi che hanno vinto, altrimenti
+                # la somma dei termini registrati non tornerebbe con la perdita registrata.
+                componenti_val = componenti_media
                 pesi_scelti = "media_esponenziale"
         durata = time.perf_counter() - avvio
 
@@ -428,6 +472,7 @@ def train_fold(
                 val_loss=perdita_val,
                 seconds=durata,
                 components=componenti,
+                val_components=componenti_val,
             )
         )
 
@@ -488,6 +533,21 @@ def train_fold(
                 f"val {perdita_val:8.4f}{origine}  {durata:6.1f} s{marcatore}"
             )
 
+        # Dopo il minimo della validazione le epoche non possono piu' produrre un
+        # checkpoint, perche' si salva solo quando la validazione migliora: continuare
+        # spende tempo su pesi che verranno scartati. La pazienza serve a distinguere il
+        # rumore di un'epoca dal peggioramento sistematico del sovradattamento.
+        epoche_senza_miglioramento = epoca - epoca_migliore
+        if deve_fermarsi(epoca, epoca_migliore, pazienza):
+            fermata_anticipata = True
+            if verbose:
+                print(
+                    f"  arresto anticipato: {epoche_senza_miglioramento} epoche senza "
+                    f"miglioramento (pazienza {pazienza}); il migliore resta l'epoca "
+                    f"{epoca_migliore} con {migliore:.4f}"
+                )
+            break
+
     (destinazione / HISTORY_NAME).write_text(
         json.dumps([asdict(record) for record in cronologia], indent=2),
         encoding="utf-8",
@@ -499,6 +559,7 @@ def train_fold(
         best_val_loss=migliore,
         checkpoint=checkpoint,
         history=cronologia,
+        stopped_early=fermata_anticipata,
     )
 
 

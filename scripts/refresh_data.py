@@ -17,7 +17,7 @@ from pathlib import Path
 import polars as pl
 
 from dwf.config import Config
-from dwf.data.freshness import query_availability, summarize_freshness
+from dwf.data.freshness import extend_end_date, query_availability, summarize_freshness
 from dwf.data.refresh import refresh_data
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -36,10 +36,42 @@ def main() -> None:
     parser.add_argument(
         "--no-ingest", action="store_true", help="Scarica soltanto, senza ingerire."
     )
+    parser.add_argument(
+        "--extend-end", action="store_true",
+        help=(
+            "Porta time.end alla frontiera dichiarata dal catalogo CDS prima di "
+            "aggiornare. Serve dopo una pausa lunga: senza questo il periodo resta "
+            "quello scritto nella configurazione e i giorni nuovi non vengono cercati."
+        ),
+    )
     args = parser.parse_args()
 
     config = Config.load(args.config, project_root=PROJECT_ROOT)
     disponibilita = query_availability()
+
+    # `--check` promette una diagnosi senza effetti, quindi non riscrive la configurazione:
+    # dice soltanto che cosa farebbe. Farla scrivere comunque renderebbe l'opzione di sola
+    # lettura una che modifica un file tracciato.
+    if args.extend_end and args.check:
+        if disponibilita.is_authoritative and disponibilita.end_date > config.time.end_date:
+            print(
+                f"--extend-end porterebbe time.end da {config.time.end} a "
+                f"{disponibilita.end_date.isoformat()} (nessuna modifica con --check)."
+            )
+        else:
+            print(f"--extend-end non cambierebbe time.end ({config.time.end}).")
+
+    if args.extend_end and not args.check:
+        scritta = extend_end_date(
+            args.config, disponibilita, inizio=config.time.start_date
+        )
+        if scritta is None:
+            print(f"time.end e' gia' allineato alla frontiera ({config.time.end}).")
+        else:
+            print(f"time.end portato da {config.time.end} a {scritta.isoformat()}.")
+            # Ricaricata e non modificata a mano: il periodo determina mesi attesi, slot e
+            # confini dei fold, e ricalcolarli qui duplicherebbe la logica della classe.
+            config = Config.load(args.config, project_root=PROJECT_ROOT)
 
     if args.check:
         print(disponibilita.describe())

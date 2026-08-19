@@ -164,6 +164,13 @@ paths:
   zarr_name: era5_slots_2022_2026.zarr
   static_name: era5_static.zarr
   tables_subdir: tables_2022_2026
+  # Senza questa riga la cartella dei modelli sarebbe `models/fold_00`, che contiene una
+  # corsa DIVERSA da 245 canali: valutare questa configurazione la' avrebbe caricato il
+  # checkpoint sbagliato e sovrascritto il suo `metrics.parquet`, unica prova di quei
+  # risultati. Questa configurazione riproduce la corsa `notte_357`, quindi punta a lei.
+  # Nota: `train_model.py` rifiutera' di riaddestrare qui perche' la destinazione e' gia'
+  # occupata, ed e' il comportamento voluto: quella corsa e' il riferimento.
+  models_subdir: notte_357
   artifacts_subdir: artifacts
 
 download:

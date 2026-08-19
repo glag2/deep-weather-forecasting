@@ -94,6 +94,79 @@ These are the things that could be broken without anyone knowing.
 | to do | consolidate the branches and prepare the push, with the user approving |
 | to do | remind the user about the rotation of the CDS token |
 | to do | documentation index in `docs/` |
+| to do | **two distinct documents, do not merge them** (see below) |
+| to do | **make the README minimal** (see below) |
+| to do | **per-target loss weights for the gaussian heads** (see below) |
+
+### Making the README minimal
+
+The README is 15.6 KB and roughly a third of it explains how to register with the
+Climate Data Store, where to put the token and how to accept the licences. That belongs
+to `docs/INGESTION.md`, which already covers it: whoever reads the README wants to know
+what the project *is*, and is sent away to do an errand instead.
+
+What has to stay, and nothing more: what the project forecasts and over which domain,
+what the model in use actually is, which techniques are implemented and why they are not
+obvious, what the forecast is worth against a baseline, and what it cannot do. Then a
+link to the detailed documents.
+
+What has to be added: figures that show **predicted, observed and difference** side by
+side, for temperature, rain, snow and the movement of the air masses. The difference
+panel is the one that matters and the one usually left out, because it is the only one
+where a plausible-looking forecast stops hiding its error.
+
+Two constraints for whoever does the work:
+
+- the plotting code lives only in `src/dwf/report.py`, so the figures must be generated
+  by a **new** script that reuses those helpers rather than duplicating them; a second
+  implementation of the same plot is how two documents start showing different numbers;
+- the panel on the movement of the air masses **cannot be produced yet**: it needs the
+  wind, and the model gains the wind only with the arm described below. Until that arm
+  has run, three panels out of four are honest and the fourth would be an invention.
+
+### Per-target weights for the gaussian heads
+
+`loss_weights.gaussian` is a single number multiplying **every** gaussian head. Today
+that is harmless, because temperature is the only such head. It stops being harmless the
+moment wind and pressure are added as targets: measured at initialisation the new terms
+are *larger* than the temperature one (`u10` 13.33, `v10` 13.80, `msl` 11.97 against
+`t2m` 8.58), so a shared weight would silently demote temperature from sole owner of the
+gaussian mass to roughly a quarter of it.
+
+Since temperature is the one result the project has, the weights must be per target and
+must be derived the same way the snow weight was, from the measured gradient norms, not
+chosen by feel.
+
+### The two documents, and why they must not be confused
+
+There are two PDFs with two different readers, and until now the distinction did not
+exist, which is why a single file tried to do both jobs and did neither well.
+
+**`report_modello.pdf` — exists now.** It describes the *model*: how the data travel
+from the Copernicus archive to the tensor, what the 357 input channels are, how the
+network is built, what it emits, what it is worth measured against a baseline, and what
+it is not able to do. Its reader is whoever has to judge or modify the model. It is
+generated once per trained fold and it is not tied to a particular forecast. Chapters,
+numbering and an index make it navigable, because it is consulted by parts and not read
+from the beginning.
+
+**`report_previsione.pdf` — still to be built.** It is the *outcome*, produced when the
+user launches a prediction: the maps of the coming three days, the local series for the
+place of interest, the declared uncertainty, and the probability of rain and snow. Its
+reader is whoever wants to know the weather, not whoever wants to judge the network. It
+must therefore contain **no** architecture, no parameter counts and no loss terms.
+
+Together with it the user gets a **web page** on the same content, so that the two
+surfaces agree by construction: same forecast, same numbers, one produced by
+`scripts/predict_forecast.py` and the other by the dashboard
+(`scripts/dashboard_app.py`). Whoever builds it should check that the two do not compute
+the forecast twice with two code paths, because that is exactly how two surfaces start
+to disagree.
+
+Prerequisite that is worth stating: this second document only makes sense once the data
+frontier moves by itself, which is now available through
+`refresh_data.py --extend-end`. Without that, a prediction launched months later would
+silently use an old period.
 
 ## 7. Rules imposed by the user, not to be violated
 

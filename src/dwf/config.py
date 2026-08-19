@@ -522,12 +522,41 @@ class ModelConfig(_Base):
 
 class LossWeights(_Base):
     gaussian: Annotated[float, Field(ge=0.0)] = 1.0
+    # Peso specifico per singola testa gaussiana, dove serve discostarsi da `gaussian`.
+    #
+    # Perche' esiste: `gaussian` moltiplica *tutte* le teste gaussiane. Con la sola
+    # temperatura non fa differenza, ma appena si aggiungono bersagli come il vento e la
+    # pressione il peso condiviso li mette sullo stesso piano della temperatura, e misurato
+    # all'inizializzazione i loro termini partono piu' grandi del suo (u10 13,33, v10 13,80,
+    # msl 11,97 contro t2m 8,58). La temperatura passerebbe da sola padrona della massa
+    # gaussiana a circa un quarto di essa, senza che nulla lo segnali.
+    #
+    # Le chiavi assenti usano `gaussian`. Una chiave che non corrisponde a nessuna testa
+    # gaussiana del layout ferma la costruzione: un nome sbagliato ignorato in silenzio
+    # darebbe una corsa apparentemente riuscita con i pesi sbagliati.
+    gaussian_per_target: dict[str, Annotated[float, Field(ge=0.0)]] = Field(
+        default_factory=dict
+    )
     precip_occurrence: Annotated[float, Field(ge=0.0)] = 0.5
     precip_amount: Annotated[float, Field(ge=0.0)] = 1.0
     snow_fraction: Annotated[float, Field(ge=0.0)] = 0.5
     # Termine spettrale contro la doppia penalizzazione. Zero lo disattiva, cosi' il
     # suo effetto si misura invece di darlo per acquisito.
     spectral: Annotated[float, Field(ge=0.0)] = 0.0
+    # I quattro termini che seguono guardano la dinamica invece dell'esito puntuale.
+    # Tutti a zero: si accendono solo dopo che la loro norma del gradiente e' stata
+    # misurata, come e' stato fatto per `spectral`.
+    # Errore sul gradiente spaziale della temperatura: la nitidezza e la posizione dei
+    # fronti, che un campo sfocato con errore quadratico ottimo non ha.
+    gradient: Annotated[float, Field(ge=0.0)] = 0.0
+    # Errore sulla variazione fra scadenze consecutive: premia l'evoluzione, non lo stato.
+    tendency: Annotated[float, Field(ge=0.0)] = 0.0
+    # Errore sulla quantita' di precipitazione integrata sul dominio: punisce la
+    # pioggerella diffusa usata per abbassare l'errore puntuale.
+    water_budget: Annotated[float, Field(ge=0.0)] = 0.0
+    # Bias medio con segno della temperatura per fasce di quota: in orografia complessa
+    # l'errore ha una componente sistematica che il solo errore quadratico non distingue.
+    elevation_bias: Annotated[float, Field(ge=0.0)] = 0.0
 
 
 class SpatialWeighting(_Base):

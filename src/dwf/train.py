@@ -24,6 +24,7 @@ from torch.utils.data import DataLoader
 
 from dwf.data.dataset import (
     KEY_FEATURES,
+    KEY_SLOT,
     WeatherWindowDataset,
     WindowBatchSampler,
     build_reader,
@@ -34,10 +35,11 @@ from dwf.data.dataset import (
 from dwf.data.features import InputLayout, NormStats, SlotReader, compute_norm_stats
 from dwf.models.global_network import GlobalContextNet, GlobalNetworkSpec
 from dwf.models.heads import OutputLayout
-from dwf.models.losses import CompositeLoss
+from dwf.models.losses import KEY_ELEVATION, KEY_START_SLOT, CompositeLoss
 from dwf.models.network import DeepWeatherNet, NetworkSpec
 from dwf.optim import MediaEsponenziale, build_optimizer
 from dwf.persistence import METADATA_NAME, PersistenceError, load_model, save_model
+from dwf.provenienza import CHIAVE_PROVENIENZA, impronta_configurazione, provenienza
 from dwf.tables import NORM_STATS, write_table
 
 if TYPE_CHECKING:  # pragma: no cover - solo per i tipi
@@ -99,21 +101,38 @@ def fold_dir(config: Config, fold: int) -> Path:
     return config.fold_dir(fold)
 
 
-def check_destination_free(destinazione: Path, architettura: str) -> None:
+def check_destination_free(
+    destinazione: Path, architettura: str, impronta: str | None = None
+) -> None:
     """Impedisce che un addestramento cancelli il checkpoint di un'architettura diversa.
 
     La cartella di destinazione non dipende dall'architettura, quindi due corse
     concorrenti finiscono nello stesso posto e la seconda sovrascrive la prima appena
     migliora. E' costato due checkpoint da ore di calcolo, senza un solo messaggio:
     riaddestrare la stessa architettura resta lecito, cambiarla sopra pesi altrui no.
+
+    Il confronto sulla sola architettura non bastava piu': i bracci sperimentali condividono
+    `global` e differiscono per i pesi della perdita, quindi fra loro la guardia non proteggeva
+    nulla. Con `impronta` la verifica diventa precisa: stessa configurazione, la corsa e' una
+    ripetizione e puo' sovrascrivere; configurazione diversa, sotto quella cartella ci sono i
+    risultati di un altro esperimento e la corsa si ferma prima di cancellarli.
     """
     percorso = destinazione / METADATA_NAME
     if not percorso.exists():
         return
     try:
         metadati = json.loads(percorso.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return
+    except (OSError, json.JSONDecodeError) as errore:
+        # Prima qui c'era un `return`, cioe' la guardia lasciava passare. E' il caso peggiore
+        # in cui cedere: un `metadata.json` troncato e' proprio quello che produce un arresto
+        # durante la scrittura, quindi accanto potrebbero esserci pesi costati ore. Non
+        # potendo dimostrare che siano sostituibili, si rifiuta.
+        raise TrainingError(
+            f"In {destinazione} c'e' un {METADATA_NAME} illeggibile ({type(errore).__name__}): "
+            f"non e' possibile stabilire che cosa contenga quella cartella, e accanto "
+            f"potrebbero esserci pesi da recuperare. Spostare la cartella o cambiare "
+            f"`paths.models_subdir`."
+        ) from errore
     precedente = metadati.get("architecture", "unet")
     if precedente != architettura:
         raise TrainingError(
@@ -121,6 +140,26 @@ def check_destination_free(destinazione: Path, architettura: str) -> None:
             f"questa corsa userebbe {architettura!r}: sarebbe cancellato. Cambiare "
             f"`paths.models_subdir` nella configurazione per dare a questa corsa una "
             f"cartella propria."
+        )
+
+    if impronta is None:
+        return
+    blocco = metadati.get(CHIAVE_PROVENIENZA)
+    if not isinstance(blocco, dict):
+        # Checkpoint anteriore alla tracciatura: non si puo' sapere che cosa lo ha prodotto,
+        # quindi non si puo' escludere che sia un esperimento diverso. Fermarsi e' l'unica
+        # scelta conservativa, e il messaggio dice come procedere di proposito.
+        raise TrainingError(
+            f"In {destinazione} c'e' un checkpoint senza provenienza registrata: non e' "
+            f"possibile stabilire se sia stato prodotto da questa configurazione. Se e' da "
+            f"sostituire, spostarlo o cambiare `paths.models_subdir`."
+        )
+    precedente_impronta = blocco.get("impronta_configurazione")
+    if precedente_impronta != impronta:
+        raise TrainingError(
+            f"In {destinazione} ci sono i risultati di una configurazione diversa "
+            f"(impronta {str(precedente_impronta)[:12]}, questa corsa {impronta[:12]}): "
+            f"sarebbero cancellati. Dare a questa corsa una `paths.models_subdir` propria."
         )
 
 
@@ -268,6 +307,7 @@ def run_epoch(
     channels_last: bool = False,
     media: MediaEsponenziale | None = None,
     rumore_ingresso: float = 0.0,
+    canale_quota: int | None = None,
 ) -> tuple[float, dict[str, float]]:
     """Una passata completa; se `optimizer` e' None esegue solo la valutazione.
 
@@ -277,6 +317,10 @@ def run_epoch(
 
     `rumore_ingresso` agisce soltanto quando si allena: in validazione falserebbe la misura
     che decide quale checkpoint conservare, e la renderebbe diversa a ogni esecuzione.
+
+    `canale_quota` e' l'indice del canale statico dell'orografia dentro `features`. Serve al
+    termine di bias per fasce di quota, che altrimenti resta inerte: `split_baselines`
+    scarta `features`, quindi la quota non raggiunge la perdita da sola.
     """
     allena = optimizer is not None
     network.train(allena)
@@ -300,6 +344,15 @@ def run_epoch(
                     caratteristiche
                 ) * rumore_ingresso
             bersagli, riferimenti = split_baselines(batch)
+            # I due termini dinamici che hanno bisogno di informazioni scartate da
+            # `split_baselines`. Aggiunte solo quando il peso e' acceso: con i pesi
+            # predefiniti a zero il lotto consegnato alla perdita resta identico a prima.
+            if canale_quota is not None and criterion.weight_elevation_bias > 0.0:
+                bersagli[KEY_ELEVATION] = batch[KEY_FEATURES][:, canale_quota].detach()
+            if criterion.weight_tendency > 0.0 and KEY_SLOT in batch:
+                # Senza questo la tendenza normalizzerebbe con fase 0 per tutti i campioni,
+                # attribuendo le durate 6/6/12 alle scadenze sbagliate.
+                bersagli[KEY_START_SLOT] = batch[KEY_SLOT]
             previsione = layout.apply_anchor(network(caratteristiche), riferimenti)
             perdita = criterion(previsione, bersagli)
 
@@ -391,7 +444,18 @@ def train_fold(
     network = build_network(config, output_layout, input_layout.n_channels)
     if config.training.channels_last:
         network = network.to(memory_format=torch.channels_last)
-    criterion = CompositeLoss(output_layout, config.training.loss_weights)
+    criterion = CompositeLoss(
+        output_layout,
+        config.training.loss_weights,
+        # Le durate reali degli slot: con 06/12/18 gli intervalli sono 6, 6 e 12 ore, e il
+        # termine di tendenza senza questi rifiuta di costruirsi invece di dividere per un
+        # intervallo sbagliato.
+        slot_hours=config.time.slot_hours,
+        input_slots=config.windows.input_slots,
+    )
+    # Risolto una volta qui: cercarlo a ogni lotto sarebbe una scansione del layout dentro
+    # il ciclo di addestramento.
+    canale_quota = input_layout.index_of("z") if "z" in input_layout.static_variables else None
     optimizer = build_optimizer(
         network,
         kind=config.training.optimizer,
@@ -400,7 +464,12 @@ def train_fold(
     )
 
     destinazione = fold_dir(config, fold)
-    check_destination_free(destinazione, config.model.architecture)
+    # Calcolata una volta: entra nella guardia e poi nei metadati, e le due devono essere lo
+    # stesso numero, altrimenti la guardia proteggerebbe da qualcosa di diverso da cio' che
+    # viene registrato.
+    impronta = impronta_configurazione(config)
+    tracciatura = provenienza(config)
+    check_destination_free(destinazione, config.model.architecture, impronta)
     destinazione.mkdir(parents=True, exist_ok=True)
     write_table(stats.to_table(), NORM_STATS, destinazione)
 
@@ -442,10 +511,12 @@ def train_fold(
             channels_last=config.training.channels_last,
             media=media,
             rumore_ingresso=config.training.input_noise_std,
+            canale_quota=canale_quota,
         )
         perdita_val, componenti_val = run_epoch(
             network, loader_val, criterion, None, None, output_layout,
             channels_last=config.training.channels_last,
+            canale_quota=canale_quota,
         )
         # I pesi medi vengono giudicati sulla stessa validazione dei pesi veri, e vince
         # chi ha il numero piu' basso. Cosi' la media non puo' peggiorare il risultato:
@@ -456,6 +527,7 @@ def train_fold(
                 perdita_media, componenti_media = run_epoch(
                     network, loader_val, criterion, None, None, output_layout,
                     channels_last=config.training.channels_last,
+                    canale_quota=canale_quota,
                 )
             if perdita_media < perdita_val:
                 perdita_val = perdita_media
@@ -522,6 +594,7 @@ def train_fold(
                     "channels": input_layout.describe(),
                     "outputs": output_layout.describe(),
                     "data": impronta_dati,
+                    CHIAVE_PROVENIENZA: tracciatura,
                 },
             )
 

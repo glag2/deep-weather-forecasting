@@ -63,6 +63,32 @@ class EvaluationError(RuntimeError):
 # frazione continua; una meta' e' la lettura naturale di "nevica invece di piovere".
 SNOW_FRACTION_THRESHOLD = 0.5
 
+# I valori grezzi di precipitazione di ERA5 sono in metri, e le metriche di quantita' si
+# leggono in millimetri: e' l'unita' in cui un bollettino esprime la pioggia.
+MILLIMETRI_PER_METRO = 1000.0
+
+# Sotto questo numero di punti piovosi le metriche di quantita' condizionate sono rumore
+# e la riga non viene emessa. La soglia coincide con `MIN_BIN_COUNT` moltiplicato per
+# cinque: un errore medio in millimetri su meno di un centinaio di casi ha un intervallo
+# di confidenza piu' ampio della differenza fra il modello e la persistenza, quindi
+# pubblicarlo ingannerebbe piu' che informare.
+MIN_PUNTI_PIOVOSI = 100
+
+
+def millimetri_di_pioggia(valori_normalizzati: np.ndarray, stats: NormStats) -> np.ndarray:
+    """Riporta l'intensita' normalizzata in millimetri di pioggia.
+
+    La catena da invertire e' doppia e l'ordine conta: la variabile e' prima trasformata
+    con ``log1p`` (su valori in metri riscalati di 1000, vedi ``VariableSpec``) e poi
+    standardizzata. ``NormStats.denormalize`` le annulla nell'ordine giusto e restituisce
+    metri; il fattore finale porta ai millimetri.
+
+    I valori destandardizzati negativi darebbero, dopo ``expm1``, una pioggia negativa:
+    non esiste, quindi la previsione fisicamente sensata in quei punti e' zero.
+    """
+    metri = stats.denormalize("tp", np.asarray(valori_normalizzati, dtype=np.float64))
+    return np.clip(metri * MILLIMETRI_PER_METRO, 0.0, None)
+
 
 @dataclass(frozen=True, slots=True)
 class Prediction:
@@ -81,6 +107,13 @@ class Prediction:
     # non veniva confrontata con nulla: la testa gaussiana poteva prevedere qualunque
     # varianza senza che una sola metrica se ne accorgesse.
     t2m_sigma: np.ndarray | None = None
+    # Intensita' della precipitazione prevista e osservata, in unita' normalizzate (cioe'
+    # dopo `log1p` e standardizzazione, come il bersaglio su cui si addestra la testa).
+    # La testa `hurdle` prevede l'intensita' con peso 1,0 nella funzione di perdita, ma
+    # finora questo canale veniva usato solo per addestrare e scartato in valutazione:
+    # alla domanda "quanti millimetri" non esisteva nessuna metrica.
+    tp_amount: np.ndarray | None = None
+    tp_amount_target: np.ndarray | None = None
 
     def with_calibrated_tp(self, calibrator: ProbabilityCalibrator) -> Prediction:
         """Copia con le probabilita' di pioggia corrette dalla mappa di calibrazione.
@@ -109,6 +142,8 @@ class Prediction:
             snow_probability=neve,
             snow_occurrence=self.snow_occurrence,
             t2m_sigma=self.t2m_sigma,
+            tp_amount=self.tp_amount,
+            tp_amount_target=self.tp_amount_target,
         )
 
 
@@ -314,12 +349,15 @@ def collect_predictions(
     t2m_vero: list[np.ndarray] = []
     tp_prob: list[np.ndarray] = []
     tp_occ: list[np.ndarray] = []
+    tp_quantita: list[np.ndarray] = []
+    tp_quantita_vera: list[np.ndarray] = []
     neve_prob: list[np.ndarray] = []
     neve_occ: list[np.ndarray] = []
     mesi: list[np.ndarray] = []
     scadenze: list[np.ndarray] = []
 
     ha_neve = "sf" in layout.variables and "fraction_logit" in layout.components_of("sf")
+    ha_quantita = "tp" in layout.variables and "amount" in layout.components_of("tp")
 
     n_finestre = (
         len(dataset.starts) if max_windows is None else min(max_windows, len(dataset.starts))
@@ -346,6 +384,12 @@ def collect_predictions(
         bersaglio_t2m = campione["target_t2m"].numpy()
         bersaglio_tp = campione["target_tp_occurrence"].numpy()
 
+        if ha_quantita:
+            # Il canale `amount` non ha attivazione: e' direttamente l'intensita' nelle
+            # unita' normalizzate del bersaglio su cui si addestra.
+            quantita = layout.select(previsione, "tp", "amount")[0].numpy()
+            bersaglio_quantita = campione["target_tp_amount"].numpy()
+
         if ha_neve:
             quota = torch.sigmoid(layout.select(previsione, "sf", "fraction_logit"))[0].numpy()
             # Nevica se precipita **e** la precipitazione e' prevalentemente neve.
@@ -365,6 +409,9 @@ def collect_predictions(
             t2m_vero.append(bersaglio_t2m[slot].reshape(-1)[scelti])
             tp_prob.append(probabilita[slot].reshape(-1)[scelti])
             tp_occ.append(bersaglio_tp[slot].reshape(-1)[scelti])
+            if ha_quantita:
+                tp_quantita.append(quantita[slot].reshape(-1)[scelti])
+                tp_quantita_vera.append(bersaglio_quantita[slot].reshape(-1)[scelti])
             if ha_neve:
                 neve_prob.append(probabilita_neve[slot].reshape(-1)[scelti])
                 neve_occ.append(bersaglio_neve[slot].reshape(-1)[scelti])
@@ -384,6 +431,8 @@ def collect_predictions(
         snow_probability=np.concatenate(neve_prob) if neve_prob else None,
         snow_occurrence=np.concatenate(neve_occ) if neve_occ else None,
         t2m_sigma=np.concatenate(t2m_sigma),
+        tp_amount=np.concatenate(tp_quantita) if tp_quantita else None,
+        tp_amount_target=np.concatenate(tp_quantita_vera) if tp_quantita_vera else None,
     )
 
 
@@ -520,6 +569,45 @@ def metrics_table(
 
         registra_classificazione("tp", probabilita, occorrenza, rain_threshold)
 
+        if (
+            prediction.tp_amount is not None
+            and prediction.tp_amount_target is not None
+            and "tp" in stats.mean
+        ):
+            previsti_mm = millimetri_di_pioggia(prediction.tp_amount[selezione], stats)
+            osservati_mm = millimetri_di_pioggia(prediction.tp_amount_target[selezione], stats)
+
+            def registra_quantita(nome: str, valore: float, conteggio: int) -> None:
+                righe.append(
+                    {
+                        "model": model, "split": split, "fold": fold, "variable": "tp",
+                        "lead_slot": -1 if scadenza is None else scadenza,
+                        "month": -1 if mese is None else mese,
+                        "metric": nome, "value": float(valore), "n_values": conteggio,
+                    }
+                )
+
+            # Non condizionata, per confronto: e' dominata dai punti asciutti, dove
+            # prevedere zero e' gratis, quindi da' un numero piccolo e ingannevole.
+            registra_quantita(
+                "mae_mm_tutti",
+                float(np.mean(np.abs(previsti_mm - osservati_mm))),
+                int(selezione.sum()),
+            )
+
+            piovoso = occorrenza > 0.5
+            n_piovosi = int(np.count_nonzero(piovoso))
+            if n_piovosi >= MIN_PUNTI_PIOVOSI:
+                # La metrica che conta: l'errore sull'intensita' misurato dove piove
+                # davvero. Il conteggio registrato e' quello dei punti piovosi, non di
+                # tutti, altrimenti la colonna `n_values` direbbe il falso.
+                scarto = previsti_mm[piovoso] - osservati_mm[piovoso]
+                registra_quantita("mae_mm", float(np.mean(np.abs(scarto))), n_piovosi)
+                registra_quantita("rmse_mm", float(np.sqrt(np.mean(scarto**2))), n_piovosi)
+                # Con il segno: dice se il modello sottostima (negativo) o sovrastima
+                # l'intensita', cosa che nessuna metrica di distanza puo' dire.
+                registra_quantita("bias_mm", float(np.mean(scarto)), n_piovosi)
+
         if prediction.snow_probability is not None and prediction.snow_occurrence is not None:
             neve_prob = prediction.snow_probability[selezione]
             neve_occ = prediction.snow_occurrence[selezione]
@@ -581,6 +669,8 @@ def persistence_baseline(
     t2m_vero: list[np.ndarray] = []
     tp_prob: list[np.ndarray] = []
     tp_occ: list[np.ndarray] = []
+    tp_quantita: list[np.ndarray] = []
+    tp_quantita_vera: list[np.ndarray] = []
     neve_prob: list[np.ndarray] = []
     neve_occ: list[np.ndarray] = []
     mesi: list[np.ndarray] = []
@@ -621,6 +711,11 @@ def persistence_baseline(
 
         bersaglio_t2m = dataset.stats.normalize("t2m", finestra["t2m"][dataset.input_slots :])
         bersaglio_tp = (finestra["tp"][dataset.input_slots :] > soglia).astype(np.float32)
+        # Sull'intensita' la persistenza e' l'intensita' osservata alla scadenza di
+        # riferimento, nelle stesse unita' normalizzate in cui la prevede il modello.
+        bersaglio_quantita = dataset.stats.normalize(
+            "tp", finestra["tp"][dataset.input_slots :]
+        )
 
         if ha_neve:
             bersaglio_neve = occorrenza_neve(
@@ -635,11 +730,14 @@ def persistence_baseline(
             origine = indice_di_riferimento(slot)
             riferimento_t2m = dataset.stats.normalize("t2m", finestra["t2m"][origine])
             riferimento_tp = (finestra["tp"][origine] > soglia).astype(np.float32)
+            riferimento_quantita = dataset.stats.normalize("tp", finestra["tp"][origine])
 
             t2m_pred.append(riferimento_t2m.reshape(-1)[scelti])
             t2m_vero.append(bersaglio_t2m[slot].reshape(-1)[scelti])
             tp_prob.append(riferimento_tp.reshape(-1)[scelti])
             tp_occ.append(bersaglio_tp[slot].reshape(-1)[scelti])
+            tp_quantita.append(riferimento_quantita.reshape(-1)[scelti])
+            tp_quantita_vera.append(bersaglio_quantita[slot].reshape(-1)[scelti])
             if ha_neve:
                 riferimento_neve = occorrenza_neve(
                     finestra["tp"][origine], finestra["sf"][origine]
@@ -658,11 +756,15 @@ def persistence_baseline(
         lead=np.concatenate(scadenze),
         snow_probability=np.concatenate(neve_prob) if neve_prob else None,
         snow_occurrence=np.concatenate(neve_occ) if neve_occ else None,
+        tp_amount=np.concatenate(tp_quantita) if tp_quantita else None,
+        tp_amount_target=np.concatenate(tp_quantita_vera) if tp_quantita_vera else None,
     )
 
 
 __all__ = [
     "COPERTURA_NOMINALE",
+    "MILLIMETRI_PER_METRO",
+    "MIN_PUNTI_PIOVOSI",
     "SNOW_FRACTION_THRESHOLD",
     "ClassificationScore",
     "EvaluationError",
@@ -675,6 +777,7 @@ __all__ = [
     "collect_predictions",
     "incertezza_dichiarata",
     "metrics_table",
+    "millimetri_di_pioggia",
     "persistence_baseline",
     "reliability_table",
 ]

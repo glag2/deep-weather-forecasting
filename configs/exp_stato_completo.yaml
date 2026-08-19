@@ -1,0 +1,298 @@
+# Configurazione del periodo esteso con i 357 canali: e' quella che riproduce il miglior
+# risultato misurato finora (RMSE della temperatura 1,892 degC a 24 ore sul blocco di test,
+# corsa `notte_357` del 18-19 agosto 2026).
+#
+# Perche' esiste come file separato invece di sostituire `default.yaml`.
+# `default.yaml` descrive 245 canali sul periodo 2024-2026, e quel numero e' protetto da
+# test espliciti (test_la_configurazione_di_default_conserva_i_245_canali,
+# test_nessun_livello_di_pressione_per_default): il default e' un contratto, non una
+# preferenza, perche' cambiarlo renderebbe irricaricabile ogni checkpoint addestrato sul
+# layout precedente. Il miglior risultato del progetto era pero' stato ottenuto con una
+# configurazione che nessun file tracciava, quindi non era riproducibile: questo file
+# chiude quel buco senza rompere il contratto.
+#
+# Uso, in tutti gli script:
+#   python scripts/train_model.py --config configs/esteso.yaml --fold 13
+#   python scripts/evaluate_model.py --config configs/esteso.yaml --fold 13
+#
+# Verificato: il piano dei canali coincide posizione per posizione con quello salvato in
+# models/notte_357/fold_00/metadata.json, quindi verifica_piano_dei_canali accetta quel
+# checkpoint. L'ordine delle liste `pressure` e `static` NON e' arbitrario: determina la
+# posizione dei canali, e scambiare due voci sposta decine di canali e fa rifiutare i pesi.
+
+region:
+  name: euro_atlantic
+  north: 75.0
+  west: -40.0
+  south: 10.0
+  east: 60.0
+  grid: 0.25
+
+time:
+  # L'inizio e' il 2022 e non il 2024: i dati dal 2022 erano gia' scaricati (24,5 GB di
+  # GRIB) e gia' catalogati in datasets/era5_slots_2022_2026.zarr, ma nessuna
+  # configurazione li leggeva. Portando l'inizio al 2022 gli slot passano da 2862 a 5052 e
+  # i fold da 6 a 14, con il fold 13 che arriva a 4471 finestre di addestramento contro le
+  # 961 del fold 0. E' 4,6 volte i dati, senza scaricare nulla e senza toccare la
+  # geometria degli split.
+  start: "2022-01-01"
+  # ERA5 ha circa 5 giorni di latenza dichiarati da Copernicus (il catalogo CDS il
+  # 19 agosto 2026 dichiarava il 13 agosto). Questa data e' fissa per riproducibilita': se
+  # seguisse il catalogo, due esecuzioni a settimane di distanza userebbero periodi diversi
+  # e i fold cambierebbero sotto i piedi. Per avanzarla quando ERA5 pubblica altri giorni:
+  #   python scripts/refresh_data.py --config configs/esteso.yaml --extend-end
+  # che legge la frontiera, riscrive questa riga e scarica cio' che manca.
+  end: "2026-08-11"
+  slot_hours: [6, 12, 18]
+  accum_window_hours: 8
+
+variables:
+  instantaneous:
+    - 2m_temperature
+    - 2m_dewpoint_temperature
+    - mean_sea_level_pressure
+    - 10m_u_component_of_wind
+    - 10m_v_component_of_wind
+    - total_cloud_cover
+    - snow_depth
+  accumulated:
+    - total_precipitation
+    - snowfall
+  # Quattro campi in quota: danno alla rete la struttura verticale che la superficie non
+  # contiene. L'ORDINE E' VINCOLANTE (vedi intestazione).
+  pressure:
+    - {variable: geopotential, level: 500}      # -> z500, struttura sinottica
+    - {variable: temperature, level: 500}       # -> t500, stabilita' della colonna
+    - {variable: temperature, level: 850}       # -> t850, avvezione termica
+    - {variable: specific_humidity, level: 700} # -> q700, umidita' disponibile
+  # Dieci invarianti sui quattordici disponibili. Gli altri quattro sono esclusi con
+  # ragione, non per dimenticanza: sono codici discreti e non numeri, e `dl` e'
+  # inutilizzabile grezzo (media 1130 m, valori di riempimento fuori dai laghi).
+  # Vedi docs/PROGRESS.md sezione 15.5. Anche qui l'ordine e' vincolante.
+  static:
+    - land_sea_mask
+    - geopotential
+    - high_vegetation_cover
+    - low_vegetation_cover
+    - lake_cover
+    - standard_deviation_of_orography
+    - anisotropy_of_sub_gridscale_orography
+    - angle_of_sub_gridscale_orography
+    - slope_of_sub_gridscale_orography
+    - standard_deviation_of_filtered_subgrid_orography
+
+targets:
+  # I tre bersagli storici, invariati.
+  - name: t2m
+    head: gaussian
+  - name: tp
+    head: hurdle
+    threshold: 0.0001
+  - name: sf
+    head: fraction_of
+    reference: tp
+  # Vento e pressione come bersagli. Non serve scaricare nulla: u10, v10 e msl sono
+  # gia' nello store e sono gia' canali di ingresso, quindi qui cambia solo che il
+  # modello deve anche prevederli.
+  #
+  # A che serve, ed e' il punto: senza questi il modello non emette alcun campo di
+  # circolazione, quindi non esiste modo di premiarlo per aver capito il trasporto.
+  # Prevedendo il vento diventa calcolabile un vincolo di coerenza advettiva usando
+  # solo le uscite (vento previsto, gradiente previsto e tendenza prevista della
+  # temperatura), che prima era impossibile.
+  # Braccio F: tutte e dieci le restanti variabili dinamiche come bersagli, cioe' il modello
+  # prevede l'intero stato che consuma invece di tre soli campi di superficie.
+  #
+  # Perche'. Oggi il modello legge 17 variabili di stato ed emette 3 campi di superficie:
+  # non producendo cio' che consuma non puo' essere iterato, quindi non e' costretto a
+  # imparare un operatore di evoluzione. Impara nove regressioni indipendenti da
+  # stato-di-oggi a meteo-fra-k-slot. Prevedendo lo stato completo l'unica funzione che
+  # minimizza l'errore su tutti i campi insieme e' l'evoluzione fisica: advezione,
+  # avvezione termica, conservazione dell'acqua. E' la differenza fra stimare quanto
+  # piovera' e rappresentare cosa sta facendo l'atmosfera.
+  #
+  # Nessun dato nuovo: sono le stesse variabili gia' ingerite e gia' usate come ingresso.
+  # Cambia solo che vanno anche previste. Costo in parametri trascurabile, perche' cresce
+  # soltanto la convoluzione finale (i canali di uscita passano da 45 a 225).
+  #
+  # Limite dichiarato: `tcc`, `sd` e `q700` non sono gaussiane in senso proprio (la prima e'
+  # una frazione limitata, le altre due sono non negative). La verosimiglianza gaussiana sui
+  # valori normalizzati resta un'approssimazione accettabile per un compito ausiliario, ma
+  # non va letta come una densita' calibrata su questi tre campi.
+  - name: u10
+    head: gaussian
+  - name: v10
+    head: gaussian
+  - name: msl
+    head: gaussian
+  - name: d2m
+    head: gaussian
+  - name: tcc
+    head: gaussian
+  - name: sd
+    head: gaussian
+  - name: z500
+    head: gaussian
+  - name: t500
+    head: gaussian
+  - name: t850
+    head: gaussian
+  - name: q700
+    head: gaussian
+
+features:
+  tendency_lags: [1, 3, 9]
+  include_wind_speed: true
+  include_time_encoding: true
+  include_static: true
+  include_latitude_encoding: true
+  # Descrittori topografici derivati dal geopotenziale invariante: per ogni raggio la
+  # deviazione standard, l'indice di posizione topografica e il rilievo, piu' le due
+  # pendenze, in tutto 8 canali. Due raggi, circa 50 e 150 km, distinguono la valle dal
+  # massiccio: e' l'informazione che manca a una rete che vede solo campi lisci.
+  topographic_radii: [2, 6]
+
+windows:
+  input_slots: 21
+  output_slots: 9
+
+split:
+  mode: rolling
+  # Non toccato rispetto al default: 330 giorni garantiscono un ciclo annuale completo
+  # prima della prima valutazione. Sul periodo esteso questa stessa geometria produce 14
+  # fold invece di 6, ed e' il fold scelto - non la geometria - a decidere quanti dati
+  # vede l'addestramento. Misurato con build_folds_table su 5052 slot:
+  #   fold  0: 961 finestre di train      fold  7: 2851
+  #   fold  3: 1771                       fold 13: 4471
+  initial_train_days: 330
+  val_days: 60
+  test_days: 90
+  step_days: 90
+  expanding: true
+  n_folds: null
+  gap_slots: 30
+  train_fraction: 0.7
+  val_fraction: 0.15
+
+model:
+  architecture: global
+  base_channels: 48
+  depth: 3
+  blocks_per_level: 2
+  dropout: 0.0
+  variant: conv
+  anchor_diurnal: true
+  occurrence_anchor_logit: 0.0
+
+training:
+  seed: 1234
+  epochs: 20
+  batch_size: 1
+  crop_size: null
+  samples_per_epoch: 512
+  windows_per_batch: 1
+  learning_rate: 0.0003
+  lr_schedule: constant
+  warmup_fraction: 0.05
+  weight_decay: 0.00001
+  grad_clip_norm: 1.0
+  num_workers: 0
+  loss_weights:
+    gaussian: 1.0
+    precip_occurrence: 0.5
+    precip_amount: 1.0
+    snow_fraction: 0.5
+    spectral: 0.0
+    # Braccio F: peso uniforme su tutte e undici le teste gaussiane, per scelta esplicita.
+    # Qui l'obiettivo non e' la temperatura ma la rappresentazione dell'atmosfera, quindi
+    # nessun campo viene privilegiato.
+    #
+    # Misura che giustifica l'uniformita' (norma L2 del gradiente per componente, sei lotti
+    # del fold 0, rete all'inizializzazione, tutte le teste a peso 1):
+    #   sd    4,977    t2m   4,817    z500  4,587    t850  4,586
+    #   t500  4,493    d2m   4,325    msl   3,682    v10   2,724
+    #   u10   2,568    q700  1,905    tcc   1,170
+    # Le undici norme stanno in un intervallo di fattore 4,3: su variabili normalizzate i
+    # gradienti hanno grandezza comparabile, quindi peso uguale significa gia' influenza
+    # quasi uguale. Pareggiarle esattamente richiederebbe di moltiplicare `tcc` per 4,26, e
+    # sarebbe la scelta sbagliata: `tcc` e' una frazione limitata trattata come gaussiana,
+    # cioe' la testa meno solida del gruppo, e non va amplificata. La dispersione residua
+    # riflette quanto segnale ciascun campo ha davvero, non un difetto da correggere.
+    #
+    # Conseguenza da mettere in chiaro prima di leggere i risultati: la temperatura scende
+    # a circa il 12 per cento della massa gaussiana, contro il 68 per cento del braccio E.
+    # E' atteso che l'RMSE della temperatura peggiori. La domanda di questo braccio non e'
+    # "migliora la t2m" ma "un modello costretto a rappresentare tutto lo stato diventa
+    # piu' affidabile sul meteo", e si risponde confrontando F con E.
+    gaussian_per_target:
+      t2m: 1.0
+      u10: 1.0
+      v10: 1.0
+      msl: 1.0
+      d2m: 1.0
+      tcc: 1.0
+      sd: 1.0
+      z500: 1.0
+      t500: 1.0
+      t850: 1.0
+      q700: 1.0
+
+    # --- nota storica: come il braccio E, da cui questo file discende, scelse i suoi pesi.
+    # Non e' la configurazione di questo braccio, e' la motivazione di quella di E. Il blocco
+    # `gaussian_per_target` di E e' stato rimosso da qui: lasciarlo avrebbe creato una chiave
+    # duplicata, e YAML tiene la seconda, quindi il file avrebbe dichiarato pesi uniformi
+    # applicandone altri.
+    #
+    # Misura: norma L2 del gradiente di ciascun termine sui parametri della rete, sei lotti
+    # del fold 0, rete all'inizializzazione (nessun checkpoint contiene queste teste, il
+    # layout di uscita e' diverso). La norma e' la grandezza giusta perche' il valore della
+    # perdita non dice quanta influenza ha un termine: qui la NLL del vento parte a 13,35
+    # contro 8,47 della temperatura, ma la sua norma e' 4,08 contro 4,11, cioe' quasi pari.
+    #
+    #   termine          norma     con peso 1,0
+    #   t2m_nll          4,115     4,115
+    #   v10_nll          4,080     4,080
+    #   msl_nll          3,111     3,111
+    #   u10_nll          2,362     2,362
+    #   tp_occurrence    1,928     0,964  (peso 0,5)
+    #   tp_amount        0,479     0,479
+    #   sf_fraction      0,206     0,103  (peso 0,5)
+    #
+    # Con il peso condiviso le tre teste nuove sommano 9,55 contro 4,12 della temperatura:
+    # la temperatura scenderebbe al 30 per cento della massa gaussiana, e l'unico risultato
+    # che il progetto ha e' proprio quello.
+    #
+    # Scelta: ciascuna testa nuova al 2 per cento della norma efficace totale, la stessa
+    # fascia in cui `tp_occurrence` si e' dimostrato utile senza dominare. Con
+    # S = 4,115 + 0,964 + 0,479 + 0,103 = 5,661 e la formula w = p/(1-p) * S / g:
+    #   w*g = 0,020408 * 5,661 = 0,1156
+    #   u10 -> 0,1156 / 2,362 = 0,049    v10 -> 0,1156 / 4,080 = 0,028
+    #   msl -> 0,1156 / 3,111 = 0,037
+    #
+    # Le tre insieme prendono circa il 6 per cento: e' il regime del compito ausiliario,
+    # abbastanza per plasmare il tronco condiviso, non abbastanza per spostare l'obiettivo.
+    # La temperatura e' dichiarata a 1,0 esplicitamente: leggere il peso di t2m non deve
+    # richiedere di sapere quale sia il valore predefinito.
+    gaussian_per_target:
+      t2m: 1.0
+      u10: 0.05
+      v10: 0.03
+      msl: 0.04
+
+paths:
+  data_root: datasets
+  raw_subdir: raw
+  # Lo store e il catalogo che contengono i quattro campi in quota e i dieci invarianti.
+  # `era5_slots.zarr` ha solo le 9 variabili di superficie del periodo 2024-2026: usarlo
+  # con questa configurazione farebbe fallire la lettura di q700, t500 e t850.
+  zarr_name: era5_slots_2022_2026.zarr
+  static_name: era5_static.zarr
+  tables_subdir: tables_2022_2026
+  artifacts_subdir: artifacts
+  # Obbligatoria e non opzionale: aggiungere bersagli cambia il numero di canali di
+  # uscita, quindi i checkpoint delle altre corse non sono compatibili.
+  models_subdir: exp_stato_completo
+
+download:
+  max_retries: 3
+  retry_backoff_seconds: 30

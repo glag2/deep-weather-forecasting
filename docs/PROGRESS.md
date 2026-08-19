@@ -32,11 +32,12 @@ loss weighting, in the data analysis and in the report.
 
 | | |
 |---|---|
-| Tests | **678**, all green, including inside the container |
+| Tests | **952** in 29 files, all green, including inside the container |
 | Lint | `ruff` clean on `src`, `tests`, `scripts` |
-| Commits on the branch | 46, none pushed |
-| Data downloaded | 21 months (2024-01, 2025-01 .. 2026-08); the remaining part of 2024 is downloading |
-| Data ingested | 16 months, 1458 slots, zero missing values |
+| Commits on the branch | 125, none pushed |
+| Data ingested | 32 months, **2862 slots, 2862 usable**, zero missing values, from 2024-01-01 to 2026-08-11 |
+| Pressure levels | second store complete: z500, t500, t850, q700, 2862/2862 usable, **357 input channels** |
+| Data downloading | 2022-2023, 115 of 121 requests |
 | Docker | image built and **verified by running the suite inside it** |
 
 ---
@@ -100,7 +101,7 @@ src/dwf/
     heads.py blocks.py network.py losses.py
     variants/        conv, attention, fourier, recurrent, hybrid
 scripts/             12 command line entry points
-tests/               20 files, 673 tests
+tests/               29 files, 952 tests
 ```
 
 Documents: `INGESTION.md` (verified facts about the GRIB files), `RESEARCH.md`
@@ -235,7 +236,7 @@ A comparison between architectures has value only if **one thing changes**. Here
 thing is the **elementary block**: skeleton, input channels, output layout, data, loss
 and protocol stay identical.
 
-| variant | parameters | ms/pass | idea |
+| variant | parameters | ms/step | idea |
 |---|---:|---:|---|
 | `conv` | 9.98 M | 225 | residual convolution, baseline |
 | `attention` | 13.37 M | 415 | attention over 8x8 windows with relative position bias |
@@ -253,8 +254,10 @@ mean reading the seed, not the model. This is exactly the backbone saturation do
 in arXiv:2407.14129.
 
 The default therefore goes to `conv`, not because it won but because, at statistically
-equal accuracy, it costs 99 s per pass against 151, 159, 185 and 428 of the others. On
-CPU time is the real constraint.
+equal accuracy, it costs 99 s per epoch of the bench against 151, 159, 185 and 428 of the
+others. The two columns measure different things and must not be confused: the table above
+gives the cost of **one step**, in milliseconds, while these are seconds for a whole pass
+over the reduced data of the bench. On CPU time is the real constraint.
 
 **The variants that lose are not deleted.** They stay in
 `src/dwf/models/variants/`, documented and selectable with `model.variant`, because the
@@ -498,6 +501,9 @@ pixels, that is 2664 km. It cannot learn a relation that was never shown to it. 
 the narrow receptive field may be caused by the crop, not by the convolution. It has to
 be separated by enlarging the window seen, not by reducing the data.
 
+This is what was then done, and this section describes the state before it: since §15.1
+the default is `crop_size: null`, that is the whole 261x401 window.
+
 ### 14.3 What is missing in the data
 
 All the input variables are **surface** ones. The only geopotential present is the static
@@ -570,7 +576,8 @@ already given to it by the anchoring, plus a local smoothing. The dynamics, that
 fact that tomorrow different air arrives from elsewhere, is not there.
 
 The three measurements of this day converge: effective receptive field of 130 km, no
-upper-level variable, 2.7 visits per window over the whole training. To learn the
+upper-level variable, and **0.94 equivalent passes** over the data (10,240 crops over 961
+windows are 10.7 visits each, but every visit looks at 8.8% of the domain). To learn the
 dynamics, spatial reach, information on the flow and compute time are all missing at the
 same time. None of the three alone would explain the result.
 

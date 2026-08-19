@@ -78,6 +78,25 @@ class PerditaFinta:
         self.components = {"finta": self.total.detach()}
 
 
+class CriterioFinto:
+    """Il contratto che `run_epoch` usa del criterio, non solo la chiamata.
+
+    Oltre a essere invocabile, `run_epoch` legge i pesi dei termini dinamici per decidere se
+    aggiungere al lotto la quota e la fase temporale. Una `lambda` non li ha, e un criterio
+    finto piu' povero del vero farebbe fallire il test per un motivo che in produzione non
+    esiste: `CompositeLoss` li dichiara sempre.
+    """
+
+    def __init__(self, *, tendenza: float = 0.0, bias_quota: float = 0.0) -> None:
+        self.weight_tendency = tendenza
+        self.weight_elevation_bias = bias_quota
+
+    def __call__(
+        self, previsione: torch.Tensor, bersagli: dict[str, torch.Tensor]
+    ) -> PerditaFinta:
+        return PerditaFinta(previsione)
+
+
 class LayoutFinto:
     def apply_anchor(
         self, previsione: torch.Tensor, riferimenti: dict[str, torch.Tensor]
@@ -106,7 +125,7 @@ class TestSoloInAddestramento:
         run_epoch(
             rete,
             [lotto],
-            lambda previsione, bersagli: PerditaFinta(previsione),
+            CriterioFinto(),
             ottimizzatore,
             None,
             LayoutFinto(),

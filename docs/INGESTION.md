@@ -71,14 +71,16 @@ CDS API                  scripts/download_era5.py
    │
    ├─ instantaneous_YYYY-MM.grib   7 variables, hours 3..22, ~139 MB
    ├─ accumulated_YYYY-MM.grib     2 variables, forecast runs, ~248 MB
-   └─ static.grib                  2 invariant fields, 613 KB
+   ├─ pressure<LEVEL>_YYYY-MM.grib  1 variable per level, ~18..36 MB
+   └─ static.grib                  14 invariant fields, 4.0 MB
    │
    ▼                       scripts/ingest_era5.py
  ingestion
    │
-   ├─ era5_slots.zarr      9 variables × 2862 slots
-   ├─ era5_static.zarr     2 fields × grid
-   └─ tables/*.parquet     slots, slot_stats, folds, variables
+   ├─ era5_slots.zarr        9 variables × 2862 slots
+   ├─ era5_slots_quota.zarr  13 variables × 2862 slots (the 9 above plus z500, t500, t850, q700)
+   ├─ era5_static.zarr       14 fields × grid (13 usable: `dl` only multiplied by `cl`)
+   └─ tables/*.parquet       slots, slot_stats, folds, variables
 ```
 
 ### 3.1 Preallocating the store
@@ -142,7 +144,7 @@ property that simplifies everything: **no window crosses midnight**, so every
 month is self-sufficient and can be ingested without reading the previous or following month.
 
 The aggregation was verified by recomputing it independently from the GRIB for one
-slot: **maximum difference 0,0**.
+slot: **maximum difference 0.0**.
 
 ### 3.5 Quality checks
 
@@ -157,64 +159,64 @@ Physical plausibility check on January 2024, all variables in range:
 
 | Variable | Minimum | Maximum | Mean |
 |---|---|---|---|
-| `t2m` (K) | 217,1 | 313,2 | 281,0 |
+| `t2m` (K) | 217.1 | 313.2 | 281.0 |
 | `msl` (Pa) | 93 876 | 104 809 | 101 379 |
-| `u10` (m/s) | −23,2 | 30,0 | 0,3 |
-| `tcc` (0–1) | 0,00 | 1,00 | 0,62 |
-| `sd` (m) | 0,0 | 10,0 | 0,22 |
-| `tp` (m/8h) | 0,0 | 0,070 | 0,0007 |
-| `sf` (m/8h) | 0,0 | 0,049 | 0,0002 |
+| `u10` (m/s) | −23.2 | 30.0 | 0.3 |
+| `tcc` (0–1) | 0.00 | 1.00 | 0.62 |
+| `sd` (m) | 0.0 | 10.0 | 0.22 |
+| `tp` (m/8h) | 0.0 | 0.070 | 0.0007 |
+| `sf` (m/8h) | 0.0 | 0.049 | 0.0002 |
 
 ### 3.6 A real anomaly: `sf > tp`
 
 Physically snow, expressed as water equivalent, cannot exceed total
-precipitation. In the data it happens at **12,26 %** of the points.
+precipitation. In the data it happens at **12.26 %** of the points.
 
 It is not a defect of the ingestion: it is **GRIB quantization noise**, which compresses the
 values into scaled integers. `tp` and `sf` are packed independently, so
 when it snows purely (`sf ≈ tp`) the rounding can make it exceed `tp`. Measurements:
 
-- maximum violation: **0,0055 mm**;
-- maximum `sf/tp` ratio: **1,043**;
-- where `tp = 0`, the maximum `sf` is 0,005 mm.
+- maximum violation: **0.0055 mm**;
+- maximum `sf/tp` ratio: **1.043**;
+- where `tp = 0`, the maximum `sf` is 0.005 mm.
 
 The ingestion **does not correct** the data, in order to stay faithful to the source. The correction
 belongs to the construction of the target, where the ratio is clipped to [0, 1] and
-defined only above the threshold of 0,1 mm.
+defined only above the threshold of 0.1 mm.
 
 ### 3.7 The fourteen invariant fields, verified one by one
 
-The surface descriptors were downloaded in a single request of 4,0 MB
+The surface descriptors were downloaded in a single request of 4.0 MB
 (`static.grib`, a single instant) and read with `tmp/diagnostica/verifica_statici.py`. All
 fourteen are present on the 261x401 grid. Measured ranges:
 
 | Field | Meaning | Minimum | Maximum | Mean |
 |---|---|---|---|---|
-| `lsm` | land fraction | 0 | 1 | 0,5200 |
-| `z` | geopotential (m2 s-2) | -1260,77 | 31544,98 | 2588,78 |
-| `slt` | soil type (classes) | 0 | 7 | 1,11 |
-| `cvh` | high vegetation fraction | 0 | 1 | 0,1335 |
-| `cvl` | low vegetation fraction | 0 | 1 | 0,1921 |
-| `tvh` | high vegetation type | 0 | 19 | 4,05 |
-| `tvl` | low vegetation type | 0 | 17 | 2,26 |
-| `cl` | inland water fraction | 0 | 1 | 0,0165 |
-| `dl` | inland water depth (m) | 0,50 | 6218,29 | 1129,69 |
-| `sdor` | orography dispersion (m) | 0 | 672,35 | 30,53 |
-| `isor` | orography anisotropy | 0 | 0,9869 | 0,2712 |
-| `anor` | orography orientation (rad) | -1,5578 | 1,5627 | 0,3823 |
-| `slor` | orography slope | 0,0001 | 0,1177 | 0,0051 |
-| `sdfor` | filtered orography dispersion (m) | 0 | 526,94 | 21,09 |
+| `lsm` | land fraction | 0 | 1 | 0.5200 |
+| `z` | geopotential (m2 s-2) | -1260.77 | 31544.98 | 2588.78 |
+| `slt` | soil type (classes) | 0 | 7 | 1.11 |
+| `cvh` | high vegetation fraction | 0 | 1 | 0.1335 |
+| `cvl` | low vegetation fraction | 0 | 1 | 0.1921 |
+| `tvh` | high vegetation type | 0 | 19 | 4.05 |
+| `tvl` | low vegetation type | 0 | 17 | 2.26 |
+| `cl` | inland water fraction | 0 | 1 | 0.0165 |
+| `dl` | inland water depth (m) | 0.50 | 6218.29 | 1129.69 |
+| `sdor` | orography dispersion (m) | 0 | 672.35 | 30.53 |
+| `isor` | orography anisotropy | 0 | 0.9869 | 0.2712 |
+| `anor` | orography orientation (rad) | -1.5578 | 1.5627 | 0.3823 |
+| `slor` | orography slope | 0.0001 | 0.1177 | 0.0051 |
+| `sdfor` | filtered orography dispersion (m) | 0 | 526.94 | 21.09 |
 
 Two values look anomalous and must be explained, not corrected.
 
 **The geopotential is negative where there is land below sea level.** The minimum
--1260,77 m2 s-2 corresponds to -128,6 m: it is real terrain, not a sign error. The
+-1260.77 m2 s-2 corresponds to -128.6 m: it is real terrain, not a sign error. The
 domain includes the Caspian depression and other areas below sea level.
 
 **`dl` is not a field usable as a raw channel.** A mean depth of 1130 m
 is impossible for European inland waters, and the maximum of 6218 m does not belong to
 any lake: ERA5 defines `dl` **over the whole grid**, with fill values where
-there are no lakes, and the fraction `cl` has mean 0,0165, that is the field is meaningful over
+there are no lakes, and the fraction `cl` has mean 0.0165, that is the field is meaningful over
 less than 2% of the points. Used as it stands, `dl` would inject a "deep water"
 signal over the ocean and over land. It must therefore be used **only multiplied by
 `cl`**, or left out: for this reason it does not enter the default list of static
@@ -269,8 +271,8 @@ only if the configuration of the grid or of the period changes.
 | Operation | Time | Space |
 |---|---|---|
 | Download of one month | ~9 min | 387 MB (GRIB) |
-| Ingestion of one month | 17,7 s | ~150 MB (Zarr) |
-| Complete period, 32 months | ~4,7 h | ~12,4 GB GRIB + ~4,6 GB Zarr |
+| Ingestion of one month | 17.7 s | ~150 MB (Zarr) |
+| Complete period, 32 months | ~4.7 h | ~12.4 GB GRIB + ~4.6 GB Zarr |
 
 The Zarr is smaller than the GRIB because it is a **reduction**: it keeps 3 slots per day
 instead of 24 hourly fields, and the accumulations already summed over the window.
@@ -305,14 +307,26 @@ An honest list, useful to whoever will debug the code in the future:
 | Time zones | `UserWarning: no explicit representation of timezones` | numpy discarded the time zone silently |
 | Month outside the period | Returned the whole month | Wrong comparison of the bounds in `days_for_month` |
 | Data destination | The GB ended up in `Data/`, tracked by git | Windows ignores the case difference |
+| Memory exhausted while preallocating | The ingestion of the pressure levels was killed before writing anything | `initialize_store` materialised a real NaN array per variable, 1.12 GiB each; now the store is described by a lazy dask array and only the chunks actually written are allocated |
 
 ---
 
 ## 8. What is not done yet
 
-The ingestion is complete and verified. Still to be built, downstream:
+The ingestion is complete and verified for 2024-01-01 -> 2026-08-11: 2862 slots, all
+usable, in both stores. The parts named in the earlier version of this section
+(`features.py`, `dataset.py`, normalization computed only on the train of each fold) have
+been built since; they are described in `docs/PROGRESS.md`.
 
-- `features.py`: derived channels (time changes, seasonal encodings, static);
-- `dataset.py`: torch dataset that reads `folds.parquet` and crops the windows;
-- normalization computed **only on the train** of each fold, so as not to leak
-  information from the future.
+What remains open here:
+
+- **2022-2023 is downloading**, to be measured as a period never seen. It is not enough to
+  ingest it: a window that merely touches the excluded period must be refused, otherwise
+  the number would look good without being honest. The mechanism exists
+  (`split.holdout_start`/`holdout_end`, `holdout_mask`) and shifts the folds past a block
+  at the head of the archive.
+- **Two parallel stores.** `era5_slots.zarr` is kept because the 245-channel
+  configurations still read it; the configurations with pressure levels read
+  `era5_slots_quota.zarr`. They contain the same 9 surface variables, so about 15 GB are
+  duplicated. Merging them means recomputing the normalization statistics of every
+  checkpoint that refers to the old store, which is why it has not been done.

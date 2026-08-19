@@ -35,9 +35,9 @@ from dwf.report import (
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "configs" / "default.yaml"
 
 N_LEAD = 9
-# Pagine attese: riepilogo, quattro mappe meteorologiche, calore latente, andamenti,
-# focus locale.
-N_PAGINE = 8
+# Pagine attese: indice, riepilogo, quattro mappe meteorologiche, calore latente,
+# andamenti, focus locale.
+N_PAGINE = 9
 
 
 @pytest.fixture(scope="module")

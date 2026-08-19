@@ -1,12 +1,13 @@
-"""Produce il report PDF della previsione piu' recente disponibile.
+"""Produce `report_modello.pdf`: che cosa entra nel modello, com'e' fatto, che cosa esce.
 
-Le mappe e gli andamenti sono la forma in cui la previsione diventa leggibile; la
-pagina finale isola Vigo di Cadore e dichiara lo scarto di quota della cella, che e' la
-principale causa di errore sistematico in montagna.
+Le mappe e gli andamenti sono la forma in cui la previsione diventa leggibile; i capitoli
+su ingresso, architettura e uscita sono ricavati dai layout, dai dati e dalla rete veri,
+e la pagina finale isola Vigo di Cadore dichiarando lo scarto di quota della cella, che e'
+la principale causa di errore sistematico in montagna.
 
 Uso:
-    python scripts/report_forecast.py --fold 0
-    python scripts/report_forecast.py --fold 0 --output report.pdf
+    python scripts/report_forecast.py --config configs/esteso.yaml --fold 13
+    python scripts/report_forecast.py --fold 0 --output altro.pdf
 """
 
 from __future__ import annotations
@@ -23,10 +24,10 @@ from dwf.config import Config
 from dwf.dashboard import metriche
 from dwf.data.dataset import ZarrWindowReader, build_reader
 from dwf.predict import latest_usable_start, load_calibrator, predict_window
-from dwf.report import report_path, write_report
+from dwf.report import ModelContext, write_report
 from dwf.tables import SLOTS, read_table
 from dwf.thermo import surface_pressure_from_msl
-from dwf.train import fold_dir, load_checkpoint
+from dwf.train import load_checkpoint
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -55,6 +56,53 @@ def humidity_fields(
     )
 
 
+def contesto_del_modello(
+    reader: ZarrWindowReader,
+    input_layout: object,
+    output_layout: object,
+    network: object,
+    previsione: object,
+    start: int,
+) -> ModelContext:
+    """Dati veri per le pagine su ingresso, architettura e uscita.
+
+    Ogni pezzo e' facoltativo: quel che non si riesce a leggere resta `None` e la pagina
+    corrispondente lo dichiara, invece di mostrare un grafico costruito su un'ipotesi.
+    """
+    slot_ingresso = int(input_layout.input_slots)
+    finestra = reader.read_window(start, slot_ingresso)
+    # Ultimo istante osservato di ogni variabile dinamica: e' cio' che occupa i canali a
+    # ritardo zero, quindi la mappa mostra un canale reale e non una media.
+    campi = {nome: valori[-1] for nome, valori in finestra.items()}
+    istanti = tuple(
+        reader.valid_time(indice) for indice in range(start, start + slot_ingresso)
+    )
+
+    osservato = None
+    primo_uscita = start + slot_ingresso
+    slot_uscita = int(output_layout.output_slots)
+    try:
+        allineato = reader.valid_time(primo_uscita) == previsione.valid_times[0]
+    except IndexError:
+        allineato = False
+    if allineato:
+        verifica = reader.read_window(primo_uscita, slot_uscita).get("t2m")
+        # Oltre la frontiera dei dati `isel` restituisce meno slot senza segnalarlo: senza
+        # questo controllo la pagina confronterebbe scadenze diverse fra loro.
+        if verifica is not None and verifica.shape[0] == slot_uscita:
+            osservato = verifica
+
+    return ModelContext(
+        input_layout=input_layout,
+        output_layout=output_layout,
+        network=network,
+        input_fields=campi,
+        static_fields=dict(reader.static),
+        input_times=istanti,
+        observed_t2m=osservato,
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=PROJECT_ROOT / "configs" / "default.yaml")
@@ -64,8 +112,8 @@ def main() -> None:
         help="Slot iniziale della finestra di input; senza, si usa la piu' recente.",
     )
     parser.add_argument(
-        "--output", type=Path, default=None,
-        help="Percorso del PDF; senza, si scrive nella cartella del fold.",
+        "--output", type=Path, default=PROJECT_ROOT / "report_modello.pdf",
+        help="Percorso del PDF; senza, si scrive report_modello.pdf nella radice.",
     )
     parser.add_argument(
         "--no-calibration", action="store_true",
@@ -106,15 +154,17 @@ def main() -> None:
         if rugiada is None:
             print("rugiada osservata non disponibile: calore latente con aria satura")
 
-    destinazione = args.output
-    if destinazione is None:
-        cartella = fold_dir(config, args.fold)
-        cartella.mkdir(parents=True, exist_ok=True)
-        destinazione = report_path(cartella, previsione)
+    try:
+        contesto = contesto_del_modello(
+            reader, input_layout, output_layout, network, previsione, inizio
+        )
+    except (OSError, KeyError, ValueError) as errore:
+        contesto = None
+        print(f"contesto del modello non disponibile: {errore}")
 
     percorso = write_report(
         previsione,
-        destinazione,
+        args.output,
         fold=args.fold,
         n_parameters=network.n_parameters,
         dewpoint_celsius=rugiada,
@@ -122,6 +172,7 @@ def main() -> None:
         architecture=config.model.architecture,
         metrics=metriche(config, args.fold, "test"),
         documentation=not args.no_documentation,
+        model=contesto,
     )
     print(f"\nreport scritto: {percorso} ({percorso.stat().st_size / 1024:.0f} KiB)")
 

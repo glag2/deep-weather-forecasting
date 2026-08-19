@@ -147,8 +147,51 @@ caso il risultato di questo braccio sara' un miglioramento piccolo, e la lettura
 che serve un'altra parametrizzazione, non un peso ancora piu' alto.
 
 ### Braccio D — profondita' stocastica e LayerScale
-Non ancora lanciato: dipende dall'implementazione in corso (`drop_path`, `layer_scale_init`
-in `ModelConfig`). Quando esistera', andra' su fold 0 come il braccio A.
+`drop_path` e `layer_scale_init` esistono ora in `ModelConfig`, quindi il braccio e'
+lanciabile. Misurato: la profondita' stocastica fa risparmiare circa il **2,7%** per passo
+(1,605 s contro 1,511 s), non il 10% che avevo stimato prima di misurare; LayerScale aggiunge
+1.536 parametri, cioe' lo 0,077%. Il risparmio piccolo si spiega: la parte che la profondita'
+stocastica puo' saltare e' il 27% del passo, verificato spingendo `drop_path` a 0,999.
+Attenzione: con LayerScale acceso il checkpoint del riferimento non si carica piu' in modo
+stretto (8 chiavi mancanti), quindi questo braccio parte necessariamente da zero.
+
+### Braccio E — vento e pressione fra i bersagli (`configs/exp_dinamica.yaml`)
+Il modello impara a prevedere anche `u10`, `v10` e `msl`, che erano gia' fra gli ingressi e
+sono gia' nello store: **nessun dato da scaricare**.
+
+Perche' vale la pena, ed e' la ragione principale: senza questi bersagli la rete non emette
+alcun campo di circolazione, quindi non esiste modo di premiarla per aver capito il trasporto
+delle masse d'aria. Prevedendo il vento diventa calcolabile un vincolo di coerenza advettiva
+a partire dalle sole uscite (vento previsto, gradiente previsto e tendenza prevista della
+temperatura), che senza di essi e' impossibile.
+
+Costo: i canali di uscita passano da 45 a 99 e i parametri da 1.993.629 a 1.996.275, cioe'
+**+0,13%**. Verificato con una prova su un lotto reale: il dataset genera da se' i riferimenti
+di ancoraggio `baseline_u10/v10/msl`, la perdita accetta le chiavi e il gradiente raggiunge
+tutti e 72 i tensori.
+
+I pesi delle teste nuove sono **calcolati**, non scelti a sentimento, con la norma L2 del
+gradiente sui parametri, sei lotti del fold 0, rete all'inizializzazione (nessun checkpoint
+contiene queste teste, il layout di uscita e' diverso):
+
+| termine | norma | con peso condiviso 1,0 |
+|---|---:|---:|
+| `t2m_nll` | 4,115 | 4,115 |
+| `v10_nll` | 4,080 | 4,080 |
+| `msl_nll` | 3,111 | 3,111 |
+| `u10_nll` | 2,362 | 2,362 |
+
+Il difetto che questo ha rivelato: `loss_weights.gaussian` era **un peso unico per tutte** le
+teste gaussiane, quindi le tre nuove insieme (9,55) avrebbero schiacciato la temperatura
+(4,12), portandola dal 68% al **27%** della massa efficace. Da qui `gaussian_per_target`, con
+ogni testa nuova al 2% della norma efficace totale: `u10` 0,05, `v10` 0,03, `msl` 0,04. Le tre
+insieme prendono il 6,1%, che e' il regime del compito ausiliario.
+
+**Che cosa deve migliorare**: l'errore quadratico a +24 ore deve scendere sotto **1,833**, la
+stessa soglia degli altri bracci. Se resta fra 1,833 e 1,892 il risultato e' non concludente,
+e la lettura corretta e' che i compiti ausiliari non aiutano la temperatura su questo dominio.
+**Che cosa non deve peggiorare**: nulla delle metriche di pioggia e neve, che questo braccio
+non tocca.
 
 ---
 

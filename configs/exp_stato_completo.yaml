@@ -237,48 +237,6 @@ training:
       t850: 1.0
       q700: 1.0
 
-    # --- nota storica: come il braccio E, da cui questo file discende, scelse i suoi pesi.
-    # Non e' la configurazione di questo braccio, e' la motivazione di quella di E. Il blocco
-    # `gaussian_per_target` di E e' stato rimosso da qui: lasciarlo avrebbe creato una chiave
-    # duplicata, e YAML tiene la seconda, quindi il file avrebbe dichiarato pesi uniformi
-    # applicandone altri.
-    #
-    # Misura: norma L2 del gradiente di ciascun termine sui parametri della rete, sei lotti
-    # del fold 0, rete all'inizializzazione (nessun checkpoint contiene queste teste, il
-    # layout di uscita e' diverso). La norma e' la grandezza giusta perche' il valore della
-    # perdita non dice quanta influenza ha un termine: qui la NLL del vento parte a 13,35
-    # contro 8,47 della temperatura, ma la sua norma e' 4,08 contro 4,11, cioe' quasi pari.
-    #
-    #   termine          norma     con peso 1,0
-    #   t2m_nll          4,115     4,115
-    #   v10_nll          4,080     4,080
-    #   msl_nll          3,111     3,111
-    #   u10_nll          2,362     2,362
-    #   tp_occurrence    1,928     0,964  (peso 0,5)
-    #   tp_amount        0,479     0,479
-    #   sf_fraction      0,206     0,103  (peso 0,5)
-    #
-    # Con il peso condiviso le tre teste nuove sommano 9,55 contro 4,12 della temperatura:
-    # la temperatura scenderebbe al 30 per cento della massa gaussiana, e l'unico risultato
-    # che il progetto ha e' proprio quello.
-    #
-    # Scelta: ciascuna testa nuova al 2 per cento della norma efficace totale, la stessa
-    # fascia in cui `tp_occurrence` si e' dimostrato utile senza dominare. Con
-    # S = 4,115 + 0,964 + 0,479 + 0,103 = 5,661 e la formula w = p/(1-p) * S / g:
-    #   w*g = 0,020408 * 5,661 = 0,1156
-    #   u10 -> 0,1156 / 2,362 = 0,049    v10 -> 0,1156 / 4,080 = 0,028
-    #   msl -> 0,1156 / 3,111 = 0,037
-    #
-    # Le tre insieme prendono circa il 6 per cento: e' il regime del compito ausiliario,
-    # abbastanza per plasmare il tronco condiviso, non abbastanza per spostare l'obiettivo.
-    # La temperatura e' dichiarata a 1,0 esplicitamente: leggere il peso di t2m non deve
-    # richiedere di sapere quale sia il valore predefinito.
-    gaussian_per_target:
-      t2m: 1.0
-      u10: 0.05
-      v10: 0.03
-      msl: 0.04
-
 paths:
   data_root: datasets
   raw_subdir: raw

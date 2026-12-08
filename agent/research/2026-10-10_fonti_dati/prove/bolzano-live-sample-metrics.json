@@ -1,0 +1,123 @@
+{
+  "source": "South Tyrol provincial station JSON feeds",
+  "target": {
+    "latitude": 46.5004,
+    "longitude": 12.4726,
+    "elevation_m": 951
+  },
+  "retrieved_at_utc": "2026-10-11T11:20:34+00:00",
+  "snapshot_dates_utc": [
+    "2026-10-11T11:00:00Z"
+  ],
+  "feed_summaries": {
+    "valley": {
+      "snapshot_utc": "2026-10-11T11:00:00Z",
+      "station_count": 57,
+      "stations_with_precipitation_sensor": 57,
+      "stations_with_precipitation_within_30km": 1,
+      "nearest_precipitation_stations": [
+        {
+          "code": "91510MS",
+          "name_it": "Sesto",
+          "elevation_m": 1322,
+          "distance_km": 23.0
+        },
+        {
+          "code": "41000MS",
+          "name_it": "Dobbiaco",
+          "elevation_m": 1218,
+          "distance_km": 32.04
+        },
+        {
+          "code": "42700MS",
+          "name_it": "S. Vito di Braies",
+          "elevation_m": 1350,
+          "distance_km": 36.92
+        }
+      ],
+      "response_bytes_decoded": 106620,
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Last-Modified": "Sun, 11 Oct 2026 11:11:06 GMT",
+        "Date": "Sun, 11 Oct 2026 11:20:31 GMT",
+        "ETag": "W/\"0x8DF278858ACBCD0\""
+      }
+    },
+    "mountain": {
+      "snapshot_utc": "2026-10-11T11:00:00Z",
+      "station_count": 40,
+      "stations_with_precipitation_sensor": 3,
+      "stations_with_precipitation_within_30km": 0,
+      "nearest_precipitation_stations": [
+        {
+          "code": "74200MS",
+          "name_it": "Alpe di Siusi Zallinger",
+          "elevation_m": 2050,
+          "distance_km": 60.0
+        },
+        {
+          "code": "90200MS",
+          "name_it": "Macaion",
+          "elevation_m": 1860,
+          "distance_km": 96.72
+        },
+        {
+          "code": "02700SF",
+          "name_it": "Clusio Kloangruebes",
+          "elevation_m": 2459,
+          "distance_km": 157.44
+        }
+      ],
+      "response_bytes_decoded": 60227,
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Last-Modified": "Sun, 11 Oct 2026 11:11:06 GMT",
+        "Date": "Sun, 11 Oct 2026 11:20:32 GMT",
+        "ETag": "W/\"0x8DF278858BE1F68\""
+      }
+    },
+    "watercourse": {
+      "snapshot_utc": "2026-10-11T11:00:00Z",
+      "station_count": 26,
+      "stations_with_precipitation_sensor": 0,
+      "stations_with_precipitation_within_30km": 0,
+      "nearest_precipitation_stations": [],
+      "response_bytes_decoded": 27959,
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Last-Modified": "Sun, 11 Oct 2026 11:11:06 GMT",
+        "Date": "Sun, 11 Oct 2026 11:20:33 GMT",
+        "ETag": "W/\"0x8DF278858CD1158\""
+      }
+    }
+  },
+  "total_station_count": 123,
+  "precipitation_sensor": {
+    "code": "N",
+    "name_it": "Precipitazioni",
+    "unit": "[mm]",
+    "stations_with_valid_timestamp": 60,
+    "latest_valid_time_utc": "2026-10-11T11:05:00+00:00",
+    "latest_valid_feed": "valley",
+    "age_at_retrieval_seconds": 934,
+    "publication_latency_measured": false
+  },
+  "nearby_precipitation_station_count_30km": 1,
+  "nearest_precipitation_stations": [
+    {
+      "code": "91510MS",
+      "name_it": "Sesto",
+      "feed": "valley",
+      "elevation_m": 1322,
+      "distance_km": 23.0
+    }
+  ],
+  "sensor_type_count": 15,
+  "sensor_type_response_bytes_decoded": 3640,
+  "observation_values_retained": false,
+  "license_verified": false,
+  "sample_files_deleted_after_parsing": true,
+  "scope_note": "Live snapshot JSON sizes are not archival file sizes; one sample does not establish publication latency or an update cadence.",
+  "measurement_started_at_utc": "2026-10-11T11:20:25.687852+00:00",
+  "sample_deleted": true
+}

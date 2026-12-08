@@ -1,0 +1,6 @@
+{
+  "url_richiesto": "https://land.copernicus.eu/en/products/snow/snow-cover-extent-europe",
+  "codice_http": null,
+  "errore": "HTTPError: 404 Client Error: Not Found for url: https://land.copernicus.eu/en/products/snow/snow-cover-extent-europe",
+  "rilevato_utc": "2026-10-10T16:58:41.703380+00:00"
+}

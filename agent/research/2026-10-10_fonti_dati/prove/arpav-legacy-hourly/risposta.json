@@ -1,0 +1,20 @@
+{
+  "url_richiesto": "https://www.ambienteveneto.it/datiorari/",
+  "url_finale": "https://www.ambienteveneto.it/datiorari/",
+  "host_finale": "www.ambienteveneto.it",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "text/html",
+    "Content-Length": "1045",
+    "Last-Modified": "Sun, 23 Jul 2023 22:00:00 GMT",
+    "ETag": "\"c60-6012e9e867800-gzip\"",
+    "Date": "Sat, 10 Oct 2026 19:42:03 GMT"
+  },
+  "byte_testo_salvati": 3168,
+  "testo_troncato_a_1mb": false,
+  "limite_estratto_caratteri": 100000,
+  "tempo_totale_s": 0.687,
+  "estratto": "<!DOCTYPE html>\n<html>\n<head>\n  <title>Dati meteorologici ultimi anni</title>\n  <meta charset=\"utf-8\" />\n  <meta http-equiv=\"Cache-Control\" content=\"no-cache, no-store, must-revalidate\" />\n  <meta http-equiv=\"Pragma\" content=\"no-cache\" />\n  <meta http-equiv=\"Expires\" content=\"0\" />\n  <link rel=\"icon\" href=\"favicon.png\" />\n\n<!--\nAutore: Filippo Turetta - ARPAV www.arpa.veneto.it\nScript in licenza CC BY-NC-SA 3.0 IT\nhttps://creativecommons.org/licenses/by-nc-sa/3.0/it/deed.it\n \nDati forniti da ARPAV in licenza CC BY 3.0\nhttps://creativecommons.org/licenses/by/3.0/deed.it\n-->\n<script type=\"text/javascript\" src=\"./jquery/3.3.1/jquery.min.js\" charset=\"utf-8\"></script>\n<link rel=\"stylesheet\" href=\"./leaflet/1.3.1/leaflet.css\" />\n<script type=\"text/javascript\" src=\"./leaflet/1.3.1/leaflet.js\" charset=\"utf-8\"></script>\n<script type=\"text/javascript\" src=\"./leaflet/Leaflet.MousePosition-master/src/L.Control.MousePosition.js\" charset=\"utf-8\"></script>\n<link rel=\"stylesheet\" href=\"./leaflet/geocoder/Control.Geocoder.css\" />\n<script src=\"./leaflet/geocoder/Control.Geocoder.js\"></script>\n<script type=\"text/javascript\" src=\"./leaflet/shp/shp.js\"></script>\n<script type=\"text/javascript\" src=\"./leaflet/shp/leaflet.shpfile.js\"></script>\n<link rel=\"stylesheet\" href=\"./bootstrap/3.3.7/css/bootstrap.min.css\" /> \n<script type=\"text/javascript\" src=\"./bootstrap/4.0.0/popper.min.js\" charset=\"utf-8\"></script>\n<script type=\"text/javascript\" src=\"./bootstrap/3.3.7/js/bootstrap.min.js\" charset=\"utf-8\"></script>\n<link rel=\"stylesheet\" href=\"./mappa.css\" /> \n<link rel=\"stylesheet\" href=\"./dati.css\" /> \n\n</head>\n<body>\n<div id=\"boxcontenuti\"  style=\"height:100%; width:100%;\" >\n\n  <div id=\"pulsanti\">\n    <nav class=\"navbar navbar-expand-lg navbar-light bg-light\">\n    <div class=\"collapse navbar-collapse\" id=\"navbarText\">\n      <ul class=\"nav navbar-nav\" >\n        <li class=\"nav-item dropdown\">\n          <a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"LABELANNO\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">Anno <span class=\"caret\"></a>\n          <div class=\"dropdown-menu scrollable-menu\" aria-labelledby=\"navbarDropdown\" id=\"ELEANNI\">\n          </div>\n        </li>\n        <li class=\"nav-item dropdown\">\n          <a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"LABELSENSORE\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">Sensore <span class=\"caret\"></a>\n          <div class=\"dropdown-menu\" aria-labelledby=\"navbarDropdown\" id=\"ELESENSORI\">\n          </div>\n        </li>\n        <li class=\"nav-item\"><a class=\"nav-link\" id=\"btnElenco\" href=\"javascript:VediElenco();\">Elenco stazioni</a></li>\n        <li class=\"nav-item\"><a class=\"nav-link\" id=\"btnInfo\" href=\"javascript:Informazioni();\">Informazioni</a></li>\n      </ul>\n    </div>  \n    </nav>\n  </div>\n\n  <div id=\"map\"></div>\n  <div id=\"myHint\" class=\"myToolTip leaflet-bar\" style=\"display: none;\"></div>\n  <div id=\"EleStaz\" class=\"elenco\" style=\"display: none;\"></div>\n  <div id=\"Informaz\" class=\"informazioni\" style=\"display: none;\"></div>\n  \n  \n\n<script src=\"./VediOrari.js?v=1.2\"></script>\n\n</div id=\"boxcontenuti\">\n</body>\n</html>\n",
+  "json_completo_salvato": false,
+  "rilevato_utc": "2026-10-10T19:41:58.813627+00:00"
+}

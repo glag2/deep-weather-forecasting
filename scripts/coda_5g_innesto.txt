@@ -1,0 +1,6 @@
+# Prova dell'innesto INCA a 1 km (todo A24, decisioni dell'autore del 25-26/11): la ricetta della
+# finale (fino a 200 epoche, arresto anticipato) piu' la griglia fine sul riquadro di Vigo, con uscite a
+# 1 km di temperatura, rugiada e vento. Guardia con -Worker 2 -AttendiXpu -ValutaIfs -Riferimento
+# h_6h_5g_finale: confronto appaiato della migliore con la finale (stesso seme). Le epoche 0-11 e 40 si
+# copiano in istantanee/ (%TEMP%\dwf_bench\inca\tieni_epoche.ps1).
+h_6h_5g_innesto

@@ -74,6 +74,7 @@ features:
   include_time_encoding: true
   include_static: true
   include_latitude_encoding: true
+  include_longitude_encoding: false
 
 windows:
   # 7 giorni di storico -> 21 slot di input.

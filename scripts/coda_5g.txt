@@ -1,0 +1,7 @@
+# Prove a 5 giorni (20 slot d'uscita, +6...+120 h) in fila. Dal 03/11 la ricetta di riferimento e'
+# la satellite h_6h_5g_sat40 (l'autore tiene i satelliti; nuvole dal 2004), poi la prova E a 5
+# giorni h_6h_5g_sat_neve40 (todo A18), giudicata contro la satellite. La coda parte con
+# -AttendiXpu -ValutaIfs -Riferimento h_6h_5g_sat40. La base senza satelliti h_6h_5g_base40 non e'
+# in fila: si fa solo se resta tempo, come rete di sicurezza.
+h_6h_5g_sat40
+h_6h_5g_sat_neve40

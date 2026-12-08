@@ -1,0 +1,41 @@
+# CMORPH
+
+- **id**: cmorph
+- **nome**: CMORPH
+- **ente**: NOAA CPC
+- **tipo**: satellite
+- **variabili**: precipitazione `cmorph` nel prodotto RAW 0,25 gradi/3 ore; valori non conservati
+- **unita**: mm/3hr secondo il CTL ufficiale del prodotto 0,25 gradi/3 ore
+- **risoluzione_spaziale**: 0,25 gradi per RAW 3HLY; stream distinto documentato a 30 min/~8 km
+- **griglia_proiezione**: lat/lon, 1440 x 480, 60S-60N secondo CTL; campione decomprimibile coerente con 8 istanti float32
+- **copre_dominio_H**: parziale: griglia 60S-60N; non copre le latitudini H 60-75N
+- **copre_vigo**: si: copertura documentata; nessun valore al punto campionato)
+- **risoluzione_temporale**: 3 ore per RAW 0,25 gradi; stream separato documentato a 30 minuti/~8 km
+- **inizio_archivio_verificato**: 2023-01-01 per il primo file elencato/HEAD del ramo pubblico RAW 3HLY; il CTL inizia nel 2010 ma i file precedenti non sono provati e il path 2002 interrogato restituisce 404
+- **fine_archivio_verificata**: ultimo campione 2026-10-09; la fine completa del listing non e' stata enumerata
+- **latenza_min_mediana_max**: 22,9375 / 22,9381 / 22,9442 h; proxy `Last-Modified` meno ultimo slot 21Z su tre file giornalieri, non timestamp di pubblicazione confermato
+- **fonte_latenza**: header HTTP `Last-Modified` dei file meno valid-time 21Z inferito da data file e cadenza CTL; proxy documentale
+- **tempo_reale_entro_24h**: indicazione favorevole per i tre file RAW 3HLY campionati (proxy <24 h); non e' confermata la semantica di pubblicazione e il feed ha un file giornaliero
+- **stesso_prodotto_archivio_e_tempo_reale**: no: V0.x ha algoritmo/input evolutivi; V1.0 fisso e dichiarato dal 1998 non ha file RAW raggiungibili nei path verificati
+- **byte_per_file**: 1.933.093-1.981.012 B compressi su tre file giornalieri; campione decompresso 22.118.400 B
+- **file_per_giorno**: un file al giorno per RAW 3HLY, otto record da 3 ore nel campione
+- **gb_per_anno_grezzo**: stima 0,71 GB/anno compressi da mediana di tre file x 365; non e' un volume annuale enumerato
+- **gb_totale_grezzo_periodo_utile**: n.d.: estremi e listing archivio non verificati
+- **gb_su_griglia_H**: n.d.: regridding non eseguito; formula: istanti x 104661 x byte/variabile
+- **formato**: binario little-endian secondo CTL, compresso bzip2 nel campione 2026; file iniziale 2023 con estensione `.gz`
+- **metodo_accesso**: directory HTTPS NOAA CPC e file pubblici; HEAD su tre file e un campione temporaneo HTTP 200
+- **account_necessario**: no per i path/test pubblici verificati
+- **licenza**: n.d.: termini del prodotto/versione non verificati
+- **attribuzione**: n.d.: obblighi di attribuzione non verificati
+- **conforme_vincoli**: no per un training operativo pre-2019 dimostrato: V0.x osservato parte dal 2023; V1.0 dichiarato dal 1998 ma i path RAW interrogati restituiscono 404; licenza ignota
+- **utilita_obiettivo_1**: bassa:  idoneita' e prestazioni per SWE fresca non validate
+- **utilita_obiettivo_2**: bassa:  campione/valore al punto e rappresentativita' non verificati
+- **utilita_obiettivo_3**: bassa:  pubblicazione entro 24 h e parita' archive/NRT non dimostrate
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://www.cpc.ncep.noaa.gov/products/janowiak/cmorph_description.html
+- **url_accesso**: https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/
+- **data_accesso**: 2026-10-10
+- **prove**: prove/cmorph/risposta.json; prove/cmorph-links.json; prove/cmorph-location-notice.json; prove/cmorph-archive-listings.json; prove/cmorph-v0x-month-listings.json; prove/cmorph-3hour-year-listings.json; prove/cmorph-v0x-raw-3hour-control-file.json; prove/cmorph-v0x-3hour-head-metrics.json; prove/cmorph-v0x-3hour-sample-metrics.json; prove/cmorph-v0x-first-asset-head.json; prove/cmorph-v1-root-listing.json; prove/cmorph-v1-raw-3hour-control-file.json; prove/cmorph-v1-data-path-listings.json
+- **note**: CMORPH comprende stream/prodotti distinti. V0.x e' evolutivo; V1.0 fisso ha archivio 1998-presente dichiarato da NOAA, ma il root corrente espone solo CTL/REF e i path RAW testati restituiscono 404. I listing legacy 3HLY/30min sono limitati e discontinui nel 2017; il RAW 3HLY V0.x accessibile non prova archivio continuo pre-2019. Il proxy di circa 22,94 h e' basato su tre file e non certifica la latenza di pubblicazione. Licenza e volume totale ignoti.
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

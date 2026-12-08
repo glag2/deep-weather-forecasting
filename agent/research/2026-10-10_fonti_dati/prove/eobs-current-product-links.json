@@ -1,0 +1,1147 @@
+{
+  "url": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php",
+  "retrieved_utc": "2026-10-11T13:09:45.486316+00:00",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 11 Oct 2026 13:10:07 GMT",
+    "Content-Type": "text/html; charset=UTF-8"
+  },
+  "response_bytes_read": 170516,
+  "relevant_visible_text": [
+    "E-OBS data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Obse",
+    "E-OBS data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes",
+    "E-OBS data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS",
+    "content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS updates Indices dictionary Uncertainty o",
+    "arch 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU E-OBS data access You are here Home » E-OBS data access This is the download page for the daily gridded observational dataset for precipitation, temperature, sea level pressure, global radiation and wind speed in Europe called E-OBS. For questions regarding E-OBS, please contact us at eca@knmi.nl . Actual version",
+    "y 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU E-OBS data access You are here Home » E-OBS data access This is the download page for the daily gridded observational dataset for precipitation, temperature, sea level pressure, global radiation and wind speed in Europe called E-OBS. For questions regarding E-OBS, please contact us at eca@knmi.nl . Actual version and update policy Version ",
+    "ly and full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU E-OBS data access You are here Home » E-OBS data access This is the download page for the daily gridded observational dataset for precipitation, temperature, sea level pressure, global radiation and wind speed in Europe called E-OBS. For questions regarding E-OBS, please contact us at eca@knmi.nl . Actual version and update policy Version Release date Period covered Modification 33.0e May 2026 1950-01-01 - 2025-12-31 New data for Iceland has been included. Station level pressure has been changed to sea level pressure for Austria i",
+    "tes Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU E-OBS data access You are here Home » E-OBS data access This is the download page for the daily gridded observational dataset for precipitation, temperature, sea level pressure, global radiation and wind speed in Europe called E-OBS. For questions regarding E-OBS, please contact us at eca@knmi.nl . Actual version and update policy Version Release date Period covered Modification 33.0e May 2026 1950-01-01 - 2025-12-31 New data for Iceland has been included. Station level pressure has been changed to sea level pressure for Austria in 2021 and for the ",
+    "dices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU E-OBS data access You are here Home » E-OBS data access This is the download page for the daily gridded observational dataset for precipitation, temperature, sea level pressure, global radiation and wind speed in Europe called E-OBS. For questions regarding E-OBS, please contact us at eca@knmi.nl . Actual version and update policy Version Release date Period covered Modification 33.0e May 2026 1950-01-01 - 2025-12-31 New data for Iceland has been included. Station level pressure has been changed to sea level pressure for Austria in 2021 and for the regio",
+    "e indices User manuals Known issues in E-OBS MENU E-OBS data access You are here Home » E-OBS data access This is the download page for the daily gridded observational dataset for precipitation, temperature, sea level pressure, global radiation and wind speed in Europe called E-OBS. For questions regarding E-OBS, please contact us at eca@knmi.nl . Actual version and update policy Version Release date Period covered Modification 33.0e May 2026 1950-01-01 - 2025-12-31 New data for Iceland has been included. Station level pressure has been changed to sea level pressure for Austria in 2021 and for the regions Sicily and Trentino in Italy. Updated th",
+    "taset for precipitation, temperature, sea level pressure, global radiation and wind speed in Europe called E-OBS. For questions regarding E-OBS, please contact us at eca@knmi.nl . Actual version and update policy Version Release date Period covered Modification 33.0e May 2026 1950-01-01 - 2025-12-31 New data for Iceland has been included. Station level pressure has been changed to sea level pressure for Austria in 2021 and for the regions Sicily and Trentino in Italy. Updated the quality control for sea level pressure on the underlying station series to flag values lower than 900 hPa as suspect (used to be 600 which turned out to be a typo in the",
+    "tion, temperature, sea level pressure, global radiation and wind speed in Europe called E-OBS. For questions regarding E-OBS, please contact us at eca@knmi.nl . Actual version and update policy Version Release date Period covered Modification 33.0e May 2026 1950-01-01 - 2025-12-31 New data for Iceland has been included. Station level pressure has been changed to sea level pressure for Austria in 2021 and for the regions Sicily and Trentino in Italy. Updated the quality control for sea level pressure on the underlying station series to flag values lower than 900 hPa as suspect (used to be 600 which turned out to be a typo in the script). Continue",
+    "ure, sea level pressure, global radiation and wind speed in Europe called E-OBS. For questions regarding E-OBS, please contact us at eca@knmi.nl . Actual version and update policy Version Release date Period covered Modification 33.0e May 2026 1950-01-01 - 2025-12-31 New data for Iceland has been included. Station level pressure has been changed to sea level pressure for Austria in 2021 and for the regions Sicily and Trentino in Italy. Updated the quality control for sea level pressure on the underlying station series to flag values lower than 900 hPa as suspect (used to be 600 which turned out to be a typo in the script). Continued monthl",
+    "pe called E-OBS. For questions regarding E-OBS, please contact us at eca@knmi.nl . Actual version and update policy Version Release date Period covered Modification 33.0e May 2026 1950-01-01 - 2025-12-31 New data for Iceland has been included. Station level pressure has been changed to sea level pressure for Austria in 2021 and for the regions Sicily and Trentino in Italy. Updated the quality control for sea level pressure on the underlying station series to flag values lower than 900 hPa as suspect (used to be 600 which turned out to be a typo in the script). Continued monthly, half-yearly and yearly updates for Germany, Czech Republic",
+    "via, Hungary, Austria, Poland, Spain and the regional meteorological service of Catalonia (Spain). Wind speed is available from 1980 onwards, all other elements are available from 1950 onwards. The full ensemble can be made available on request. 32.0e November 2025 1950-01-01 - 2025-06-30 Included new wind data for France. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (several regions), Montenegro, Belgium, France, Denmark, UK, Latvia, Hungary, Austria, Poland, Spain and the reg",
+    "Poland, Spain and the regional meteorological service of Catalonia (Spain). Wind speed is available from 1980 onwards, all other elements are available from 1950 onwards. The full ensemble can be made available on request. 32.0e November 2025 1950-01-01 - 2025-06-30 Included new wind data for France. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (several regions), Montenegro, Belgium, France, Denmark, UK, Latvia, Hungary, Austria, Poland, Spain and the regional meteorological servic",
+    "nia (Spain). Wind speed is available from 1980 onwards, all other elements are available from 1950 onwards. The full ensemble can be made available on request. 32.0e November 2025 1950-01-01 - 2025-06-30 Included new wind data for France. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (several regions), Montenegro, Belgium, France, Denmark, UK, Latvia, Hungary, Austria, Poland, Spain and the regional meteorological service of Catalonia (Spain). Wind speed is available from 1980 o",
+    "via, Hungary, Austria, Poland, Spain and the regional meteorological service of Catalonia (Spain). Wind speed is available from 1980 onwards, all other elements are available from 1950 onwards. The full ensemble can be made available on request. Status 8 December 2025 : June 2025 was missing for the files for mean temperature. This month has been added. 31.0e March 2025 1950-01-01 - 2024-12-31 Included new stations and updates for Spain and several regions in Italy. Re-included humidity, wind speed and pressure for Poland. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Finl",
+    "Poland, Spain and the regional meteorological service of Catalonia (Spain). Wind speed is available from 1980 onwards, all other elements are available from 1950 onwards. The full ensemble can be made available on request. Status 8 December 2025 : June 2025 was missing for the files for mean temperature. This month has been added. 31.0e March 2025 1950-01-01 - 2024-12-31 Included new stations and updates for Spain and several regions in Italy. Re-included humidity, wind speed and pressure for Poland. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Finland, Ireland, Estonia, Swed",
+    " The full ensemble can be made available on request. Status 8 December 2025 : June 2025 was missing for the files for mean temperature. This month has been added. 31.0e March 2025 1950-01-01 - 2024-12-31 Included new stations and updates for Spain and several regions in Italy. Re-included humidity, wind speed and pressure for Poland. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (several regions), Montenegro, Belgium, France, Denmark, UK, Latvia, Hungary, Austria, Poland, Spain ",
+    "via, Hungary, Austria, Poland, Spain and the regional meteorological service of Catalonia (Spain). Wind speed is available from 1980 onwards, all other elements are available from 1950 onwards. The full ensemble can be made available on request. Relative humidity shows larger changes in Spain compared to previous versions. This is due to a large number of new stations and the change from the average of 3 hourly values to the average of 24 hourly values. Status 25 March 2025 : Sea level pressure was included as station level pressure in Spain, so this element is not yet released. Status 10 June 2025 : Global radiation has been released. ",
+    "Poland, Spain and the regional meteorological service of Catalonia (Spain). Wind speed is available from 1980 onwards, all other elements are available from 1950 onwards. The full ensemble can be made available on request. Relative humidity shows larger changes in Spain compared to previous versions. This is due to a large number of new stations and the change from the average of 3 hourly values to the average of 24 hourly values. Status 25 March 2025 : Sea level pressure was included as station level pressure in Spain, so this element is not yet released. Status 10 June 2025 : Global radiation has been released. 30.0e September 2024 1950-0",
+    "wards, all other elements are available from 1950 onwards. The full ensemble can be made available on request. Relative humidity shows larger changes in Spain compared to previous versions. This is due to a large number of new stations and the change from the average of 3 hourly values to the average of 24 hourly values. Status 25 March 2025 : Sea level pressure was included as station level pressure in Spain, so this element is not yet released. Status 10 June 2025 : Global radiation has been released. 30.0e September 2024 1950-01-01 - 2024-06-30 Included new stations and updates for Hungary, France, Romania and Austria. Continued monthly",
+    "level pressure was included as station level pressure in Spain, so this element is not yet released. Status 10 June 2025 : Global radiation has been released. 30.0e September 2024 1950-01-01 - 2024-06-30 Included new stations and updates for Hungary, France, Romania and Austria. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (Emilia-Romagna), Montenegro, Belgium, France, Denmark, UK, Latvia, Hungary, Austria, Poland and the regional meteorological service of Catalonia (Spain). Gl",
+    "gional meteorological service of Catalonia (Spain). Global radiation is added on 21 November 2024. Wind speed is available from 1980 onwards, all other elements are available from 1950 onwards. The full ensemble can be made available on request. 29.0e March 2024 1950-01-01 - 2023-12-31 Included new stations and updates for Ukraine, Portugal and Belgium Included data from Global Summary of the Day for southeast Europe Updated Polish precipitation series that were wrongly included. Included radiation series for Trentino in Italy. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway,",
+    "ervice of Catalonia (Spain). Global radiation is added on 21 November 2024. Wind speed is available from 1980 onwards, all other elements are available from 1950 onwards. The full ensemble can be made available on request. 29.0e March 2024 1950-01-01 - 2023-12-31 Included new stations and updates for Ukraine, Portugal and Belgium Included data from Global Summary of the Day for southeast Europe Updated Polish precipitation series that were wrongly included. Included radiation series for Trentino in Italy. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Slovenia, Finland, Ireland",
+    " November 2024. Wind speed is available from 1980 onwards, all other elements are available from 1950 onwards. The full ensemble can be made available on request. 29.0e March 2024 1950-01-01 - 2023-12-31 Included new stations and updates for Ukraine, Portugal and Belgium Included data from Global Summary of the Day for southeast Europe Updated Polish precipitation series that were wrongly included. Included radiation series for Trentino in Italy. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Slovenia, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Sp",
+    "h 2024 1950-01-01 - 2023-12-31 Included new stations and updates for Ukraine, Portugal and Belgium Included data from Global Summary of the Day for southeast Europe Updated Polish precipitation series that were wrongly included. Included radiation series for Trentino in Italy. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Slovenia, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (Emilia-Romagna), Montenegro, Belgium, France, Denmark, UK and the regional meteorological service of Catalonia (Spain). Wind speed is not available. All othe",
+    "Romagna), Montenegro, Belgium, France, Denmark, UK and the regional meteorological service of Catalonia (Spain). Wind speed is not available. All other elements are available from 1950 onwards. The full ensemble can be made available on request. 28.0e October 2023 1950-01-01 - 2023-06-30 New series are included for Campania and Trentino in Italy and the elevation is corrected for German precipitation stations. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Slovenia, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (Emilia-Romag",
+    "elgium, France, Denmark, UK and the regional meteorological service of Catalonia (Spain). Wind speed is not available. All other elements are available from 1950 onwards. The full ensemble can be made available on request. 28.0e October 2023 1950-01-01 - 2023-06-30 New series are included for Campania and Trentino in Italy and the elevation is corrected for German precipitation stations. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Slovenia, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (Emilia-Romagna), Montenegro, Belgium, F",
+    "rvice of Catalonia (Spain). Wind speed is not available. All other elements are available from 1950 onwards. The full ensemble can be made available on request. 28.0e October 2023 1950-01-01 - 2023-06-30 New series are included for Campania and Trentino in Italy and the elevation is corrected for German precipitation stations. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Slovenia, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (Emilia-Romagna), Montenegro, Belgium, France, Denmark, UK and the regional meteorological service",
+    "e can be made available on request. 28.0e October 2023 1950-01-01 - 2023-06-30 New series are included for Campania and Trentino in Italy and the elevation is corrected for German precipitation stations. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Slovenia, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (Emilia-Romagna), Montenegro, Belgium, France, Denmark, UK and the regional meteorological service of Catalonia (Spain). Wind speed is available from 1980 onwards, all other elements from 1950 onwards. The full ensemble can be made ",
+    "Romagna), Montenegro, Belgium, France, Denmark, UK and the regional meteorological service of Catalonia (Spain). Wind speed is available from 1980 onwards, all other elements from 1950 onwards. The full ensemble can be made available on request. 27.0e April 2023 1950-01-01 - 2022-12-31 Included a large number of new stations and series for Denmark and a few for Finland. Fixed a temperature problem for Polish temperature series. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Slovenia, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, I",
+    "elgium, France, Denmark, UK and the regional meteorological service of Catalonia (Spain). Wind speed is available from 1980 onwards, all other elements from 1950 onwards. The full ensemble can be made available on request. 27.0e April 2023 1950-01-01 - 2022-12-31 Included a large number of new stations and series for Denmark and a few for Finland. Fixed a temperature problem for Polish temperature series. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Slovenia, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (Emilia-Romagna), Mont",
+    "service of Catalonia (Spain). Wind speed is available from 1980 onwards, all other elements from 1950 onwards. The full ensemble can be made available on request. 27.0e April 2023 1950-01-01 - 2022-12-31 Included a large number of new stations and series for Denmark and a few for Finland. Fixed a temperature problem for Polish temperature series. Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Slovenia, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (Emilia-Romagna), Montenegro, Belgium, France, Denmark, UK and the regional me",
+    "Romagna), Montenegro, Belgium, France, Denmark, UK and the regional meteorological service of Catalonia (Spain). Wind speed is available from 1980 onwards, all other elements from 1950 onwards. The full ensemble can be made available on request. 8 May 2023 Update: Mean temperature for the period 1960-1969 has been replaced as the earlier version only included the northern part of Europe. Other periods and elements remained unchanged. pre1950 September 2020 1920-01-01 - 1949-12-31 Dataset with daily values for temperature (minimum, mean and maximum) and precipitation sum from 1920 to the end of 1949. This dataset has a research status an",
+    "elgium, France, Denmark, UK and the regional meteorological service of Catalonia (Spain). Wind speed is available from 1980 onwards, all other elements from 1950 onwards. The full ensemble can be made available on request. 8 May 2023 Update: Mean temperature for the period 1960-1969 has been replaced as the earlier version only included the northern part of Europe. Other periods and elements remained unchanged. pre1950 September 2020 1920-01-01 - 1949-12-31 Dataset with daily values for temperature (minimum, mean and maximum) and precipitation sum from 1920 to the end of 1949. This dataset has a research status and will therefore not be upd",
+    "other elements from 1950 onwards. The full ensemble can be made available on request. 8 May 2023 Update: Mean temperature for the period 1960-1969 has been replaced as the earlier version only included the northern part of Europe. Other periods and elements remained unchanged. pre1950 September 2020 1920-01-01 - 1949-12-31 Dataset with daily values for temperature (minimum, mean and maximum) and precipitation sum from 1920 to the end of 1949. This dataset has a research status and will therefore not be updated regularly. Although some effort has gone into increasing the station density, especially for the years 1920 and 1921, there are per",
+    "te: Mean temperature for the period 1960-1969 has been replaced as the earlier version only included the northern part of Europe. Other periods and elements remained unchanged. pre1950 September 2020 1920-01-01 - 1949-12-31 Dataset with daily values for temperature (minimum, mean and maximum) and precipitation sum from 1920 to the end of 1949. This dataset has a research status and will therefore not be updated regularly. Although some effort has gone into increasing the station density, especially for the years 1920 and 1921, there are periods and areas in the domain for which the station density is low. For this first version, the qua",
+    "placed as the earlier version only included the northern part of Europe. Other periods and elements remained unchanged. pre1950 September 2020 1920-01-01 - 1949-12-31 Dataset with daily values for temperature (minimum, mean and maximum) and precipitation sum from 1920 to the end of 1949. This dataset has a research status and will therefore not be updated regularly. Although some effort has gone into increasing the station density, especially for the years 1920 and 1921, there are periods and areas in the domain for which the station density is low. For this first version, the quality control has been minimal due to constraints on the re",
+    " of Europe. Other periods and elements remained unchanged. pre1950 September 2020 1920-01-01 - 1949-12-31 Dataset with daily values for temperature (minimum, mean and maximum) and precipitation sum from 1920 to the end of 1949. This dataset has a research status and will therefore not be updated regularly. Although some effort has gone into increasing the station density, especially for the years 1920 and 1921, there are periods and areas in the domain for which the station density is low. For this first version, the quality control has been minimal due to constraints on the resources. The combination of low station density and minimal quality c",
+    "as gone into increasing the station density, especially for the years 1920 and 1921, there are periods and areas in the domain for which the station density is low. For this first version, the quality control has been minimal due to constraints on the resources. The combination of low station density and minimal quality control makes that unrealistic values can be expected at the outer edge of the domain and in areas where an outlier is in a data-poor area in the interior. There are a few examples of this for the precipitation dataset. E-OBS datafiles E-OBS comes as an ensemble dataset and is available on a 0.1 and 0.25 degree regular grid",
+    "t unrealistic values can be expected at the outer edge of the domain and in areas where an outlier is in a data-poor area in the interior. There are a few examples of this for the precipitation dataset. E-OBS datafiles E-OBS comes as an ensemble dataset and is available on a 0.1 and 0.25 degree regular grid for the elements daily mean temperature TG , daily minimum temperature TN , daily maximum temperature TX , daily precipitation sum RR , daily averaged sea level pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCD",
+    " the domain and in areas where an outlier is in a data-poor area in the interior. There are a few examples of this for the precipitation dataset. E-OBS datafiles E-OBS comes as an ensemble dataset and is available on a 0.1 and 0.25 degree regular grid for the elements daily mean temperature TG , daily minimum temperature TN , daily maximum temperature TX , daily precipitation sum RR , daily averaged sea level pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data ",
+    " the interior. There are a few examples of this for the precipitation dataset. E-OBS datafiles E-OBS comes as an ensemble dataset and is available on a 0.1 and 0.25 degree regular grid for the elements daily mean temperature TG , daily minimum temperature TN , daily maximum temperature TX , daily precipitation sum RR , daily averaged sea level pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data Set ( GTOPO30 ), a global raster Digital Elevation Model (DEM) ",
+    "re a few examples of this for the precipitation dataset. E-OBS datafiles E-OBS comes as an ensemble dataset and is available on a 0.1 and 0.25 degree regular grid for the elements daily mean temperature TG , daily minimum temperature TN , daily maximum temperature TX , daily precipitation sum RR , daily averaged sea level pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data Set ( GTOPO30 ), a global raster Digital Elevation Model (DEM) with a horizontal grid ",
+    "r the precipitation dataset. E-OBS datafiles E-OBS comes as an ensemble dataset and is available on a 0.1 and 0.25 degree regular grid for the elements daily mean temperature TG , daily minimum temperature TN , daily maximum temperature TX , daily precipitation sum RR , daily averaged sea level pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data Set ( GTOPO30 ), a global raster Digital Elevation Model (DEM) with a horizontal grid spacing of 30 arc seconds (a",
+    "OBS datafiles E-OBS comes as an ensemble dataset and is available on a 0.1 and 0.25 degree regular grid for the elements daily mean temperature TG , daily minimum temperature TN , daily maximum temperature TX , daily precipitation sum RR , daily averaged sea level pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data Set ( GTOPO30 ), a global raster Digital Elevation Model (DEM) with a horizontal grid spacing of 30 arc seconds (approximately 1 kilometer) devel",
+    " ensemble dataset and is available on a 0.1 and 0.25 degree regular grid for the elements daily mean temperature TG , daily minimum temperature TN , daily maximum temperature TX , daily precipitation sum RR , daily averaged sea level pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data Set ( GTOPO30 ), a global raster Digital Elevation Model (DEM) with a horizontal grid spacing of 30 arc seconds (approximately 1 kilometer) developed by USGS is used for the el",
+    "ble dataset and is available on a 0.1 and 0.25 degree regular grid for the elements daily mean temperature TG , daily minimum temperature TN , daily maximum temperature TX , daily precipitation sum RR , daily averaged sea level pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data Set ( GTOPO30 ), a global raster Digital Elevation Model (DEM) with a horizontal grid spacing of 30 arc seconds (approximately 1 kilometer) developed by USGS is used for the elevation file a",
+    "lable on a 0.1 and 0.25 degree regular grid for the elements daily mean temperature TG , daily minimum temperature TN , daily maximum temperature TX , daily precipitation sum RR , daily averaged sea level pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data Set ( GTOPO30 ), a global raster Digital Elevation Model (DEM) with a horizontal grid spacing of 30 arc seconds (approximately 1 kilometer) developed by USGS is used for the elevation file as well. The ens",
+    "grid for the elements daily mean temperature TG , daily minimum temperature TN , daily maximum temperature TX , daily precipitation sum RR , daily averaged sea level pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data Set ( GTOPO30 ), a global raster Digital Elevation Model (DEM) with a horizontal grid spacing of 30 arc seconds (approximately 1 kilometer) developed by USGS is used for the elevation file as well. The ensemble dataset is constructed through a ",
+    "rature TG , daily minimum temperature TN , daily maximum temperature TX , daily precipitation sum RR , daily averaged sea level pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data Set ( GTOPO30 ), a global raster Digital Elevation Model (DEM) with a horizontal grid spacing of 30 arc seconds (approximately 1 kilometer) developed by USGS is used for the elevation file as well. The ensemble dataset is constructed through a conditional simulation procedure. For ",
+    "perature TN , daily maximum temperature TX , daily precipitation sum RR , daily averaged sea level pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data Set ( GTOPO30 ), a global raster Digital Elevation Model (DEM) with a horizontal grid spacing of 30 arc seconds (approximately 1 kilometer) developed by USGS is used for the elevation file as well. The ensemble dataset is constructed through a conditional simulation procedure. For each of the members of the en",
+    "l pressure PP , daily averaged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area: 25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data Set ( GTOPO30 ), a global raster Digital Elevation Model (DEM) with a horizontal grid spacing of 30 arc seconds (approximately 1 kilometer) developed by USGS is used for the elevation file as well. The ensemble dataset is constructed through a conditional simulation procedure. For each of the members of the ensemble a spatially correlated random field is produced using a pre-calculated spatial correlation ",
+    "5N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global 30 Arc-Second Elevation Data Set ( GTOPO30 ), a global raster Digital Elevation Model (DEM) with a horizontal grid spacing of 30 arc seconds (approximately 1 kilometer) developed by USGS is used for the elevation file as well. The ensemble dataset is constructed through a conditional simulation procedure. For each of the members of the ensemble a spatially correlated random field is produced using a pre-calculated spatial correlation function. The mean across the members is calculated and is provided as the \"best-guess\" fields. The spread is calculated as the differen",
+    "bal raster Digital Elevation Model (DEM) with a horizontal grid spacing of 30 arc seconds (approximately 1 kilometer) developed by USGS is used for the elevation file as well. The ensemble dataset is constructed through a conditional simulation procedure. For each of the members of the ensemble a spatially correlated random field is produced using a pre-calculated spatial correlation function. The mean across the members is calculated and is provided as the \"best-guess\" fields. The spread is calculated as the difference between the 5th and 95th percentiles over the ensemble to provide a measure indicate of the 90% uncertainty range. As of E",
+    "kilometer) developed by USGS is used for the elevation file as well. The ensemble dataset is constructed through a conditional simulation procedure. For each of the members of the ensemble a spatially correlated random field is produced using a pre-calculated spatial correlation function. The mean across the members is calculated and is provided as the \"best-guess\" fields. The spread is calculated as the difference between the 5th and 95th percentiles over the ensemble to provide a measure indicate of the 90% uncertainty range. As of E-OBSv24.0e, all elements now have a 20-member ensemble. For more details see Cornes et al. (2018) and the g",
+    "ion. The mean across the members is calculated and is provided as the \"best-guess\" fields. The spread is calculated as the difference between the 5th and 95th percentiles over the ensemble to provide a measure indicate of the 90% uncertainty range. As of E-OBSv24.0e, all elements now have a 20-member ensemble. For more details see Cornes et al. (2018) and the guidance on how to use ensemble datasets . The dataset for relative humidity is based on the in-situ data holdings of the ECA&D dataset similar as the other E-OBS datasets. The gridding method used for this element is the same as the one used for temperature, precipitation and sea leve",
+    " difference between the 5th and 95th percentiles over the ensemble to provide a measure indicate of the 90% uncertainty range. As of E-OBSv24.0e, all elements now have a 20-member ensemble. For more details see Cornes et al. (2018) and the guidance on how to use ensemble datasets . The dataset for relative humidity is based on the in-situ data holdings of the ECA&D dataset similar as the other E-OBS datasets. The gridding method used for this element is the same as the one used for temperature, precipitation and sea level pressure. To remove some of the skewness in the data, the relative humidity values (and the background field used in the",
+    "sure indicate of the 90% uncertainty range. As of E-OBSv24.0e, all elements now have a 20-member ensemble. For more details see Cornes et al. (2018) and the guidance on how to use ensemble datasets . The dataset for relative humidity is based on the in-situ data holdings of the ECA&D dataset similar as the other E-OBS datasets. The gridding method used for this element is the same as the one used for temperature, precipitation and sea level pressure. To remove some of the skewness in the data, the relative humidity values (and the background field used in the gridding method) were transformed by \\(\\sqrt{100-hu}\\) prior to fitting. This also",
+    "he guidance on how to use ensemble datasets . The dataset for relative humidity is based on the in-situ data holdings of the ECA&D dataset similar as the other E-OBS datasets. The gridding method used for this element is the same as the one used for temperature, precipitation and sea level pressure. To remove some of the skewness in the data, the relative humidity values (and the background field used in the gridding method) were transformed by \\(\\sqrt{100-hu}\\) prior to fitting. This also ensures that all interpolated values, when converted back to the unit of %, are equal or smaller than 100%. The dataset for wind speed is also based ",
+    "based on the in-situ data holdings of the ECA&D dataset similar as the other E-OBS datasets. The gridding method used for this element is the same as the one used for temperature, precipitation and sea level pressure. To remove some of the skewness in the data, the relative humidity values (and the background field used in the gridding method) were transformed by \\(\\sqrt{100-hu}\\) prior to fitting. This also ensures that all interpolated values, when converted back to the unit of %, are equal or smaller than 100%. The dataset for wind speed is also based on the in-situ data holdings of the ECA&D dataset. The daily mean wind speed dataset uses va",
+    " the one used for temperature, precipitation and sea level pressure. To remove some of the skewness in the data, the relative humidity values (and the background field used in the gridding method) were transformed by \\(\\sqrt{100-hu}\\) prior to fitting. This also ensures that all interpolated values, when converted back to the unit of %, are equal or smaller than 100%. The dataset for wind speed is also based on the in-situ data holdings of the ECA&D dataset. The daily mean wind speed dataset uses various covariates to compute an monthly background grid. These covariates are: latitude, longitude, ERA5 800 hPa monthly averaged windspeed, ",
+    "lated values, when converted back to the unit of %, are equal or smaller than 100%. The dataset for wind speed is also based on the in-situ data holdings of the ECA&D dataset. The daily mean wind speed dataset uses various covariates to compute an monthly background grid. These covariates are: latitude, longitude, ERA5 800 hPa monthly averaged windspeed, altitude, slope, topographic position index (TPI, the difference between a central pixel and the mean of its surrounding cells), distance to coast and surface roughness length. For wind speed and some of the covariates, a log-transform is applied. The daily anomaly are then gridded using",
+    " dataset for wind speed is also based on the in-situ data holdings of the ECA&D dataset. The daily mean wind speed dataset uses various covariates to compute an monthly background grid. These covariates are: latitude, longitude, ERA5 800 hPa monthly averaged windspeed, altitude, slope, topographic position index (TPI, the difference between a central pixel and the mean of its surrounding cells), distance to coast and surface roughness length. For wind speed and some of the covariates, a log-transform is applied. The daily anomaly are then gridded using kriging regression. Through bootstrapping, a 20-member ensemble is created. The wind ",
+    " a central pixel and the mean of its surrounding cells), distance to coast and surface roughness length. For wind speed and some of the covariates, a log-transform is applied. The daily anomaly are then gridded using kriging regression. Through bootstrapping, a 20-member ensemble is created. The wind speed dataset starts on 1 January 1980. The global radiation dataset not only uses ground-based in-situ observations, but, in order to properly estimate spatial variability, it also incorporates the CERES global radiation satellite derived product and includes elevation and distance-to-coast as spatial predictors. On daily time-scales the gl",
+    "e mean of its surrounding cells), distance to coast and surface roughness length. For wind speed and some of the covariates, a log-transform is applied. The daily anomaly are then gridded using kriging regression. Through bootstrapping, a 20-member ensemble is created. The wind speed dataset starts on 1 January 1980. The global radiation dataset not only uses ground-based in-situ observations, but, in order to properly estimate spatial variability, it also incorporates the CERES global radiation satellite derived product and includes elevation and distance-to-coast as spatial predictors. On daily time-scales the global radiation is main",
+    "ness length. For wind speed and some of the covariates, a log-transform is applied. The daily anomaly are then gridded using kriging regression. Through bootstrapping, a 20-member ensemble is created. The wind speed dataset starts on 1 January 1980. The global radiation dataset not only uses ground-based in-situ observations, but, in order to properly estimate spatial variability, it also incorporates the CERES global radiation satellite derived product and includes elevation and distance-to-coast as spatial predictors. On daily time-scales the global radiation is mainly dependent on cloud patterns. This makes daily global radiation spatial",
+    "erly estimate spatial variability, it also incorporates the CERES global radiation satellite derived product and includes elevation and distance-to-coast as spatial predictors. On daily time-scales the global radiation is mainly dependent on cloud patterns. This makes daily global radiation spatially and temporally highly variable. The in-situ observations are interpolated using Multiple Adaptive Regression Splines (MARS). The dimension reduced satellite data is used to interpolate between the in-situ observations, where the in-situ observations are the 'anchor points'. The E-OBSpre1950 dataset is based on a considerably sparser network ",
+    "ite derived product and includes elevation and distance-to-coast as spatial predictors. On daily time-scales the global radiation is mainly dependent on cloud patterns. This makes daily global radiation spatially and temporally highly variable. The in-situ observations are interpolated using Multiple Adaptive Regression Splines (MARS). The dimension reduced satellite data is used to interpolate between the in-situ observations, where the in-situ observations are the 'anchor points'. The E-OBSpre1950 dataset is based on a considerably sparser network of data than the datasets that cover the post 1950 period despite some data rescue effort",
+    "n Splines (MARS). The dimension reduced satellite data is used to interpolate between the in-situ observations, where the in-situ observations are the 'anchor points'. The E-OBSpre1950 dataset is based on a considerably sparser network of data than the datasets that cover the post 1950 period despite some data rescue efforts in the ERA4CS project INDECIS and a query at the European NMHSs. The combination of a sparse dataset and possible outliers in the data makes that unrealistic values can be expected at the outer edge of the domain and in areas where an outlier is in a data-poor area in the interior. The precipitation dataset suffers ",
+    "rvations, where the in-situ observations are the 'anchor points'. The E-OBSpre1950 dataset is based on a considerably sparser network of data than the datasets that cover the post 1950 period despite some data rescue efforts in the ERA4CS project INDECIS and a query at the European NMHSs. The combination of a sparse dataset and possible outliers in the data makes that unrealistic values can be expected at the outer edge of the domain and in areas where an outlier is in a data-poor area in the interior. The precipitation dataset suffers from this issue more than the temperature dataset. A page with several known issues in the E-OBS datas",
+    "ssible outliers in the data makes that unrealistic values can be expected at the outer edge of the domain and in areas where an outlier is in a data-poor area in the interior. The precipitation dataset suffers from this issue more than the temperature dataset. A page with several known issues in the E-OBS dataset has been provided. Version 33.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 32.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG T",
+    "area in the interior. The precipitation dataset suffers from this issue more than the temperature dataset. A page with several known issues in the E-OBS dataset has been provided. Version 33.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 32.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble ",
+    "terior. The precipitation dataset suffers from this issue more than the temperature dataset. A page with several known issues in the E-OBS dataset has been provided. Version 33.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 32.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevatio",
+    "ecipitation dataset suffers from this issue more than the temperature dataset. A page with several known issues in the E-OBS dataset has been provided. Version 33.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 32.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. reg",
+    " more than the temperature dataset. A page with several known issues in the E-OBS dataset has been provided. Version 33.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 32.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX",
+    "taset has been provided. Version 33.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 32.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU",
+    "ad Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 32.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Eleva",
+    ".1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 32.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. r",
+    "r grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 32.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG",
+    "PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 32.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU",
+    "TX RR PP HU FG QQ all elements Version 32.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR",
+    "nsemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble ",
+    " Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevatio",
+    " deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. reg",
+    "TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX",
+    "TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX",
+    "nsemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble ",
+    " Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevatio",
+    " deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. reg",
+    "TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN",
+    "RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN",
+    "ad Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble ",
+    ".1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevatio",
+    "r grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. reg",
+    "PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN",
+    "TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ",
+    "nsemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble ",
+    " Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble s",
+    " deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevatio",
+    "TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG ",
+    "RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Ac",
+    "ad Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS",
+    ".1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS in about 15 ye",
+    "r grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS in about 15 year chunks. Met",
+    "PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS in about 15 year chunks. Meta data input stations Files with meta d",
+    "PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS in about 15 year chunks. Meta data input stations Files with meta data about the input stations are available: TG (v33.0e) TN (v33.0e) TX (v33.0e) RR (",
+    "ad Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS in about 15 year chunks. Meta data input stations Files with meta data about the input stations are available: TG (v33.0e) TN (v33.0e) TX (v33.0e) RR (v33.0e) PP (v33.0e) HU (v33.0e) FG (v33.0e) QQ (v33.0e) TG (v32.0e) T",
+    "n 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS in about 15 year chunks. Meta data input stations Files with meta data about the input stations are available: TG (v33.0e) TN (v33.0e) TX (v33.0e) RR (v33.0e) PP (v33.0e) HU (v33.0e) FG (v33.0e) QQ (v33.0e) TG (v32.0e) TN (v32.0",
+    " deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS in about 15 year chunks. Meta data input stations Files with meta data about the input stations are available: TG (v33.0e) TN (v33.0e) TX (v33.0e) RR (v33.0e) PP (v33.0e) HU (v33.0e) FG (v33.0e) QQ (v33.0e) TG (v32.0e) TN (v32.0e) TX (v3",
+    "grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS in about 15 year chunks. Meta data input stations Files with meta data about the input stations are available: TG (v33.0e) TN (v33.0e) TX (v33.0e) RR (v33.0e) PP (v33.0e) HU (v33.0e) FG (v33.0e) QQ (v33.0e) TG (v32.0e) TN (v32.0e) TX (v32.0e) RR (v32.",
+    " HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS in about 15 year chunks. Meta data input stations Files with meta data about the input stations are available: TG (v33.0e) TN (v33.0e) TX (v33.0e) RR (v33.0e) PP (v33.0e) HU (v33.0e) FG (v33.0e) QQ (v33.0e) TG (v32.0e) TN (v32.0e) TX (v32.0e) RR (v32.0e) PP (v32.0e) HU (v32.0e) FG (v32.0e)",
+    " HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS in about 15 year chunks. Meta data input stations Files with meta data about the input stations are available: TG (v33.0e) TN (v33.0e) TX (v33.0e) RR (v33.0e) PP (v33.0e) HU (v33.0e) FG (v33.0e) QQ (v33.0e) TG (v32.0e) TN (v32.0e) TX (v32.0e) RR (v32.0e) PP (v32.0e) HU (v32.0e) FG (v32.0e) TG (v31.0e) TN (v31.0e) TX (v31.0e) RR (v31.0e) HU (v31.0e)",
+    "ion 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS in about 15 year chunks. Meta data input stations Files with meta data about the input stations are available: TG (v33.0e) TN (v33.0e) TX (v33.0e) RR (v33.0e) PP (v33.0e) HU (v33.0e) FG (v33.0e) QQ (v33.0e) TG (v32.0e) TN (v32.0e) TX (v32.0e) RR (v32.0e) PP (v32.0e) HU (v32.0e) FG (v32.0e) TG (v31.0e) TN (v31.0e) TX (v31.0e) RR (v31.0e) HU (v31.0e) FG (v31.0e) QQ (v31.0e) TG (v30.0e) TN (v30.0e) TX (v30.0e) RR (v30.0e) PP (v30.0e) HU (v30.0e) FG (v3",
+    " FG (v28.0e) QQ (v28.0e) TG (v27.0e) TN (v27.0e) TX (v27.0e) RR (v27.0e) PP (v27.0e) HU (v27.0e) FG (v27.0e) QQ (v27.0e) Datafiles for running year Follow this link if you want to download gridded datafiles for full months of the running year. They are released on a monthly basis. These files will be replaced with every monthly update and removed after the next full update of the E-OBS dataset. Visualize daily maps Follow this link if you want to visualize the daily gridded E-OBS fields. Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowled",
+    "0e) QQ (v28.0e) TG (v27.0e) TN (v27.0e) TX (v27.0e) RR (v27.0e) PP (v27.0e) HU (v27.0e) FG (v27.0e) QQ (v27.0e) Datafiles for running year Follow this link if you want to download gridded datafiles for full months of the running year. They are released on a monthly basis. These files will be replaced with every monthly update and removed after the next full update of the E-OBS dataset. Visualize daily maps Follow this link if you want to visualize the daily gridded E-OBS fields. Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgemen",
+    "e running year. They are released on a monthly basis. These files will be replaced with every monthly update and removed after the next full update of the E-OBS dataset. Visualize daily maps Follow this link if you want to visualize the daily gridded E-OBS fields. Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. Ensemble version: \"We acknowledge the E-OBS dataset from the EU-FP6 project UERRA (https://www.uerra.eu) and the Copernicus Climate Change Service, and the data providers in the ECA&D project (https://ww",
+    "se files will be replaced with every monthly update and removed after the next full update of the E-OBS dataset. Visualize daily maps Follow this link if you want to visualize the daily gridded E-OBS fields. Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. Ensemble version: \"We acknowledge the E-OBS dataset from the EU-FP6 project UERRA (https://www.uerra.eu) and the Copernicus Climate Change Service, and the data providers in the ECA&D project (https://www.ecad.eu)\" \"Cornes, R., G. van der Schrier, E.J.M. van d",
+    "es will be replaced with every monthly update and removed after the next full update of the E-OBS dataset. Visualize daily maps Follow this link if you want to visualize the daily gridded E-OBS fields. Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. Ensemble version: \"We acknowledge the E-OBS dataset from the EU-FP6 project UERRA (https://www.uerra.eu) and the Copernicus Climate Change Service, and the data providers in the ECA&D project (https://www.ecad.eu)\" \"Cornes, R., G. van der Schrier, E.J.M. van den Be",
+    "lize daily maps Follow this link if you want to visualize the daily gridded E-OBS fields. Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. Ensemble version: \"We acknowledge the E-OBS dataset from the EU-FP6 project UERRA (https://www.uerra.eu) and the Copernicus Climate Change Service, and the data providers in the ECA&D project (https://www.ecad.eu)\" \"Cornes, R., G. van der Schrier, E.J.M. van den Besselaar, and P.D. Jones. 2018: An Ensemble Version of the E-OBS Temperature and Precipitation Datasets, J. Geoph",
+    "s. Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. Ensemble version: \"We acknowledge the E-OBS dataset from the EU-FP6 project UERRA (https://www.uerra.eu) and the Copernicus Climate Change Service, and the data providers in the ECA&D project (https://www.ecad.eu)\" \"Cornes, R., G. van der Schrier, E.J.M. van den Besselaar, and P.D. Jones. 2018: An Ensemble Version of the E-OBS Temperature and Precipitation Datasets, J. Geophys. Res. Atmos., 123 . doi:10.1029/2017JD028200\" Website Terms of use The ECA&D/E-OBS data ",
+    "on and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. Ensemble version: \"We acknowledge the E-OBS dataset from the EU-FP6 project UERRA (https://www.uerra.eu) and the Copernicus Climate Change Service, and the data providers in the ECA&D project (https://www.ecad.eu)\" \"Cornes, R., G. van der Schrier, E.J.M. van den Besselaar, and P.D. Jones. 2018: An Ensemble Version of the E-OBS Temperature and Precipitation Datasets, J. Geophys. Res. Atmos., 123 . doi:10.1029/2017JD028200\" Website Terms of use The ECA&D/E-OBS data policy a",
+    "icus Climate Change Service, and the data providers in the ECA&D project (https://www.ecad.eu)\" \"Cornes, R., G. van der Schrier, E.J.M. van den Besselaar, and P.D. Jones. 2018: An Ensemble Version of the E-OBS Temperature and Precipitation Datasets, J. Geophys. Res. Atmos., 123 . doi:10.1029/2017JD028200\" Website Terms of use The ECA&D/E-OBS data policy applies. These observational data are strictly for use in non-commercial research and non-commercial education projects only. Scientific results based on these data must be submitted for publication in the open literature without any delay linked to commercial objectives. If you are unsure a",
+    "ate Change Service, and the data providers in the ECA&D project (https://www.ecad.eu)\" \"Cornes, R., G. van der Schrier, E.J.M. van den Besselaar, and P.D. Jones. 2018: An Ensemble Version of the E-OBS Temperature and Precipitation Datasets, J. Geophys. Res. Atmos., 123 . doi:10.1029/2017JD028200\" Website Terms of use The ECA&D/E-OBS data policy applies. These observational data are strictly for use in non-commercial research and non-commercial education projects only. Scientific results based on these data must be submitted for publication in the open literature without any delay linked to commercial objectives. If you are unsure about the",
+    "iders in the ECA&D project (https://www.ecad.eu)\" \"Cornes, R., G. van der Schrier, E.J.M. van den Besselaar, and P.D. Jones. 2018: An Ensemble Version of the E-OBS Temperature and Precipitation Datasets, J. Geophys. Res. Atmos., 123 . doi:10.1029/2017JD028200\" Website Terms of use The ECA&D/E-OBS data policy applies. These observational data are strictly for use in non-commercial research and non-commercial education projects only. Scientific results based on these data must be submitted for publication in the open literature without any delay linked to commercial objectives. If you are unsure about the terms \"commercial\", \"research\", and \"educa",
+    " E-OBS updates and monthly E-OBS indices updates released 11 April 2023 E-OBSv27.0e has been released More news Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Obse",
+    "y E-OBS indices updates released 11 April 2023 E-OBSv27.0e has been released More news Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes",
+    "s Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, mon",
+    "in menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, monthly and full E-OBS updates Uncertainty o",
+    "arch 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, monthly and full E-OBS updates Uncertainty on the indices User manuals Known issues in E-OBS",
+    "0 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, monthly and full E-OBS updates Uncertainty on the indices User manuals Known issues in E-OBS"
+  ],
+  "relevant_links": [
+    {
+      "text": "Data",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS (Daily)",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "NGCD (Daily)",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "NGCD_Rec (Monthly)",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "LAPrec (Monthly)",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "APGD (Daily, external)",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "CarpatClim (Daily, external)",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Indicators",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices.php"
+    },
+    {
+      "text": "NGCD",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "APGD",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "CarpatClim",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "State-of-the-climate",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Monthly reports",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Annual reports",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "User guidance",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "How to use ensemble datasets",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/use_ensembles.php"
+    },
+    {
+      "text": "Differences daily, monthly and full E-OBS updates",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/daily_vs_full_eobs.php"
+    },
+    {
+      "text": "Known issues in E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/known_issues_eobs.php"
+    },
+    {
+      "text": "E-OBS data access",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "33.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "32.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "31.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "30.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "29.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "28.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "27.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "temperature problem",
+      "href": "../userguidance/known_issues_eobs.php"
+    },
+    {
+      "text": "pre1950",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "the guidance on how to use ensemble datasets",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/use_ensembles.php"
+    },
+    {
+      "text": "page",
+      "href": "../userguidance/known_issues_eobs.php"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/elev_ens_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/qq_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/qq_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/elev_ens_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_mean_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_mean_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_mean_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_mean_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_mean_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_mean_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_mean_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_spread_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_spread_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_spread_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_spread_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_spread_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_spread_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_spread_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/elev_ens_0.1deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_mean_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_mean_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_mean_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_mean_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_mean_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_mean_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_mean_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_spread_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_spread_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_spread_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_spread_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_spread_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_spread_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_spread_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/elev_ens_0.25deg_reg_v32.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_mean_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_mean_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_mean_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_mean_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_mean_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_mean_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_mean_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_spread_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_spread_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_spread_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_spread_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_spread_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_spread_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_spread_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/elev_ens_0.1deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_mean_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_mean_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_mean_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_mean_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_mean_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_mean_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/qq_ens_mean_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_spread_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_spread_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_spread_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_spread_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_spread_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_spread_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/qq_ens_spread_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/elev_ens_0.25deg_reg_v31.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_mean_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_mean_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_mean_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_mean_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_mean_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_mean_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_mean_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_mean_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_spread_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_spread_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_spread_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_spread_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_spread_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_spread_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_spread_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_spread_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/elev_ens_0.1deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_mean_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_mean_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_mean_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_mean_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_mean_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_mean_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_mean_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/qq_ens_mean_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_spread_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_spread_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_spread_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_spread_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_spread_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_spread_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_spread_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/qq_ens_spread_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/elev_ens_0.25deg_reg_v30.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_mean_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_mean_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_mean_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_mean_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_mean_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_mean_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_mean_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_spread_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_spread_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_spread_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_spread_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_spread_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_spread_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_spread_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/elev_ens_0.1deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_mean_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_mean_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_mean_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_mean_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_mean_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_mean_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/qq_ens_mean_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_spread_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_spread_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_spread_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_spread_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_spread_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_spread_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/qq_ens_spread_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/elev_ens_0.25deg_reg_v29.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_mean_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_mean_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_mean_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_mean_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_mean_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_mean_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_mean_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_mean_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_spread_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_spread_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_spread_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_spread_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_spread_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_spread_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_spread_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_spread_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/elev_ens_0.1deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_mean_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_mean_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_mean_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_mean_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_mean_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_mean_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_mean_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/qq_ens_mean_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_spread_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_spread_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_spread_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_spread_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_spread_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_spread_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_spread_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/qq_ens_spread_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/elev_ens_0.25deg_reg_v28.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_mean_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_mean_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_mean_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_mean_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_mean_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_mean_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_mean_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_mean_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_spread_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_spread_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_spread_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_spread_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_spread_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_spread_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_spread_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_spread_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/elev_ens_0.1deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_mean_0.25deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_mean_0.25deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_mean_0.25deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_mean_0.25deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_mean_0.25deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_mean_0.25deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_mean_0.25deg_reg_v27.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/qq_ens_mean_0.25deg_reg_v27.0e.nc"
+    }
+  ]
+}

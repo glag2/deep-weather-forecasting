@@ -1,0 +1,44 @@
+{
+  "url_richiesto": "https://wmo.int/activities/wis2",
+  "url_finale": "https://wmo.int/activities/wis2",
+  "host_finale": "wmo.int",
+  "codice_http": 404,
+  "intestazioni": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Length": "1621",
+    "Date": "Sat, 10 Oct 2026 19:17:53 GMT"
+  },
+  "byte_testo_salvati": 3701,
+  "estratto": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML+RDFa 1.0//EN\" \"http://www.w3.org/MarkUp/DTD/xhtml-rdfa-1.dtd\"><html lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\"><head><title>404 Not Found</title><link rel=\"stylesheet\" href=\"/themes/custom/server_theme/dist/css/style.css\"><link rel=\"stylesheet\" media=\"all\" href=\"//fonts.googleapis.com/css2?family=Montserrat:wght@200..700&amp;display=swap\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"robots\" content=\"noindex, nofollow\"></head><body class=\"font-body\"><div class=\"lg:flex js-header-main lg:flex-col lg:px-20 md:px-10 px-4 relative\"><div class=\"flex gap-x-2 items-stretch justify-between md:py-5 py-2 relative\"><div class=\"lg:flex flex-none gap-10 lg:flex-row lg:max-w-[47.5rem] max-w-[62%] md:max-w-[56%]\"><div class=\"flex flex-row gap-4 items-center lg:gap-10 md:gap-8\"><a class=\"h-[3.125rem] lg:h-[6.25rem] md:h-20\" href=\"/\" rel=\"home\"><div class=\"flex flex-row gap-1.5 items-end\"><div class=\"flex lg:w-[4.375rem] md:w-14 w-10\"><img alt=\"World Meteorological Organization\" src=\"/themes/custom/server_theme/dist/images/logo.svg\"></div><div class=\"flex items-end h-10 lg:h-20 lg:w-36 md:h-14 md:w-32 pb-1 w-24\"><img alt=\"World Meteorological Organization\" src=\"/themes/custom/server_theme/dist/images/logo_en.svg\"></div></div><div class=\"flex flex-row gap-1.5 items-end\"><div class=\"flex lg:w-[4.375rem] md:w-14 w-10\"></div><div class=\"flex flex-row gap-2 justify-start lg:text-sm md:pt-1 md:text-xs text-tiny\"><div class=\"flex border-b-4 border-wmo-weather\">Weather</div><div class=\"flex border-b-4 border-wmo-climate\">Climate</div><div class=\"flex border-b-4 border-wmo-water\">Water</div></div></div></a></div></div></div></div><div class=\"md:pb-15 md:pt-9 pb-8 pt-3\"><div class=\"flex flex-col gap-y-12 md:gap-y-15\"><div class=\"w-full container-wide\"><h1 class=\"text-wmo-blue-gray-900 font-medium lg:text-6xl md:text-5xl page-title text-3xl text-center\">404</h1></div><div class=\"paragraph paragraph--type--text paragraph--view-mode--full\"><div class=\"w-full container-narrow\"><div class=\"text-wmo-blue-gray-900 font-body prose\"><div class=\"clearfix field field--label-hidden field--name-field-text field--type-text-long field__item text-formatted\"><h2><span>Sorry, it looks like the wind blew this page away</span></h2><article class=\"media media--type-image media--view-mode-embed\"><div class=\"w-full\"><div class=\"overflow-hidden rounded-lg\"><div class=\"flex flex-col gap-y-2 lg:gap-y-1 md:gap-y-5\"><figure class=\"child-object-cover\"><img alt=\"A dandelion blowing in the wind.\" height=\"233\" src=\"/sites/default/files/styles/prose_1x/public/2023-08/saad-chaudhry-YNM4KStg78I-unsplash.jpg\" typeof=\"foaf:Image\" width=\"768\"></figure></div></div></div></article><p>The page you\u2019re searching for no longer exists; it has been moved, or the link is broken.</p><p>Please note that the WMO public website was relaunched in November 2023. Some pages may no longer exist. We apologize for the inconvenience.</p></div><p class=\"flex flex-col md:flex-row gap-2 [&>*]:m-0 md:items-center\"><a class=\"ext simple-button-plugin primary\" data-extlink=\"\" href=\"https://wmo.int/search\" rel=\"noopener noreferrer\" target=\"_blank\" title=\"(opens in a new window)\" type=\"Primary\">Search</a><a class=\"ext simple-button-plugin secondary\" data-extlink=\"\" href=\"https://wmo.int\" rel=\"noopener noreferrer\" target=\"_blank\" title=\"(opens in a new window)\" type=\"Secondary\">Return to the Homepage</a><a class=\"ext simple-button-plugin secondary\" data-extlink=\"\" href=\"https://wmo.int/contact-us\" rel=\"noopener noreferrer\" target=\"_blank\" title=\"(opens in a new window)\" type=\"Secondary\">Contact us</a></p></div></div></div></div></div></body></html>",
+  "errore": "HTTP 404",
+  "tempo_totale_s": 0.25,
+  "rilevato_utc": "2026-10-10T19:17:49.108534+00:00",
+  "tentativi": [
+    {
+      "url_richiesto": "https://wmo.int/activities/wis2",
+      "url_finale": "https://wmo.int/activities/wis2",
+      "codice_http": 404,
+      "intestazioni": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "1621",
+        "Date": "Sat, 10 Oct 2026 19:10:26 GMT"
+      },
+      "byte_testo_salvati": 3701,
+      "errore": "HTTP 404",
+      "rilevato_utc": "2026-10-10T19:10:22.351092+00:00"
+    },
+    {
+      "url_richiesto": "https://wmo.int/activities/wis2",
+      "url_finale": "https://wmo.int/activities/wis2",
+      "codice_http": 404,
+      "intestazioni": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "1621",
+        "Date": "Sat, 10 Oct 2026 19:17:53 GMT"
+      },
+      "byte_testo_salvati": 3701,
+      "errore": "HTTP 404",
+      "rilevato_utc": "2026-10-10T19:17:49.108534+00:00"
+    }
+  ]
+}

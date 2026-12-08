@@ -1,4 +1,70 @@
-# Weather forecasting with deep learning on ERA5 reanalysis
+# Progettazione e valutazione di un'architettura efficiente per la previsione meteorologica regionale state of the art, con particolare attenzione nel considerare il cambiamento climatico, osservando le parti deboli come nevosità e le situazioni montanare a maggiore rischio.
+
+Titolo di lavoro scelto dall'autore per il progetto e per una possibile futura tesi
+triennale in ingegneria informatica e intelligenza artificiale. La ricerca e' autonoma,
+senza relatore al momento: "state of the art" esprime l'obiettivo, non un primato gia'
+dimostrato. Focus applicativo: neve, Dolomiti e robustezza ai regimi climatici recenti.
+
+Obiettivo: consolidare l'architettura WindowGist (esperimenti A-H) confrontando qualita', costo e
+robustezza su un banco di prova riproducibile; poi congelarne una versione per studiare
+dati, target e loss operativi. Ogni esperimento concluso produce un report breve con
+risultati, costi, limiti e riferimenti a log, configurazione e versione del codice.
+
+**Guida attuale:** [agent/todo.md](agent/todo.md) (piano, decisioni, calendario). Le sezioni
+da "Descrizione storica" in poi descrivono il modello di agosto 2026, superato.
+
+## Stato attuale (05/12/2026)
+
+**Cosa fa.** WindowGist (`window_gist`, risultato degli esperimenti A-H, 10,6 milioni di parametri) prevede a 6 ore, per 5
+giorni, temperatura, pioggia, neve (con probabilita' di neve fresca >= 1/10/20 mm in 24 h),
+nuvolosita' e vento sul dominio euro-atlantico a 0,25 gradi, con attenzione alle Dolomiti e
+al punto di Vigo di Cadore (46,5004 N, 12,4726 E, 951 m). Si addestra su 24 anni di ERA5 e
+in esercizio riceve **solo dati che esistono in tempo reale**: analisi IFS di ECMWF (corrette
+verso il clima di ERA5), pioggia osservata NASA IMERG, nuvole Meteosat, neve da satellite e
+1.470 stazioni meteo. Dettagli in [docs/WINDOWGIST.md](docs/WINDOWGIST.md), sezione 0.
+
+**Dove siamo.**
+
+- Modello scelto il 23/11 (`h_6h_5g_finale`, epoca 45). Codice e modelli di P ricongelati il 07/12/2026
+  alle 12:02 UTC (D43 e D45, dopo le correzioni dati-07 e nucleo-02 e l'opzione di INCA negli stessi
+  blocchi): dall'emissione del 08/12/2026 al 30/04/2027 la verifica prospettica P giudica le previsioni
+  quotidiane contro le osservazioni (prove a secco dal 20/11 al 07/12; l'emissione del 01/12 e' persa per
+  buchi di IMERG). Se il modello D45 vince la regola fissata prima, sostituisce la finale con un nuovo
+  ricongelamento entro il 20/12.
+- Periodo riservato R (01/10/2023-30/09/2025), aperto una volta il 23/11: rispetto alla
+  persistenza -42% di errore di temperatura e -55% di Brier della pioggia; la neve ha abilita'
+  per tre giorni.
+- Contro ECMWF IFS alle 423 stazioni delle Alpi orientali (retro-previsioni dal 06/10 al 27/11):
+  alla pari il primo giorno, poi IFS davanti: sui giorni 1-5 meglio per l'occorrenza della pioggia,
+  per la temperatura solo in media (con blocchi di 10 giorni, che tengono conto della correlazione
+  fra giorni vicini, l'intervallo comprende lo zero, D44); attorno a Vigo IFS e' avanti in media, ma
+  con tre stazioni la differenza non e' significativa.
+- Fonte INCA a 1 km: la versione con INCA peggiora sulla griglia da 28 km e resta fuori da P, ma la temperatura a
+  1 km sbaglia il 15, 11 e 8% in meno del prodotto al punto nei giorni 1-3 alle stazioni ARPAV
+  (significativo nei giorni 1-2 con l'intervallo jackknife-t adottato il 05/12, D44).
+  Gira ogni mattina accanto a P dal 02/12.
+- Correzione locale sopra IFS alle stazioni (D40, fuori da P): il 03/12 ha superato la prova con la
+  regola fissata in anticipo; da decidere se farla girare ogni giorno accanto a P.
+
+Sintesi in [docs/2026-12-02_punto_della_situazione.pdf](docs/2026-12-02_punto_della_situazione.pdf);
+stato in [agent/STATE.md](agent/STATE.md), prossimi passi in [agent/todo.md](agent/todo.md), come
+riprendere il lavoro in [agent/HANDOFF.md](agent/HANDOFF.md); presentazione (14 diapositive in
+inglese, con le note del relatore) in [docs/presentazione/](docs/presentazione/README.md).
+
+**Come si usa.** La giornata di P parte da sola ogni giorno alle 09:30 UTC e, dal 07/12, di nuovo
+alle 13:30 per cio' che manca (attivita' pianificata `\dwf\giornata_p`); il supervisore tiene vive
+le raccolte di dati 24/7. Dopo un
+riavvio del PC:
+
+```powershell
+cd "<cartella del repo>"; powershell -NoProfile -ExecutionPolicy Bypass -File scripts\riparti_dopo_riavvio.ps1
+```
+
+Dettagli, fonti di dati e regole dell'esercizio in [docs/OPERATIVITA.md](docs/OPERATIVITA.md).
+Ambienti: `.venv-local` (CPU: dati, test, valutazioni) e `.venv-xpu` (addestramento su Intel
+Arc). Test: `.\.venv-local\Scripts\python.exe -m pytest -q tests`.
+
+## Descrizione storica su ERA5
 
 Forecast of the **next 3 days** (morning, midday, evening) over the Euro-Atlantic area,
 starting from the **previous 7 days** of ERA5 reanalysis, with a network written from
@@ -218,8 +284,13 @@ the next run overwrites them.
 
 | File | What it contains | Who produces it |
 |---|---|---|
-| [`docs/PLAN.md`](docs/PLAN.md) | Work plan, with the truthful status of every item | by hand |
-| [`docs/PROGRESS.md`](docs/PROGRESS.md) | Work status, decisions and open problems | by hand |
+| [`docs/WINDOWGIST.md`](docs/WINDOWGIST.md) | **Ricetta corrente di WindowGist**: ingressi, rete, addestramento, rifinitura, valutazione, risultati | by hand |
+| [`docs/OPERATIVITA.md`](docs/OPERATIVITA.md) | **Esercizio**: supervisore, coda delle corse, fonti di dati, previsione operativa, regole di P | by hand |
+| [`docs/SCRIPT.md`](docs/SCRIPT.md) | Tutti gli script, per scopo, e chi li lancia | by hand |
+| [`docs/window_gist_architettura.md`](docs/window_gist_architettura.md) | Perche' l'architettura `window_gist` | by hand |
+| [`agent/research/`](agent/research/) | Report datati di ogni esperimento e decisione | by hand |
+| [`docs/PLAN.md`](docs/PLAN.md) | Work plan of August (historical) | by hand |
+| [`docs/PROGRESS.md`](docs/PROGRESS.md) | Work status of August (historical) | by hand |
 | [`docs/RESEARCH.md`](docs/RESEARCH.md) | State of the art read and what was taken from it | by hand |
 | [`docs/ESPERIMENTI.md`](docs/ESPERIMENTI.md) | The experimental arms and what each one tests | by hand |
 | [`docs/INGESTION.md`](docs/INGESTION.md) | How the GRIB files become Zarr, and the anomalies found | by hand |

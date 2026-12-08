@@ -1,0 +1,104 @@
+{
+  "retrieved_at_utc": "2026-10-11T12:39:45.422209+00:00",
+  "collection": "ch.meteoschweiz.ogd-surface-derived-grid",
+  "method": "HEAD; no file body downloaded",
+  "results": [
+    {
+      "product": "RhiresD",
+      "item_id": "202605-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260501000000_20260531000000.nc",
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202605-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260501000000_20260531000000.nc",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/x-netcdf",
+        "Content-Length": "12978287",
+        "Last-Modified": "Fri, 26 Jun 2026 16:11:33 GMT",
+        "ETag": "\"48964517c2df7ced18455112f69c3bb2-1\"",
+        "Date": "Sun, 11 Oct 2026 12:40:03 GMT"
+      },
+      "request_elapsed_seconds": 0.251,
+      "error": null
+    },
+    {
+      "product": "RhiresD",
+      "item_id": "202606-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260601000000_20260630000000.nc",
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202606-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260601000000_20260630000000.nc",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/x-netcdf",
+        "Content-Length": "12586087",
+        "Last-Modified": "Sun, 26 Jul 2026 16:11:27 GMT",
+        "ETag": "\"9696b6207cc3b1c0bb4bea0c776fae75-1\"",
+        "Date": "Sun, 11 Oct 2026 12:40:04 GMT"
+      },
+      "request_elapsed_seconds": 0.139,
+      "error": null
+    },
+    {
+      "product": "RhiresD",
+      "item_id": "202607-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260701000000_20260731000000.nc",
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202607-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260701000000_20260731000000.nc",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/x-netcdf",
+        "Content-Length": "12978287",
+        "Last-Modified": "Wed, 26 Aug 2026 16:09:21 GMT",
+        "ETag": "\"a55736e160c45a07ba7aba2b6ec20c61-1\"",
+        "Date": "Sun, 11 Oct 2026 12:40:05 GMT"
+      },
+      "request_elapsed_seconds": 0.136,
+      "error": null
+    },
+    {
+      "product": "RprelimD",
+      "item_id": "20261008-ch",
+      "asset_key": "ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261008000000_20261008000000.nc",
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/20261008-ch/ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261008000000_20261008000000.nc",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/x-netcdf",
+        "Content-Length": "1211647",
+        "Last-Modified": "Fri, 09 Oct 2026 12:17:58 GMT",
+        "ETag": "\"5be83e0246114eba2a437bfc16dcc84f-1\"",
+        "Date": "Sun, 11 Oct 2026 12:40:06 GMT"
+      },
+      "request_elapsed_seconds": 0.139,
+      "error": null
+    },
+    {
+      "product": "RprelimD",
+      "item_id": "20261009-ch",
+      "asset_key": "ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261009000000_20261009000000.nc",
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/20261009-ch/ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261009000000_20261009000000.nc",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/x-netcdf",
+        "Content-Length": "1211647",
+        "Last-Modified": "Sat, 10 Oct 2026 12:17:09 GMT",
+        "ETag": "\"5f769c3ae924e369b19e756f1b94947a-1\"",
+        "Date": "Sun, 11 Oct 2026 12:40:07 GMT"
+      },
+      "request_elapsed_seconds": 0.13,
+      "error": null
+    },
+    {
+      "product": "RprelimD",
+      "item_id": "20261010-ch",
+      "asset_key": "ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261010000000_20261010000000.nc",
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/20261010-ch/ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261010000000_20261010000000.nc",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/x-netcdf",
+        "Content-Length": "1211647",
+        "Last-Modified": "Sun, 11 Oct 2026 12:18:03 GMT",
+        "ETag": "\"6b23fc08349016a8fd0675b43d24b522-1\"",
+        "Date": "Sun, 11 Oct 2026 12:40:08 GMT"
+      },
+      "request_elapsed_seconds": 0.132,
+      "error": null
+    }
+  ],
+  "observation_values_retained": false
+}

@@ -1,0 +1,41 @@
+# Radar nazionale DPC
+
+- **id**: dpc-radar
+- **nome**: Radar nazionale DPC
+- **ente**: Dipartimento Protezione Civile
+- **tipo**: radar
+- **variabili**: documentato: SRI intensita' di precipitazione al suolo; SRT1 cumulata nell'ultima ora; VMI riflettivita' massima verticale
+- **unita**: documentato: SRI mm/h; SRT1 mm; VMI dBZ
+- **risoluzione_spaziale**: documentato per GeoTIFF di esempio: 1 km SRT1; misura del file corrente non disponibile
+- **griglia_proiezione**: documentato per GeoTIFF SRT1: 1200 x 1400, Float32, griglia custom Transverse Mercator centrata a 42 N/12.5 E; non verificata su un asset corrente
+- **copre_dominio_H**: parziale: Italia, secondo la descrizione ufficiale; intersezione con H non calcolata
+- **copre_vigo**: documentato a scala nazionale; non verificato su asset; GetCapabilities WMS dichiara bbox SRT1 anomala 0..90 per entrambi gli assi
+- **risoluzione_temporale**: documentato: SRT1/SRI aggiornati ogni 5 min; SRT1 rappresenta cumulata 1 h
+- **inizio_archivio_verificato**: n.d.: la piattaforma documenta history fino a 14 giorni; nessun asset reale enumerato
+- **fine_archivio_verificata**: n.d.: endpoint API non interrogato perche' robots.txt HTTP 503; dimensione temporale assente nel layer WMS osservato
+- **latenza_min_mediana_max**: n.d.: nessuna coppia valid-time/pubblicazione misurata
+- **fonte_latenza**: documentazione: aggiornamento SRT1 ogni 5 min, non equivale a latency end-to-end; prove WMS senza timestamp
+- **tempo_reale_entro_24h**: documentato: prodotti operativi aggiornati ogni 5 min; disponibilita' effettiva non misurata
+- **stesso_prodotto_archivio_e_tempo_reale**: no dimostrato: history della piattaforma limitata a 14 giorni, molto meno del periodo di training dal 2002 e del minimo pre-2019
+- **byte_per_file**: n.d.: nessun GeoTIFF grezzo acquisito; WMS GetMap ha risposto HTTP 400
+- **file_per_giorno**: documentato per SRT1: 12 campioni/ora a intervalli di 5 min; conteggio dei file reali non verificato
+- **gb_per_anno_grezzo**: n.d.: dimensione di asset grezzi non misurata
+- **gb_totale_grezzo_periodo_utile**: n.d.: nessun listing; history documentata solo fino a 14 giorni
+- **gb_su_griglia_H**: STIMATO non calcolabile senza file; formula float32: istanti x 104661 x 4 byte; per un giorno a 5 min: 288 x 104661 x 4 = 120.569.472 byte (0,120569 GB)
+- **formato**: documentato: GeoTIFF grezzo; visualizzazione WMS PNG; il campione immagine locale non e' stato ottenuto
+- **metodo_accesso**: REST API con header Origin per presigned URL S3; servizi OGC WMS/WMTS; robots.txt dell'host REST ha risposto HTTP 503, GetCapabilities WMS HTTP 200
+- **account_necessario**: no secondo documentazione Open Access
+- **licenza**: documentato: Creative Commons CC BY-SA 4.0
+- **attribuzione**: citare Radar-DPC e rilasciare le opere derivate con la stessa licenza CC BY-SA
+- **conforme_vincoli**: no per training/storico lungo: prodotto osservativo composito e realtime documentati, ma history max 14 giorni e parita' archivio/operativo dal 2002 non dimostrate
+- **utilita_obiettivo_1**: bassa:  idoneita' e prestazioni per SWE fresca non validate
+- **utilita_obiettivo_2**: bassa:  campione/valore al punto e rappresentativita' non verificati
+- **utilita_obiettivo_3**: bassa:  pubblicazione entro 24 h e parita' archive/NRT non dimostrate
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://mappe.protezionecivile.gov.it/it/mappe-e-dashboard-rischi/piattaforma-radar/; https://dpc-radar.readthedocs.io/it/latest/api.html; https://dpc-radar.readthedocs.io/it/latest/clientwss.html
+- **url_accesso**: https://radar-api.protezionecivile.it/findLastProductByType; https://radar-geowebcache.protezionecivile.it/service/wms
+- **data_accesso**: 2026-10-11
+- **prove**: prove/dpc-radar/rest-sri-exploratory.json; prove/dpc-radar/api-probe.json; prove/dpc-radar/sample-metrics.json; prove/dpc-radar/documentazione-pagina_ufficiale.json; prove/dpc-radar/documentazione-api_rest.json; prove/dpc-radar/documentazione-download.json; prove/dpc-radar/documentazione-servizi_ogc.json
+- **note**: Nuova piattaforma v2 dal 2026-01-12; i prodotti compositi dipendono dalla disponibilita' non uniforme dei radar e delle reti a terra. GetCapabilities espone radar:srt1, ma bbox SRT1 0..90 e nessuna dimensione temporale; GetMap bbox locale ha restituito HTTP 400 per risoluzione non allineata alla cache. L'API REST richiede Origin e robots.txt ha risposto 503, quindi download raw interrotto. Il formato/byte di un file corrente e la latency restano non misurati.
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

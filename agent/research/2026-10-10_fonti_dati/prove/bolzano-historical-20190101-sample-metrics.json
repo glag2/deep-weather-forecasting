@@ -1,0 +1,26 @@
+{
+  "endpoint": "https://geoservices.buergernetz.bz.it/services/meteo/v1/timeseries",
+  "station_code": "91510MS",
+  "sensor_code": "N",
+  "query_date": "20190101",
+  "retrieved_at_utc": "2026-10-11T11:18:45.683059+00:00",
+  "observation_values_retained": false,
+  "http_status": 200,
+  "response_headers": {
+    "Content-Type": "application/json;charset=utf-8",
+    "Date": "Sun, 11 Oct 2026 11:18:51 GMT"
+  },
+  "response_bytes": 3,
+  "sha256": "94aeb2d1f95b0496a43379e486d9aaa8fb6e26b3780f69fda4cfe4d0c3c34747",
+  "request_elapsed_seconds": 0.572,
+  "sample_summary": {
+    "record_count": 0,
+    "timestamp_count": 0,
+    "first_timestamp": null,
+    "last_timestamp": null,
+    "value_field_names": [],
+    "non_missing_record_count": null,
+    "observation_values_retained": false
+  },
+  "sample_deleted": true
+}

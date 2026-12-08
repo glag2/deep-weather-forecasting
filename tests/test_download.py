@@ -102,6 +102,66 @@ def test_lo_statico_viene_richiesto_per_primo(config: Config) -> None:
     assert build_tasks(config)[0].kind == "static"
 
 
+class TestFinestraPrecedente:
+    """Fase 2: cumulati di 6 ore che terminano sullo slot, come i passi ECMWF."""
+
+    @staticmethod
+    def _precedente(config: Config) -> Config:
+        dati = config.model_dump()
+        dati["time"].update(
+            start="2025-01-01", end="2025-01-31", slot_hours=[0, 6, 12, 18],
+            accum_window_hours=6, accum_alignment="precedente",
+        )
+        return Config.model_validate(dati)
+
+    def test_la_centrata_rifiuta_lo_slot_delle_00_e_la_precedente_lo_accetta(
+        self, config: Config
+    ) -> None:
+        dati = self._precedente(config).model_dump()
+        dati["time"]["accum_alignment"] = "centrata"
+        with pytest.raises(ValueError, match="fuori dall'intervallo"):
+            Config.model_validate(dati)
+        precedente = self._precedente(config)
+        assert precedente.time.hourly_hours == list(range(24))
+        assert precedente.time.accumulation_coverage == (24, 0)
+
+    def test_si_scarica_anche_l_ultimo_giorno_del_mese_prima(self, config: Config) -> None:
+        tasks = build_tasks(self._precedente(config))
+        vigilia = [t for t in tasks if t.kind == "accumulated" and t.year == 2024]
+        assert len(vigilia) == 1
+        assert (vigilia[0].month, vigilia[0].days) == (12, (31,))
+        assert vigilia[0].hours == tuple(range(24))
+        assert vigilia[0].target.name == "accumulated_2024-12.grib"
+        dati = self._precedente(config).model_dump()
+        dati["time"].update(accum_window_hours=1, accum_alignment="centrata")
+        centrata = build_tasks(Config.model_validate(dati))
+        assert not any(t.year == 2024 for t in centrata if t.kind != "static")
+
+    def test_la_centrata_resta_fuori_dall_impronta(self, config: Config) -> None:
+        from dwf.provenienza import _configurazione_canonica
+
+        assert "accum_alignment" not in _configurazione_canonica(config)["time"]
+        canonica = _configurazione_canonica(self._precedente(config))
+        assert canonica["time"]["accum_alignment"] == "precedente"
+
+    def test_l_ingestione_passa_l_allineamento(
+        self, config: Config, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from dwf.data import ingest
+
+        ricevuti: list[str] = []
+
+        def finto(config: Config, year: int, month: int, tempi: list, alignment: str) -> dict:
+            ricevuti.append(alignment)
+            raise RuntimeError("fermo qui")
+
+        monkeypatch.setattr(ingest, "read_instantaneous", lambda *argomenti: {})
+        monkeypatch.setattr(ingest, "read_accumulated", finto)
+        with pytest.raises(RuntimeError, match="fermo qui"):
+            ingest.ingest_month(self._precedente(config), 2025, 1)
+        assert ricevuti == ["precedente"]
+
+
 def test_le_famiglie_non_condividono_lo_stesso_file(config: Config) -> None:
     """Mescolare analisi e mean rate nello stesso GRIB rompe cfgrib."""
     tasks = build_tasks(config)

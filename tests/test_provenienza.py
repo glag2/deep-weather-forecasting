@@ -68,6 +68,58 @@ class TestImpronta:
         altrove = config.model_copy(update={"project_root": Path("/altro/percorso")})
         assert impronta_configurazione(altrove) == impronta_configurazione(config)
 
+    def test_l_aumento_con_le_differenze_ifs_entra_solo_se_acceso(self, config: Config) -> None:
+        """Le corse addestrate prima dell'opzione devono conservare la loro impronta."""
+
+        def con_addestramento(**campi: object) -> Config:
+            return config.model_copy(
+                update={"training": config.training.model_copy(update=campi)}
+            )
+
+        impronta = impronta_configurazione(config)
+        spento = con_addestramento(differenze_ifs_store="altro.zarr")
+        assert impronta_configurazione(spento) == impronta
+        acceso = con_addestramento(aumento_differenze_ifs=True)
+        assert impronta_configurazione(acceso) != impronta
+        altro_store = con_addestramento(
+            aumento_differenze_ifs=True, differenze_ifs_store="altro.zarr"
+        )
+        assert impronta_configurazione(altro_store) != impronta_configurazione(acceso)
+
+    def test_la_stagione_delle_differenze_ifs_entra_solo_se_attiva(self, config: Config) -> None:
+        """Sigma 0 (estrazione uniforme) o aumento spento: impronte di prima."""
+        from dwf.provenienza import _configurazione_canonica
+
+        def con_addestramento(**campi: object) -> Config:
+            return config.model_copy(
+                update={"training": config.training.model_copy(update=campi)}
+            )
+
+        acceso = con_addestramento(aumento_differenze_ifs=True)
+        assert acceso.training.differenze_ifs_stagione_giorni == 0.0
+        assert "differenze_ifs_stagione_giorni" not in _configurazione_canonica(acceso)["training"]
+        spento = con_addestramento(differenze_ifs_stagione_giorni=30.0)
+        assert impronta_configurazione(spento) == impronta_configurazione(config)
+        stagione = con_addestramento(
+            aumento_differenze_ifs=True, differenze_ifs_stagione_giorni=30.0
+        )
+        assert impronta_configurazione(stagione) != impronta_configurazione(acceso)
+        altra = con_addestramento(aumento_differenze_ifs=True, differenze_ifs_stagione_giorni=45.0)
+        assert impronta_configurazione(altra) != impronta_configurazione(stagione)
+
+    def test_l_ancora_dei_soli_ingressi_entra_solo_se_accesa(self, config: Config) -> None:
+        """Le corse addestrate prima dell'opzione devono conservare la loro impronta."""
+        from dwf.provenienza import _configurazione_canonica
+
+        def con_ancora(acceso: bool) -> Config:
+            return config.model_copy(
+                update={"model": config.model.model_copy(update={"ancora_solo_ingressi": acceso})}
+            )
+
+        assert "ancora_solo_ingressi" not in _configurazione_canonica(con_ancora(False))["model"]
+        assert impronta_configurazione(con_ancora(False)) == impronta_configurazione(config)
+        assert impronta_configurazione(con_ancora(True)) != impronta_configurazione(config)
+
     def test_l_impronta_e_un_sha256(self, config: Config) -> None:
         impronta = impronta_configurazione(config)
         assert len(impronta) == 64

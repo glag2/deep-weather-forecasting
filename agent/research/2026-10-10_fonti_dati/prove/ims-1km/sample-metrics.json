@@ -1,0 +1,7 @@
+{
+  "source_id": "ims-1km",
+  "status": "failed",
+  "error_type": "ValueError",
+  "error": "robots.txt vieta la richiesta: https://noaadata.apps.nsidc.org/NOAA/G02156/1km/2014/ims2014337_00UTC_1km_v1.3.asc.gz",
+  "measured_at_utc": "2026-10-11T09:56:36.967716+00:00"
+}

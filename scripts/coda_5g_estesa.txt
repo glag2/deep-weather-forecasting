@@ -1,0 +1,5 @@
+# Estensione della finale (decisione dell'autore del 21/11, contratto): epoche 76-115 dal latest
+# dell'epoca 75 di h_6h_5g_finale. La prima partenza e' a mano con --estendi-da
+# configs\h_6h_5g_finale.yaml; questo elenco serve dopo, per le riprese (--resume) e per le
+# valutazioni contro la quota: -Worker 2 -AttendiXpu -ValutaIfs -Riferimento h_6h_5g_sat_quota40.
+h_6h_5g_finale_estesa

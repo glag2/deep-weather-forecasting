@@ -1,0 +1,6 @@
+# R: la ricetta della finale sul fold 82, stessa durata e stesso andamento del passo (contratto,
+# 03/11 e 14/11). Si lancia solo a mano con la guardia di questo elenco e -Fold 82 -Worker 2
+# -AttendiXpu (decisione dell'autore del 20/11: subito, accanto alla prova a secco di P). La coda
+# valuta solo il fold 94: la valutazione sul periodo R si fa a mano, una volta sola, dopo il
+# congelamento.
+h_6h_5g_finale

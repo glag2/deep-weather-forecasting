@@ -1,0 +1,41 @@
+# ICON analysis
+
+- **id**: icon-analysis
+- **nome**: ICON analysis
+- **ente**: DWD
+- **tipo**: analisi
+- **variabili**: n.d.: campi di analisi; lista per prodotto da verificare; variabili del file non decodificate
+- **unita**: n.d.: unita' del file/campione non decodificate
+- **risoluzione_spaziale**: n.d.: non ricavata da un file prodotto decodificato
+- **griglia_proiezione**: n.d.: griglia/proiezione non estratte da un campione
+- **copre_dominio_H**: tutto: copertura globale dichiarata; intersezione dei singoli asset non verificata)
+- **copre_vigo**: si: copertura documentata; nessun valore al punto campionato)
+- **risoluzione_temporale**: ciclo e passi da identificare
+- **inizio_archivio_verificato**: n.d.: non verificati primo/ultimo asset; documentazione: n.d.: inventario file non acquisito
+- **fine_archivio_verificata**: n.d.: non verificati primo/ultimo asset; documentazione: n.d.: inventario file non acquisito
+- **latenza_min_mediana_max**: n.d.: nessuna coppia valid-time/pubblicazione misurata su 3 istanti
+- **fonte_latenza**: n.d.:  nessun timestamp di pubblicazione raccolto; consultare note e prove
+- **tempo_reale_entro_24h**: n.d.:  disponibilita' misurata su 3 valid-time non verificata
+- **stesso_prodotto_archivio_e_tempo_reale**: n.d.:  stream/versioni archive e NRT non confrontati
+- **byte_per_file**: n.d.: nessun file scientifico misurato
+- **file_per_giorno**: n.d.: listing completo non acquisito
+- **gb_per_anno_grezzo**: n.d.: file/day e dimensioni del periodo non misurati
+- **gb_totale_grezzo_periodo_utile**: n.d.: estremi e listing archivio non verificati
+- **gb_su_griglia_H**: n.d.: regridding non eseguito; formula: istanti x 104661 x byte/variabile
+- **formato**: n.d.: formato del prodotto/file non verificato
+- **metodo_accesso**: Open Data DWD
+- **account_necessario**: n.d.:  requisito del prodotto specifico non verificato
+- **licenza**: n.d.: termini del prodotto/versione non verificati
+- **attribuzione**: n.d.: obblighi di attribuzione non verificati
+- **conforme_vincoli**: n.d.:  coerenza archive/NRT, natura osservativa e licenza non verificate
+- **utilita_obiettivo_1**: bassa:  idoneita' e prestazioni per SWE fresca non validate
+- **utilita_obiettivo_2**: bassa:  campione/valore al punto e rappresentativita' non verificati
+- **utilita_obiettivo_3**: bassa:  pubblicazione entro 24 h e parita' archive/NRT non dimostrate
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://opendata.dwd.de/weather/nwp/icon/
+- **url_accesso**: https://opendata.dwd.de/weather/nwp/icon/
+- **data_accesso**: 2026-10-10
+- **prove**: prove/icon-analysis/risposta.json
+- **note**: No HTTP status; transport/DNS/TLS failure does not establish access restriction; proof prove/icon-analysis/risposta.json; DA_VERIFICARE: endpoint ufficiale candidato; file analisi non identificato; non confondere analisi con forecast; prove file e termini mancanti
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

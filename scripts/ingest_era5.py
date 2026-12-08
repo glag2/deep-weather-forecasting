@@ -31,6 +31,7 @@ from dwf.data.ingest import (
     write_folds_table,
     write_variables_table,
 )
+from dwf.registro import registra_esecuzione
 from dwf.slots import parse_month
 from dwf.tables import SLOT_STATS, write_table
 
@@ -126,4 +127,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    with registra_esecuzione("ingest_era5"):
+        main()

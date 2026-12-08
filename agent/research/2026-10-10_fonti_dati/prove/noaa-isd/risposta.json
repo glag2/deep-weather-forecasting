@@ -1,0 +1,6 @@
+{
+  "url_richiesto": "https://www.ncei.noaa.gov/data/global-hourly/doc/",
+  "codice_http": null,
+  "errore": "ValueError: Redirect fuori host rifiutato: https://noaa-global-hourly-pds.s3.amazonaws.com/index.html",
+  "rilevato_utc": "2026-10-10T16:57:49.016652+00:00"
+}

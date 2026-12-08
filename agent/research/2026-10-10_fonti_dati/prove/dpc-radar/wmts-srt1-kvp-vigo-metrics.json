@@ -1,0 +1,22 @@
+{
+  "retrieved_utc": "2026-10-11T12:50:10.534946+00:00",
+  "product": "DPC radar:srt1",
+  "request_kind": "WMTS KVP GetTile",
+  "tile_matrix": "EPSG:4326:10",
+  "tile_row": 247,
+  "tile_column": 1094,
+  "vigo_pixel_index": {
+    "column": 244,
+    "row": 118
+  },
+  "sample_deleted": true,
+  "observation_values_retained": false,
+  "http_status": 400,
+  "headers": {
+    "Content-Type": "text/html",
+    "Content-Length": "288",
+    "Date": "Sun, 11 Oct 2026 12:50:33 GMT"
+  },
+  "elapsed_seconds": 0.235,
+  "error_excerpt": "<html>\n<head>\n<title>GWC Error</title>\n<link rel=\"stylesheet\" href=\"../rest/web/gwc.css\" type=\"text/css\"/>\n</head>\n<body>\n<div id=\"pageHeader\"><a id=\"logo\" href=\"../\"><img src=\"../rest/web/geowebcache_logo.png\"/></a></div>\n<h4>400: Problem communicating with GeoServer</h4></body></html>\n"
+}

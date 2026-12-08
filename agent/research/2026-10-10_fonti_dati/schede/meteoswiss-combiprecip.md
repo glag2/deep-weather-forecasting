@@ -1,0 +1,41 @@
+# MeteoSwiss CombiPrecip
+
+- **id**: meteoswiss-combiprecip
+- **nome**: MeteoSwiss CombiPrecip
+- **ente**: MeteoSwiss
+- **tipo**: radar
+- **variabili**: CombiPrecip CPC: precipitazione combinata radar e pluviometri al suolo; campione HDF5 non decodificato
+- **unita**: n.d.: PUM/schema HDF5 non letto; nessuna unita' inferita
+- **risoluzione_spaziale**: n.d.: griglia HDF5 non decodificata; copertura STAC 5.96-10.49 E, 45.82-47.81 N
+- **griglia_proiezione**: n.d.: HDF5 non aperto; bbox STAC WGS84
+- **copre_dominio_H**: parziale:  Svizzera; bbox STAC interseca solo il margine occidentale di H
+- **copre_vigo**: no:  longitudine massima bbox 10.49 E, Vigo 12.4726 E
+- **risoluzione_temporale**: Accumulo rolling di 60 minuti; asset pubblicati con cadenza di 5 minuti, verificata sui timestamp filename
+- **inizio_archivio_verificato**: 2026-09-26T00:00:00+00:00; primo asset CPC nell'intera paginazione STAC visibile
+- **fine_archivio_verificata**: 2026-10-10T19:25:00+00:00; ultimo asset CPC nell'intera paginazione STAC visibile
+- **latenza_min_mediana_max**: 4.89/4.89/5.65 min, STAC asset created-valid-time; Last-Modified del file 0.08/0.08/0.09 h
+- **fonte_latenza**: misurata:  tre timestamp asset.created meno valid-time; Last-Modified e' successivo e riflette aggiornamento archivio, non pubblicazione originaria
+- **tempo_reale_entro_24h**: si:  STAC include asset validi fino a 2026-10-10T19:25:00+00:00 nel listing del 2026-10-10; copertura limitata alla Svizzera
+- **stesso_prodotto_archivio_e_tempo_reale**: n.d.:  STAC espone una finestra rolling di 14 giorni; archivio storico lungo e feed operativo separato non verificati
+- **byte_per_file**: 190749/354812/654417 byte min/mediana/max da HEAD su 3 file consecutivi
+- **file_per_giorno**: mediana 288 asset/giorno su 3 item recenti; giornate complete STAC osservate: 288-291; ultimo giorno parziale: 234 asset
+- **gb_per_anno_grezzo**: STIMATO 37.297837 GB/anno: mediana byte/file x 288 file/giorno x 365 / 1e9; variabilita' diurna non campionata
+- **gb_totale_grezzo_periodo_utile**: STIMATO 1.430602 GB/14 giorni: mediana byte/file x 288 x 14 / 1e9; finestra catalogo dichiarata, non archivio training
+- **gb_su_griglia_H**: STIMATO 0.023444064 GB per 14 giorni al passo H: 4x14 istanti x 104661 celle x 4 byte; regridding non eseguito e dominio non coperto per intero
+- **formato**: HDF5; firma binaria verificata all'offset 0; dataset/attributi non estratti per assenza parser installato
+- **metodo_accesso**: STAC pubblico data.geo.admin.ch; HEAD asset HTTPS e GET temporaneo HDF5
+- **account_necessario**: no: per collection STAC e asset campionati senza autenticazione
+- **licenza**: CC-BY, da metadata STAC della collection
+- **attribuzione**: attribuire a Federal Office of Meteorology and Climatology MeteoSwiss; licenza CC-BY
+- **conforme_vincoli**: no: per Vigo e per input operativo corrente:  fuori bbox del punto e feed disponibile osservato oltre 24 ore
+- **utilita_obiettivo_1**: bassa:  precipitazione osservata combinata, ma non copre Vigo e finestra catalogo recente insufficiente per training dal 2019
+- **utilita_obiettivo_2**: nessuna:  Vigo e' fuori dalla bbox del prodotto
+- **utilita_obiettivo_3**: bassa:  il prodotto aggiorna entro 24h per la Svizzera, ma non copre Vigo
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://opendatadocs.meteoswiss.ch/d-radar-data/d1-precipitation-radar-products
+- **url_accesso**: https://opendatadocs.meteoswiss.ch/d-radar-data/d1-precipitation-radar-products
+- **data_accesso**: 2026-10-10
+- **prove**: prove/meteoswiss-combiprecip/risposta.json; prove/meteoswiss-radar-stac/risposta.json; prove/meteoswiss-radar-stac-items/risposta.json; prove/meteoswiss-radar-stac-items/risposta_body.json; prove/meteoswiss-radar-sample-metrics.json
+- **note**: Collection ch.meteoschweiz.ogd-radar-precip; bbox [5.96, 45.82, 10.49, 47.81]; catalogo dichiara finestra rolling di 14 giorni. Paginazione completa: 6 pagine, 16 item (incluso un item futuro senza asset); asset validi 2026-09-26T00:00:00+00:00/2026-10-10T19:25:00+00:00. Tre HEAD CPC: valid-time ['2026-10-08T00:00:00+00:00', '2026-10-09T00:00:00+00:00', '2026-10-10T00:00:00+00:00'], dimensioni [654417, 190749, 354812] byte, Content-Length concorde. STAC created-valid lag 4.89/4.89/5.65 min; Last-Modified-valid lag [0.09, 0.08, 0.08] h. Campione 354812 byte in 0.25 s (1.35 MiB/s), SHA-256 0fdd08e0c8876cfa0f0c1e59e33fcaefc156483380fe69565d935e8b4acbcf32, firma HDF5 a offset 0; cancellato, non decodificato. Download stimato finestra rolling: 0.28 h alla banda di questo campione. Stime volume con formula nei campi; Endpoint candidato HTTP 200; prova prove/meteoswiss-combiprecip/risposta.json; DA_VERIFICARE: scheda ufficiale radar precipitazione; endpoint di dati non acquisito; verificare archiviabilità, copertura italiana, NRT, latency e licenza
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

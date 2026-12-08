@@ -1,0 +1,41 @@
+# Composito radar OPERA
+
+- **id**: opera
+- **nome**: Compositi radar paneuropei OPERA (CIRRUS e NIMBUS)
+- **ente**: EUMETNET
+- **tipo**: radar
+- **variabili**: CIRRUS: riflettivita' massima; NIMBUS: intensita' istantanea di pioggia e accumulo di 1 ora, da documentazione
+- **unita**: CIRRUS: dBZ; NIMBUS: mm/h e mm, da documentazione
+- **risoluzione_spaziale**: CIRRUS: griglia 1 km; compositi di pioggia NIMBUS: 2 km, da documentazione
+- **griglia_proiezione**: n.d.: la pagina prodotto non specifica proiezione e parametri della griglia
+- **copre_dominio_H**: parziale:  Europa; intersezione completa con il dominio H non calcolata
+- **copre_vigo**: n.d.: compositi documentati per l'Europa; nessun asset o pixel di Vigo verificato
+- **risoluzione_temporale**: CIRRUS ogni 5 min; compositi NIMBUS di pioggia ogni 15 min, da documentazione
+- **inizio_archivio_verificato**: n.d.: nessun primo asset enumerato; produzione CIRRUS documentata operativa da inizio 2024 e NIMBUS da meta' 2024
+- **fine_archivio_verificata**: n.d.: nessun ultimo asset enumerato
+- **latenza_min_mediana_max**: n.d.: nessuna coppia valid-time/pubblicazione misurata su tre istanti
+- **fonte_latenza**: n.d.: la cadenza documentata di 5/15 min non e' latenza di pubblicazione
+- **tempo_reale_entro_24h**: si, disponibilita' descritta come quasi in tempo reale; non misurata su asset
+- **stesso_prodotto_archivio_e_tempo_reale**: n.d.: nessun prodotto d'archivio accessibile o confronto di versioni verificato
+- **byte_per_file**: n.d.: nessun asset scientifico accessibile senza licenza
+- **file_per_giorno**: n.d.: frequenza documentata, ma nessun listing acquisito
+- **gb_per_anno_grezzo**: n.d.: byte per asset non disponibili
+- **gb_totale_grezzo_periodo_utile**: n.d.: primo/ultimo asset e volume d'archivio non disponibili
+- **gb_su_griglia_H**: n.d.: regridding non eseguito; formula: istanti x 104661 x byte/variabile
+- **formato**: n.d.: formato del prodotto/file non verificato
+- **metodo_accesso**: compositi disponibili a terzi solo previa licenza; pagina ufficiale non espone un endpoint anonimo per i file
+- **account_necessario**: si: richiedere la licenza ricerca/istruzione a info@eumetnet.eu; richiesta non inviata
+- **licenza**: prodotti disponibili ai terzi sotto licenza; i membri EUMETNET possono usarli per compiti ufficiali senza licenza separata
+- **attribuzione**: n.d.: condizioni puntuali definite dalla licenza non ottenuta
+- **conforme_vincoli**: n.d.: prodotto osservativo ufficiale, ma accesso/licenza, archivio e corrispondenza realtime-addestramento non sono verificati
+- **utilita_obiettivo_1**: bassa: precipitazione osservata ad alta frequenza, ma accesso e archivio pre-2019 non dimostrati
+- **utilita_obiettivo_2**: bassa: dominio paneuropeo documentato, ma pixel di Vigo non verificato
+- **utilita_obiettivo_3**: bassa: prodotti descritti quasi in tempo reale, ma licenza necessaria e nessuna misura end-to-end
+- **stato**: BLOCCATO_DA_ACCESSO
+- **url_documentazione**: https://www.eumetnet.eu/observations/weather-radar-network/ ; https://www.eumetnet.eu/observations/
+- **url_accesso**: https://www.eumetnet.eu/observations/weather-radar-network/
+- **data_accesso**: 2026-10-10
+- **prove**: `prove/opera/risposta.json` (pagina radar ufficiale, HTTP 200, 280868 B); pagina programma consultata il 2026-10-10 per l'accesso/licenza
+- **note**: Per la licenza ricerca/istruzione la pagina indica il contatto info@eumetnet.eu; non specifica costo ne' tempi di approvazione. Non inviare richiesta senza istruzione dell'utente. Nessun file scientifico o campione ottenuto; cadenza documentata non sostituisce la misura di latenza.
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

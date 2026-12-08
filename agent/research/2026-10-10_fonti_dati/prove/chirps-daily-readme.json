@@ -1,0 +1,5 @@
+{
+  "url": "https://data.chc.ucsb.edu/products/CHIRPS-2.0/README-CHIRPS2-Daily.txt",
+  "retrieved_utc": "2026-10-11T13:02:02.867707+00:00",
+  "error": "ValueError: robots.txt vieta la richiesta: https://data.chc.ucsb.edu/products/CHIRPS-2.0/README-CHIRPS2-Daily.txt"
+}

@@ -1,0 +1,41 @@
+# GPM IMERG Late V07
+
+- **id**: imerg-late
+- **nome**: GPM IMERG Late V07
+- **ente**: NASA GPM
+- **tipo**: satellite
+- **variabili**: IMERG precipitation rate and quality flags; granule payload not decoded
+- **unita**: mm/h according to product family; granule layers not inspected
+- **risoluzione_spaziale**: 0.1 degree nominal from product family; no grid sample decoded
+- **griglia_proiezione**: latitude/longitude product grid; granule payload not inspected
+- **copre_dominio_H**: parziale:  product family covers 60S-60N, while H extends to 75N
+- **copre_vigo**: si: by product-family latitude/longitude extent; no pixel value sampled
+- **risoluzione_temporale**: 30 minutes per granule
+- **inizio_archivio_verificato**: primo granulo CMR catalogato 1998-01-01T00:00:00Z (V07B); file non scaricato
+- **fine_archivio_verificata**: single CMR granule valid 2026-10-10T03:30:00.000Z/2026-10-10T03:59:59.999Z
+- **latenza_min_mediana_max**: n.d.: one CMR metadata-update proxy 14.39 h; not publication latency
+- **fonte_latenza**: n.d.: proxy singolo, non latenza di pubblicazione; CMR entry.updated minus granule time_end; metadata update is not confirmed file publication time
+- **tempo_reale_entro_24h**: n.d.: by one CMR record only:  metadata update 14.39 h after valid interval; file access not tested
+- **stesso_prodotto_archivio_e_tempo_reale**: no:  Early/Late/Final are distinct processing streams; archive parity not checked
+- **byte_per_file**: n.d.: no granule HEAD/GET; CMR granule_size field=6.711487770080566 with unit not asserted
+- **file_per_giorno**: 48 nominal granules/day from 30-minute cadence; daily listing not counted
+- **gb_per_anno_grezzo**: n.d.: granule payload size not measured
+- **gb_totale_grezzo_periodo_utile**: n.d.: archive listing and actual granule sizes not measured
+- **gb_su_griglia_H**: n.d.: no granule sample or regridding performed
+- **formato**: HDF5 from the CMR granule identifier; payload not downloaded
+- **metodo_accesso**: public CMR granule metadata with HTTPS data link; no product request made
+- **account_necessario**: n.d.:  CMR online_access_flag is true, but unauthenticated file access was not tested
+- **licenza**: n.d.: product reuse terms not verified in this collection check
+- **attribuzione**: n.d.: product citation requirements not verified
+- **conforme_vincoli**: no: conformita' parziale;  one recent granule identified; no actual file access, license, pixel, or 3-point latency verification
+- **utilita_obiettivo_1**: media: comparison candidate; satellite-derived estimate is not a local gauge observation
+- **utilita_obiettivo_2**: media: regional precipitation covariate; 0.1 degree is coarse for Alpine terrain
+- **utilita_obiettivo_3**: media: for Early/Late stream comparison only; one metadata timestamp does not establish operational latency
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://gpm.nasa.gov/data/imerg
+- **url_accesso**: https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2723754845-GES_DISC&page_size=1&sort_key%5B%5D=-start_date
+- **data_accesso**: 2026-10-10
+- **prove**: prove/imerg-late-granules/risposta.json; prove/imerg-v07-first-granules.json
+- **note**: CMR HTTP 200, granule 3B-HHR-L.MS.MRG.3IMERG.20261010-S033000-E035959.0210.V07C.HDF5; valid 2026-10-10T03:30:00.000Z/2026-10-10T03:59:59.999Z; metadata updated 2026-10-10T18:23:34.000Z (14.39 h after valid end). CMR granule_size field=6.711487770080566 (unit not asserted), online_access_flag=True; data link https://data.gesdisc.earthdata.nasa.gov/data/GPM_L3/GPM_3IMERGHHL.07/2026/283/3B-HHR-L.MS.MRG.3IMERG.20261010-S033000-E035959.0210.V07C.HDF5. Metadata response is not the scientific file; no file headers, bytes, checksum, authentication, or license were measured. CMR granule valid 2026-10-10 03:30-03:59 UTC, updated at 18:23 UTC; file/access not measured; Single CMR valid-time/update proxy, not publication latency; file size, account, license, and access not verified
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

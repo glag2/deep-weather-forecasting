@@ -1,0 +1,44 @@
+{
+  "url_richiesto": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2723754845-GES_DISC&page_size=1&sort_key%5B%5D=-start_date",
+  "url_finale": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2723754845-GES_DISC&page_size=1&sort_key%5B%5D=-start_date",
+  "host_finale": "cmr.earthdata.nasa.gov",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "application/json;charset=utf-8",
+    "Date": "Sat, 10 Oct 2026 19:42:27 GMT"
+  },
+  "byte_testo_salvati": 4688,
+  "testo_troncato_a_1mb": false,
+  "limite_estratto_caratteri": 100000,
+  "tempo_totale_s": 1.141,
+  "estratto": "{\"feed\":{\"updated\":\"2026-10-10T19:42:27.322Z\",\"id\":\"https://cmr.earthdata.nasa.gov:443/search/granules.json?collection_concept_id=C2723754845-GES_DISC&page_size=1&sort_key%5B%5D=-start_date\",\"title\":\"ECHO granule metadata\",\"entry\":[{\"producer_granule_id\":\"3B-HHR-L.MS.MRG.3IMERG.20261010-S033000-E035959.0210.V07C.HDF5\",\"boxes\":[\"-90 -180 90 180\"],\"time_start\":\"2026-10-10T03:30:00.000Z\",\"updated\":\"2026-10-10T18:23:34.000Z\",\"dataset_id\":\"GPM IMERG Late Precipitation L3 Half Hourly 0.1 degree x 0.1 degree V07 (GPM_3IMERGHHL)\",\"data_center\":\"GES_DISC\",\"title\":\"GPM_3IMERGHHL.07:3B-HHR-L.MS.MRG.3IMERG.20261010-S033000-E035959.0210.V07C.HDF5\",\"coordinate_system\":\"CARTESIAN\",\"day_night_flag\":\"UNSPECIFIED\",\"time_end\":\"2026-10-10T03:59:59.999Z\",\"id\":\"G4355689832-GES_DISC\",\"original_format\":\"ECHO10\",\"granule_size\":\"6.711487770080566\",\"browse_flag\":false,\"collection_concept_id\":\"C2723754845-GES_DISC\",\"online_access_flag\":true,\"links\":[{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/data#\",\"title\":\"Download 3B-HHR-L.MS.MRG.3IMERG.20261010-S033000-E035959.0210.V07C.HDF5\",\"hreflang\":\"en-US\",\"href\":\"https://data.gesdisc.earthdata.nasa.gov/data/GPM_L3/GPM_3IMERGHHL.07/2026/283/3B-HHR-L.MS.MRG.3IMERG.20261010-S033000-E035959.0210.V07C.HDF5\"},{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/s3#\",\"title\":\"This link provides direct download access via S3 to the granule\",\"hreflang\":\"en-US\",\"href\":\"s3://gesdisc-cumulus-prod-protected/GPM_L3/GPM_3IMERGHHL.07/2026/283/3B-HHR-L.MS.MRG.3IMERG.20261010-S033000-E035959.0210.V07C.HDF5\"},{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/metadata#\",\"title\":\"api endpoint to retrieve temporary credentials valid for same-region direct s3 access (VIEW RELATED INFORMATION)\",\"hreflang\":\"en-US\",\"href\":\"https://data.gesdisc.earthdata.nasa.gov/s3credentials\"},{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/service#\",\"title\":\"OPeNDAP request URL (GET DATA : OPENDAP DATA)\",\"hreflang\":\"en-US\",\"href\":\"https://opendap.earthdata.nasa.gov/collections/C2723754845-GES_DISC/granules/GPM_3IMERGHHL.07%3A3B-HHR-L.MS.MRG.3IMERG.20261010-S033000-E035959.0210.V07C.HDF5\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/metadata#\",\"hreflang\":\"en-US\",\"href\":\"https://disc.gsfc.nasa.gov/datacollection/GPM_3IMERGHHL_07.html\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/data#\",\"hreflang\":\"en-US\",\"href\":\"https://cmr.earthdata.nasa.gov/virtual-directory/collections/C2723754845-GES_DISC/temporal\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/service#\",\"hreflang\":\"en-US\",\"href\":\"https://cmr.earthdata.nasa.gov/virtual-directory/collections/C2723754845-GES_DISC/temporal\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/data#\",\"hreflang\":\"en-US\",\"href\":\"https://search.earthdata.nasa.gov/search/granules?p=C2723754845-GES_DISC\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://arthurhou.pps.eosdis.nasa.gov/Documents/IMERG_V07_ATBD_final.pdf\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://docserver.gesdisc.eosdis.nasa.gov/public/project/GPM/MorphingInV06IMERG.pdf\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://gpm.nasa.gov/resources/documents/imerg-v07-release-notes\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://arthurhou.pps.eosdis.nasa.gov/Documents/IMERG_TechnicalDocumentation_final.pdf\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://docserver.gesdisc.eosdis.nasa.gov/public/project/GPM/IMERGV06_QI.pdf\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://gpm1.gesdisc.eosdis.nasa.gov/data/GPM_L3/doc/README.GPM.pdf\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://gpmweb2https.pps.eosdis.nasa.gov/tsdis/AB/docs/gpm_anomalous.html\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/metadata#\",\"hreflang\":\"en-US\",\"href\":\"https://gpm.nasa.gov\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://journals.ametsoc.org/doi/full/10.1175/JAM2173.1\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"http://journals.ametsoc.org/doi/10.1175/JHM-D-11-022.1\"},{\"inherited\":true,\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"ftp://gpmweb2.pps.eosdis.nasa.gov/pub/GPMfilespec/filespec.GPM.pdf\"}]}]}}",
+  "json_completo_salvato": true,
+  "rilevato_utc": "2026-10-10T19:42:22.901991+00:00",
+  "file_corpo_json": "risposta_body.json",
+  "tentativi": [
+    {
+      "url_richiesto": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2723754845-GES_DISC&page_size=1&sort_key%5B%5D=start_date&sort_key%5B%5D=descending",
+      "url_finale": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2723754845-GES_DISC&page_size=1&sort_key%5B%5D=start_date&sort_key%5B%5D=descending",
+      "codice_http": 400,
+      "intestazioni": {
+        "Content-Type": "application/json",
+        "Content-Length": "83",
+        "Date": "Sat, 10 Oct 2026 19:42:05 GMT"
+      },
+      "byte_testo_salvati": 83,
+      "errore": "HTTP 400",
+      "rilevato_utc": "2026-10-10T19:42:00.612557+00:00"
+    },
+    {
+      "url_richiesto": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2723754845-GES_DISC&page_size=1&sort_key%5B%5D=-start_date",
+      "url_finale": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2723754845-GES_DISC&page_size=1&sort_key%5B%5D=-start_date",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "application/json;charset=utf-8",
+        "Date": "Sat, 10 Oct 2026 19:42:27 GMT"
+      },
+      "byte_testo_salvati": 4688,
+      "rilevato_utc": "2026-10-10T19:42:22.901991+00:00"
+    }
+  ]
+}

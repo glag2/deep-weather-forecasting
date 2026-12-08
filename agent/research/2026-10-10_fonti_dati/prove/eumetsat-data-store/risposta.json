@@ -1,0 +1,6 @@
+{
+  "url_richiesto": "https://api.eumetsat.int/data/store/v1/collections",
+  "codice_http": null,
+  "errore": "HTTPError: 404 Client Error: Not Found for url: https://api.eumetsat.int/data/store/v1/collections",
+  "rilevato_utc": "2026-10-10T16:58:19.132200+00:00"
+}

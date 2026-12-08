@@ -1,0 +1,42 @@
+# GeoSphere TAWES current station observations
+
+- **id**: geosphere-tawes
+- **nome**: GeoSphere TAWES current station observations
+- **ente**: GeoSphere Austria
+- **tipo**: stazioni
+- **variabili**: RR precipitazione 10 minuti; TL temperatura aria; SCHNEE altezza neve da metadata TAWES
+- **unita**: RR mm; TL °C; SCHNEE cm, da metadata ufficiali
+- **risoluzione_spaziale**: stazioni puntuali; SILLIAN 1081 m
+- **griglia_proiezione**: coordinate stazione WGS84 da metadata TAWES
+- **copre_dominio_H**: parziale:  stazioni GeoSphere in Austria; footprint complessivo e intersezione H non calcolati
+- **copre_vigo**: no: una sola delle 288 stazioni TAWES con coordinate nel metadata del 2026-10-10 e' entro 30 km; SILLIAN dista 27.61 km e nessuna stazione ricade nel punto
+- **risoluzione_temporale**: 10 minuti da metadata del prodotto corrente
+- **inizio_archivio_verificato**: 2026-07-11T00:10+00:00: metadata e query al bordo confermano RR/TL non mancanti a Sillian; SCHNEE e' mancante. Continuita' e primo record per tutte le stazioni non verificati
+- **fine_archivio_verificata**: 2026-10-11T11:00+00:00: end_time dichiarato dal metadata historical; ultimo record effettivo non verificato (campione current 10:50 UTC)
+- **latenza_min_mediana_max**: n.d.: eta' valid-time min/mediana/max 4,43/8,15/10,85 min su tre valid-time distinti; non e' latenza di pubblicazione
+- **fonte_latenza**: proxy misurato: quattro header HTTP Date meno timestamp valid-time su tre tempi distinti; nessun timestamp di pubblicazione certificato
+- **tempo_reale_entro_24h**: si: record valido 2026-10-11T10:50+00:00 restituito l'11/10/2026 alle 11:01:50 GMT; eta' 710 s
+- **stesso_prodotto_archivio_e_tempo_reale**: n.d.: RR, TL e SCHNEE uguali in un confronto puntuale current/historical alla stazione 11201; parita' generale, revisioni e retention non verificate
+- **byte_per_file**: 482 byte per risposta GeoJSON di una stazione, 3 parametri e un timestamp nell'ultimo campione; non e' un file archivio
+- **file_per_giorno**: n.d.: API current e' una risposta per query, nessun pacchetto giornaliero censito
+- **gb_per_anno_grezzo**: n.d.: volume di archivio non applicabile al feed current e nessun listing giornaliero
+- **gb_totale_grezzo_periodo_utile**: n.d.: retention e volume storico del resource non misurati
+- **gb_su_griglia_H**: n.d.: stazione puntuale, nessun metodo di rasterizzazione/aggregazione definito
+- **formato**: GeoJSON; coordinate WGS84 e valori per parametro
+- **metodo_accesso**: GET pubblico GeoSphere Dataset API current e historical `/station/{mode}/tawes-v1-10min`; intervallo storico interrogabile via start/end
+- **account_necessario**: no: per metadata e risposta current campionati; guida GeoSphere indica API pubblica
+- **licenza**: CC BY 4.0 per dati pubblici senza autenticazione, secondo prova della guida API
+- **attribuzione**: si: attribuzione CC BY 4.0 richiesta
+- **conforme_vincoli**: no: archive metadata copre circa tre mesi, insufficiente per training pluriennale; la parita' generale e la latenza di pubblicazione restano non verificate
+- **utilita_obiettivo_1**: media:  altezza neve osservata; non misura SWE fresca senza altra misura o densita' validata
+- **utilita_obiettivo_2**: media:  precipitazione, temperatura, vento e neve osservati a Sillian, 27.61 km da Vigo
+- **utilita_obiettivo_3**: media: quattro GET hanno restituito tre valid-time distinti entro 24h; disponibilita' osservata, non cadenza o latenza di pubblicazione
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=current
+- **url_accesso**: https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=current
+- **data_accesso**: 2026-10-11
+- **prove**: prove/geosphere-stations-current/risposta.json; prove/geosphere-tawes-current-metadata/risposta.json; prove/geosphere-tawes-historical-metadata/risposta.json; prove/geosphere-tawes-archive-start-metrics.json; prove/geosphere-tawes-sample-metrics.json; prove/geosphere-tawes-history-overlap-metrics.json; prove/geosphere-tawes-value-parity-metrics.json; prove/geosphere-api-license/risposta.json
+- **note**: Temporary sample deleted after parsing; SHA-256 036cbf7d286582eb2010d98cb069a5ed25e3dda90230f6fecea8cc7b8d3ab73d; one WGS84 feature [12.42361111111111, 46.74638888888889], station 11201, valid time 2026-10-10T19:10+00:00; parameter completeness counts: RR 1/1, TL 1/1, SCHNEE 1/1; observation values not retained. Response 481 bytes; request 0.703 s is not publication latency. Date-valid-time proxy 10.85 min for one timestamp. Endpoint candidato HTTP 200; prova prove/geosphere-tawes/risposta.json; DA_VERIFICARE: catalogo current disponibile; stazioni/serie non interrogate; verificare valori recenti, station IDs, licenza e copertura entro 30 km
+- **note_ultimo_campione**: Quattro GET current del 10/10-11/10 hanno prodotto tre valid-time distinti (19:10 UTC il 10/10, 09:40 e 09:50 UTC l'11/10); per i tre tempi, l'eta' HTTP Date - valid-time e' 10,85/8,15/4,43 min, proxy di freschezza e non latenza di pubblicazione. Ultimo confronto current/historical alla stazione 11201: valid-time 2026-10-11 10:50 UTC, RR/TL/SCHNEE tutti non mancanti e uguali; HTTP 200, 482/522 B, richieste 0,358/0,271 s. Campioni eliminati; la prova conserva solo conteggi, hash e booleani. Metadata historical HTTP 200/86.874 B dichiara il periodo 2026-07-11 00:10-2026-10-11 11:00 UTC; non sono stati verificati il primo/ultimo record effettivo o una retention pluriennale. L'OpenAPI current non espone intervallo temporale, mentre historical accetta start/end.
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

@@ -1,0 +1,4 @@
+# Prova C (todo A14): T0 piu' il termine di perdita scelto dalla ricerca automatica.
+# configs\h_6h_prova_loss40.yaml la scrive scripts\ricerca_perdita.py solo se c'e' un vincitore;
+# senza la config la coda salta la riga. La lancia la catena (scripts\catena_perdita.ps1).
+h_6h_prova_loss40

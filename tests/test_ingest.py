@@ -25,6 +25,7 @@ from dwf.data.dataset import holdout_mask
 from dwf.data.ingest import (
     ACCUMULATED_DIMS,
     IngestError,
+    accumulation_instants,
     as_naive_utc,
     available_months,
     build_catalogue,
@@ -38,6 +39,7 @@ from dwf.data.ingest import (
     open_grib,
     primo_slot_addestrabile,
     slot_positions,
+    sum_accumulation_windows,
 )
 from dwf.tables import (
     FOLDS,
@@ -173,6 +175,69 @@ def test_latitudine_crescente_e_rifiutata(config: Config) -> None:
     dataset = griglia(config.region.n_lat, config.region.n_lon, decrescente=False)
     with pytest.raises(IngestError, match="Latitudine crescente"):
         check_grid(dataset, config)
+
+
+def griglia_con_assi(latitudini: np.ndarray, longitudini: np.ndarray) -> xr.Dataset:
+    forma = (latitudini.size, longitudini.size)
+    return xr.Dataset(
+        {"t2m": (("latitude", "longitude"), np.zeros(forma, dtype=np.float32))},
+        coords={"latitude": latitudini, "longitude": longitudini},
+    )
+
+
+@pytest.mark.parametrize(
+    ("caso", "messaggio"),
+    [
+        ("traslata", "reticolo configurato"),
+        ("altro_passo", "reticolo configurato"),
+        ("longitudine_invertita", "Longitudini ripetute o fuori ordine"),
+        ("longitudine_ripetuta", "Longitudini ripetute o fuori ordine"),
+        ("latitudine_ripetuta", "Latitudini ripetute o fuori ordine"),
+    ],
+)
+def test_assi_diversi_dal_reticolo_sono_rifiutati(
+    config: Config, caso: str, messaggio: str
+) -> None:
+    """Stessa forma, assi sbagliati: i campi si scrivono per posizione sotto gli assi dello
+    store, quindi un dominio diverso da quello configurato va rifiutato, non reinterpretato."""
+    lat, lon = config.region.latitudes, config.region.longitudes
+    passo = config.region.grid_step
+    assi = {
+        # Dominio spostato di una cella verso nord-est.
+        "traslata": (lat + passo, lon + passo),
+        # Passo doppio: un dominio piu' grande, non una griglia piu' rada dello stesso.
+        "altro_passo": (
+            lat[0] - 2 * passo * np.arange(lat.size),
+            lon[0] + 2 * passo * np.arange(lon.size),
+        ),
+        "longitudine_invertita": (lat, lon[::-1]),
+        "longitudine_ripetuta": (lat, np.concatenate([lon[:1], lon[:-1]])),
+        "latitudine_ripetuta": (np.concatenate([lat[:1], lat[:-1]]), lon),
+    }
+    with pytest.raises(IngestError, match=messaggio):
+        check_grid(griglia_con_assi(*assi[caso]), config)
+
+
+def test_l_arrotondamento_delle_coordinate_e_ammesso(config: Config) -> None:
+    """I GRIB edizione 1 scrivono le coordinate in millesimi di grado: mezzo millesimo di
+    scarto non e' un altro dominio."""
+    lat = config.region.latitudes + 5e-4
+    lon = config.region.longitudes - 5e-4
+    check_grid(griglia_con_assi(lat, lon), config)
+
+
+def test_una_griglia_traslata_non_scrive_lo_store(
+    config: Config, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Il rifiuto arriva prima di qualunque scrittura: lo store statico non nasce nemmeno."""
+    from dwf.data import ingest
+
+    passo = config.region.grid_step
+    traslata = griglia_con_assi(config.region.latitudes, config.region.longitudes + passo)
+    monkeypatch.setattr(ingest, "open_grib", lambda percorso, **opzioni: traslata)
+    with pytest.raises(IngestError, match="longitudini del file"):
+        ingest.ingest_static(config)
+    assert not config.static_path.exists()
 
 
 # --------------------------------------------------------------------------- #
@@ -520,4 +585,61 @@ class TestFoldConPeriodoEscluso:
         configurazione = self._con_periodo(config, ultimo.isoformat(), ultimo.isoformat())
 
         assert primo_slot_addestrabile(configurazione) == 0
+
+
+def _serie_oraria(inizio: str, ore: int, valore_iniziale: float):
+    istanti = pd.date_range(inizio, periods=ore, freq="h")
+    valori = np.arange(ore, dtype=np.float32)[:, None, None] + valore_iniziale
+    return {istante: posizione for posizione, istante in enumerate(istanti)}, {
+        "tp": np.broadcast_to(valori, (ore, 2, 3)).copy()
+    }
+
+
+class TestFinestraPrecedente:
+    def test_la_finestra_centrata_da_un_ora_resta_quella_di_prima(self) -> None:
+        slot = datetime(2026, 5, 3, 12, tzinfo=UTC)
+        assert accumulation_instants(slot, 1) == [pd.Timestamp("2026-05-03 12:00")]
+        assert accumulation_instants(slot, 1, "precedente") == [pd.Timestamp("2026-05-03 12:00")]
+
+    def test_la_finestra_precedente_somma_le_sei_ore_fino_allo_slot(self) -> None:
+        serie = [_serie_oraria("2026-05-01 00:00", 48, 0.0)]
+        finestra = accumulation_instants(datetime(2026, 5, 1, 12, tzinfo=UTC), 6, "precedente")
+        somma = sum_accumulation_windows(serie, [finestra], "prova")["tp"]
+        # Valori orari 7..12 alle ore 07..12.
+        assert np.allclose(somma, sum(range(7, 13)))
+
+    def test_lo_slot_delle_00_del_primo_del_mese_legge_il_mese_prima(self) -> None:
+        maggio = _serie_oraria("2026-05-01 00:00", 24, 100.0)
+        aprile = _serie_oraria("2026-04-30 00:00", 24, 0.0)
+        finestra = accumulation_instants(datetime(2026, 5, 1, 0, tzinfo=UTC), 6, "precedente")
+        somma = sum_accumulation_windows([maggio, aprile], [finestra], "prova")["tp"]
+        # Ore 19..23 di aprile valgono 19..23, l'ora 00 di maggio vale 100.
+        assert np.allclose(somma, sum(range(19, 24)) + 100.0)
+
+    def test_un_ora_mancante_e_un_errore_esplicito(self) -> None:
+        serie = [_serie_oraria("2026-05-01 00:00", 24, 0.0)]
+        finestra = accumulation_instants(datetime(2026, 5, 1, 0, tzinfo=UTC), 6, "precedente")
+        with pytest.raises(IngestError, match="manca l'ora"):
+            sum_accumulation_windows(serie, [finestra], "prova")
+
+    def test_le_ore_nan_del_mese_adiacente_nel_file_sono_ignorate(self) -> None:
+        """Caso reale ERA5: il GRIB di gennaio contiene le 19-23 del 31/12, tutte NaN."""
+        maggio = _serie_oraria("2026-04-30 19:00", 30, 100.0)
+        maggio[1]["tp"][:5] = np.nan
+        aprile = _serie_oraria("2026-04-30 00:00", 24, 0.0)
+        finestra = accumulation_instants(datetime(2026, 5, 1, 0, tzinfo=UTC), 6, "precedente")
+        somma = sum_accumulation_windows([maggio, aprile], [finestra], "prova")["tp"]
+        # Ore 19..23 di aprile valgono 19..23; l'ora 00 di maggio e' la sesta della serie.
+        assert np.allclose(somma, sum(range(19, 24)) + 105.0)
+
+    def test_un_ora_solo_nan_e_un_errore_esplicito(self) -> None:
+        serie = _serie_oraria("2026-04-30 19:00", 30, 0.0)
+        serie[1]["tp"][:5] = np.nan
+        finestra = accumulation_instants(datetime(2026, 5, 1, 0, tzinfo=UTC), 6, "precedente")
+        with pytest.raises(IngestError, match="manca l'ora"):
+            sum_accumulation_windows([serie], [finestra], "prova")
+
+    def test_un_allineamento_sconosciuto_e_rifiutato(self) -> None:
+        with pytest.raises(ValueError, match="sconosciuto"):
+            accumulation_instants(datetime(2026, 5, 1, 0, tzinfo=UTC), 6, "futuro")
 

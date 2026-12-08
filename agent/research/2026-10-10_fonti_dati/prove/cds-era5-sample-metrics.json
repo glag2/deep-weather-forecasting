@@ -1,0 +1,52 @@
+{
+  "dataset": "reanalysis-era5-single-levels",
+  "variables": [
+    "total_precipitation",
+    "snowfall"
+  ],
+  "times_utc": [
+    "00:00",
+    "06:00",
+    "12:00",
+    "18:00"
+  ],
+  "area_north_west_south_east": [
+    47.0,
+    12.0,
+    46.0,
+    13.0
+  ],
+  "format": "GRIB",
+  "max_sample_bytes": 52428800,
+  "results": [
+    {
+      "date": "2024-01-15",
+      "status": "retrieved",
+      "request_started_utc": "2026-10-10T17:48:03.326589+00:00",
+      "elapsed_seconds": 36.229,
+      "sample_bytes": 1264,
+      "sha256": "cd5927252192105276676d0ee7677654d822d0f3933673ad37bb306bd06038d9",
+      "sample_deleted": true
+    },
+    {
+      "date": "2025-01-15",
+      "status": "retrieved",
+      "request_started_utc": "2026-10-10T17:48:39.584152+00:00",
+      "elapsed_seconds": 37.047,
+      "sample_bytes": 1264,
+      "sha256": "9bfbd7e88bb2089a49002b17ae646106d3db33f2e469de2a014fa3c0b138345a",
+      "sample_deleted": true
+    },
+    {
+      "date": "2026-01-15",
+      "status": "retrieved",
+      "request_started_utc": "2026-10-10T17:49:16.667666+00:00",
+      "elapsed_seconds": 37.406,
+      "sample_bytes": 1264,
+      "sha256": "2f85e61f1458f50726a15ff9304e1644c4b807bd215eb6d331ad238017da32b4",
+      "sample_deleted": true
+    }
+  ],
+  "retrieved_at_utc": "2026-10-10T17:49:54.104248+00:00",
+  "interpretation": "Historical retrieval duration is not publication latency; sample sizes apply only to this one-degree area and request."
+}

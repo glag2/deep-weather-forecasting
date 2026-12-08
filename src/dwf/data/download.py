@@ -22,7 +22,7 @@ from __future__ import annotations
 import time
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -136,6 +136,22 @@ def build_tasks(config: Config, *, until: date | None = None) -> list[DownloadTa
 
     slot_hours = tuple(config.time.slot_hours)
     hourly_hours = tuple(config.time.hourly_hours)
+
+    if config.variables.accumulated and config.time.accum_alignment == "precedente":
+        # La finestra dello slot delle 00 del primo giorno include ore del giorno prima.
+        vigilia = config.time.start_date - timedelta(days=1)
+        if until is None or vigilia <= until:
+            tasks.append(
+                DownloadTask(
+                    kind="accumulated",
+                    variables=tuple(config.variables.accumulated),
+                    hours=hourly_hours,
+                    year=vigilia.year,
+                    month=vigilia.month,
+                    target=raw_dir / f"accumulated_{vigilia.year:04d}-{vigilia.month:02d}.grib",
+                    days=(vigilia.day,),
+                )
+            )
 
     for year, month in config.time.months():
         giorni = days_to_request(config, year, month, until)

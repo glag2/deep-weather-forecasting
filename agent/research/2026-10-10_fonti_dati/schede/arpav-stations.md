@@ -1,0 +1,41 @@
+# ARPAV hourly precipitation stations
+
+- **id**: arpav-stations
+- **nome**: ARPAV hourly precipitation stations
+- **ente**: ARPAV Veneto
+- **tipo**: stazioni
+- **variabili**: PREC hourly precipitation in mm, from the 2026 station catalog; HTML table values not decoded
+- **unita**: mm, declared by the station catalog for PREC
+- **risoluzione_spaziale**: point stations; 194 PREC stations, nearest Domegge di Cadore at 6.48 km (elevation 822 m)
+- **griglia_proiezione**: station coordinates in EPSG:4258 from the catalog; no gridded product
+- **copre_dominio_H**: parziale:  ARPAV Veneto station network; only local portion and H intersection are relevant
+- **copre_vigo**: si: nearest PREC station Domegge di Cadore is 6.48 km away; no point value decoded
+- **risoluzione_temporale**: hourly for the historical PREC request form
+- **inizio_archivio_verificato**: n.d.: 2026 station catalog and one annual HTML view; first observation not enumerated
+- **fine_archivio_verificata**: 03/10/2026; ultimo token data nella vista HTML campionata l'11/10, non estremo di un archivio
+- **latenza_min_mediana_max**: n.d.: one HTML snapshot only; no publication timestamp or 3-valid-time series
+- **fonte_latenza**: n.d.: HTTP Date Sun, 11 Oct 2026 09:46:34 GMT; ultimo token 03/10/2026 e' un proxy di staleness, non publication time
+- **tempo_reale_entro_24h**: no nel campione del 2026-10-11: l'ultimo token del viewer e' 03/10/2026; le route XML/CSV dirette hanno restituito corpo vuoto
+- **stesso_prodotto_archivio_e_tempo_reale**: n.d.:  public annual map and email-request historical export were not compared
+- **byte_per_file**: n.d.: nessun file osservativo misurato; vista HTML decompressa 257224 byte, Content-Length 13115 compresso
+- **file_per_giorno**: n.d.: no raw observation files enumerated
+- **gb_per_anno_grezzo**: n.d.: HTML view size is not source data size
+- **gb_totale_grezzo_periodo_utile**: n.d.: no downloadable archive measured
+- **gb_su_griglia_H**: n.d.: point observations; spatial aggregation to H not defined
+- **formato**: HTML hourly-data view; historical form states CSV delivery by email; no export request submitted
+- **metodo_accesso**: catalogo e vista HTML pubblici; export CSV storico su richiesta email, fino a 5 anni; richiesta non inviata
+- **account_necessario**: si:  richiesta formale via email per il CSV storico; costi e tempi non dichiarati nella pagina consultata
+- **licenza**: CC BY 4.0 declared in the 2026 station catalog; product-specific terms not independently checked
+- **attribuzione**: attribute ARPAV under CC BY 4.0
+- **conforme_vincoli**: no: conformita' parziale;  local PREC stations and public view identified; no decoded values, <=24 h feed, raw file size, or archive/NRT parity verified
+- **utilita_obiettivo_1**: media: candidate for local observed precipitation; raw values and quality control not decoded
+- **utilita_obiettivo_2**: media:  20 catalog stations within 30 km; nearest is 6.48 km away
+- **utilita_obiettivo_3**: bassa:  sampled view ends 2026-10-02 and no publication-latency distribution was measured
+- **stato**: BLOCCATO_DA_ACCESSO
+- **url_documentazione**: https://www.arpa.veneto.it/dati-ambientali/dati-storici/meteo-idro-nivo/dispenser-meteo-orari
+- **url_accesso**: https://www.ambienteveneto.it/datiorari/getXmlStazioniOrari.php?anno=2026&sensore=PREC
+- **data_accesso**: 2026-10-11
+- **prove**: prove/arpav-hourly-precip-stations/risposta.json; prove/arpav-hourly-form/risposta.json; prove/arpav-hourly-legacy-script/risposta.json; prove/arpav-hourly-sample-metrics.json
+- **note**: Catalogo HTTP 200: 194 stazioni PREC, 20 entro 30 km; la piu' vicina e' Domegge di Cadore (ID 59, 822 m, 6,48 km). Il catalogo dichiara EPSG:4258 e CC BY 4.0. Il viewer HTML pubblico ha restituito HTTP 200 l'11/10/2026 alle 09:46:34 UTC: 746 righe, 6710 celle, token temporali 02/09/2026-03/10/2026; valori non decodificati. Corpo HTML decompresso 257224 byte, Content-Length compresso 13115: non sono dimensioni del dato sorgente. Le route dirette `getXmlSensore.php` XML e CSV hanno entrambe HTTP 200 ma 0 byte, prove in `prove/arpav-hourly-xml/risposta.json` e `prove/arpav-hourly-csv/risposta.json`. Il viewer dichiara gli ultimi 2 giorni ma il campione termina circa otto giorni prima dell'HTTP Date. Il modulo storico consente fino a 5 anni e riporta disponibilita' fino a otto giorni prima della richiesta, con CSV inviato via email; non e' stato inviato alcun modulo.
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

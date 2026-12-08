@@ -12,13 +12,86 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import json
+import os
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
+
+import psutil
 
 from dwf.config import Config
 from dwf.data.dataset import sample_starts
-from dwf.train import TrainingError, train_fold
+from dwf.registro import registra_esecuzione
+from dwf.train import LATEST_NAME, TrainingError, fold_dir, train_fold
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+NOME_BLOCCO = ".addestramento_in_corso"
+# Scarto ammesso fra l'istante di creazione scritto nel blocco e quello del processo col suo PID.
+TOLLERANZA_AVVIO_SECONDI = 1e-3
+
+
+def pid_del_blocco(blocco: Path) -> int | None:
+    """PID vivo dell'addestramento che tiene `blocco`; None se il blocco manca o e' orfano.
+
+    Il blocco registra "pid avvio", con l'istante di creazione del processo: e' orfano se quel PID
+    ora e' di un processo nato in un altro istante (riusato dopo un arresto forzato) o non Python.
+    Il formato di prima, solo "pid", vale finche' il PID esiste, come prima.
+    """
+    try:
+        parti = blocco.read_text(encoding="utf-8").split()
+    except FileNotFoundError:
+        return None
+    if len(parti) not in (1, 2) or not parti[0].isdigit():
+        return None
+    pid = int(parti[0])
+    if not psutil.pid_exists(pid):
+        return None
+    if len(parti) == 1:
+        return pid
+    try:
+        avvio = float(parti[1])
+        processo = psutil.Process(pid)
+        stesso = abs(processo.create_time() - avvio) < TOLLERANZA_AVVIO_SECONDI
+        python = processo.name().lower().startswith("python")
+    except (ValueError, psutil.NoSuchProcess):
+        return None
+    except psutil.AccessDenied:
+        # Non si puo' verificare: vale come prima, finche' il PID esiste.
+        return pid
+    return pid if stesso and python else None
+
+
+@contextmanager
+def blocca_destinazione(cartella: Path) -> Iterator[None]:
+    """Impedisce due addestramenti sulla stessa cartella; un blocco orfano si sostituisce."""
+    cartella.mkdir(parents=True, exist_ok=True)
+    blocco = cartella / NOME_BLOCCO
+    try:
+        descrittore = os.open(blocco, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        pid = pid_del_blocco(blocco)
+        if pid is not None:
+            raise TrainingError(
+                f"un altro addestramento (pid {pid}) usa gia' {cartella}: fermarlo prima"
+            ) from None
+        blocco.unlink()
+        descrittore = os.open(blocco, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    with os.fdopen(descrittore, "w", encoding="utf-8") as file:
+        file.write(f"{os.getpid()} {psutil.Process().create_time()!r}")
+    try:
+        yield
+    finally:
+        blocco.unlink(missing_ok=True)
+
+
+def snapshot_da_riprendere(cartella: Path) -> int | None:
+    """Epoca dello snapshot `latest` di una corsa non conclusa, se c'e'."""
+    stato = cartella / LATEST_NAME / "training_state.json"
+    if not stato.exists():
+        return None
+    contenuto = json.loads(stato.read_text(encoding="utf-8"))
+    return None if contenuto.get("completed") else int(contenuto["epoch"])
 
 
 def override_training(config: Config, **valori: object) -> Config:
@@ -62,6 +135,32 @@ def main() -> None:
     parser.add_argument("--crop-size", type=int, default=None)
     parser.add_argument("--learning-rate", type=float, default=None)
     parser.add_argument(
+        "--resume", action="store_true", help="Riprende dall'ultimo snapshot latest."
+    )
+    parser.add_argument(
+        "--device",
+        choices=["auto", "cpu", "xpu"],
+        default="auto",
+        help="auto: XPU Intel se disponibile, altrimenti CPU.",
+    )
+    parser.add_argument(
+        "--estendi-da",
+        type=Path,
+        default=None,
+        help="Config della corsa da proseguire dal suo latest, in output nuovi.",
+    )
+    parser.add_argument(
+        "--num-workers",
+        type=int,
+        default=None,
+        help="Processi di lettura dati; non entra nell'impronta della config.",
+    )
+    parser.add_argument(
+        "--ricalcola-statistiche",
+        action="store_true",
+        help="Ignora la cache delle statistiche di normalizzazione.",
+    )
+    parser.add_argument(
         "--list", action="store_true", help="Mostra i fold e le finestre disponibili."
     )
     args = parser.parse_args()
@@ -103,10 +202,36 @@ def main() -> None:
         f"crop {config.training.crop_size}"
     )
 
+    sorgente = (
+        Config.load(args.estendi_da, project_root=PROJECT_ROOT)
+        if args.estendi_da is not None
+        else None
+    )
     esiti = []
     for indice in richiesti:
+        cartella = fold_dir(config, indice)
+        epoca_salvata = snapshot_da_riprendere(cartella)
+        if epoca_salvata is not None and not args.resume and sorgente is None:
+            print(
+                f"fold {indice}: {cartella} ha uno snapshot all'epoca {epoca_salvata} di una "
+                "corsa non conclusa; usare --resume (ripartire da zero lo cancellerebbe)"
+            )
+            continue
         try:
-            esiti.append(train_fold(config, indice))
+            with blocca_destinazione(cartella):
+                esiti.append(
+                    train_fold(
+                        config,
+                        indice,
+                        resume=args.resume,
+                        recalculate_stats=args.ricalcola_statistiche,
+                        device=args.device,
+                        extend_from=(
+                            fold_dir(sorgente, indice) if sorgente is not None else None
+                        ),
+                        num_workers=args.num_workers,
+                    )
+                )
         except TrainingError as errore:
             print(f"fold {indice}: {errore}")
             continue
@@ -123,4 +248,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    with registra_esecuzione("train_model", archivia_codice=True):
+        main()

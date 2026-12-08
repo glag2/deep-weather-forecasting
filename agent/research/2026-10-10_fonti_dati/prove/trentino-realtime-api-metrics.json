@@ -1,0 +1,51 @@
+{
+  "source": "Meteotrentino official map-client realtime station API",
+  "url": "https://dati.meteotrentino.it/service.asmx/datiRealtimeUnaStazione?stazione=T0404&h=72",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "response_headers": {
+    "Content-Length": "207599",
+    "Date": "Sun, 11 Oct 2026 12:16:10 GMT"
+  },
+  "decoded_response_bytes": 207599,
+  "retrieved_at_utc": "2026-10-11T12:15:50.692608+00:00",
+  "request_elapsed_seconds": 0.828,
+  "query": {
+    "station_code": "T0404",
+    "requested_hours": 72
+  },
+  "station": {
+    "name": "Marmolada (Sas Del Mul)",
+    "elevation_m": 2606
+  },
+  "root_type": "GeoJSON FeatureCollection",
+  "feature_count": 471,
+  "distinct_timestamp_count": 471,
+  "first_timestamp_as_returned": "2026-10-08T13:20:00+01",
+  "latest_timestamp_as_returned": "2026-10-11T13:10:00+01",
+  "timestamp_offset_is_explicit": true,
+  "latest_timestamp_utc": "2026-10-11T12:10:00+00:00",
+  "latest_timestamp_age_at_http_date_seconds": 370,
+  "property_names": [
+    "code",
+    "datetime",
+    "dvmed(gN)",
+    "hs(cm)",
+    "idente",
+    "prec(mm)",
+    "press(hPa)",
+    "quota",
+    "radsg(W/mq)",
+    "radsn(W/mq)",
+    "staz",
+    "ta(°C)",
+    "tamax(°C)",
+    "tamin(°C)",
+    "umid(%)",
+    "vvmax(m/s)",
+    "vvmed(m/s)"
+  ],
+  "observation_values_retained": false,
+  "response_body_saved": false,
+  "scope_note": "One station and one retrieval. The requested 72-hour feed and a freshness proxy do not establish archive retention or publication latency."
+}

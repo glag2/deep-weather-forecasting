@@ -1,0 +1,41 @@
+# ERA5 hourly reanalysis
+
+- **id**: era5
+- **nome**: ERA5 hourly reanalysis
+- **ente**: ECMWF/Copernicus CDS
+- **tipo**: rianalisi
+- **variabili**: total_precipitation (tp), snowfall (sf); il payload non e' stato decodificato
+- **unita**: n.d.: unita' non lette dal GRIB campione
+- **risoluzione_spaziale**: 0.25 gradi da documentazione CDS; campione 1 grado non decodificato
+- **griglia_proiezione**: latitudine/longitudine regolare da documentazione; coordinate campione non lette
+- **copre_dominio_H**: tutto: dataset globale documentato; nessun asset H completo richiesto)
+- **copre_vigo**: si: box campione 46-47 N, 12-13 E contiene il punto; valore cella non letto)
+- **risoluzione_temporale**: oraria
+- **inizio_archivio_verificato**: n.d.: campioni 2024/2025/2026; estremi file archivio non enumerati
+- **fine_archivio_verificata**: n.d.: campioni 2024/2025/2026; estremo finale archivio non enumerato
+- **latenza_min_mediana_max**: n.d.: 36.229/37.047/37.406 s sono turnaround retrieval, non publication latency
+- **fonte_latenza**: n.d.:  nessun timestamp di pubblicazione confrontato con valid-time
+- **tempo_reale_entro_24h**: no: per ERA5 finale (rianalisi ritardata); ERA5T da verificare separatamente
+- **stesso_prodotto_archivio_e_tempo_reale**: no:  ERA5 finale e ERA5T preliminare sono stream distinti; revisione da confrontare
+- **byte_per_file**: 1264 byte misurati su ciascuno dei 3 GRIB; box 1 grado, tp/sf, 4 orari
+- **file_per_giorno**: n.d.: campione aggrega 2 variabili e 4 orari; listing giornaliero completo non misurato
+- **gb_per_anno_grezzo**: n.d.: dimensioni archivio compresso non misurate
+- **gb_totale_grezzo_periodo_utile**: n.d.: dimensioni archivio compresso non misurate; estremi reali non verificati
+- **gb_su_griglia_H**: STIMATO float32: 225.791 GB = 261x401x4x15x4x8989 byte; non e' GRIB sorgente
+- **formato**: GRIB
+- **metodo_accesso**: CDS API; richiesta eseguita con credenziali CDS preesistenti
+- **account_necessario**: si:  account CDS; credenziali gia' presenti, nessun valore registrato
+- **licenza**: n.d.: termini CDS del prodotto/versione non acquisiti come prova locale
+- **attribuzione**: n.d.: clausola di attribuzione non verificata
+- **conforme_vincoli**: no: conformita' parziale;  retrieval autorizzato e campioni cancellati; mancano decodifica e verifica archive/NRT
+- **utilita_obiettivo_1**: media:  tp/sf possono descrivere input storico; non sono osservazioni indipendenti di SWE fresca
+- **utilita_obiettivo_2**: media:  copertura globale; nessun valore puntuale o skill locale verificato
+- **utilita_obiettivo_3**: bassa:  ERA5 finale ritardata; stream ERA5T e coerenza NRT non misurati
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels
+- **url_accesso**: https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels
+- **data_accesso**: 2026-10-10
+- **prove**: prove/cds-era5-single-levels/risposta.json; prove/cds-era5-sample-metrics.json
+- **note**: VERIFICATO: prove/cds-era5-sample-metrics.json; DOCUMENTATO: catalogo CDS; campione scaricato ma non aperto/decodificato; retrieval storico non e' publication latency; STIMATO: H float32 proxy 225.791 GB per 15 variabili, 4 slot/giorno e 8989 giorni; non e' volume GRIB; rianalisi non osservazione indipendente
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

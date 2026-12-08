@@ -42,7 +42,7 @@ time:
   # e i fold cambierebbero sotto i piedi. Per avanzarla quando ERA5 pubblica altri giorni:
   #   python scripts/refresh_data.py --config configs/esteso.yaml --extend-end
   # che legge la frontiera, riscrive questa riga e scarica cio' che manca.
-  end: "2026-08-11"
+  end: "2026-08-15"
   slot_hours: [6, 12, 18]
   accum_window_hours: 8
 
@@ -97,6 +97,7 @@ features:
   include_time_encoding: true
   include_static: true
   include_latitude_encoding: true
+  include_longitude_encoding: false
   # Descrittori topografici derivati dal geopotenziale invariante: per ogni raggio la
   # deviazione standard, l'indice di posizione topografica e il rilievo, piu' le due
   # pendenze, in tutto 8 canali. Due raggi, circa 50 e 150 km, distinguono la valle dal

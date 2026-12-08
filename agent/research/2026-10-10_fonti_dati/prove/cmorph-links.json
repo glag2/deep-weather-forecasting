@@ -1,0 +1,48 @@
+{
+  "url": "https://www.cpc.ncep.noaa.gov/products/janowiak/cmorph_description.html",
+  "retrieved_utc": "2026-10-11T12:52:48.160966+00:00",
+  "http_status": 200,
+  "links": [
+    {
+      "text": "",
+      "url": "https://www.cpc.ncep.noaa.gov/products/janowiak/cmorph_description.html#contents",
+      "host": "www.cpc.ncep.noaa.gov"
+    },
+    {
+      "text": "30 minute estimates at ~ 8km resolution",
+      "url": "ftp://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km",
+      "host": "ftp.cpc.ncep.noaa.gov"
+    },
+    {
+      "text": "3-hourly estimates at 1/4 x 1/4 degree lat/lon resolution",
+      "url": "ftp://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg",
+      "host": "ftp.cpc.ncep.noaa.gov"
+    },
+    {
+      "text": "daily estimates at 1/4 x 1/4 degree lat/lon resolution",
+      "url": "ftp://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/daily_025deg",
+      "host": "ftp.cpc.ncep.noaa.gov"
+    },
+    {
+      "text": "3-hourly, 1/4 x 1/4 degree",
+      "url": "ftp://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg",
+      "host": "ftp.cpc.ncep.noaa.gov"
+    },
+    {
+      "text": "QMORPH 8km, 30 minute",
+      "url": "ftp://ftp.cpc.ncep.noaa.gov/precip/qmorph/30min_8km",
+      "host": "ftp.cpc.ncep.noaa.gov"
+    },
+    {
+      "text": "QMORPH 0.25 degree, 30 minute",
+      "url": "ftp://ftp.cpc.ncep.noaa.gov/precip/qmorph/30min_025deg",
+      "host": "ftp.cpc.ncep.noaa.gov"
+    }
+  ],
+  "headers": {
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Length": "4977",
+    "Date": "Sun, 11 Oct 2026 12:53:13 GMT"
+  },
+  "response_bytes": 13690
+}

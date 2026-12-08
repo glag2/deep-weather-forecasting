@@ -1,0 +1,644 @@
+{
+ "creato_utc": "2026-11-02T21:32:13Z",
+ "config": "configs/h_6h_5g_sat40.yaml",
+ "riferimento": "VNP10C1",
+ "prodotti": [
+  "VJ110C1",
+  "VJ210C1"
+ ],
+ "definizione": "Valore confrontato: canale di neve di un giorno (`ultimo_sereno` sui campi dello store, terra >= 0,1, terra serena >= 0,5); differenze prodotto meno riferimento sulle celle viste in entrambi, soglia 0.2.",
+ "regioni": {
+  "dominio": "104661 celle",
+  "dolomiti": "Dolomiti = cerchio di 1,5 gradi attorno a Vigo di Cadore (46.5031 N, 12.5308 E), 160 celle (`valutazione_quota`)"
+ },
+ "giorni": {
+  "2024-01-16": {
+   "granuli": {
+    "VNP10C1": "VNP10C1.A2024016.002.2024017185310.h5",
+    "VJ110C1": "VJ110C1.A2024016.002.2024017133549.h5",
+    "VJ210C1": "VJ210C1.A2024016.002.2025283145306.h5"
+   },
+   "VJ110C1": {
+    "dominio": {
+     "celle": 28209,
+     "mae": 0.00781681416469327,
+     "scarto": -0.00020441594731135019,
+     "quota_oltre_soglia": 0.009925910170512958,
+     "media_riferimento": 0.12968453764915466,
+     "media_prodotto": 0.12948012351989746,
+     "viste_riferimento": 30723,
+     "viste_prodotto": 30814
+    },
+    "dolomiti": {
+     "celle": 122,
+     "mae": 0.02372433807792478,
+     "scarto": -0.01161685275280329,
+     "quota_oltre_soglia": 0.00819672131147541,
+     "media_riferimento": 0.518537163734436,
+     "media_prodotto": 0.506920337677002,
+     "viste_riferimento": 129,
+     "viste_prodotto": 136
+    }
+   },
+   "VJ210C1": {
+    "dominio": {
+     "celle": 28255,
+     "mae": 0.005454723449340517,
+     "scarto": -0.0012956255800340413,
+     "quota_oltre_soglia": 0.00541497080162803,
+     "media_riferimento": 0.1301625669002533,
+     "media_prodotto": 0.12886694073677063,
+     "viste_riferimento": 30723,
+     "viste_prodotto": 30139
+    },
+    "dolomiti": {
+     "celle": 125,
+     "mae": 0.024238424427807333,
+     "scarto": -0.017226367481052874,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.5294910073280334,
+     "media_prodotto": 0.5122646689414978,
+     "viste_riferimento": 129,
+     "viste_prodotto": 137
+    }
+   }
+  },
+  "2024-02-21": {
+   "granuli": {
+    "VNP10C1": "VNP10C1.A2024052.002.2024053115824.h5",
+    "VJ110C1": "VJ110C1.A2024052.002.2024057151454.h5",
+    "VJ210C1": "VJ210C1.A2024052.002.2025289183603.h5"
+   },
+   "VJ110C1": {
+    "dominio": {
+     "celle": 31044,
+     "mae": 0.004355827384079234,
+     "scarto": 0.0030275353180825846,
+     "quota_oltre_soglia": 0.0030279603143924753,
+     "media_riferimento": 0.1718403548002243,
+     "media_prodotto": 0.1748678833246231,
+     "viste_riferimento": 33837,
+     "viste_prodotto": 33961
+    },
+    "dolomiti": {
+     "celle": 54,
+     "mae": 0.014450908328096071,
+     "scarto": -0.012093791738152504,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.09638892114162445,
+     "media_prodotto": 0.08429513871669769,
+     "viste_riferimento": 79,
+     "viste_prodotto": 83
+    }
+   },
+   "VJ210C1": {
+    "dominio": {
+     "celle": 31038,
+     "mae": 0.0035178534225540022,
+     "scarto": 9.140161850304659e-05,
+     "quota_oltre_soglia": 0.0033507313615568014,
+     "media_riferimento": 0.17018064856529236,
+     "media_prodotto": 0.17027203738689423,
+     "viste_riferimento": 33837,
+     "viste_prodotto": 33180
+    },
+    "dolomiti": {
+     "celle": 34,
+     "mae": 0.014732570716125123,
+     "scarto": -0.008434286779340576,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.08386427909135818,
+     "media_prodotto": 0.0754299908876419,
+     "viste_riferimento": 79,
+     "viste_prodotto": 48
+    }
+   }
+  },
+  "2024-03-27": {
+   "granuli": {
+    "VNP10C1": "VNP10C1.A2024087.002.2024088103446.h5",
+    "VJ110C1": "VJ110C1.A2024087.002.2024103013930.h5",
+    "VJ210C1": "VJ210C1.A2024087.002.2025296213053.h5"
+   },
+   "VJ110C1": {
+    "dominio": {
+     "celle": 28177,
+     "mae": 0.0061981749523580595,
+     "scarto": 0.0022526982913296354,
+     "quota_oltre_soglia": 0.006317209071228307,
+     "media_riferimento": 0.18628337979316711,
+     "media_prodotto": 0.18853607773780823,
+     "viste_riferimento": 31654,
+     "viste_prodotto": 32157
+    },
+    "dolomiti": {
+     "celle": 4,
+     "mae": 0.10167044401168823,
+     "scarto": 0.10167044401168823,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.4482898712158203,
+     "media_prodotto": 0.5499603152275085,
+     "viste_riferimento": 21,
+     "viste_prodotto": 8
+    }
+   },
+   "VJ210C1": {
+    "dominio": {
+     "celle": 28210,
+     "mae": 0.004140674879664515,
+     "scarto": 0.0017778467506718964,
+     "quota_oltre_soglia": 0.001488833746898263,
+     "media_riferimento": 0.1770668923854828,
+     "media_prodotto": 0.17884473502635956,
+     "viste_riferimento": 31654,
+     "viste_prodotto": 31586
+    },
+    "dolomiti": {
+     "celle": 11,
+     "mae": 0.049796109849756416,
+     "scarto": 0.04315916516564109,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.589869499206543,
+     "media_prodotto": 0.6330286264419556,
+     "viste_riferimento": 21,
+     "viste_prodotto": 20
+    }
+   }
+  },
+  "2024-12-11": {
+   "granuli": {
+    "VNP10C1": "VNP10C1.A2024346.002.2024348135038.h5",
+    "VJ110C1": "VJ110C1.A2024346.002.2024348135036.h5",
+    "VJ210C1": "VJ210C1.A2024346.002.2025316040108.h5"
+   },
+   "VJ110C1": {
+    "dominio": {
+     "celle": 17314,
+     "mae": 0.007090250045369114,
+     "scarto": 0.002218371852521816,
+     "quota_oltre_soglia": 0.0070463208963844285,
+     "media_riferimento": 0.049883414059877396,
+     "media_prodotto": 0.05210178717970848,
+     "viste_riferimento": 21276,
+     "viste_prodotto": 20049
+    },
+    "dolomiti": {
+     "celle": 98,
+     "mae": 0.05897127854523762,
+     "scarto": -0.039453015486918847,
+     "quota_oltre_soglia": 0.030612244897959183,
+     "media_riferimento": 0.5981512665748596,
+     "media_prodotto": 0.5586982369422913,
+     "viste_riferimento": 99,
+     "viste_prodotto": 107
+    }
+   },
+   "VJ210C1": {
+    "dominio": {
+     "celle": 18100,
+     "mae": 0.006495177126592489,
+     "scarto": -0.0001553874487283727,
+     "quota_oltre_soglia": 0.005303867403314917,
+     "media_riferimento": 0.047112420201301575,
+     "media_prodotto": 0.04695703834295273,
+     "viste_riferimento": 21276,
+     "viste_prodotto": 20703
+    },
+    "dolomiti": {
+     "celle": 98,
+     "mae": 0.09303604376654388,
+     "scarto": -0.09171179522836238,
+     "quota_oltre_soglia": 0.08163265306122448,
+     "media_riferimento": 0.6030650734901428,
+     "media_prodotto": 0.5113533735275269,
+     "viste_riferimento": 99,
+     "viste_prodotto": 106
+    }
+   }
+  },
+  "2025-01-22": {
+   "granuli": {
+    "VNP10C1": "VNP10C1.A2025022.002.2025023113304.h5",
+    "VJ110C1": "VJ110C1.A2025022.002.2025023092502.h5",
+    "VJ210C1": "VJ210C1.A2025022.002.2025322011932.h5"
+   },
+   "VJ110C1": {
+    "dominio": {
+     "celle": 31731,
+     "mae": 0.004588195732851789,
+     "scarto": 0.0018389624395517183,
+     "quota_oltre_soglia": 0.0022060445621001545,
+     "media_riferimento": 0.1637970209121704,
+     "media_prodotto": 0.16563598811626434,
+     "viste_riferimento": 33007,
+     "viste_prodotto": 33137
+    },
+    "dolomiti": {
+     "celle": 35,
+     "mae": 0.06191010709319796,
+     "scarto": -0.042924583596842626,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.7151556015014648,
+     "media_prodotto": 0.6722310781478882,
+     "viste_riferimento": 39,
+     "viste_prodotto": 40
+    }
+   },
+   "VJ210C1": {
+    "dominio": {
+     "celle": 31245,
+     "mae": 0.0041761175250334395,
+     "scarto": 0.0015394235246365148,
+     "quota_oltre_soglia": 0.0016642662826052168,
+     "media_riferimento": 0.15900908410549164,
+     "media_prodotto": 0.16054849326610565,
+     "viste_riferimento": 33007,
+     "viste_prodotto": 32350
+    },
+    "dolomiti": {
+     "celle": 22,
+     "mae": 0.09807169200344519,
+     "scarto": -0.038922264156016434,
+     "quota_oltre_soglia": 0.045454545454545456,
+     "media_riferimento": 0.7368789911270142,
+     "media_prodotto": 0.6979568004608154,
+     "viste_riferimento": 39,
+     "viste_prodotto": 27
+    }
+   }
+  },
+  "2025-02-19": {
+   "granuli": {
+    "VNP10C1": "VNP10C1.A2025050.002.2025051105056.h5",
+    "VJ110C1": "VJ110C1.A2025050.002.2025051092817.h5",
+    "VJ210C1": "VJ210C1.A2025050.002.2025324224830.h5"
+   },
+   "VJ110C1": {
+    "dominio": {
+     "celle": 35652,
+     "mae": 0.005705992162047019,
+     "scarto": 0.002677383671228543,
+     "quota_oltre_soglia": 0.003365870077415012,
+     "media_riferimento": 0.23453110456466675,
+     "media_prodotto": 0.23720848560333252,
+     "viste_riferimento": 37775,
+     "viste_prodotto": 38080
+    },
+    "dolomiti": {
+     "celle": 95,
+     "mae": 0.059202977985535796,
+     "scarto": 0.05514657502307704,
+     "quota_oltre_soglia": 0.010526315789473684,
+     "media_riferimento": 0.5832109451293945,
+     "media_prodotto": 0.6383575201034546,
+     "viste_riferimento": 97,
+     "viste_prodotto": 99
+    }
+   },
+   "VJ210C1": {
+    "dominio": {
+     "celle": 35208,
+     "mae": 0.006146973061932505,
+     "scarto": -0.0006632654578186921,
+     "quota_oltre_soglia": 0.0034083162917518746,
+     "media_riferimento": 0.22917316854000092,
+     "media_prodotto": 0.22850990295410156,
+     "viste_riferimento": 37775,
+     "viste_prodotto": 37508
+    },
+    "dolomiti": {
+     "celle": 97,
+     "mae": 0.019729650224146154,
+     "scarto": 0.005398715260563437,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.5862374305725098,
+     "media_prodotto": 0.5916361212730408,
+     "viste_riferimento": 97,
+     "viste_prodotto": 105
+    }
+   }
+  },
+  "2025-03-19": {
+   "granuli": {
+    "VNP10C1": "VNP10C1.A2025078.002.2025079203140.h5",
+    "VJ110C1": "VJ110C1.A2025078.002.2025079211408.h5",
+    "VJ210C1": "VJ210C1.A2025078.002.2025326115052.h5"
+   },
+   "VJ110C1": {
+    "dominio": {
+     "celle": 38447,
+     "mae": 0.008395670567417211,
+     "scarto": -0.0011208351711139,
+     "quota_oltre_soglia": 0.011366296460061903,
+     "media_riferimento": 0.12608937919139862,
+     "media_prodotto": 0.12496855109930038,
+     "viste_riferimento": 40549,
+     "viste_prodotto": 40861
+    },
+    "dolomiti": {
+     "celle": 154,
+     "mae": 0.01044052310723376,
+     "scarto": -0.008823961926648369,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.3220842778682709,
+     "media_prodotto": 0.3132602870464325,
+     "viste_riferimento": 154,
+     "viste_prodotto": 154
+    }
+   },
+   "VJ210C1": {
+    "dominio": {
+     "celle": 38372,
+     "mae": 0.007243451337356207,
+     "scarto": -0.0016096358157801228,
+     "quota_oltre_soglia": 0.009199416241009069,
+     "media_riferimento": 0.13080957531929016,
+     "media_prodotto": 0.12919993698596954,
+     "viste_riferimento": 40549,
+     "viste_prodotto": 40756
+    },
+    "dolomiti": {
+     "celle": 154,
+     "mae": 0.008780836230506758,
+     "scarto": 0.005780545770880077,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.3220842778682709,
+     "media_prodotto": 0.32786479592323303,
+     "viste_riferimento": 154,
+     "viste_prodotto": 154
+    }
+   }
+  },
+  "2025-04-16": {
+   "granuli": {
+    "VNP10C1": "VNP10C1.A2025106.002.2025107231411.h5",
+    "VJ110C1": "VJ110C1.A2025106.002.2025108000826.h5",
+    "VJ210C1": "VJ210C1.A2025106.002.2025328091333.h5"
+   },
+   "VJ110C1": {
+    "dominio": {
+     "celle": 36778,
+     "mae": 0.006468355303436108,
+     "scarto": 0.0037178414669942804,
+     "quota_oltre_soglia": 0.011202349230518245,
+     "media_riferimento": 0.07759591937065125,
+     "media_prodotto": 0.08131376653909683,
+     "viste_riferimento": 39237,
+     "viste_prodotto": 39650
+    },
+    "dolomiti": {
+     "celle": 4,
+     "mae": 0.024889385793358088,
+     "scarto": 0.001837900374084711,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.17049534618854523,
+     "media_prodotto": 0.1723332405090332,
+     "viste_riferimento": 15,
+     "viste_prodotto": 12
+    }
+   },
+   "VJ210C1": {
+    "dominio": {
+     "celle": 36605,
+     "mae": 0.005279609624394635,
+     "scarto": 0.0019598141012377728,
+     "quota_oltre_soglia": 0.008741975140008195,
+     "media_riferimento": 0.07809711992740631,
+     "media_prodotto": 0.08005693554878235,
+     "viste_riferimento": 39237,
+     "viste_prodotto": 39304
+    },
+    "dolomiti": {
+     "celle": 8,
+     "mae": 0.018611353472806513,
+     "scarto": 0.018611353472806513,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.032980743795633316,
+     "media_prodotto": 0.05159209296107292,
+     "viste_riferimento": 15,
+     "viste_prodotto": 14
+    }
+   }
+  },
+  "2026-01-21": {
+   "granuli": {
+    "VNP10C1": "VNP10C1.A2026021.002.2026022113437.h5",
+    "VJ110C1": "VJ110C1.A2026021.002.2026022091726.h5",
+    "VJ210C1": "VJ210C1.A2026021.002.2026030220748.h5"
+   },
+   "VJ110C1": {
+    "dominio": {
+     "celle": 28273,
+     "mae": 0.0066076583295116625,
+     "scarto": 0.0029688523480482813,
+     "quota_oltre_soglia": 0.006154281469953666,
+     "media_riferimento": 0.2858516573905945,
+     "media_prodotto": 0.2888205349445343,
+     "viste_riferimento": 30585,
+     "viste_prodotto": 30531
+    },
+    "dolomiti": {
+     "celle": 140,
+     "mae": 0.06019306205479162,
+     "scarto": 0.05896868244079607,
+     "quota_oltre_soglia": 0.02857142857142857,
+     "media_riferimento": 0.40040823817253113,
+     "media_prodotto": 0.45937690138816833,
+     "viste_riferimento": 142,
+     "viste_prodotto": 140
+    }
+   },
+   "VJ210C1": {
+    "dominio": {
+     "celle": 28029,
+     "mae": 0.007395536882068591,
+     "scarto": -0.003756289590138688,
+     "quota_oltre_soglia": 0.006564629490884441,
+     "media_riferimento": 0.2869035005569458,
+     "media_prodotto": 0.2831472158432007,
+     "viste_riferimento": 30585,
+     "viste_prodotto": 30426
+    },
+    "dolomiti": {
+     "celle": 141,
+     "mae": 0.02344566281118714,
+     "scarto": -0.020681165964573832,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.39999425411224365,
+     "media_prodotto": 0.37931308150291443,
+     "viste_riferimento": 142,
+     "viste_prodotto": 142
+    }
+   }
+  },
+  "2026-02-25": {
+   "granuli": {
+    "VNP10C1": "VNP10C1.A2026056.002.2026057110527.h5",
+    "VJ110C1": "VJ110C1.A2026056.002.2026057125455.h5",
+    "VJ210C1": "VJ210C1.A2026056.002.2026057084645.h5"
+   },
+   "VJ110C1": {
+    "dominio": {
+     "celle": 36838,
+     "mae": 0.0028433920384789047,
+     "scarto": 0.0014409590736256033,
+     "quota_oltre_soglia": 0.001384439980454965,
+     "media_riferimento": 0.17928923666477203,
+     "media_prodotto": 0.1807301789522171,
+     "viste_riferimento": 38462,
+     "viste_prodotto": 38685
+    },
+    "dolomiti": {
+     "celle": 145,
+     "mae": 0.009668302914962686,
+     "scarto": -0.006010956156613498,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.476940393447876,
+     "media_prodotto": 0.4709293842315674,
+     "viste_riferimento": 145,
+     "viste_prodotto": 147
+    }
+   },
+   "VJ210C1": {
+    "dominio": {
+     "celle": 36527,
+     "mae": 0.003022831312062301,
+     "scarto": -0.0006649022881940799,
+     "quota_oltre_soglia": 0.002463930790921784,
+     "media_riferimento": 0.17391271889209747,
+     "media_prodotto": 0.1732478141784668,
+     "viste_riferimento": 38462,
+     "viste_prodotto": 38218
+    },
+    "dolomiti": {
+     "celle": 144,
+     "mae": 0.024882793879239924,
+     "scarto": 0.023629169018628698,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.47481292486190796,
+     "media_prodotto": 0.4984421133995056,
+     "viste_riferimento": 145,
+     "viste_prodotto": 145
+    }
+   }
+  },
+  "2026-10-26": {
+   "granuli": {
+    "VNP10C1": "VNP10C1.A2026299.002.2026303124044.h5",
+    "VJ110C1": "VJ110C1.A2026299.002.2026300153704.h5",
+    "VJ210C1": "VJ210C1.A2026299.002.2026300144433.h5"
+   },
+   "VJ110C1": {
+    "dominio": {
+     "celle": 35110,
+     "mae": 0.004731057055738291,
+     "scarto": 0.0025879690852862384,
+     "quota_oltre_soglia": 0.004044431785816007,
+     "media_riferimento": 0.02267644740641117,
+     "media_prodotto": 0.025264417752623558,
+     "viste_riferimento": 36644,
+     "viste_prodotto": 37172
+    },
+    "dolomiti": {
+     "celle": 57,
+     "mae": 0.05139540928301581,
+     "scarto": 0.046098344567182814,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.11542192846536636,
+     "media_prodotto": 0.16152027249336243,
+     "viste_riferimento": 74,
+     "viste_prodotto": 95
+    }
+   },
+   "VJ210C1": {
+    "dominio": {
+     "celle": 34870,
+     "mae": 0.003251883463210533,
+     "scarto": -0.0008348237871143519,
+     "quota_oltre_soglia": 0.0017780326928591914,
+     "media_riferimento": 0.021593289449810982,
+     "media_prodotto": 0.02075846493244171,
+     "viste_riferimento": 36644,
+     "viste_prodotto": 36989
+    },
+    "dolomiti": {
+     "celle": 68,
+     "mae": 0.0295345465762212,
+     "scarto": -0.0012652530499240931,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.1552952527999878,
+     "media_prodotto": 0.15403001010417938,
+     "viste_riferimento": 74,
+     "viste_prodotto": 97
+    }
+   }
+  },
+  "2026-10-27": {
+   "granuli": {
+    "VNP10C1": "VNP10C1.A2026300.002.2026306185906.h5",
+    "VJ110C1": "VJ110C1.A2026300.002.2026304014355.h5"
+   },
+   "VJ110C1": {
+    "dominio": {
+     "celle": 36448,
+     "mae": 0.007724424455401956,
+     "scarto": 0.0038082297817583965,
+     "quota_oltre_soglia": 0.009547848990342406,
+     "media_riferimento": 0.014528383500874043,
+     "media_prodotto": 0.01833661086857319,
+     "viste_riferimento": 38378,
+     "viste_prodotto": 38291
+    },
+    "dolomiti": {
+     "celle": 108,
+     "mae": 0.015995613256193423,
+     "scarto": 0.014452555794613782,
+     "quota_oltre_soglia": 0.0,
+     "media_riferimento": 0.06403612345457077,
+     "media_prodotto": 0.07848868519067764,
+     "viste_riferimento": 111,
+     "viste_prodotto": 110
+    }
+   }
+  }
+ },
+ "complessivo": {
+  "VJ110C1": {
+   "dominio": {
+    "celle": 384021,
+    "mae": 0.005994576873812152,
+    "scarto": 0.0020942557747937788,
+    "quota_oltre_soglia": 0.006322570901070515,
+    "media_riferimento": 0.136394202709198,
+    "media_prodotto": 0.13848845660686493
+   },
+   "dolomiti": {
+    "celle": 1016,
+    "mae": 0.03331212332521705,
+    "scarto": 0.008294783169165341,
+    "quota_oltre_soglia": 0.008858267716535433,
+    "media_riferimento": 0.3920328915119171,
+    "media_prodotto": 0.4003276526927948
+   }
+  },
+  "VJ210C1": {
+   "dominio": {
+    "celle": 346459,
+    "mae": 0.005042127274957633,
+    "scarto": -0.0003186281151095868,
+    "quota_oltre_soglia": 0.004548878799511631,
+    "media_riferimento": 0.1468278467655182,
+    "media_prodotto": 0.14650920033454895
+   },
+   "dolomiti": {
+    "celle": 902,
+    "mae": 0.03067162173011334,
+    "scarto": -0.010915817766700213,
+    "quota_oltre_soglia": 0.009977827050997782,
+    "media_riferimento": 0.4355878233909607,
+    "media_prodotto": 0.42467200756073
+   }
+  }
+ },
+ "giorni_saltati": {}
+}

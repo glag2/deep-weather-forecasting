@@ -1,0 +1,880 @@
+{
+  "url": "https://radar-geowebcache.protezionecivile.it/service/wmts?REQUEST=getcapabilities",
+  "retrieved_utc": "2026-10-11T12:48:36.984935+00:00",
+  "http_status": 200,
+  "headers": {
+    "Content-Type": "text/xml;charset=UTF-8",
+    "Content-Length": "248145",
+    "Date": "Sun, 11 Oct 2026 12:48:59 GMT"
+  },
+  "response_bytes": 248145,
+  "layers": [
+    {
+      "identifier": "radar:srt1",
+      "tile_matrix_sets": [
+        "EPSG:4326",
+        "EPSG:900913"
+      ],
+      "metadata": [
+        {
+          "kind": "Style",
+          "attributes": {
+            "isDefault": "true"
+          },
+          "text": ""
+        },
+        {
+          "kind": "Format",
+          "attributes": {},
+          "text": "image/png"
+        },
+        {
+          "kind": "Format",
+          "attributes": {},
+          "text": "image/jpeg"
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "image/png",
+            "resourceType": "tile",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt1/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}?format=image/png"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "image/jpeg",
+            "resourceType": "tile",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt1/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}?format=image/jpeg"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "text/plain",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt1/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=text/plain"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/vnd.ogc.gml",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt1/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=application/vnd.ogc.gml"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "text/xml",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt1/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=text/xml"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/vnd.ogc.gml/3.1.1",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt1/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=application/vnd.ogc.gml/3.1.1"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "text/xml",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt1/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=text/xml"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "text/html",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt1/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=text/html"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/json",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt1/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=application/json"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/json",
+            "resourceType": "TileJSON",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt1/{style}/tilejson/png?format=application/json"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/json",
+            "resourceType": "TileJSON",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt1/{style}/tilejson/jpeg?format=application/json"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "identifier": "radar:sri",
+      "tile_matrix_sets": [
+        "EPSG:4326",
+        "EPSG:900913"
+      ],
+      "metadata": [
+        {
+          "kind": "Style",
+          "attributes": {
+            "isDefault": "true"
+          },
+          "text": ""
+        },
+        {
+          "kind": "Format",
+          "attributes": {},
+          "text": "image/png"
+        },
+        {
+          "kind": "Format",
+          "attributes": {},
+          "text": "image/jpeg"
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "image/png",
+            "resourceType": "tile",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:sri/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}?format=image/png"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "image/jpeg",
+            "resourceType": "tile",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:sri/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}?format=image/jpeg"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "text/plain",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:sri/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=text/plain"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/vnd.ogc.gml",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:sri/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=application/vnd.ogc.gml"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "text/xml",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:sri/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=text/xml"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/vnd.ogc.gml/3.1.1",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:sri/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=application/vnd.ogc.gml/3.1.1"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "text/xml",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:sri/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=text/xml"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "text/html",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:sri/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=text/html"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/json",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:sri/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=application/json"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/json",
+            "resourceType": "TileJSON",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:sri/{style}/tilejson/png?format=application/json"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/json",
+            "resourceType": "TileJSON",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:sri/{style}/tilejson/jpeg?format=application/json"
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "identifier": "radar:srt12",
+      "tile_matrix_sets": [
+        "EPSG:4326",
+        "EPSG:900913"
+      ],
+      "metadata": [
+        {
+          "kind": "Style",
+          "attributes": {
+            "isDefault": "true"
+          },
+          "text": ""
+        },
+        {
+          "kind": "Format",
+          "attributes": {},
+          "text": "image/png"
+        },
+        {
+          "kind": "Format",
+          "attributes": {},
+          "text": "image/jpeg"
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "image/png",
+            "resourceType": "tile",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt12/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}?format=image/png"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "image/jpeg",
+            "resourceType": "tile",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt12/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}?format=image/jpeg"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "text/plain",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt12/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=text/plain"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/vnd.ogc.gml",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt12/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=application/vnd.ogc.gml"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "text/xml",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt12/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=text/xml"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/vnd.ogc.gml/3.1.1",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt12/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=application/vnd.ogc.gml/3.1.1"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "text/xml",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt12/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=text/xml"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "text/html",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt12/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=text/html"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/json",
+            "resourceType": "FeatureInfo",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt12/{style}/{TileMatrixSet}/{TileMatrix}/{TileRow}/{TileCol}/{J}/{I}?format=application/json"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/json",
+            "resourceType": "TileJSON",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt12/{style}/tilejson/png?format=application/json"
+          },
+          "text": ""
+        },
+        {
+          "kind": "ResourceURL",
+          "attributes": {
+            "format": "application/json",
+            "resourceType": "TileJSON",
+            "template": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt12/{style}/tilejson/jpeg?format=application/json"
+          },
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "tile_matrix_sets": [
+    {
+      "identifier": "EPSG:4326",
+      "supported_crs": "urn:ogc:def:crs:EPSG::4326",
+      "matrices": [
+        {
+          "Identifier": "EPSG:4326:0",
+          "ScaleDenominator": "2.795411320143589E8",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "2",
+          "MatrixHeight": "1"
+        },
+        {
+          "Identifier": "EPSG:4326:1",
+          "ScaleDenominator": "1.3977056600717944E8",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "4",
+          "MatrixHeight": "2"
+        },
+        {
+          "Identifier": "EPSG:4326:2",
+          "ScaleDenominator": "6.988528300358972E7",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "8",
+          "MatrixHeight": "4"
+        },
+        {
+          "Identifier": "EPSG:4326:3",
+          "ScaleDenominator": "3.494264150179486E7",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "16",
+          "MatrixHeight": "8"
+        },
+        {
+          "Identifier": "EPSG:4326:4",
+          "ScaleDenominator": "1.747132075089743E7",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "32",
+          "MatrixHeight": "16"
+        },
+        {
+          "Identifier": "EPSG:4326:5",
+          "ScaleDenominator": "8735660.375448715",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "64",
+          "MatrixHeight": "32"
+        },
+        {
+          "Identifier": "EPSG:4326:6",
+          "ScaleDenominator": "4367830.1877243575",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "128",
+          "MatrixHeight": "64"
+        },
+        {
+          "Identifier": "EPSG:4326:7",
+          "ScaleDenominator": "2183915.0938621787",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "256",
+          "MatrixHeight": "128"
+        },
+        {
+          "Identifier": "EPSG:4326:8",
+          "ScaleDenominator": "1091957.5469310894",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "512",
+          "MatrixHeight": "256"
+        },
+        {
+          "Identifier": "EPSG:4326:9",
+          "ScaleDenominator": "545978.7734655447",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "1024",
+          "MatrixHeight": "512"
+        },
+        {
+          "Identifier": "EPSG:4326:10",
+          "ScaleDenominator": "272989.38673277234",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "2048",
+          "MatrixHeight": "1024"
+        },
+        {
+          "Identifier": "EPSG:4326:11",
+          "ScaleDenominator": "136494.69336638617",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "4096",
+          "MatrixHeight": "2048"
+        },
+        {
+          "Identifier": "EPSG:4326:12",
+          "ScaleDenominator": "68247.34668319309",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "8192",
+          "MatrixHeight": "4096"
+        },
+        {
+          "Identifier": "EPSG:4326:13",
+          "ScaleDenominator": "34123.67334159654",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "16384",
+          "MatrixHeight": "8192"
+        },
+        {
+          "Identifier": "EPSG:4326:14",
+          "ScaleDenominator": "17061.83667079827",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "32768",
+          "MatrixHeight": "16384"
+        },
+        {
+          "Identifier": "EPSG:4326:15",
+          "ScaleDenominator": "8530.918335399136",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "65536",
+          "MatrixHeight": "32768"
+        },
+        {
+          "Identifier": "EPSG:4326:16",
+          "ScaleDenominator": "4265.459167699568",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "131072",
+          "MatrixHeight": "65536"
+        },
+        {
+          "Identifier": "EPSG:4326:17",
+          "ScaleDenominator": "2132.729583849784",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "262144",
+          "MatrixHeight": "131072"
+        },
+        {
+          "Identifier": "EPSG:4326:18",
+          "ScaleDenominator": "1066.364791924892",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "524288",
+          "MatrixHeight": "262144"
+        },
+        {
+          "Identifier": "EPSG:4326:19",
+          "ScaleDenominator": "533.182395962446",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "1048576",
+          "MatrixHeight": "524288"
+        },
+        {
+          "Identifier": "EPSG:4326:20",
+          "ScaleDenominator": "266.591197981223",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "2097152",
+          "MatrixHeight": "1048576"
+        },
+        {
+          "Identifier": "EPSG:4326:21",
+          "ScaleDenominator": "133.2955989906115",
+          "TopLeftCorner": "90.0 -180.0",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "4194304",
+          "MatrixHeight": "2097152"
+        }
+      ]
+    },
+    {
+      "identifier": "EPSG:900913",
+      "supported_crs": "urn:ogc:def:crs:EPSG::900913",
+      "matrices": [
+        {
+          "Identifier": "EPSG:900913:0",
+          "ScaleDenominator": "5.590822639508929E8",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "1",
+          "MatrixHeight": "1"
+        },
+        {
+          "Identifier": "EPSG:900913:1",
+          "ScaleDenominator": "2.7954113197544646E8",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "2",
+          "MatrixHeight": "2"
+        },
+        {
+          "Identifier": "EPSG:900913:2",
+          "ScaleDenominator": "1.3977056598772323E8",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "4",
+          "MatrixHeight": "4"
+        },
+        {
+          "Identifier": "EPSG:900913:3",
+          "ScaleDenominator": "6.988528299386162E7",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "8",
+          "MatrixHeight": "8"
+        },
+        {
+          "Identifier": "EPSG:900913:4",
+          "ScaleDenominator": "3.494264149693081E7",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "16",
+          "MatrixHeight": "16"
+        },
+        {
+          "Identifier": "EPSG:900913:5",
+          "ScaleDenominator": "1.7471320748465404E7",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "32",
+          "MatrixHeight": "32"
+        },
+        {
+          "Identifier": "EPSG:900913:6",
+          "ScaleDenominator": "8735660.374232702",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "64",
+          "MatrixHeight": "64"
+        },
+        {
+          "Identifier": "EPSG:900913:7",
+          "ScaleDenominator": "4367830.187116351",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "128",
+          "MatrixHeight": "128"
+        },
+        {
+          "Identifier": "EPSG:900913:8",
+          "ScaleDenominator": "2183915.0935581755",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "256",
+          "MatrixHeight": "256"
+        },
+        {
+          "Identifier": "EPSG:900913:9",
+          "ScaleDenominator": "1091957.5467790877",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "512",
+          "MatrixHeight": "512"
+        },
+        {
+          "Identifier": "EPSG:900913:10",
+          "ScaleDenominator": "545978.7733895439",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "1024",
+          "MatrixHeight": "1024"
+        },
+        {
+          "Identifier": "EPSG:900913:11",
+          "ScaleDenominator": "272989.38669477194",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "2048",
+          "MatrixHeight": "2048"
+        },
+        {
+          "Identifier": "EPSG:900913:12",
+          "ScaleDenominator": "136494.69334738597",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "4096",
+          "MatrixHeight": "4096"
+        },
+        {
+          "Identifier": "EPSG:900913:13",
+          "ScaleDenominator": "68247.34667369298",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "8192",
+          "MatrixHeight": "8192"
+        },
+        {
+          "Identifier": "EPSG:900913:14",
+          "ScaleDenominator": "34123.67333684649",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "16384",
+          "MatrixHeight": "16384"
+        },
+        {
+          "Identifier": "EPSG:900913:15",
+          "ScaleDenominator": "17061.836668423246",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "32768",
+          "MatrixHeight": "32768"
+        },
+        {
+          "Identifier": "EPSG:900913:16",
+          "ScaleDenominator": "8530.918334211623",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "65536",
+          "MatrixHeight": "65536"
+        },
+        {
+          "Identifier": "EPSG:900913:17",
+          "ScaleDenominator": "4265.4591671058115",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "131072",
+          "MatrixHeight": "131072"
+        },
+        {
+          "Identifier": "EPSG:900913:18",
+          "ScaleDenominator": "2132.7295835529058",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "262144",
+          "MatrixHeight": "262144"
+        },
+        {
+          "Identifier": "EPSG:900913:19",
+          "ScaleDenominator": "1066.3647917764529",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "524288",
+          "MatrixHeight": "524288"
+        },
+        {
+          "Identifier": "EPSG:900913:20",
+          "ScaleDenominator": "533.1823958882264",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "1048576",
+          "MatrixHeight": "1048576"
+        },
+        {
+          "Identifier": "EPSG:900913:21",
+          "ScaleDenominator": "266.5911979441132",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "2097152",
+          "MatrixHeight": "2097152"
+        },
+        {
+          "Identifier": "EPSG:900913:22",
+          "ScaleDenominator": "133.2955989720566",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "4194304",
+          "MatrixHeight": "4194304"
+        },
+        {
+          "Identifier": "EPSG:900913:23",
+          "ScaleDenominator": "66.6477994860283",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "8388608",
+          "MatrixHeight": "8388608"
+        },
+        {
+          "Identifier": "EPSG:900913:24",
+          "ScaleDenominator": "33.32389974301415",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "16777216",
+          "MatrixHeight": "16777216"
+        },
+        {
+          "Identifier": "EPSG:900913:25",
+          "ScaleDenominator": "16.661949871507076",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "33554432",
+          "MatrixHeight": "33554432"
+        },
+        {
+          "Identifier": "EPSG:900913:26",
+          "ScaleDenominator": "8.330974935753538",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "67108864",
+          "MatrixHeight": "67108864"
+        },
+        {
+          "Identifier": "EPSG:900913:27",
+          "ScaleDenominator": "4.165487467876769",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "134217728",
+          "MatrixHeight": "134217728"
+        },
+        {
+          "Identifier": "EPSG:900913:28",
+          "ScaleDenominator": "2.0827437339383845",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "268435456",
+          "MatrixHeight": "268435456"
+        },
+        {
+          "Identifier": "EPSG:900913:29",
+          "ScaleDenominator": "1.0413718669691923",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "536870912",
+          "MatrixHeight": "536870912"
+        },
+        {
+          "Identifier": "EPSG:900913:30",
+          "ScaleDenominator": "0.5206859334845961",
+          "TopLeftCorner": "-2.003750834E7 2.0037508E7",
+          "TileWidth": "256",
+          "TileHeight": "256",
+          "MatrixWidth": "1073741824",
+          "MatrixHeight": "1073741824"
+        }
+      ]
+    }
+  ],
+  "root_element": "Capabilities"
+}

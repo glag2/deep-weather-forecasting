@@ -1,0 +1,79 @@
+{
+  "descrizione": "Errore assoluto medio della temperatura a 2 m prevista contro ERA5, media semplice sulle celle da 0,25 gradi del riquadro, stessa finestra di validazione per ogni epoca; epoca null = punto di partenza, la persistenza diurna (uscita nulla della rete). Scritto da scripts/presentazione/gif_addestramento.py.",
+  "configurazione": "configs/h_6h_5g_innesto.yaml",
+  "emissione_utc": "2026-02-10T18:00",
+  "valido_utc": "2026-02-12T06:00",
+  "scadenza_ore": 36,
+  "riquadro_gradi": {
+    "ovest": -15.0,
+    "est": 35.0,
+    "sud": 35.0,
+    "nord": 62.0
+  },
+  "errori_medi_c": [
+    {
+      "epoca": null,
+      "errore": 3.866
+    },
+    {
+      "epoca": 0,
+      "errore": 3.105
+    },
+    {
+      "epoca": 1,
+      "errore": 2.32
+    },
+    {
+      "epoca": 2,
+      "errore": 2.083
+    },
+    {
+      "epoca": 3,
+      "errore": 1.863
+    },
+    {
+      "epoca": 4,
+      "errore": 1.771
+    },
+    {
+      "epoca": 5,
+      "errore": 1.683
+    },
+    {
+      "epoca": 6,
+      "errore": 1.602
+    },
+    {
+      "epoca": 7,
+      "errore": 1.484
+    },
+    {
+      "epoca": 8,
+      "errore": 1.44
+    },
+    {
+      "epoca": 9,
+      "errore": 1.407
+    },
+    {
+      "epoca": 10,
+      "errore": 1.358
+    },
+    {
+      "epoca": 11,
+      "errore": 1.329
+    },
+    {
+      "epoca": 40,
+      "errore": 1.117
+    },
+    {
+      "epoca": 52,
+      "errore": 1.106
+    },
+    {
+      "epoca": 75,
+      "errore": 1.083
+    }
+  ]
+}

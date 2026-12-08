@@ -1,0 +1,12 @@
+{
+  "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/CTL/CMORPH_V1.0_RAW_0.25deg-3HLY.ctl",
+  "retrieved_utc": "2026-10-11T12:57:05.373992+00:00",
+  "http_status": 200,
+  "headers": {
+    "Content-Length": "472",
+    "Last-Modified": "Wed, 03 Oct 2012 14:22:51 GMT",
+    "Date": "Sun, 11 Oct 2026 12:57:34 GMT"
+  },
+  "response_bytes": 472,
+  "text": "DSET ../RAW/0.25deg-3HLY/%y4/%y4%m2/CMORPH_V1.0_RAW_0.25deg-3HLY_%y4%m2%d2\nOPTIONS template little_endian\nUNDEF  -999.0\nTITLE  Precipitation estimates\nXDEF 1440 LINEAR    0.125  0.25\nYDEF  480 LINEAR  -59.875  0.25\nZDEF   01 LEVELS 1\nTDEF 999999 LINEAR  00z01jan1998  3hr\nVARS 1\ncmorph   1   99 RAW CMORPH integrated satellite precipitation estimates [mm/3hr] \nENDVARS\n***  precipitation for the first time step every day (00Z) is the \n***  accumulation for 00:00Z-02:59Z\n"
+}

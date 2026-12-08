@@ -1,0 +1,21 @@
+{
+  "url_richiesto": "https://doi.org/10.1175/WAF-D-19-0120.1",
+  "codice_http": null,
+  "errore": "ValueError: Redirect robots.txt fuori host rifiutato: https://www.doi.org/robots.txt",
+  "tempo_totale_s": 0.156,
+  "rilevato_utc": "2026-10-10T19:18:11.854724+00:00",
+  "tentativi": [
+    {
+      "url_richiesto": "https://doi.org/10.1175/WAF-D-19-0120.1",
+      "codice_http": null,
+      "errore": "ValueError: Redirect robots.txt fuori host rifiutato: https://www.doi.org/robots.txt",
+      "rilevato_utc": "2026-10-10T19:10:34.161023+00:00"
+    },
+    {
+      "url_richiesto": "https://doi.org/10.1175/WAF-D-19-0120.1",
+      "codice_http": null,
+      "errore": "ValueError: Redirect robots.txt fuori host rifiutato: https://www.doi.org/robots.txt",
+      "rilevato_utc": "2026-10-10T19:18:11.854724+00:00"
+    }
+  ]
+}

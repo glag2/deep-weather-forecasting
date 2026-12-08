@@ -1,0 +1,50 @@
+{
+  "retrieved_utc": "2026-10-11T13:18:05.911999+00:00",
+  "query_type": "earliest granule metadata by ascending start_date; metadata only",
+  "streams": [
+    {
+      "stream": "Early",
+      "collection_concept_id": "C2723758340-GES_DISC",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 11 Oct 2026 13:18:28 GMT",
+        "Content-Type": "application/json;charset=utf-8"
+      },
+      "response_bytes_read": 4700,
+      "granules_returned": 1,
+      "earliest_granule": {
+        "id": "G3323781247-GES_DISC",
+        "title": "GPM_3IMERGHHE.07:3B-HHR-E.MS.MRG.3IMERG.19980101-S000000-E002959.0000.V07B.HDF5",
+        "dataset_id": "GPM IMERG Early Precipitation L3 Half Hourly 0.1 degree x 0.1 degree V07 (GPM_3IMERGHHE) at GES DISC",
+        "time_start": "1998-01-01T00:00:00.000Z",
+        "time_end": "1998-01-01T00:29:59.999Z",
+        "updated": "2024-12-10T16:17:18.000Z",
+        "granule_size": "7.276333808898926",
+        "online_access_flag": true,
+        "collection_concept_id": "C2723758340-GES_DISC"
+      }
+    },
+    {
+      "stream": "Late",
+      "collection_concept_id": "C2723754845-GES_DISC",
+      "http_status": 200,
+      "headers": {
+        "Date": "Sun, 11 Oct 2026 13:18:29 GMT",
+        "Content-Type": "application/json;charset=utf-8"
+      },
+      "response_bytes_read": 4699,
+      "granules_returned": 1,
+      "earliest_granule": {
+        "id": "G3323787837-GES_DISC",
+        "title": "GPM_3IMERGHHL.07:3B-HHR-L.MS.MRG.3IMERG.19980101-S000000-E002959.0000.V07B.HDF5",
+        "dataset_id": "GPM IMERG Late Precipitation L3 Half Hourly 0.1 degree x 0.1 degree V07 (GPM_3IMERGHHL) at GES DISC",
+        "time_start": "1998-01-01T00:00:00.000Z",
+        "time_end": "1998-01-01T00:29:59.999Z",
+        "updated": "2024-12-10T16:36:41.000Z",
+        "granule_size": "7.332328796386719",
+        "online_access_flag": true,
+        "collection_concept_id": "C2723754845-GES_DISC"
+      }
+    }
+  ]
+}

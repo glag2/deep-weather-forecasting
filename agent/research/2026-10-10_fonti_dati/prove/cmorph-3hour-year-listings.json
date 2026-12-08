@@ -1,0 +1,85 @@
+{
+  "retrieved_utc": "2026-10-11T12:54:54.143783+00:00",
+  "listings": [
+    {
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "text/html;charset=UTF-8",
+        "Content-Length": "378",
+        "Date": "Sun, 11 Oct 2026 12:55:39 GMT"
+      },
+      "response_bytes": 1014,
+      "entries_count": 5,
+      "entries_first_last": [
+        "Parent Directory",
+        "2023/",
+        "2024/",
+        "2025/",
+        "2026/",
+        "Parent Directory",
+        "2023/",
+        "2024/",
+        "2025/",
+        "2026/"
+      ]
+    },
+    {
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2002/",
+      "http_status": 404,
+      "headers": {
+        "Content-Type": "text/html; charset=iso-8859-1",
+        "Content-Length": "173",
+        "Date": "Sun, 11 Oct 2026 12:55:39 GMT"
+      },
+      "error_excerpt": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found</h1>\n<p>The requested URL was not found on this server.</p>\n</body></html>\n"
+    },
+    {
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2017/",
+      "http_status": 404,
+      "headers": {
+        "Content-Type": "text/html; charset=iso-8859-1",
+        "Content-Length": "173",
+        "Date": "Sun, 11 Oct 2026 12:55:40 GMT"
+      },
+      "error_excerpt": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found</h1>\n<p>The requested URL was not found on this server.</p>\n</body></html>\n"
+    },
+    {
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "text/html;charset=UTF-8",
+        "Content-Length": "459",
+        "Date": "Sun, 11 Oct 2026 12:55:41 GMT"
+      },
+      "response_bytes": 1989,
+      "entries_count": 13,
+      "entries_first_last": [
+        "Parent Directory",
+        "202601/",
+        "202602/",
+        "202603/",
+        "202604/",
+        "202605/",
+        "202606/",
+        "202607/",
+        "202608/",
+        "202609/",
+        "202610/",
+        "202611/",
+        "202601/",
+        "202602/",
+        "202603/",
+        "202604/",
+        "202605/",
+        "202606/",
+        "202607/",
+        "202608/",
+        "202609/",
+        "202610/",
+        "202611/",
+        "202612/"
+      ]
+    }
+  ]
+}

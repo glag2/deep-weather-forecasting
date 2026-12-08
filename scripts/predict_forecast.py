@@ -25,6 +25,7 @@ from dwf.predict import (
     predict_window,
     summarize,
 )
+from dwf.registro import registra_esecuzione
 from dwf.tables import FORECAST, SLOTS, read_table, write_table
 from dwf.train import fold_dir, load_checkpoint
 
@@ -87,4 +88,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    with registra_esecuzione("predict_forecast"):
+        main()

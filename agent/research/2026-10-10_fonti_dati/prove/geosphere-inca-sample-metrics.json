@@ -1,0 +1,40 @@
+{
+  "dataset": "inca-v1-1h-1km",
+  "request_url": "https://dataset.api.hub.geosphere.at/v1/grid/historical/inca-v1-1h-1km",
+  "parameters": {
+    "parameters": "RR",
+    "start": "2026-10-10T16:00",
+    "end": "2026-10-10T17:00",
+    "bbox": "46.495,12.467,46.506,12.478",
+    "output_format": "geojson"
+  },
+  "http_status": 200,
+  "response_headers": {
+    "Content-Length": "409",
+    "Date": "Sat, 10 Oct 2026 18:28:33 GMT",
+    "Content-Type": "application/json"
+  },
+  "response_bytes": 409,
+  "sha256": "15db58569ca160ea1ba34a19fb806cb63942886e7198ad3753b5bcd16bb9506e",
+  "request_started_utc": "2026-10-10T18:28:28.980006+00:00",
+  "request_elapsed_seconds": 0.397,
+  "response_timestamps": [
+    "2026-10-10T16:00+00:00",
+    "2026-10-10T17:00+00:00"
+  ],
+  "response_datapoints": 2,
+  "sample_coordinate_wgs84": {
+    "latitude": 46.49742126464844,
+    "longitude": 12.472732543945312,
+    "distance_from_vigo_km": 0.331
+  },
+  "parameter": {
+    "name": "1-hour precipitation sum",
+    "unit": "kg m-2",
+    "value_count": 2,
+    "non_missing_value_count": 2
+  },
+  "sample_deleted": true,
+  "observation_values_retained": false,
+  "latency_note": "The API response did not include Last-Modified; request duration is not publication latency."
+}

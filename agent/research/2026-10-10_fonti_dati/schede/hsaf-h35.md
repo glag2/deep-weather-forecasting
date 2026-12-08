@@ -1,0 +1,41 @@
+# H SAF H35
+
+- **id**: hsaf-h35
+- **nome**: H SAF H35
+- **ente**: EUMETSAT H SAF
+- **tipo**: neve
+- **variabili**: n.d.: neve/SWE/snow cover e flags da product sheet; variabili del file non decodificate
+- **unita**: n.d.: unita' del file/campione non decodificate
+- **risoluzione_spaziale**: n.d.: non ricavata da un file prodotto decodificato
+- **griglia_proiezione**: n.d.: griglia/proiezione non estratte da un campione
+- **copre_dominio_H**: parziale:  prodotto-specifica; intersezione completa con il dominio H non calcolata
+- **copre_vigo**: n.d.:  footprint/coordinate dell'asset non verificati sul punto
+- **risoluzione_temporale**: da scheda prodotto
+- **inizio_archivio_verificato**: n.d.: non verificati primo/ultimo asset; documentazione: n.d.: estremi asset non individuati
+- **fine_archivio_verificata**: n.d.: non verificati primo/ultimo asset; documentazione: n.d.: estremi asset non individuati
+- **latenza_min_mediana_max**: n.d.: nessuna coppia valid-time/pubblicazione misurata su 3 istanti
+- **fonte_latenza**: n.d.:  nessun timestamp di pubblicazione raccolto; consultare note e prove
+- **tempo_reale_entro_24h**: n.d.:  disponibilita' misurata su 3 valid-time non verificata
+- **stesso_prodotto_archivio_e_tempo_reale**: n.d.:  stream/versioni archive e NRT non confrontati
+- **byte_per_file**: n.d.: nessun file scientifico misurato
+- **file_per_giorno**: n.d.: listing completo non acquisito
+- **gb_per_anno_grezzo**: n.d.: file/day e dimensioni del periodo non misurati
+- **gb_totale_grezzo_periodo_utile**: n.d.: estremi e listing archivio non verificati
+- **gb_su_griglia_H**: n.d.: regridding non eseguito; formula: istanti x 104661 x byte/variabile
+- **formato**: n.d.: formato del prodotto/file non verificato
+- **metodo_accesso**: H SAF Product Portal; account e procedura da verificare
+- **account_necessario**: n.d.:  requisito del prodotto specifico non verificato
+- **licenza**: n.d.: termini del prodotto/versione non verificati
+- **attribuzione**: n.d.: obblighi di attribuzione non verificati
+- **conforme_vincoli**: n.d.:  coerenza archive/NRT, natura osservativa e licenza non verificate
+- **utilita_obiettivo_1**: bassa:  idoneita' e prestazioni per SWE fresca non validate
+- **utilita_obiettivo_2**: bassa:  campione/valore al punto e rappresentativita' non verificati
+- **utilita_obiettivo_3**: bassa:  pubblicazione entro 24 h e parita' archive/NRT non dimostrate
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://hsaf.meteoam.it/products/snow
+- **url_accesso**: https://hsaf.meteoam.it/products/snow
+- **data_accesso**: 2026-10-10
+- **prove**: prove/hsaf-h35/risposta.json; prove/hsaf-products-map/risposta.json; prove/hsaf-products-index/risposta.json
+- **note**: Endpoint candidato HTTP 200; prova prove/hsaf-h35/risposta.json; DA_VERIFICARE: catalogo ufficiale neve; product sheet/asset non acquisiti; verificare algoritmo, unità, montagna, archive/NRT e licenza
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

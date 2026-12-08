@@ -1,5 +1,8 @@
 # Development plan
 
+> **Superseded (August 2026, kept as history).** The live plan is [todo.md](todo.md); the state
+> at the P freeze (23/11/2026) is in [HANDOFF.md](HANDOFF.md) sections 2-4.
+
 Every entry has a **dedicated branch**, a description of what has to be done and a
 verifiable **completion criterion**. A step is not finished because the code exists: it is
 finished when the criterion is satisfied and the verification has really been run.

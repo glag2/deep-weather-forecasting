@@ -1,0 +1,6 @@
+{
+  "url_richiesto": "https://wis2box.wis.wmo.int/",
+  "codice_http": null,
+  "errore": "ConnectionError: HTTPSConnectionPool(host='wis2box.wis.wmo.int', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='wis2box.wis.wmo.int', port=443): Failed to resolve 'wis2box.wis.wmo.int' ([Errno 11001] getaddrinfo failed)\"))",
+  "rilevato_utc": "2026-10-10T17:00:31.329310+00:00"
+}

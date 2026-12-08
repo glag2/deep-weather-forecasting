@@ -1,0 +1,1032 @@
+{
+  "gpm-imerg-v07": {
+    "codice_http": 200,
+    "url_finale": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=GPM_3IMERGHH&version=07&page_size=5",
+    "file_prova": "prove/gpm-imerg-v07/risposta.json"
+  },
+  "nasa-merra2": {
+    "codice_http": 200,
+    "url_finale": "https://disc.gsfc.nasa.gov/datasets?keywords=MERRA-2",
+    "file_prova": "prove/nasa-merra2/risposta.json"
+  },
+  "jma-jra3q": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/jma-jra3q/risposta.json"
+  },
+  "dwd-cosmo-rea6": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/dwd-cosmo-rea6/risposta.json"
+  },
+  "dwd-icon-open-data": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/dwd-icon-open-data/risposta.json"
+  },
+  "eumetsat-data-store-docs": {
+    "codice_http": 200,
+    "url_finale": "https://user.eumetsat.int/resources/user-guides/eumetsat-data-store-user-guide",
+    "file_prova": "prove/eumetsat-data-store-docs/risposta.json"
+  },
+  "wmo-wis2": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/wmo-wis2/risposta.json"
+  },
+  "copernicus-dem": {
+    "codice_http": 200,
+    "url_finale": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+    "file_prova": "prove/copernicus-dem/risposta.json"
+  },
+  "clms-wsi": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/clms-wsi/risposta.json"
+  },
+  "aemet-opendata": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/aemet-opendata/risposta.json"
+  },
+  "cds-cerra": {
+    "codice_http": 200,
+    "url_finale": "https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-cerra-single-levels",
+    "file_prova": "prove/cds-cerra/risposta.json"
+  },
+  "cds-era5-land": {
+    "codice_http": 200,
+    "url_finale": "https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-era5-land",
+    "file_prova": "prove/cds-era5-land/risposta.json"
+  },
+  "cds-era5-single-levels": {
+    "codice_http": 200,
+    "url_finale": "https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-era5-single-levels",
+    "file_prova": "prove/cds-era5-single-levels/risposta.json"
+  },
+  "cdse-stac": {
+    "codice_http": 200,
+    "url_finale": "https://stac.dataspace.copernicus.eu/v1/collections?limit=500",
+    "file_prova": "prove/cdse-stac/risposta.json"
+  },
+  "clms-snow-cover": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/clms-snow-cover/risposta.json"
+  },
+  "dwd-radklim": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/dwd-radklim/risposta.json"
+  },
+  "dwd-radolan": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/dwd-radolan/risposta.json"
+  },
+  "ecmwf-aws-listing": {
+    "codice_http": 200,
+    "url_finale": "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=20260920/00z/ifs/0p25/oper/&max-keys=5",
+    "file_prova": "prove/ecmwf-aws-listing/risposta.json"
+  },
+  "ecmwf-open-data": {
+    "codice_http": 200,
+    "url_finale": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "file_prova": "prove/ecmwf-open-data/risposta.json"
+  },
+  "eobs": {
+    "codice_http": 200,
+    "url_finale": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php",
+    "file_prova": "prove/eobs/risposta.json"
+  },
+  "eumetsat-data-store": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/eumetsat-data-store/risposta.json"
+  },
+  "eumetsat-h-saf": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/",
+    "file_prova": "prove/eumetsat-h-saf/risposta.json"
+  },
+  "geosphere-inform": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/",
+    "file_prova": "prove/geosphere-inform/risposta.json"
+  },
+  "geosphere-open-data": {
+    "codice_http": 200,
+    "url_finale": "https://data.hub.geosphere.at/",
+    "file_prova": "prove/geosphere-open-data/risposta.json"
+  },
+  "ipma-open-data": {
+    "codice_http": 200,
+    "url_finale": "https://api.ipma.pt/",
+    "file_prova": "prove/ipma-open-data/risposta.json"
+  },
+  "jaxa-gsmap": {
+    "codice_http": 200,
+    "url_finale": "https://sharaku.eorc.jaxa.jp/GSMaP/",
+    "file_prova": "prove/jaxa-gsmap/risposta.json"
+  },
+  "meteo-france-arome": {
+    "codice_http": 200,
+    "url_finale": "https://meteo.data.gouv.fr/",
+    "file_prova": "prove/meteo-france-arome/risposta.json"
+  },
+  "meteogalicia-observations": {
+    "codice_http": 200,
+    "url_finale": "https://www.meteogalicia.gal/web/rss-georss-json",
+    "file_prova": "prove/meteogalicia-observations/risposta.json"
+  },
+  "meteoswiss-opendata": {
+    "codice_http": 200,
+    "url_finale": "https://opendatadocs.meteoswiss.ch/",
+    "file_prova": "prove/meteoswiss-opendata/risposta.json"
+  },
+  "modis-mod10a1": {
+    "codice_http": 200,
+    "url_finale": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=MOD10A1&page_size=5",
+    "file_prova": "prove/modis-mod10a1/risposta.json"
+  },
+  "noaa-ghcn-d": {
+    "codice_http": 200,
+    "url_finale": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+    "file_prova": "prove/noaa-ghcn-d/risposta.json"
+  },
+  "noaa-ims": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/noaa-ims/risposta.json"
+  },
+  "noaa-isd": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/noaa-isd/risposta.json"
+  },
+  "geosphere-stations-current": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=current",
+    "file_prova": "prove/geosphere-stations-current/risposta.json"
+  },
+  "geosphere-stations-historical": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=historical",
+    "file_prova": "prove/geosphere-stations-historical/risposta.json"
+  },
+  "geosphere-grids-current": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/datasets?type=grid&mode=current",
+    "file_prova": "prove/geosphere-grids-current/risposta.json"
+  },
+  "aemet-faqs": {
+    "codice_http": 200,
+    "url_finale": "https://opendata.aemet.es/centrodedescargas/faqs",
+    "file_prova": "prove/aemet-faqs/risposta.json"
+  },
+  "meteogalicia-station-network": {
+    "codice_http": 200,
+    "url_finale": "https://www.meteogalicia.gal/web/observacion/rede",
+    "file_prova": "prove/meteogalicia-station-network/risposta.json"
+  },
+  "meteogalicia-updates": {
+    "codice_http": 200,
+    "url_finale": "https://www.meteogalicia.gal/web/actualizacions-avisos-rss",
+    "file_prova": "prove/meteogalicia-updates/risposta.json"
+  },
+  "ipma-stations": {
+    "codice_http": 200,
+    "url_finale": "https://api.ipma.pt/open-data/observation/meteorology/stations/stations.json",
+    "file_prova": "prove/ipma-stations/risposta.json"
+  },
+  "aemet-opendata-home": {
+    "codice_http": 200,
+    "url_finale": "https://opendata.aemet.es/centrodedescargas/inicio",
+    "file_prova": "prove/aemet-opendata-home/risposta.json"
+  },
+  "geosphere-stations-tirol": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v1-1h/filter?state=Tirol",
+    "file_prova": "prove/geosphere-stations-tirol/risposta.json"
+  },
+  "geosphere-stations-kaernten": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v1-1h/filter?state=K%C3%A4rnten",
+    "file_prova": "prove/geosphere-stations-kaernten/risposta.json"
+  },
+  "geosphere-stations-all": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v1-1h/filter",
+    "file_prova": "prove/geosphere-stations-all/risposta.json"
+  },
+  "geosphere-hourly-metadata": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v1-1h/metadata",
+    "file_prova": "prove/geosphere-hourly-metadata/risposta.json"
+  },
+  "geosphere-api-endpoints": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/docs/user-guide/endpoints.html",
+    "file_prova": "prove/geosphere-api-endpoints/risposta.json"
+  },
+  "geosphere-api-license": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/docs/user-guide/license.html",
+    "file_prova": "prove/geosphere-api-license/risposta.json"
+  },
+  "meteoswiss-combiprecip": {
+    "codice_http": 200,
+    "url_finale": "https://opendatadocs.meteoswiss.ch/d-radar-data/d1-precipitation-radar-products",
+    "file_prova": "prove/meteoswiss-combiprecip/risposta.json"
+  },
+  "meteoswiss-rhiresd": {
+    "codice_http": 200,
+    "url_finale": "https://opendatadocs.meteoswiss.ch/c-climate-data/c3-ground-based-climate-data",
+    "file_prova": "prove/meteoswiss-rhiresd/risposta.json"
+  },
+  "meteo-france-radar": {
+    "codice_http": 200,
+    "url_finale": "https://meteo.data.gouv.fr/",
+    "file_prova": "prove/meteo-france-radar/risposta.json"
+  },
+  "geosphere-inca-rr": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/grid/historical/inca-v1-1h-1km/metadata",
+    "file_prova": "prove/geosphere-inca-rr/risposta.json"
+  },
+  "hsaf-h60": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/products/precipitation",
+    "file_prova": "prove/hsaf-h60/risposta.json"
+  },
+  "hsaf-h10": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/products/snow",
+    "file_prova": "prove/hsaf-h10/risposta.json"
+  },
+  "persiann-ccs": {
+    "codice_http": 200,
+    "url_finale": "https://chrsdata.eng.uci.edu/",
+    "file_prova": "prove/persiann-ccs/risposta.json"
+  },
+  "pdir-now": {
+    "codice_http": 200,
+    "url_finale": "https://chrsdata.eng.uci.edu/",
+    "file_prova": "prove/pdir-now/risposta.json"
+  },
+  "chirp": {
+    "codice_http": 200,
+    "url_finale": "https://www.chc.ucsb.edu/data/chirps",
+    "file_prova": "prove/chirp/risposta.json"
+  },
+  "modis-myd10a1": {
+    "codice_http": 200,
+    "url_finale": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=MYD10A1&page_size=5",
+    "file_prova": "prove/modis-myd10a1/risposta.json"
+  },
+  "viirs-vnp10a1": {
+    "codice_http": 200,
+    "url_finale": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=VNP10A1&page_size=5",
+    "file_prova": "prove/viirs-vnp10a1/risposta.json"
+  },
+  "viirs-vj110a1": {
+    "codice_http": 200,
+    "url_finale": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=VJ110A1&page_size=5",
+    "file_prova": "prove/viirs-vj110a1/risposta.json"
+  },
+  "ims-4km": {
+    "codice_http": 200,
+    "url_finale": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/",
+    "file_prova": "prove/ims-4km/risposta.json"
+  },
+  "clms-hr-wsi": {
+    "codice_http": 200,
+    "url_finale": "https://wekeo.copernicus.eu/",
+    "file_prova": "prove/clms-hr-wsi/risposta.json"
+  },
+  "amsr2-swe": {
+    "codice_http": 200,
+    "url_finale": "https://www.eorc.jaxa.jp/AMSR/",
+    "file_prova": "prove/amsr2-swe/risposta.json"
+  },
+  "slf-imis": {
+    "codice_http": 200,
+    "url_finale": "https://www.slf.ch/en/",
+    "file_prova": "prove/slf-imis/risposta.json"
+  },
+  "geosphere-tawes": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=current",
+    "file_prova": "prove/geosphere-tawes/risposta.json"
+  },
+  "igra2": {
+    "codice_http": 200,
+    "url_finale": "https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive",
+    "file_prova": "prove/igra2/risposta.json"
+  },
+  "mtg-fci": {
+    "codice_http": 200,
+    "url_finale": "https://user.eumetsat.int/resources/user-guides/eumetsat-data-store-user-guide",
+    "file_prova": "prove/mtg-fci/risposta.json"
+  },
+  "nwc-saf": {
+    "codice_http": 200,
+    "url_finale": "https://www.nwcsaf.org/",
+    "file_prova": "prove/nwc-saf/risposta.json"
+  },
+  "ims-1km": {
+    "codice_http": 200,
+    "url_finale": "https://noaadata.apps.nsidc.org/NOAA/G02156/1km/",
+    "file_prova": "prove/ims-1km/risposta.json"
+  },
+  "hsaf-products-index": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/products/download-products",
+    "file_prova": "prove/hsaf-products-index/risposta.json"
+  },
+  "ims-nsidc-landing": {
+    "codice_http": 200,
+    "url_finale": "https://nsidc.org/data/g02156/versions/1",
+    "file_prova": "prove/ims-nsidc-landing/risposta.json"
+  },
+  "ims-nsidc-data": {
+    "codice_http": 200,
+    "url_finale": "https://noaadata.apps.nsidc.org/NOAA/G02156/",
+    "file_prova": "prove/ims-nsidc-data/risposta.json"
+  },
+  "geosphere-api-resources": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/docs/user-guide/resource.html",
+    "file_prova": "prove/geosphere-api-resources/risposta.json"
+  },
+  "geosphere-api-openapi-docs": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/openapi-docs",
+    "file_prova": "prove/geosphere-api-openapi-docs/risposta.json"
+  },
+  "ims-4km-first": {
+    "codice_http": 200,
+    "url_finale": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2004/",
+    "file_prova": "prove/ims-4km-first/risposta.json"
+  },
+  "ims-4km-latest": {
+    "codice_http": 200,
+    "url_finale": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/",
+    "file_prova": "prove/ims-4km-latest/risposta.json"
+  },
+  "ims-1km-first": {
+    "codice_http": 200,
+    "url_finale": "https://noaadata.apps.nsidc.org/NOAA/G02156/1km/2014/",
+    "file_prova": "prove/ims-1km-first/risposta.json"
+  },
+  "ims-1km-latest": {
+    "codice_http": 200,
+    "url_finale": "https://noaadata.apps.nsidc.org/NOAA/G02156/1km/2026/",
+    "file_prova": "prove/ims-1km-latest/risposta.json"
+  },
+  "hsaf-products-map": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/service/product_map.php",
+    "file_prova": "prove/hsaf-products-map/risposta.json"
+  },
+  "hsaf-precipitation-category": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/products/precipitation",
+    "file_prova": "prove/hsaf-precipitation-category/risposta.json"
+  },
+  "hsaf-snow-category": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/products/snow",
+    "file_prova": "prove/hsaf-snow-category/risposta.json"
+  },
+  "hsaf-h65-detail": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/service/detail.php?product=h65",
+    "file_prova": "prove/hsaf-h65-detail/risposta.json"
+  },
+  "hsaf-h68-detail": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/service/detail.php?product=h68",
+    "file_prova": "prove/hsaf-h68-detail/risposta.json"
+  },
+  "hsaf-h90-detail": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/service/detail.php?product=h90",
+    "file_prova": "prove/hsaf-h90-detail/risposta.json"
+  },
+  "hsaf-h63": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/service/detail.php?product=h63",
+    "file_prova": "prove/hsaf-h63/risposta.json"
+  },
+  "hsaf-h90": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/service/detail.php?product=h90",
+    "file_prova": "prove/hsaf-h90/risposta.json"
+  },
+  "hsaf-h68": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/service/detail.php?product=h68",
+    "file_prova": "prove/hsaf-h68/risposta.json"
+  },
+  "hsaf-h65": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/service/detail.php?product=h65",
+    "file_prova": "prove/hsaf-h65/risposta.json"
+  },
+  "geosphere-api-openapi": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/openapi.json",
+    "file_prova": "prove/geosphere-api-openapi/risposta.json"
+  },
+  "geosphere-api-openapi-guide": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/docs/user-guide/openapi.html",
+    "file_prova": "prove/geosphere-api-openapi-guide/risposta.json"
+  },
+  "ifs-analysis": {
+    "codice_http": 200,
+    "url_finale": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "file_prova": "prove/ifs-analysis/risposta.json"
+  },
+  "icon-analysis": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/icon-analysis/risposta.json"
+  },
+  "icon-ch1": {
+    "codice_http": 200,
+    "url_finale": "https://opendatadocs.meteoswiss.ch/",
+    "file_prova": "prove/icon-ch1/risposta.json"
+  },
+  "icon-ch2": {
+    "codice_http": 200,
+    "url_finale": "https://opendatadocs.meteoswiss.ch/",
+    "file_prova": "prove/icon-ch2/risposta.json"
+  },
+  "hsaf-h61": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/products/precipitation",
+    "file_prova": "prove/hsaf-h61/risposta.json"
+  },
+  "hsaf-h64": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/products/precipitation",
+    "file_prova": "prove/hsaf-h64/risposta.json"
+  },
+  "hsaf-h11": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/products/snow",
+    "file_prova": "prove/hsaf-h11/risposta.json"
+  },
+  "hsaf-h12": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/products/snow",
+    "file_prova": "prove/hsaf-h12/risposta.json"
+  },
+  "hsaf-h13": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/products/snow",
+    "file_prova": "prove/hsaf-h13/risposta.json"
+  },
+  "hsaf-h34": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/products/snow",
+    "file_prova": "prove/hsaf-h34/risposta.json"
+  },
+  "hsaf-h35": {
+    "codice_http": 200,
+    "url_finale": "https://hsaf.meteoam.it/products/snow",
+    "file_prova": "prove/hsaf-h35/risposta.json"
+  },
+  "clms-swe": {
+    "codice_http": 404,
+    "url_finale": null,
+    "file_prova": "prove/clms-swe/risposta.json"
+  },
+  "wis2-global-broker": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/wis2-global-broker/risposta.json"
+  },
+  "wis2-global-cache": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/wis2-global-cache/risposta.json"
+  },
+  "mtg-li": {
+    "codice_http": 200,
+    "url_finale": "https://user.eumetsat.int/resources/user-guides/eumetsat-data-store-user-guide",
+    "file_prova": "prove/mtg-li/risposta.json"
+  },
+  "ifs-invariants": {
+    "codice_http": 200,
+    "url_finale": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "file_prova": "prove/ifs-invariants/risposta.json"
+  },
+  "era5-invariants": {
+    "codice_http": 200,
+    "url_finale": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview",
+    "file_prova": "prove/era5-invariants/risposta.json"
+  },
+  "esa-worldcover": {
+    "codice_http": 200,
+    "url_finale": "https://esa-worldcover.org/en",
+    "file_prova": "prove/esa-worldcover/risposta.json"
+  },
+  "corine": {
+    "codice_http": 200,
+    "url_finale": "https://land.copernicus.eu/en/products/corine-land-cover",
+    "file_prova": "prove/corine/risposta.json"
+  },
+  "glaciers-glims-rgi": {
+    "codice_http": 200,
+    "url_finale": "https://www.glims.org/",
+    "file_prova": "prove/glaciers-glims-rgi/risposta.json"
+  },
+  "benchmark-ifs-hres": {
+    "codice_http": 200,
+    "url_finale": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "file_prova": "prove/benchmark-ifs-hres/risposta.json"
+  },
+  "benchmark-aifs": {
+    "codice_http": 200,
+    "url_finale": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "file_prova": "prove/benchmark-aifs/risposta.json"
+  },
+  "benchmark-icon": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/benchmark-icon/risposta.json"
+  },
+  "benchmark-icon-ch": {
+    "codice_http": 200,
+    "url_finale": "https://opendatadocs.meteoswiss.ch/",
+    "file_prova": "prove/benchmark-icon-ch/risposta.json"
+  },
+  "benchmark-arome": {
+    "codice_http": 200,
+    "url_finale": "https://meteo.data.gouv.fr/",
+    "file_prova": "prove/benchmark-arome/risposta.json"
+  },
+  "benchmark-arpav": {
+    "codice_http": 200,
+    "url_finale": "https://www.arpa.veneto.it/",
+    "file_prova": "prove/benchmark-arpav/risposta.json"
+  },
+  "era5t": {
+    "codice_http": 200,
+    "url_finale": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview",
+    "file_prova": "prove/era5t/risposta.json"
+  },
+  "era5-land": {
+    "codice_http": 200,
+    "url_finale": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=overview",
+    "file_prova": "prove/era5-land/risposta.json"
+  },
+  "cerra": {
+    "codice_http": 200,
+    "url_finale": "https://cds.climate.copernicus.eu/datasets/reanalysis-cerra-single-levels?tab=overview",
+    "file_prova": "prove/cerra/risposta.json"
+  },
+  "cerra-land": {
+    "codice_http": 200,
+    "url_finale": "https://cds.climate.copernicus.eu/",
+    "file_prova": "prove/cerra-land/risposta.json"
+  },
+  "cosmo-rea6": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/cosmo-rea6/risposta.json"
+  },
+  "merra2": {
+    "codice_http": 502,
+    "url_finale": "https://disc.gsfc.nasa.gov/datasets?keywords=MERRA-2",
+    "file_prova": "prove/merra2/risposta.json"
+  },
+  "jra3q": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/jra3q/risposta.json"
+  },
+  "ifs-oper": {
+    "codice_http": 200,
+    "url_finale": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "file_prova": "prove/ifs-oper/risposta.json"
+  },
+  "ifs-open-data": {
+    "codice_http": 200,
+    "url_finale": "https://www.ecmwf.int/en/forecasts/datasets/open-data",
+    "file_prova": "prove/ifs-open-data/risposta.json"
+  },
+  "gfs": {
+    "codice_http": 200,
+    "url_finale": "https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast",
+    "file_prova": "prove/gfs/risposta.json"
+  },
+  "gdas": {
+    "codice_http": 404,
+    "url_finale": "https://www.ncei.noaa.gov/products/weather-climate-models/global-data-assimilation-system",
+    "file_prova": "prove/gdas/risposta.json"
+  },
+  "icon-global": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/icon-global/risposta.json"
+  },
+  "icon-ch": {
+    "codice_http": 200,
+    "url_finale": "https://opendatadocs.meteoswiss.ch/",
+    "file_prova": "prove/icon-ch/risposta.json"
+  },
+  "arome": {
+    "codice_http": 200,
+    "url_finale": "https://meteo.data.gouv.fr/",
+    "file_prova": "prove/arome/risposta.json"
+  },
+  "era6": {
+    "codice_http": 200,
+    "url_finale": "https://www.ecmwf.int/",
+    "file_prova": "prove/era6/risposta.json"
+  },
+  "opera": {
+    "codice_http": 200,
+    "url_finale": "https://www.eumetnet.eu/observations/weather-radar-network/",
+    "file_prova": "prove/opera/risposta.json"
+  },
+  "dpc-radar": {
+    "codice_http": 200,
+    "url_finale": "https://www.protezionecivile.gov.it/it/",
+    "file_prova": "prove/dpc-radar/risposta.json"
+  },
+  "arpav-radar": {
+    "codice_http": 200,
+    "url_finale": "https://www.arpa.veneto.it/",
+    "file_prova": "prove/arpav-radar/risposta.json"
+  },
+  "meteoswiss-radar": {
+    "codice_http": 200,
+    "url_finale": "https://opendatadocs.meteoswiss.ch/",
+    "file_prova": "prove/meteoswiss-radar/risposta.json"
+  },
+  "radolan": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/radolan/risposta.json"
+  },
+  "radklim": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/radklim/risposta.json"
+  },
+  "geosphere-radar": {
+    "codice_http": 200,
+    "url_finale": "https://data.hub.geosphere.at/",
+    "file_prova": "prove/geosphere-radar/risposta.json"
+  },
+  "imerg-early": {
+    "codice_http": 200,
+    "url_finale": "https://gpm.nasa.gov/data/imerg",
+    "file_prova": "prove/imerg-early/risposta.json"
+  },
+  "imerg-late": {
+    "codice_http": 200,
+    "url_finale": "https://gpm.nasa.gov/data/imerg",
+    "file_prova": "prove/imerg-late/risposta.json"
+  },
+  "imerg-final": {
+    "codice_http": 200,
+    "url_finale": "https://gpm.nasa.gov/data/imerg",
+    "file_prova": "prove/imerg-final/risposta.json"
+  },
+  "msg-mpe": {
+    "codice_http": 200,
+    "url_finale": "https://www.eumetsat.int/",
+    "file_prova": "prove/msg-mpe/risposta.json"
+  },
+  "gsmap": {
+    "codice_http": 200,
+    "url_finale": "https://sharaku.eorc.jaxa.jp/GSMaP/",
+    "file_prova": "prove/gsmap/risposta.json"
+  },
+  "cmorph": {
+    "codice_http": 200,
+    "url_finale": "https://www.cpc.ncep.noaa.gov/products/janowiak/cmorph_description.html",
+    "file_prova": "prove/cmorph/risposta.json"
+  },
+  "persiann": {
+    "codice_http": 200,
+    "url_finale": "https://chrsdata.eng.uci.edu/",
+    "file_prova": "prove/persiann/risposta.json"
+  },
+  "chirps": {
+    "codice_http": 200,
+    "url_finale": "https://www.chc.ucsb.edu/data/chirps",
+    "file_prova": "prove/chirps/risposta.json"
+  },
+  "spartacus": {
+    "codice_http": 200,
+    "url_finale": "https://data.hub.geosphere.at/",
+    "file_prova": "prove/spartacus/risposta.json"
+  },
+  "griglie-italia": {
+    "codice_http": 200,
+    "url_finale": "https://scia.isprambiente.it/",
+    "file_prova": "prove/griglie-italia/risposta.json"
+  },
+  "apgd": {
+    "codice_http": 200,
+    "url_finale": "https://www.envidat.ch/",
+    "file_prova": "prove/apgd/risposta.json"
+  },
+  "mswep": {
+    "codice_http": 200,
+    "url_finale": "https://www.gloh2o.org/",
+    "file_prova": "prove/mswep/risposta.json"
+  },
+  "viirs-snow": {
+    "codice_http": 404,
+    "url_finale": "https://www.ncei.noaa.gov/products/satellite/viirs",
+    "file_prova": "prove/viirs-snow/risposta.json"
+  },
+  "ims": {
+    "codice_http": 404,
+    "url_finale": "https://www.nesdis.noaa.gov/our-environment/ice-and-snow/ims-snow-and-ice-products",
+    "file_prova": "prove/ims/risposta.json"
+  },
+  "globsnow": {
+    "codice_http": 200,
+    "url_finale": "https://www.globsnow.info/",
+    "file_prova": "prove/globsnow/risposta.json"
+  },
+  "clms-sce": {
+    "codice_http": 404,
+    "url_finale": "https://land.copernicus.eu/en/products/snow/snow-cover-extent-europe",
+    "file_prova": "prove/clms-sce/risposta.json"
+  },
+  "amsr2-snow": {
+    "codice_http": 200,
+    "url_finale": "https://www.eorc.jaxa.jp/AMSR/",
+    "file_prova": "prove/amsr2-snow/risposta.json"
+  },
+  "slf-snow": {
+    "codice_http": 200,
+    "url_finale": "https://www.slf.ch/en/",
+    "file_prova": "prove/slf-snow/risposta.json"
+  },
+  "arpav-snow": {
+    "codice_http": 200,
+    "url_finale": "https://www.arpa.veneto.it/",
+    "file_prova": "prove/arpav-snow/risposta.json"
+  },
+  "meteotrentino-snow": {
+    "codice_http": 200,
+    "url_finale": "https://www.meteotrentino.it/",
+    "file_prova": "prove/meteotrentino-snow/risposta.json"
+  },
+  "bolzano-snow": {
+    "codice_http": 200,
+    "url_finale": "https://meteo.provincia.bz.it/it",
+    "file_prova": "prove/bolzano-snow/risposta.json"
+  },
+  "geosphere-snow": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/",
+    "file_prova": "prove/geosphere-snow/risposta.json"
+  },
+  "meteomont": {
+    "codice_http": 200,
+    "url_finale": "https://www.carabinieri.it/",
+    "file_prova": "prove/meteomont/risposta.json"
+  },
+  "arpav-stations": {
+    "codice_http": 200,
+    "url_finale": "https://www.arpa.veneto.it/",
+    "file_prova": "prove/arpav-stations/risposta.json"
+  },
+  "bolzano-stations": {
+    "codice_http": 200,
+    "url_finale": "https://meteo.provincia.bz.it/it",
+    "file_prova": "prove/bolzano-stations/risposta.json"
+  },
+  "trentino-stations": {
+    "codice_http": 200,
+    "url_finale": "https://www.meteotrentino.it/",
+    "file_prova": "prove/trentino-stations/risposta.json"
+  },
+  "wis2": {
+    "codice_http": 404,
+    "url_finale": "https://wmo.int/activities/wis2",
+    "file_prova": "prove/wis2/risposta.json"
+  },
+  "ghcn-d": {
+    "codice_http": 200,
+    "url_finale": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+    "file_prova": "prove/ghcn-d/risposta.json"
+  },
+  "ecad": {
+    "codice_http": 200,
+    "url_finale": "https://www.ecad.eu/",
+    "file_prova": "prove/ecad/risposta.json"
+  },
+  "meteogalicia-stations": {
+    "codice_http": 200,
+    "url_finale": "https://www.meteogalicia.gal/web/observacion/rede",
+    "file_prova": "prove/meteogalicia-stations/risposta.json"
+  },
+  "aemet-stations": {
+    "codice_http": 200,
+    "url_finale": "https://opendata.aemet.es/centrodedescargas/inicio",
+    "file_prova": "prove/aemet-stations/risposta.json"
+  },
+  "radiosonde": {
+    "codice_http": 200,
+    "url_finale": "https://weather.uwyo.edu/upperair/",
+    "file_prova": "prove/radiosonde/risposta.json"
+  },
+  "satellite-sounder": {
+    "codice_http": 200,
+    "url_finale": "https://www.eumetsat.int/",
+    "file_prova": "prove/satellite-sounder/risposta.json"
+  },
+  "msg-seviri": {
+    "codice_http": 404,
+    "url_finale": "https://www.eumetsat.int/meteosat-imagery",
+    "file_prova": "prove/msg-seviri/risposta.json"
+  },
+  "static-dem": {
+    "codice_http": 200,
+    "url_finale": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+    "file_prova": "prove/static-dem/risposta.json"
+  },
+  "static-landcover": {
+    "codice_http": 200,
+    "url_finale": "https://land.copernicus.eu/en",
+    "file_prova": "prove/static-landcover/risposta.json"
+  },
+  "static-land-sea": {
+    "codice_http": 200,
+    "url_finale": "https://cds.climate.copernicus.eu/",
+    "file_prova": "prove/static-land-sea/risposta.json"
+  },
+  "static-soil": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/static-soil/risposta.json"
+  },
+  "benchmark-persistence": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/benchmark-persistence/risposta.json"
+  },
+  "benchmark-climatology": {
+    "codice_http": null,
+    "url_finale": null,
+    "file_prova": "prove/benchmark-climatology/risposta.json"
+  },
+  "benchmark-era5": {
+    "codice_http": 200,
+    "url_finale": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview",
+    "file_prova": "prove/benchmark-era5/risposta.json"
+  },
+  "benchmark-observations": {
+    "codice_http": 200,
+    "url_finale": "https://www.arpa.veneto.it/",
+    "file_prova": "prove/benchmark-observations/risposta.json"
+  },
+  "geosphere-tawes-current-metadata": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min/metadata",
+    "file_prova": "prove/geosphere-tawes-current-metadata/risposta.json"
+  },
+  "meteoswiss-radar-stac": {
+    "codice_http": 200,
+    "url_finale": "https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-radar-precip",
+    "file_prova": "prove/meteoswiss-radar-stac/risposta.json"
+  },
+  "meteoswiss-radar-stac-items": {
+    "codice_http": 200,
+    "url_finale": "https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-radar-precip/items?limit=3",
+    "file_prova": "prove/meteoswiss-radar-stac-items/risposta.json"
+  },
+  "arpav-live-page": {
+    "codice_http": 200,
+    "url_finale": "https://www.arpa.veneto.it/dati-ambientali/dati-in-diretta/meteo-idro-nivo/variabili_meteo",
+    "file_prova": "prove/arpav-live-page/risposta.json"
+  },
+  "arpav-hourly-form": {
+    "codice_http": 200,
+    "url_finale": "https://www.arpa.veneto.it/dati-ambientali/dati-storici/meteo-idro-nivo/dispenser-meteo-orari",
+    "file_prova": "prove/arpav-hourly-form/risposta.json"
+  },
+  "arpav-climate-catalog": {
+    "codice_http": 200,
+    "url_finale": "https://www.arpa.veneto.it/dati-ambientali/open-data/clima/principali-variabili-meteorologiche",
+    "file_prova": "prove/arpav-climate-catalog/risposta.json"
+  },
+  "arpav-station-registry": {
+    "codice_http": 200,
+    "url_finale": "https://api.arpa.veneto.it/REST/v1/meteo_meteogrammi?rete=MGRAMMI&coordcd=18&orario=0&rnd=0.08030207994478744",
+    "file_prova": "prove/arpav-station-registry/risposta.json"
+  },
+  "arpav-legacy-hourly": {
+    "codice_http": 200,
+    "url_finale": "https://www.ambienteveneto.it/datiorari/",
+    "file_prova": "prove/arpav-legacy-hourly/risposta.json"
+  },
+  "imerg-early-granules": {
+    "codice_http": 200,
+    "url_finale": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2723758340-GES_DISC&page_size=1&sort_key%5B%5D=-start_date",
+    "file_prova": "prove/imerg-early-granules/risposta.json"
+  },
+  "imerg-late-granules": {
+    "codice_http": 200,
+    "url_finale": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2723754845-GES_DISC&page_size=1&sort_key%5B%5D=-start_date",
+    "file_prova": "prove/imerg-late-granules/risposta.json"
+  },
+  "arpav-live-client-script": {
+    "codice_http": 200,
+    "url_finale": "https://www.arpa.veneto.it/static/js/client.4052bb11.chunk.js",
+    "file_prova": "prove/arpav-live-client-script/risposta.json"
+  },
+  "arpav-hourly-legacy-script": {
+    "codice_http": 200,
+    "url_finale": "https://www.ambienteveneto.it/datiorari/VediOrari.js?v=1.2",
+    "file_prova": "prove/arpav-hourly-legacy-script/risposta.json"
+  },
+  "arpav-hourly-precip-stations": {
+    "codice_http": 200,
+    "url_finale": "https://www.ambienteveneto.it/datiorari/getXmlStazioniOrari.php?anno=2026&sensore=PREC",
+    "file_prova": "prove/arpav-hourly-precip-stations/risposta.json"
+  },
+  "trentino-home-json-page": {
+    "codice_http": 200,
+    "url_finale": "https://www.meteotrentino.it/wp-json/wp/v2/pages/176",
+    "file_prova": "prove/trentino-home-json-page/risposta.json"
+  },
+  "bolzano-home-script": {
+    "codice_http": 200,
+    "url_finale": "https://meteo.provincia.bz.it/shp.js?v=2026-07-27T14:55:00.000Z",
+    "file_prova": "prove/bolzano-home-script/risposta.json"
+  },
+  "bolzano-stations-valley": {
+    "codice_http": 200,
+    "url_finale": "https://static-meteo.provincia.bz.it/stations-data/website/valley.json",
+    "file_prova": "prove/bolzano-stations-valley/risposta.json"
+  },
+  "bolzano-stations-mountain": {
+    "codice_http": 200,
+    "url_finale": "https://static-meteo.provincia.bz.it/stations-data/website/mountain.json",
+    "file_prova": "prove/bolzano-stations-mountain/risposta.json"
+  },
+  "bolzano-stations-watercourse": {
+    "codice_http": 200,
+    "url_finale": "https://static-meteo.provincia.bz.it/stations-data/website/watercourse.json",
+    "file_prova": "prove/bolzano-stations-watercourse/risposta.json"
+  },
+  "bolzano-station-sensor-types": {
+    "codice_http": 200,
+    "url_finale": "https://static-meteo.provincia.bz.it/stations-data/website/sensor_type.json",
+    "file_prova": "prove/bolzano-station-sensor-types/risposta.json"
+  },
+  "trentino-stations-page": {
+    "codice_http": 200,
+    "url_finale": "https://www.meteotrentino.it/dati/meteo/mappa-delle-stazioni/",
+    "file_prova": "prove/trentino-stations-page/risposta.json"
+  },
+  "trentino-maps-layer-script": {
+    "codice_http": 200,
+    "url_finale": "https://www.meteotrentino.it/wp-content/plugins/maps-layer/build/view.js?ver=46489b09583c8d6e7f39",
+    "file_prova": "prove/trentino-maps-layer-script/risposta.json"
+  },
+  "trentino-locations-json": {
+    "codice_http": 200,
+    "url_finale": "https://www.meteotrentino.it/wp-content/uploads/jsonfiles/locations.json",
+    "file_prova": "prove/trentino-locations-json/risposta.json"
+  },
+  "trentino-stations-page-json": {
+    "codice_http": 200,
+    "url_finale": "https://www.meteotrentino.it/wp-json/wp/v2/pages/210",
+    "file_prova": "prove/trentino-stations-page-json/risposta.json"
+  },
+  "ims-nsidc-metadata": {
+    "codice_http": 200,
+    "url_finale": "https://nsidc.org/api/dataset/metadata/v2/oai?verb=GetRecord&metadataPrefix=dif&identifier=G02156.001",
+    "file_prova": "prove/ims-nsidc-metadata/risposta.json"
+  },
+  "arpav-hourly-xml": {
+    "codice_http": 200,
+    "url_finale": "https://www.ambienteveneto.it/datiorari/getXmlSensore.php?cd=3110&an=2026",
+    "file_prova": "prove/arpav-hourly-xml/risposta.json"
+  },
+  "arpav-hourly-csv": {
+    "codice_http": 200,
+    "url_finale": "https://www.ambienteveneto.it/datiorari/getXmlSensore.php?cd=3110&an=2026&csv",
+    "file_prova": "prove/arpav-hourly-csv/risposta.json"
+  },
+  "geosphere-tawes-historical-metadata": {
+    "codice_http": 200,
+    "url_finale": "https://dataset.api.hub.geosphere.at/v1/station/historical/tawes-v1-10min/metadata",
+    "file_prova": "prove/geosphere-tawes-historical-metadata/risposta.json"
+  }
+}

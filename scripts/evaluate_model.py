@@ -35,6 +35,7 @@ from dwf.evaluate import (
     persistence_baseline,
     reliability_table,
 )
+from dwf.registro import conserva_precedente, registra_esecuzione
 from dwf.tables import CALIBRATION, METRICS, RELIABILITY, write_table
 from dwf.train import fold_dir, load_checkpoint
 
@@ -45,9 +46,10 @@ def costruisci_dataset(config, input_layout, stats, fold, split, reader):
     starts = sample_starts(config, fold, split)
     if not starts:
         return None
+    # Come la validazione: IMERG mascherato e ritardo della neve fissi, non estratti a caso.
     return WeatherWindowDataset(
         config, input_layout, stats, starts, reader,
-        crop_size=None, crops_per_window=1, seed=config.training.seed,
+        crop_size=None, crops_per_window=1, seed=config.training.seed, deterministic_crops=True,
     )
 
 
@@ -194,6 +196,10 @@ def main() -> None:
 
     destinazione = fold_dir(config, args.fold)
     destinazione.mkdir(parents=True, exist_ok=True)
+    for tabella in (METRICS, RELIABILITY, CALIBRATION):
+        spostata = conserva_precedente(tabella.path(destinazione))
+        if spostata is not None:
+            print(f"precedente  : {spostata}")
     print(f"\nmetriche    : {write_table(metriche, METRICS, destinazione)}")
     print(f"affidabilita: {write_table(affidabilita, RELIABILITY, destinazione)}")
     if tabella_calibrazione is not None:
@@ -231,4 +237,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    with registra_esecuzione("evaluate_model", archivia_codice=True):
+        main()

@@ -1,0 +1,20 @@
+{
+  "source": "Meteotrentino official OpenData page via WordPress REST API",
+  "url_requested": "https://www.meteotrentino.it/wp-json/wp/v2/pages/1260?_fields=id,link,title,content,modified",
+  "url_final": "https://www.meteotrentino.it/wp-json/wp/v2/pages/1260?_fields=id,link,title,content,modified",
+  "http_status": 200,
+  "response_headers": {
+    "Content-Type": "application/json; charset=UTF-8",
+    "Content-Length": "222",
+    "Date": "Sun, 11 Oct 2026 12:08:50 GMT"
+  },
+  "response_bytes": 222,
+  "retrieved_at_utc": "2026-10-11T12:08:28.780207+00:00",
+  "wordpress_page_id": 1260,
+  "wordpress_modified": "2026-09-28T15:40:51",
+  "visible_content_characters": 0,
+  "license_terms_found": false,
+  "dataset_links_found": false,
+  "body_saved": false,
+  "scope_note": "This page response does not establish whether other Meteotrentino sources or datasets have reuse terms."
+}

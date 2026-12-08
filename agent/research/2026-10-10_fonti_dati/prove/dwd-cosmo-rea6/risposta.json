@@ -1,0 +1,6 @@
+{
+  "url_richiesto": "https://opendata.dwd.de/climate_environment/REA/COSMO_REA6/",
+  "codice_http": null,
+  "errore": "SSLError: HTTPSConnectionPool(host='opendata.dwd.de', port=443): Max retries exceeded with url: /climate_environment/REA/COSMO_REA6/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)')))",
+  "rilevato_utc": "2026-10-10T17:00:00.242081+00:00"
+}

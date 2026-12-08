@@ -1,0 +1,44 @@
+{
+  "url_richiesto": "https://disc.gsfc.nasa.gov/datasets?keywords=MERRA-2",
+  "url_finale": "https://disc.gsfc.nasa.gov/datasets?keywords=MERRA-2",
+  "host_finale": "disc.gsfc.nasa.gov",
+  "codice_http": 502,
+  "intestazioni": {
+    "Content-Type": "text/html; charset=iso-8859-1",
+    "Content-Length": "341",
+    "Date": "Sat, 10 Oct 2026 19:16:00 GMT"
+  },
+  "byte_testo_salvati": 341,
+  "estratto": "<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>502 Proxy Error</title>\n</head><body>\n<h1>Proxy Error</h1>\n<p>The proxy server received an invalid\r\nresponse from an upstream server.<br />\r\nThe proxy server could not handle the request<p>Reason: <strong>Error reading from remote server</strong></p></p>\n</body></html>\n",
+  "errore": "HTTP 502",
+  "tempo_totale_s": 115.735,
+  "rilevato_utc": "2026-10-10T19:16:14.076584+00:00",
+  "tentativi": [
+    {
+      "url_richiesto": "https://disc.gsfc.nasa.gov/datasets?keywords=MERRA-2",
+      "url_finale": "https://disc.gsfc.nasa.gov/datasets?keywords=MERRA-2",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Last-Modified": "Mon, 21 Sep 2026 19:05:27 GMT",
+        "ETag": "W/\"b0c-1a0c55be065\"",
+        "Date": "Sat, 10 Oct 2026 19:08:45 GMT"
+      },
+      "byte_testo_salvati": 2828,
+      "rilevato_utc": "2026-10-10T19:08:40.847468+00:00"
+    },
+    {
+      "url_richiesto": "https://disc.gsfc.nasa.gov/datasets?keywords=MERRA-2",
+      "url_finale": "https://disc.gsfc.nasa.gov/datasets?keywords=MERRA-2",
+      "codice_http": 502,
+      "intestazioni": {
+        "Content-Type": "text/html; charset=iso-8859-1",
+        "Content-Length": "341",
+        "Date": "Sat, 10 Oct 2026 19:16:00 GMT"
+      },
+      "byte_testo_salvati": 341,
+      "errore": "HTTP 502",
+      "rilevato_utc": "2026-10-10T19:16:14.076584+00:00"
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "source": "Meteo Trentino JSON feeds declared by official maps client",
+  "target": {
+    "latitude": 46.5004,
+    "longitude": 12.4726,
+    "elevation_m": 951
+  },
+  "retrieved_at_utc": "2026-10-11T11:43:39.651183+00:00",
+  "measurement_started_at_utc": "2026-10-11T11:43:32.111751+00:00",
+  "feeds": [
+    {
+      "feed": "daily_aggregates",
+      "url": "https://www.meteotrentino.it/wp-content/uploads/jsonfiles/valorigiornalieriaggregati.json",
+      "http_status": 200,
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "142040",
+        "Last-Modified": "Sun, 11 Oct 2026 10:00:08 GMT",
+        "Date": "Sun, 11 Oct 2026 11:43:39 GMT",
+        "ETag": "\"22ad8-65d8da57a96cb\""
+      },
+      "decoded_response_bytes": 142040,
+      "root_kind": "object.valoriAggregati",
+      "root_keys": [
+        "valoriAggregati"
+      ],
+      "record_count": 656,
+      "record_property_names": [
+        "Massima",
+        "MassimoDiDataMisura",
+        "Media",
+        "Minima",
+        "MinimoDiDataMisura",
+        "PrecTotale",
+        "giorno",
+        "idstaz",
+        "numDati",
+        "vento_max"
+      ],
+      "timestamp_field_names": [],
+      "earliest_valid_time_utc": null,
+      "latest_valid_time_utc": null,
+      "latest_valid_time_age_seconds": null,
+      "coordinate_record_count": 0,
+      "coordinate_records_within_30km": 0,
+      "nearest_coordinate_records": [],
+      "distinct_station_identifier_count": 110,
+      "aggregate_day_count": 6,
+      "earliest_aggregate_day": "2026-10-05",
+      "latest_aggregate_day": "2026-10-10",
+      "sample_file_deleted_after_parsing": true,
+      "observation_values_retained": false
+    },
+    {
+      "feed": "fresh_snow",
+      "url": "https://www.meteotrentino.it/wp-content/uploads/jsonfiles/campineve.json",
+      "http_status": 200,
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "36228",
+        "Last-Modified": "Sun, 11 Oct 2026 11:33:01 GMT",
+        "Date": "Sun, 11 Oct 2026 11:43:41 GMT",
+        "ETag": "\"8d84-65d8ef1a5b798\""
+      },
+      "decoded_response_bytes": 36228,
+      "root_kind": "object.features",
+      "root_keys": [
+        "features",
+        "type"
+      ],
+      "record_count": 55,
+      "record_property_names": [
+        "HN",
+        "HS",
+        "codice",
+        "lat",
+        "lon",
+        "nome",
+        "nomebreve",
+        "quota",
+        "utmlat",
+        "utmlon"
+      ],
+      "timestamp_field_names": [],
+      "earliest_valid_time_utc": null,
+      "latest_valid_time_utc": null,
+      "latest_valid_time_age_seconds": null,
+      "coordinate_record_count": 55,
+      "coordinate_records_within_30km": 0,
+      "nearest_coordinate_records": [
+        {
+          "quota": 2925,
+          "latitude": 46.4373893422509,
+          "longitude": 11.8783953954025,
+          "distance_km": 46.04
+        },
+        {
+          "quota": 2100,
+          "latitude": 46.4575536148761,
+          "longitude": 11.8660760997551,
+          "distance_km": 46.69
+        },
+        {
+          "quota": 2121,
+          "latitude": 46.4848018621642,
+          "longitude": 11.8007094549798,
+          "distance_km": 51.46
+        },
+        {
+          "quota": 1980,
+          "latitude": 46.3841231298635,
+          "longitude": 11.7951385608181,
+          "distance_km": 53.49
+        },
+        {
+          "quota": 2145,
+          "latitude": 46.445938234371,
+          "longitude": 11.7690814310126,
+          "distance_km": 54.21
+        }
+      ],
+      "distinct_station_identifier_count": 0,
+      "aggregate_day_count": 0,
+      "earliest_aggregate_day": null,
+      "latest_aggregate_day": null,
+      "sample_file_deleted_after_parsing": true,
+      "observation_values_retained": false
+    },
+    {
+      "feed": "station_locations",
+      "url": "https://www.meteotrentino.it/wp-content/uploads/jsonfiles/mappahome.json",
+      "http_status": 200,
+      "http_headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "217290",
+        "Last-Modified": "Sun, 11 Oct 2026 11:32:01 GMT",
+        "Date": "Sun, 11 Oct 2026 11:43:43 GMT",
+        "ETag": "\"350ca-65d8eee135d68\""
+      },
+      "decoded_response_bytes": 217290,
+      "root_kind": "object.features",
+      "root_keys": [
+        "features",
+        "type"
+      ],
+      "record_count": 106,
+      "record_property_names": [
+        "atmosphericpressure",
+        "code",
+        "elevation",
+        "humidity",
+        "idente",
+        "prec",
+        "prec_cum",
+        "precipitation",
+        "radiation",
+        "snowgauge",
+        "staz",
+        "temperature",
+        "wind"
+      ],
+      "timestamp_field_names": [],
+      "earliest_valid_time_utc": null,
+      "latest_valid_time_utc": null,
+      "latest_valid_time_age_seconds": null,
+      "coordinate_record_count": 106,
+      "coordinate_records_within_30km": 0,
+      "nearest_coordinate_records": [
+        {
+          "staz": "Marmolada (Sas Del Mul)",
+          "code": "T0404",
+          "elevation": "2606",
+          "latitude": 46.443614,
+          "longitude": 11.880813,
+          "distance_km": 45.76
+        },
+        {
+          "staz": "Pian Fedaia (Diga)",
+          "code": "T0092",
+          "elevation": "2063",
+          "latitude": 46.459032,
+          "longitude": 11.862873,
+          "distance_km": 46.91
+        },
+        {
+          "staz": "Canazei (Gries)",
+          "code": "T0437",
+          "elevation": "1465",
+          "latitude": 46.478318,
+          "longitude": 11.766852,
+          "distance_km": 54.09
+        },
+        {
+          "staz": "Canazei (Ciampac)",
+          "code": "T0403",
+          "elevation": "2150",
+          "latitude": 46.445989,
+          "longitude": 11.769081,
+          "distance_km": 54.21
+        },
+        {
+          "staz": "Passo Cereda",
+          "code": "T0024",
+          "elevation": "1322",
+          "latitude": 46.195903,
+          "longitude": 11.915734,
+          "distance_km": 54.53
+        }
+      ],
+      "distinct_station_identifier_count": 106,
+      "aggregate_day_count": 0,
+      "earliest_aggregate_day": null,
+      "latest_aggregate_day": null,
+      "sample_file_deleted_after_parsing": true,
+      "observation_values_retained": false
+    }
+  ],
+  "latest_aggregate_station_coverage": {
+    "latest_aggregate_day": "2026-10-10",
+    "station_identifier_count_on_latest_day": 109,
+    "matched_station_location_count": 106,
+    "matched_station_locations_within_30km": 0,
+    "nearest_matched_station_locations": [
+      {
+        "staz": "Marmolada (Sas Del Mul)",
+        "code": "T0404",
+        "elevation": "2606",
+        "latitude": 46.443614,
+        "longitude": 11.880813,
+        "distance_km": 45.76
+      },
+      {
+        "staz": "Pian Fedaia (Diga)",
+        "code": "T0092",
+        "elevation": "2063",
+        "latitude": 46.459032,
+        "longitude": 11.862873,
+        "distance_km": 46.91
+      },
+      {
+        "staz": "Canazei (Gries)",
+        "code": "T0437",
+        "elevation": "1465",
+        "latitude": 46.478318,
+        "longitude": 11.766852,
+        "distance_km": 54.09
+      },
+      {
+        "staz": "Canazei (Ciampac)",
+        "code": "T0403",
+        "elevation": "2150",
+        "latitude": 46.445989,
+        "longitude": 11.769081,
+        "distance_km": 54.21
+      },
+      {
+        "staz": "Passo Cereda",
+        "code": "T0024",
+        "elevation": "1322",
+        "latitude": 46.195903,
+        "longitude": 11.915734,
+        "distance_km": 54.53
+      }
+    ]
+  },
+  "license_verified": false,
+  "publication_latency_measured": false,
+  "sample_deleted": true,
+  "scope_note": "One live fetch per feed; HTTP Last-Modified is not treated as observation publication time."
+}

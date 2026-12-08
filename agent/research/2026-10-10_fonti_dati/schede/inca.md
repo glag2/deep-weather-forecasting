@@ -1,0 +1,41 @@
+# INCA analysis - large domain, inca-v1-1h-1km
+
+- **id**: inca
+- **nome**: INCA analysis - large domain, inca-v1-1h-1km
+- **ente**: GeoSphere Austria
+- **tipo**: analisi
+- **variabili**: RR 1-hour precipitation sum; GL, P0, RH2M, T2M, TD2M, UU, VV da metadata del resource
+- **unita**: RR kg m-2; unità degli altri parametri da metadata API
+- **risoluzione_spaziale**: griglia 1.000 m x 1.000 m dichiarata; campione API una cella
+- **griglia_proiezione**: EPSG:31287; GeoJSON restituito con coordinate WGS84; bounds [220000,20000,620000,720000]
+- **copre_dominio_H**: parziale:  metadata bbox 45.7722-49.4782 N, 8.0981-17.7423 E; intersezione con tutto H non calcolata
+- **copre_vigo**: si:  cella 46.497421 N, 12.472733 E a 0.331 km; valori osservati non conservati
+- **risoluzione_temporale**: 1H
+- **inizio_archivio_verificato**: 2011-03-15 00 UTC da metadata resource, non first asset enumerato
+- **fine_archivio_verificata**: 2026-10-10 17 UTC da metadata resource; campione ha timestamp 16 e 17 UTC
+- **latenza_min_mediana_max**: n.d.: un solo intervallo campionato e nessun Last-Modified; 0.397 s è turnaround HTTP, non publication latency
+- **fonte_latenza**: n.d.:  metadata end_time e Date HTTP non identificano l'ora di pubblicazione
+- **tempo_reale_entro_24h**: no:  resource di mode historical; un dato valido alle 17 UTC era interrogabile alle 18:28, ma non prova un feed operativo
+- **stesso_prodotto_archivio_e_tempo_reale**: no:  resource verificato è historical; nessun resource INCA current/NRT identificato
+- **byte_per_file**: 409 byte per risposta GeoJSON minima: RR, una cella, due timestamp; non rappresenta un file d'archivio
+- **file_per_giorno**: n.d.: API risponde a intervalli orari e non fornisce file/day
+- **gb_per_anno_grezzo**: n.d.: payload minimo di una cella non estrapolabile al dominio grigliato
+- **gb_totale_grezzo_periodo_utile**: n.d.: nessun export del dominio o listing di file richiesto
+- **gb_su_griglia_H**: n.d.: regridding e dtype del prodotto non misurati; formula richiesta H non applicata a un campione puntuale
+- **formato**: GeoJSON; response_format dichiarato GeoJSON/NetCDF
+- **metodo_accesso**: GET pubblico /grid/historical/inca-v1-1h-1km; parameters=RR, start/end, bbox, output_format=geojson
+- **account_necessario**: no: per la metadata API e la richiesta campione HTTP 200
+- **licenza**: CC BY 4.0 dichiarata nella guida risorse GeoSphere
+- **attribuzione**: sì: attribuzione CC BY 4.0; formato completo di citazione non verificato
+- **conforme_vincoli**: no: conformita' parziale;  campione 409 byte salvato solo in TEMP e cancellato; è analisi storica, non verità osservativa né NRT verificato
+- **utilita_obiettivo_1**: bassa:  RR è somma oraria da analisi, non osservazione indipendente di precipitazione
+- **utilita_obiettivo_2**: media: come covariata/benchmark alpino; due timestamp campionati a 0.331 km, valori osservati non conservati; non SWE o snowfall
+- **utilita_obiettivo_3**: bassa:  resource storico, senza latency di pubblicazione misurata o confronto archive/current
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://dataset.api.hub.geosphere.at/v1/docs/user-guide/resource.html
+- **url_accesso**: https://dataset.api.hub.geosphere.at/v1/grid/historical/inca-v1-1h-1km
+- **data_accesso**: 2026-10-10
+- **prove**: prove/geosphere-inca-rr/risposta.json; prove/geosphere-inca-sample-metrics.json; prove/geosphere-api-resources/risposta.json; prove/geosphere-api-endpoints/risposta.json; prove/geosphere-api-openapi/risposta.json
+- **note**: Official metadata: 1H frequency, 8 parameters, bbox includes the point, 1 km, EPSG:31287, declared interval 2011-03-15/2026-10-10 17 UTC. RR sample: HTTP 200, 409 bytes, timestamps ['2026-10-10T16:00+00:00', '2026-10-10T17:00+00:00'], 2/2 non-missing records, unit kg m-2, cell 0.331 km away, SHA-256 15db58569ca160ea1ba34a19fb806cb63942886e7198ad3753b5bcd16bb9506e; temporary sample deleted and observation values not retained. Metadata e campione RR acquisiti; vedere prove/geosphere-inca-rr e prove/geosphere-inca-sample-metrics.json; Analisi storica, non precipitazione osservata indipendente o feed operativo; cella più vicina a 0.331 km dal punto
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

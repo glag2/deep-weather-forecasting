@@ -1,0 +1,41 @@
+# Meteotrentino daily station observations and snow map
+
+- **id**: trentino-stations
+- **nome**: Meteotrentino daily station observations and snow map
+- **ente**: Provincia autonoma di Trento
+- **tipo**: stazioni
+- **variabili**: Daily aggregates plus realtime station features for precipitation, temperature, humidity, pressure, radiation, wind, and snow depth; separate snow map exposes HN/HS; readings not retained
+- **unita**: realtime property names embed units (prec mm, temperature degC, pressure hPa, radiation W/mq, wind m/s, humidity %, snow depth cm); not a formal data dictionary (prove/trentino-realtime-api-metrics.json)
+- **risoluzione_spaziale**: 106 station-location points; 106 of 109 IDs on 2026-10-10 matched coordinates; nearest active station Marmolada (Sas Del Mul) at 45.76 km
+- **griglia_proiezione**: point locations in GeoJSON/WGS84; no gridded product
+- **copre_dominio_H**: parziale:  Trentino station network only; H-grid coverage and gridded representativeness are not applicable or measured
+- **copre_vigo**: no: station location within 30 km; nearest active daily station Marmolada (Sas Del Mul) at 45.76 km; nearest snow-map point 46.04 km
+- **risoluzione_temporale**: daily aggregates for 6 days; realtime requests h=168/336/8760 returned the same 7-day range in these samples; latest sample had median timestamp step 5 min and max gap 4 h 50 min; no regular cadence guarantee
+- **inizio_archivio_verificato**: 2026-10-05 is the earliest day in the latest sampled response, not a verified archive start
+- **fine_archivio_verificata**: 2026-10-10 is the latest aggregate day in the snapshot retrieved 2026-10-11
+- **latenza_min_mediana_max**: n.d.: two realtime API age proxies were 370 s and 94 s; these are HTTP Date minus valid-time, not publication latency
+- **fonte_latenza**: n.d.: realtime API HTTP Date minus latest timestamp carrying explicit +01 offset; two observed proxies 370/94 s, not publication-time measurements
+- **tempo_reale_entro_24h**: si: latest realtime API sample for T0404 included timestamp 2026-10-11T13:20:00+01, 94 s before HTTP Date; sampled access only, not a freshness guarantee
+- **stesso_prodotto_archivio_e_tempo_reale**: n.d.: requests h=168/336/8760 returned the same 7-day span; separate historical web service uses HTTP in the client, while HTTPS robots access failed with TLS EOF before the data page request; no archive/live values compared
+- **byte_per_file**: [142040, 36228, 217290] decoded JSON response bytes for daily aggregates, snow map, and station locations; realtime API responses 207599/208048 B for h=72 and 681215 B for h=336/8760; none are archive-file sizes
+- **file_per_giorno**: n.d.: no historical or daily archive listing acquired; larger h requests did not extend the sampled response beyond 7 days
+- **gb_per_anno_grezzo**: n.d.: snapshot sizes cannot be extrapolated to annual archive volume
+- **gb_totale_grezzo_periodo_utile**: n.d.: archive retention and total volume not verified
+- **gb_su_griglia_H**: n.d.: point observations; no spatial aggregation to H defined
+- **formato**: JSON daily aggregates and GeoJSON map layers/realtime API; sampled bodies deleted after parsing
+- **metodo_accesso**: public HTTPS JSON feeds and station realtime API referenced by the official map client; sampled GETs returned HTTP 200; separate historical URL not accessed because HTTPS robots check failed
+- **account_necessario**: no: authentication used for the sampled GETs; other access conditions not checked
+- **licenza**: n.d.: reuse terms and dataset license not verified; checked station page has no license statement, and the official OpenData page REST response has empty content (prove/trentino-opendata-page-metrics.json)
+- **attribuzione**: n.d.: attribution requirements not verified
+- **conforme_vincoli**: no: conformita' parziale; realtime feed and field units are sampled, but no location is within 30 km; license, archive parity, repeated publication latency, and fresh-SWE suitability remain unverified
+- **utilita_obiettivo_1**: bassa:  regional precipitation candidate with a current API sample; nearest active station is 45.76 km away and representativeness remains limited
+- **utilita_obiettivo_2**: bassa:  nearest active station is 45.76 km away; elevation/terrain representativeness is limited
+- **utilita_obiettivo_3**: bassa:  snow map is regional, nearest point 46.04 km away, and field semantics/freshness are unverified
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://www.meteotrentino.it/dati/meteo/mappa-delle-stazioni/
+- **url_accesso**: https://www.meteotrentino.it/wp-content/uploads/jsonfiles/valorigiornalieriaggregati.json
+- **data_accesso**: 2026-10-11
+- **prove**: prove/trentino-stations-page/risposta.json; prove/trentino-maps-layer-script/risposta.json; prove/trentino-daily-aggregates/risposta.json; prove/trentino-new-snow/risposta.json; prove/trentino-station-locations/risposta.json; prove/trentino-live-sample-metrics.json; prove/trentino-client-unit-mapping.json; prove/trentino-opendata-page-metrics.json; prove/trentino-realtime-api-metrics.json; prove/trentino-realtime-api-quality-metrics.json; prove/trentino-realtime-window-range-metrics.json; prove/trentino-historical-https-access-metrics.json
+- **note**: The official client references daily aggregates, snow/location layers, a realtime station API, and a separate historical web page. Two aggregate snapshots returned 656 records for 2026-10-04/2026-10-09 and 2026-10-05/2026-10-10; the latest had 109 station IDs, 106 matched locations, none within 30 km. Nearest active station: Marmolada (Sas Del Mul) (T0404, 2606 m, 45.76 km). Realtime API requests h=168/336/8760 returned the same 1546 timestamps over 7 days in observed comparisons. Latest quality sample: `prec(mm)` finite numeric in 472/472 features; 443/471 intervals were 5 min, 28 were longer/other, maximum 4 h 50 min; HTTP Date age proxy 94 s. Other measurement fields had lower presence. Historical page not requested because its HTTPS robots check failed. Snow map: 55 points, nearest 46.04 km; no valid-time field. Values were not retained; exact API cap/retention, license, archive parity and repeatable publication latency remain unverified.
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

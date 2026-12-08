@@ -1,0 +1,4 @@
+# Prova in quota a 5 giorni (h_6h_5g_sat_quota40: satellite + u850 v850 q850 u700 v700, todo A19).
+# Lanciata a mano il 08/11 a dati pronti (manifest ERA5 completo, correzione IFS _quota) con
+# -AttendiXpu -ValutaIfs -Riferimento h_6h_5g_sat40: la valutazione e' il confronto con la satellite.
+h_6h_5g_sat_quota40

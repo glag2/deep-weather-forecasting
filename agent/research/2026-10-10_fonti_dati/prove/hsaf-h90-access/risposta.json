@@ -1,0 +1,21 @@
+{
+  "url_richiesto": "https://hsaf.meteoam.it/service/quick_download.php?product=h90",
+  "url_finale": "https://hsaf.meteoam.it/service/quick_download.php?product=h90",
+  "host_finale": "hsaf.meteoam.it",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "text/html; charset=UTF-8"
+  },
+  "byte_risposta": 77,
+  "esito_applicativo": "The response contains a JavaScript redirect to need_login.php.",
+  "account_richiesto": true,
+  "asset_scientifico_richiesto": false,
+  "licenza": {
+    "url_fonte": "https://hsaf.meteoam.it/products/precipitation",
+    "dichiarata": "CC BY 4.0",
+    "attribuzione_richiesta": true,
+    "guida_attribuzione": "https://osi-saf.eumetsat.int/licensing-and-attribution",
+    "nota": "Confirm the H90 product-specific citation or DOI when available."
+  },
+  "rilevato_utc": "2026-10-10T21:25:30.880Z"
+}

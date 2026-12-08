@@ -1,0 +1,16 @@
+{
+  "url_richiesto": "https://noaadata.apps.nsidc.org/NOAA/G02156/",
+  "url_finale": "https://noaadata.apps.nsidc.org/NOAA/G02156/",
+  "host_finale": "noaadata.apps.nsidc.org",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "text/html",
+    "Date": "Sat, 10 Oct 2026 18:13:36 GMT"
+  },
+  "byte_testo_salvati": 1048,
+  "testo_troncato_a_1mb": false,
+  "limite_estratto_caratteri": 60000,
+  "tempo_totale_s": 0.579,
+  "estratto": "<html>\r\n<head><title>Index of /NOAA/G02156/</title></head>\r\n<body>\r\n<h1>Index of /NOAA/G02156/</h1><hr><pre><a href=\"../\">../</a>\r\n<a href=\"1km/\">1km/</a>                                               01-Jan-2026 14:10                   -\r\n<a href=\"24km/\">24km/</a>                                              01-Jan-2026 14:10                   -\r\n<a href=\"4km/\">4km/</a>                                               01-Jan-2026 14:10                   -\r\n<a href=\"GIS/\">GIS/</a>                                               03-Mar-2015 00:32                   -\r\n<a href=\"images/\">images/</a>                                            01-Jan-2026 14:10                   -\r\n<a href=\"metadata/\">metadata/</a>                                          17-Sep-2025 22:58                   -\r\n<a href=\"netcdf/\">netcdf/</a>                                            03-Jul-2024 17:40                   -\r\n<a href=\"software/\">software/</a>                                          07-Aug-2017 22:46                   -\r\n</pre><hr></body>\r\n</html>\r\n",
+  "rilevato_utc": "2026-10-10T18:13:32.375052+00:00"
+}

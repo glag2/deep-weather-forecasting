@@ -1,0 +1,115 @@
+{
+  "dataset": "tawes-v1-10min",
+  "station_id": "11201",
+  "parameters": [
+    "RR",
+    "TL",
+    "SCHNEE"
+  ],
+  "retrieved_at_utc": "2026-10-11T11:01:45.288770+00:00",
+  "observation_values_retained": false,
+  "target_valid_time_utc": "2026-10-11T10:50:00+00:00",
+  "current_request": {
+    "http_status": 200,
+    "headers": {
+      "Content-Length": "482",
+      "Date": "Sun, 11 Oct 2026 11:01:50 GMT",
+      "Content-Type": "application/json"
+    },
+    "response_bytes": 482,
+    "sha256": "205a3871f06890ed9b9b734322a70ed4573f89c07d908bf31b21c34cae49525d",
+    "request_elapsed_seconds": 0.358
+  },
+  "current_summary": {
+    "feature_count": 1,
+    "station_ids": [
+      "11201"
+    ],
+    "parameters": {
+      "RR": {
+        "timestamp_count": 1,
+        "first_valid_time_utc": "2026-10-11T10:50:00+00:00",
+        "last_valid_time_utc": "2026-10-11T10:50:00+00:00",
+        "value_count": 1,
+        "non_missing_count": 1
+      },
+      "TL": {
+        "timestamp_count": 1,
+        "first_valid_time_utc": "2026-10-11T10:50:00+00:00",
+        "last_valid_time_utc": "2026-10-11T10:50:00+00:00",
+        "value_count": 1,
+        "non_missing_count": 1
+      },
+      "SCHNEE": {
+        "timestamp_count": 1,
+        "first_valid_time_utc": "2026-10-11T10:50:00+00:00",
+        "last_valid_time_utc": "2026-10-11T10:50:00+00:00",
+        "value_count": 1,
+        "non_missing_count": 1
+      }
+    }
+  },
+  "historical_request": {
+    "http_status": 200,
+    "headers": {
+      "Content-Length": "522",
+      "Date": "Sun, 11 Oct 2026 11:01:51 GMT",
+      "Content-Type": "application/json"
+    },
+    "response_bytes": 522,
+    "sha256": "c7c6c40db35cd7ee672da60d61518745a24a9a4c2805f8def2fc5720a3c3365f",
+    "request_elapsed_seconds": 0.271
+  },
+  "historical_window_utc": [
+    "2026-10-11T10:50:00+00:00",
+    "2026-10-11T11:00:00+00:00"
+  ],
+  "historical_summary": {
+    "feature_count": 1,
+    "station_ids": [
+      "11201"
+    ],
+    "parameters": {
+      "RR": {
+        "timestamp_count": 2,
+        "first_valid_time_utc": "2026-10-11T10:50:00+00:00",
+        "last_valid_time_utc": "2026-10-11T11:00:00+00:00",
+        "value_count": 2,
+        "non_missing_count": 1
+      },
+      "TL": {
+        "timestamp_count": 2,
+        "first_valid_time_utc": "2026-10-11T10:50:00+00:00",
+        "last_valid_time_utc": "2026-10-11T11:00:00+00:00",
+        "value_count": 2,
+        "non_missing_count": 1
+      },
+      "SCHNEE": {
+        "timestamp_count": 2,
+        "first_valid_time_utc": "2026-10-11T10:50:00+00:00",
+        "last_valid_time_utc": "2026-10-11T11:00:00+00:00",
+        "value_count": 2,
+        "non_missing_count": 1
+      }
+    }
+  },
+  "parameter_comparisons": {
+    "RR": {
+      "target_valid_time_found_in_history": true,
+      "both_values_non_missing": true,
+      "values_equal": true
+    },
+    "TL": {
+      "target_valid_time_found_in_history": true,
+      "both_values_non_missing": true,
+      "values_equal": true
+    },
+    "SCHNEE": {
+      "target_valid_time_found_in_history": true,
+      "both_values_non_missing": true,
+      "values_equal": true
+    }
+  },
+  "interpretation": "One matching time per parameter is a point comparison, not proof of full product parity.",
+  "sample_files_deleted": true
+}

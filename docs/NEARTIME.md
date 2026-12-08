@@ -34,7 +34,7 @@ forecasts.
 |---|---|
 | Resolution | **0.25 degrees**, identical to our grid |
 | Format | GRIB2 |
-| Runs | 4 per day: 00, 06, 12, 18 UTC |
+| Runs | 00/12 `oper`; 06/18 `scda` through 2026-05-11; all four `oper` from 2026-05-12 |
 | License | CC-BY-4.0, commercial use allowed with attribution |
 | Access | no key: `ecmwf-opendata` client, or AWS, Azure, GCP |
 | Step 0 | the **analysis**, that is the estimated state at the moment of the run |
@@ -65,15 +65,17 @@ a reduced set.
 > "Data are retained for the most recent 12 forecast runs, corresponding to
 > approximately 2-3 days of forecasts."
 
-The archive is **rolling**. It is not a historical archive: it allows taking the last two
-or three days, not recovering the past.
+The public AWS mirror is not rolling for this product. The first `0p25/oper` index found
+by binary search is 2024-02-29; 2024-02-28 is absent. The 06z and 18z streams use
+`scda` before 2026-05-12 and `oper` from that date onward. The variable set also changed
+over time, so completeness must be measured from the index rather than inferred from the
+run path alone.
 
 A sharp operational consequence follows:
 
-- **Today** the days 13 and 14 August are not recoverable from either of the two sources:
-  ERA5 reaches the 11th-12th, the rolling archive starts from the 14th-15th.
-- **From today onwards**, downloading every day and archiving locally, the series stays
-  continuous and the latency drops practically to zero.
+- The historical archive can fill the recent ERA5 latency gap, but public availability and
+  run hours must be checked before treating it as a continuous source.
+- A local daily archive remains necessary for reproducible operational inference.
 
 The hole exists **only once**, at the start. It has to be opened now, not when it will be
 needed.
@@ -91,8 +93,8 @@ most recent slots**, which are the most influential on the forecast, and which t
 anchoring uses as a reference. A model trained only on ERA5 would meet in production an
 input slightly different from anything it has seen.
 
-It is not a reason to give up, it is a reason to **measure**. The two sources overlap in a
-window of two or three days, and this allows a direct check:
+It is not a reason to give up, it is a reason to **measure**. The two sources overlap for
+nearly two and a half years, and this allows a much stronger direct check:
 
 1. download the same instants from both sources in the overlap window;
 2. measure, per variable, the mean deviation and its spatial structure;
@@ -116,37 +118,36 @@ The comparison would be merciless and useful for that very reason: it says how f
 trained on CPU locally is from the state of the art, instead of limiting itself to saying
 that it beats the repetition of yesterday.
 
-## 5-bis. The real retention is much longer than the declared one
+## 5-bis. The public mirror has a historical archive
 
-The ECMWF documentation declares a rolling window of a few days. Taken literally, it would
-make it impossible to recover a hole just discovered, and the missing days of 13-14 August
-2026 would be lost forever.
-
-Verified instead against the public mirror on AWS
-(`ecmwf-forecasts.s3.eu-central-1.amazonaws.com`, listed on 2026-08-18):
+The ECMWF documentation describes short operational retention, but the public AWS mirror
+contains older `0p25/oper` products. Verified against
+`ecmwf-forecasts.s3.eu-central-1.amazonaws.com` on 2026-09-20:
 
 | check | outcome |
 |---|---|
-| 13, 14, 15 August 2026 present | yes |
-| depth of the archive | 2023-06 present, 2023-01 absent |
-| size of an `oper` step 0 run | 130.9 MB actual |
-| fields in the index of the run | 187 |
-| variables of the project present in the index | **11 out of 11** |
+| first 00z `0p25/oper` index found | **2024-02-29** |
+| first 06z/18z `scda` indices checked | 2024-02-28 or earlier |
+| 06z/18z stream transition | `scda` through 2026-05-11, `oper` from 2026-05-12 |
+| 30-date corrected-stream sample | 20 runs with 15/15 fields, 91 incomplete, 9 throttled |
+| size of the 2026-09-20 00z GRIB | 135,697,784 bytes |
+| selected project fields | 15 messages, 8,467,713 bytes |
 
 Two practical consequences.
 
 The first: the hole **can be filled from the same family of data** that will serve for
 near real time, instead of staying uncovered while waiting for ERA5 to arrive. The second:
 the archive reaches years back, so the overlap window with ERA5 on which to measure the
-deviation between the two sources is not two days but **months**, and the measurement of
-point 4 becomes much more solid than expected.
+deviation between the two sources is nearly two and a half years, not two days.
 
 Operational details verified in the field, which cost time if discovered downstream:
 
 - the name of the index file **replaces** the extension, it does not add to it: the index
   of `...-oper-fc.grib2` is `...-oper-fc.index`, not `...-oper-fc.grib2.index`;
-- the mirror answers `503 SlowDown` easily: a progressive wait between requests is needed,
-  otherwise the listing stops halfway with no evident error.
+- before 2026-05-12 the 06z and 18z names use `.../scda/...-scda-fc.index`, not
+  `.../oper/...-oper-fc.index`;
+- the mirror answers `503 SlowDown` easily: the archivist needs bounded retries with
+  progressive backoff between requests.
 
 ## 6. What to do, in order
 

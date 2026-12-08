@@ -14,11 +14,13 @@
 # Uso:
 #   powershell -ExecutionPolicy Bypass -File scripts\lancia_addestramento.ps1 -Config configs\exp_neve.yaml -Fold 0
 #   powershell -ExecutionPolicy Bypass -File scripts\lancia_addestramento.ps1 -Config configs\exp_neve.yaml -Fold 0 -Etichetta neve
+#   powershell -ExecutionPolicy Bypass -File scripts\lancia_addestramento.ps1 -Config configs\exp_neve.yaml -Fold 0 -Resume
 
 param(
     [Parameter(Mandatory = $true)][string]$Config,
     [int]$Fold = 0,
-    [string]$Etichetta = ""
+    [string]$Etichetta = "",
+    [switch]$Resume
 )
 
 $radice = Split-Path -Parent $PSScriptRoot
@@ -43,7 +45,15 @@ Write-Host ""
 
 # 2>&1 unisce l'errore standard: le barre di avanzamento e gli avvisi di torch escono da la',
 # e senza questo non si vedrebbero nel file.
-& $python -u $addestra --config $percorsoConfig --fold $Fold 2>&1 | Tee-Object -FilePath $log
+$runLog = Join-Path $cartellaLog "$Etichetta`_fold$Fold.run.log"
+$inizio = Get-Date
+"start=$inizio launcher_pid=$PID config=$percorsoConfig log=$log" | Tee-Object -FilePath $runLog -Append
+$argomenti = @("--config", $percorsoConfig, "--fold", $Fold)
+if ($Resume) { $argomenti += "--resume" }
+& $python -u $addestra @argomenti 2>&1 | Tee-Object -FilePath $log
+$codice = $LASTEXITCODE
+$fine = Get-Date
+"end=$fine exit_code=$codice" | Tee-Object -FilePath $runLog -Append
 
 Write-Host ""
 Write-Host "=== terminato con codice ${LASTEXITCODE} | $(Get-Date -Format s)" -ForegroundColor Cyan

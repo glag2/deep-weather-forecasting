@@ -1,0 +1,6 @@
+{
+  "url_richiesto": "https://www.nesdis.noaa.gov/our-environment/ice-and-snow/ims-snow-and-ice-products",
+  "codice_http": null,
+  "errore": "HTTPError: 404 Client Error: Not Found for url: https://www.nesdis.noaa.gov/our-environment/ice-and-snow/ims-snow-and-ice-products",
+  "rilevato_utc": "2026-10-10T16:56:24.945101+00:00"
+}

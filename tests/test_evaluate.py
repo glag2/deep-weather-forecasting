@@ -14,7 +14,7 @@ import pytest
 
 from dwf.config import Config
 from dwf.data.features import NormStats
-from dwf.evaluate import Prediction, incertezza_dichiarata, metrics_table
+from dwf.evaluate import GaussianPrediction, Prediction, incertezza_dichiarata, metrics_table
 
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "configs" / "default.yaml"
 
@@ -123,3 +123,39 @@ class TestTabellaDelleMetriche:
         nomi = set(tabella["metric"].unique().to_list())
 
         assert "coverage_90" not in nomi
+
+    def test_teste_gaussiane_aggiuntive_sono_additive_e_non_cambiano_t2m(
+        self, config: Config
+    ) -> None:
+        base = self._previsione(True)
+        quanti = base.lead.size
+        estesa = Prediction(
+            t2m_mean=base.t2m_mean,
+            t2m_target=base.t2m_target,
+            tp_probability=base.tp_probability,
+            tp_occurrence=base.tp_occurrence,
+            month=base.month,
+            lead=base.lead,
+            t2m_sigma=base.t2m_sigma,
+            gaussian={
+                "u10": GaussianPrediction(
+                    mean=np.zeros(quanti, dtype=np.float32),
+                    target=np.zeros(quanti, dtype=np.float32),
+                    sigma=np.ones(quanti, dtype=np.float32),
+                )
+            },
+        )
+
+        legacy = metrics_table(base, _statistiche(), model="dwf", split="test", fold=0)
+        tabella = metrics_table(estesa, _statistiche(), model="dwf", split="test", fold=0)
+        u10 = tabella.filter((tabella["variable"] == "u10") & (tabella["lead_slot"] == -1))
+
+        assert set(u10["metric"].to_list()) == {
+            "rmse_normalized", "mae_normalized", "nll_normalized"
+        }
+        assert u10.filter(u10["metric"] == "nll_normalized")["value"][0] == pytest.approx(
+            0.5 * np.log(2.0 * np.pi)
+        )
+        assert legacy.filter(legacy["variable"] == "t2m").equals(
+            tabella.filter(tabella["variable"] == "t2m")
+        )

@@ -1,0 +1,25 @@
+{
+  "retrieved_utc": "2026-10-11T12:49:57.223482+00:00",
+  "product": "DPC radar:srt1",
+  "request_kind": "WMS GetMap aligned to advertised EPSG:4326:10 tile",
+  "bounds_lon_lat": [
+    12.3046875,
+    46.40625,
+    12.48046875,
+    46.58203125
+  ],
+  "vigo_pixel_index": {
+    "column": 244,
+    "row": 118
+  },
+  "sample_deleted": true,
+  "observation_values_retained": false,
+  "http_status": 400,
+  "headers": {
+    "Content-Type": "text/html",
+    "Content-Length": "288",
+    "Date": "Sun, 11 Oct 2026 12:50:19 GMT"
+  },
+  "elapsed_seconds": 0.256,
+  "error_excerpt": "<html>\n<head>\n<title>GWC Error</title>\n<link rel=\"stylesheet\" href=\"../rest/web/gwc.css\" type=\"text/css\"/>\n</head>\n<body>\n<div id=\"pageHeader\"><a id=\"logo\" href=\"../\"><img src=\"../rest/web/geowebcache_logo.png\"/></a></div>\n<h4>400: Problem communicating with GeoServer</h4></body></html>\n"
+}

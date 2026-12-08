@@ -38,6 +38,7 @@ from dwf.data.download import (
     run_task,
 )
 from dwf.data.freshness import read_manifest
+from dwf.registro import registra_esecuzione
 from dwf.slots import parse_month
 from dwf.tables import DOWNLOADS, cast_to_schema, write_table
 
@@ -204,4 +205,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    with registra_esecuzione("download_era5"):
+        main()

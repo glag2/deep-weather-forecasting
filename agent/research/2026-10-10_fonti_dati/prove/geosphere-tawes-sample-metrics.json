@@ -1,0 +1,102 @@
+{
+  "dataset": "tawes-v1-10min",
+  "station_id": "11201",
+  "station_name": "SILLIAN",
+  "request_url": "https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min",
+  "parameters": [
+    "RR",
+    "TL",
+    "SCHNEE"
+  ],
+  "endpoint_contract": {
+    "openapi_http_status": 200,
+    "openapi_bytes": 44433,
+    "endpoint_path": "/station/current/{resource_id}",
+    "http_method": "GET",
+    "query_parameters": [
+      {
+        "name": "resource_id",
+        "in": "path",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "name": "parameters",
+        "in": "query",
+        "required": true,
+        "type": "array"
+      },
+      {
+        "name": "station_ids",
+        "in": "query",
+        "required": true,
+        "type": "array"
+      },
+      {
+        "name": "output_format",
+        "in": "query",
+        "required": false
+      },
+      {
+        "name": "filename",
+        "in": "query",
+        "required": false
+      }
+    ],
+    "supports_time_range_parameter": false
+  },
+  "retrieved_at_utc": "2026-10-11T09:54:22.016734+00:00",
+  "http_status": 200,
+  "response_headers": {
+    "Content-Length": "482",
+    "Date": "Sun, 11 Oct 2026 09:54:26 GMT",
+    "Content-Type": "application/json"
+  },
+  "response_bytes": 482,
+  "sha256": "05701a9185fa43fae47c948edf86d918285484fa5cad473d02ad304fe4e22803",
+  "request_elapsed_seconds": 0.885,
+  "sample_metadata": {
+    "root_keys": [
+      "datapoints",
+      "features",
+      "media_type",
+      "timestamps",
+      "type",
+      "version"
+    ],
+    "feature_count": 1,
+    "first_feature_summary": {
+      "coordinates": [
+        12.42361111111111,
+        46.74638888888889
+      ],
+      "station": "11201",
+      "parameters": {
+        "RR": {
+          "name": "Niederschlag der letzten 10 Minuten",
+          "unit": "mm",
+          "value_count": 1,
+          "non_missing_value_count": 1
+        },
+        "TL": {
+          "name": "Lufttemperatur",
+          "unit": "\u00b0C",
+          "value_count": 1,
+          "non_missing_value_count": 1
+        },
+        "SCHNEE": {
+          "name": "Schneeh\u00f6he",
+          "unit": "cm",
+          "value_count": 1,
+          "non_missing_value_count": 1
+        }
+      }
+    },
+    "timestamps": [
+      "2026-10-11T09:50+00:00"
+    ],
+    "parameters": null
+  },
+  "sample_deleted": true,
+  "latency_note": "La durata della richiesta non e' publication latency."
+}

@@ -1,0 +1,41 @@
+# GeoSphere historical hourly station dataset klima-v1-1h
+
+- **id**: geosphere-stations
+- **nome**: GeoSphere historical hourly station dataset klima-v1-1h
+- **ente**: GeoSphere Austria
+- **tipo**: stazioni
+- **variabili**: RSX precipitazione; SCH altezza neve; TTX temperatura aria a 2 m; altri 57 parametri/flag dichiarati
+- **unita**: RSX mm; SCH cm; TTX gradi C, da metadata ufficiali
+- **risoluzione_spaziale**: stazioni puntuali; Sillian 27.61 km dal punto, quota 1081.4 m
+- **griglia_proiezione**: coordinate stazione WGS84 da metadata; nessuna griglia
+- **copre_dominio_H**: parziale:  Austria; catalogo metadata con 517 stazioni; intersezione completa con il dominio H non calcolata
+- **copre_vigo**: si:  metadata Sillian a 27.61 km; nessun valore della serie letto
+- **risoluzione_temporale**: 1H
+- **inizio_archivio_verificato**: n.d.: non verificati primo/ultimo asset; documentazione: Dataset dichiarato 1880-04-01/2024-09-01 23 UTC; Sillian metadata valid_from 1996-11-01
+- **fine_archivio_verificata**: n.d.: metadata prodotto dichiara 2024-09-01 23 UTC; ultimo asset non verificato
+- **latenza_min_mediana_max**: n.d.: nessuna coppia valid-time/pubblicazione misurata su 3 istanti
+- **fonte_latenza**: n.d.:  nessun timestamp di pubblicazione raccolto; consultare note e prove
+- **tempo_reale_entro_24h**: no:  ultimo periodo metadata 2024-09-01; feed operativo non provato
+- **stesso_prodotto_archivio_e_tempo_reale**: n.d.:  feed current e serie storica non confrontati
+- **byte_per_file**: 152839 byte metadata stazione; non e' un file di osservazione
+- **file_per_giorno**: n.d.: nessuna serie osservativa richiesta
+- **gb_per_anno_grezzo**: n.d.: nessuna serie scaricata o dimensione giornaliera misurata
+- **gb_totale_grezzo_periodo_utile**: n.d.: dimensione della serie disponibile non misurata
+- **gb_su_griglia_H**: n.d.: stazione puntuale non regridded; formula raster non applicabile senza metodo di mapping
+- **formato**: GeoJSON, CSV (response_formats dei metadata)
+- **metodo_accesso**: GeoSphere API pubblica, endpoint metadata/filter
+- **account_necessario**: no: per dati pubblici senza autenticazione, secondo documentazione API
+- **licenza**: CC BY 4.0 per dati pubblici senza autenticazione, secondo pagina licenza API
+- **attribuzione**: si: attribuzione CC BY 4.0 richiesta; formato esatto non verificato
+- **conforme_vincoli**: no: conformita' parziale;  solo metadata pubblici letti; serie non richiesta; dato storico non prova NRT
+- **utilita_obiettivo_1**: bassa:  SCH e' altezza neve, non SWE fresca; serie non letta
+- **utilita_obiettivo_2**: media:  metadata Sillian a 27.61 km; rappresentativita' e valori non verificati
+- **utilita_obiettivo_3**: bassa:  feed operativo entro 24h non provato
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v1-1h/metadata
+- **url_accesso**: https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v1-1h/metadata
+- **data_accesso**: 2026-10-10
+- **prove**: prove/geosphere-stations-all/risposta.json; prove/geosphere-hourly-metadata/risposta.json; prove/geosphere-api-openapi/risposta.json; prove/geosphere-api-endpoints/risposta.json; prove/geosphere-api-license/risposta.json; prove/geosphere-stations-sample-metrics.json
+- **note**: VERIFICATO: prove/geosphere-stations-all e geosphere-hourly-metadata HTTP 200; DOCUMENTATO: endpoints e CC BY 4.0 nelle prove API; metadata: 517 record, ma conteggio e coordinate non dimostrano disponibilita' della serie; STIMATO: haversine dal punto Vigo di Cadore; 1 metadata station entro 30 km (SILLIAN 19505, 27.61 km, 1081.4 m) e 15 entro 60 km; periodo metadata non prova copertura valori; il prodotto storico termina nel 2024 e non e' feed operativo entro 24h
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

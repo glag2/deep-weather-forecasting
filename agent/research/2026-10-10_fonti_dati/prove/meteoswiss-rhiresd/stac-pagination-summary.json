@@ -1,0 +1,364 @@
+{
+  "collection_id": "ch.meteoschweiz.ogd-surface-derived-grid",
+  "collection_license": "CC-BY",
+  "collection_bbox_wgs84": [
+    5.96,
+    45.82,
+    10.49,
+    47.81
+  ],
+  "vigo_longitude": 12.4726,
+  "vigo_outside_collection_bbox": true,
+  "documentation_url": "https://opendatadocs.meteoswiss.ch/c-climate-data/c3-ground-based-climate-data",
+  "official_product_documents": [
+    "https://www.meteoswiss.admin.ch/dam/jcr:4f51f0f1-0fe3-48b5-9de0-15666327e63c/ProdDoc_RhiresD.pdf",
+    "https://www.meteoswiss.admin.ch/dam/jcr:86ca15d3-2b56-4753-84fb-135e40d6a5a1/ProdDoc_RprelimD.pdf"
+  ],
+  "official_family_documentation_claims": "1 km-scale Switzerland grid, statistically derived from station/satellite/radar measurements, continuously updated near-real-time; product-specific PDFs linked but text extraction failed.",
+  "pages_with_complete_json": [
+    {
+      "page": 1,
+      "response_bytes": 21531,
+      "http_status": 200,
+      "file": "stac-items.json",
+      "metrics": "stac-items-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 2,
+      "response_bytes": 48062,
+      "http_status": 200,
+      "file": "stac-items-page2.json",
+      "metrics": "stac-items-page2-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 3,
+      "response_bytes": 27572,
+      "http_status": 200,
+      "file": "stac-items-page3.json",
+      "metrics": "stac-items-page3-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 4,
+      "response_bytes": 16003,
+      "http_status": 200,
+      "file": "stac-items-page4.json",
+      "metrics": "stac-items-page4-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 5,
+      "response_bytes": 18263,
+      "http_status": 200,
+      "file": "stac-items-page5.json",
+      "metrics": "stac-items-page5-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 6,
+      "response_bytes": 18263,
+      "http_status": 200,
+      "file": "stac-items-page6.json",
+      "metrics": "stac-items-page6-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 7,
+      "response_bytes": 27578,
+      "http_status": 200,
+      "file": "stac-items-page7.json",
+      "metrics": "stac-items-page7-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 8,
+      "response_bytes": 18263,
+      "http_status": 200,
+      "file": "stac-items-page8.json",
+      "metrics": "stac-items-page8-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 9,
+      "response_bytes": 18263,
+      "http_status": 200,
+      "file": "stac-items-page9.json",
+      "metrics": "stac-items-page9-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 10,
+      "response_bytes": 18263,
+      "http_status": 200,
+      "file": "stac-items-page10.json",
+      "metrics": "stac-items-page10-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 11,
+      "response_bytes": 18263,
+      "http_status": 200,
+      "file": "stac-items-page11.json",
+      "metrics": "stac-items-page11-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 12,
+      "response_bytes": 18263,
+      "http_status": 200,
+      "file": "stac-items-page12.json",
+      "metrics": "stac-items-page12-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 13,
+      "response_bytes": 27578,
+      "http_status": 200,
+      "file": "stac-items-page13.json",
+      "metrics": "stac-items-page13-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 14,
+      "response_bytes": 18263,
+      "http_status": 200,
+      "file": "stac-items-page14.json",
+      "metrics": "stac-items-page14-metrics.json",
+      "item_count": 5
+    },
+    {
+      "page": 15,
+      "response_bytes": 13743,
+      "http_status": 200,
+      "file": "stac-items-page15.json",
+      "metrics": "stac-items-page15-metrics.json",
+      "item_count": 5
+    }
+  ],
+  "pagination_complete": false,
+  "pagination_attempt_after_page": 15,
+  "pagination_attempt_result": "Next-page request did not produce a response accepted as complete bounded JSON; exact HTTP status and cause were not persisted. No endpoint-cap or archive-boundary conclusion is made.",
+  "RhiresD_final_monthly_assets_observed": [
+    {
+      "item_id": "202512-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20251201000000_20251231000000.nc",
+      "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202512-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20251201000000_20251231000000.nc"
+    },
+    {
+      "item_id": "202601-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260101000000_20260131000000.nc",
+      "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202601-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260101000000_20260131000000.nc"
+    },
+    {
+      "item_id": "202602-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260201000000_20260228000000.nc",
+      "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202602-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260201000000_20260228000000.nc"
+    },
+    {
+      "item_id": "202603-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260301000000_20260331000000.nc",
+      "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202603-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260301000000_20260331000000.nc"
+    },
+    {
+      "item_id": "202604-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260401000000_20260430000000.nc",
+      "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202604-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260401000000_20260430000000.nc"
+    },
+    {
+      "item_id": "202605-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260501000000_20260531000000.nc",
+      "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202605-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260501000000_20260531000000.nc"
+    },
+    {
+      "item_id": "202606-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260601000000_20260630000000.nc",
+      "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202606-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260601000000_20260630000000.nc"
+    },
+    {
+      "item_id": "202607-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260701000000_20260731000000.nc",
+      "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202607-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260701000000_20260731000000.nc"
+    },
+    {
+      "item_id": "202608-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260801000000_20260831000000.nc",
+      "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202608-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260801000000_20260831000000.nc"
+    },
+    {
+      "item_id": "202609-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260901000000_20260930000000.nc",
+      "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202609-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260901000000_20260930000000.nc"
+    }
+  ],
+  "RprelimD_daily_assets_observed_count": 59,
+  "RprelimD_daily_first_asset_date": "20260812",
+  "RprelimD_daily_latest_asset_date": "20261010",
+  "RprelimD_missing_item_dates_in_observed_span": [
+    "20260818"
+  ],
+  "three_file_head_measurements": {
+    "retrieved_at_utc": "2026-10-11T12:39:45.422209+00:00",
+    "collection": "ch.meteoschweiz.ogd-surface-derived-grid",
+    "method": "HEAD; no file body downloaded",
+    "results": [
+      {
+        "product": "RhiresD",
+        "item_id": "202605-ch",
+        "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260501000000_20260531000000.nc",
+        "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202605-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260501000000_20260531000000.nc",
+        "http_status": 200,
+        "headers": {
+          "Content-Type": "application/x-netcdf",
+          "Content-Length": "12978287",
+          "Last-Modified": "Fri, 26 Jun 2026 16:11:33 GMT",
+          "ETag": "\"48964517c2df7ced18455112f69c3bb2-1\"",
+          "Date": "Sun, 11 Oct 2026 12:40:03 GMT"
+        },
+        "request_elapsed_seconds": 0.251,
+        "error": null
+      },
+      {
+        "product": "RhiresD",
+        "item_id": "202606-ch",
+        "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260601000000_20260630000000.nc",
+        "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202606-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260601000000_20260630000000.nc",
+        "http_status": 200,
+        "headers": {
+          "Content-Type": "application/x-netcdf",
+          "Content-Length": "12586087",
+          "Last-Modified": "Sun, 26 Jul 2026 16:11:27 GMT",
+          "ETag": "\"9696b6207cc3b1c0bb4bea0c776fae75-1\"",
+          "Date": "Sun, 11 Oct 2026 12:40:04 GMT"
+        },
+        "request_elapsed_seconds": 0.139,
+        "error": null
+      },
+      {
+        "product": "RhiresD",
+        "item_id": "202607-ch",
+        "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260701000000_20260731000000.nc",
+        "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202607-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260701000000_20260731000000.nc",
+        "http_status": 200,
+        "headers": {
+          "Content-Type": "application/x-netcdf",
+          "Content-Length": "12978287",
+          "Last-Modified": "Wed, 26 Aug 2026 16:09:21 GMT",
+          "ETag": "\"a55736e160c45a07ba7aba2b6ec20c61-1\"",
+          "Date": "Sun, 11 Oct 2026 12:40:05 GMT"
+        },
+        "request_elapsed_seconds": 0.136,
+        "error": null
+      },
+      {
+        "product": "RprelimD",
+        "item_id": "20261008-ch",
+        "asset_key": "ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261008000000_20261008000000.nc",
+        "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/20261008-ch/ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261008000000_20261008000000.nc",
+        "http_status": 200,
+        "headers": {
+          "Content-Type": "application/x-netcdf",
+          "Content-Length": "1211647",
+          "Last-Modified": "Fri, 09 Oct 2026 12:17:58 GMT",
+          "ETag": "\"5be83e0246114eba2a437bfc16dcc84f-1\"",
+          "Date": "Sun, 11 Oct 2026 12:40:06 GMT"
+        },
+        "request_elapsed_seconds": 0.139,
+        "error": null
+      },
+      {
+        "product": "RprelimD",
+        "item_id": "20261009-ch",
+        "asset_key": "ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261009000000_20261009000000.nc",
+        "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/20261009-ch/ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261009000000_20261009000000.nc",
+        "http_status": 200,
+        "headers": {
+          "Content-Type": "application/x-netcdf",
+          "Content-Length": "1211647",
+          "Last-Modified": "Sat, 10 Oct 2026 12:17:09 GMT",
+          "ETag": "\"5f769c3ae924e369b19e756f1b94947a-1\"",
+          "Date": "Sun, 11 Oct 2026 12:40:07 GMT"
+        },
+        "request_elapsed_seconds": 0.13,
+        "error": null
+      },
+      {
+        "product": "RprelimD",
+        "item_id": "20261010-ch",
+        "asset_key": "ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261010000000_20261010000000.nc",
+        "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/20261010-ch/ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261010000000_20261010000000.nc",
+        "http_status": 200,
+        "headers": {
+          "Content-Type": "application/x-netcdf",
+          "Content-Length": "1211647",
+          "Last-Modified": "Sun, 11 Oct 2026 12:18:03 GMT",
+          "ETag": "\"6b23fc08349016a8fd0675b43d24b522-1\"",
+          "Date": "Sun, 11 Oct 2026 12:40:08 GMT"
+        },
+        "request_elapsed_seconds": 0.132,
+        "error": null
+      }
+    ],
+    "observation_values_retained": false
+  },
+  "last_modified_minus_filename_end_timestamp_hours": {
+    "RhiresD_monthly": {
+      "values": [
+        640.192,
+        640.191,
+        640.156
+      ],
+      "min_median_max": [
+        640.156,
+        640.191,
+        640.192
+      ],
+      "interpretation": "Filename timestamp proxy; product-specific valid-period convention not confirmed."
+    },
+    "RprelimD_daily": {
+      "values": [
+        36.299,
+        36.286,
+        36.301
+      ],
+      "min_median_max": [
+        36.286,
+        36.299,
+        36.301
+      ],
+      "interpretation": "Filename timestamp proxy; product-specific valid-period convention not confirmed."
+    }
+  },
+  "raw_size_estimates": {
+    "RhiresD": {
+      "samples_bytes": [
+        12978287,
+        12586087,
+        12978287
+      ],
+      "annual_estimate_bytes": 154170644,
+      "annual_estimate_formula": "mean(12978287,12586087,12978287) x 12"
+    },
+    "RprelimD": {
+      "samples_bytes": [
+        1211647,
+        1211647,
+        1211647
+      ],
+      "annual_estimate_bytes": 442251155,
+      "annual_estimate_formula": "mean(1211647,1211647,1211647) x 365"
+    }
+  },
+  "sample_parse_attempt": {
+    "proof": "sample-netcdf-20261009-metrics.json",
+    "http_status": 200,
+    "response_bytes": 1211647,
+    "header_hex": "894844460d0a1a0a",
+    "container": "HDF5",
+    "parser_error_type": "TypeError",
+    "sample_deleted": true,
+    "observation_values_retained": false
+  },
+  "observation_values_retained": false
+}

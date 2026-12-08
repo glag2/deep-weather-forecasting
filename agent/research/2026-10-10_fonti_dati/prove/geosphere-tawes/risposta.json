@@ -1,0 +1,40 @@
+{
+  "url_richiesto": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=current",
+  "url_finale": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=current",
+  "host_finale": "dataset.api.hub.geosphere.at",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "application/json",
+    "Content-Length": "187"
+  },
+  "byte_testo_salvati": 187,
+  "testo_troncato_a_1mb": false,
+  "limite_estratto_caratteri": 125000,
+  "tempo_totale_s": 0.329,
+  "estratto": "{\"/station/current/tawes-v1-10min\":{\"type\":\"station\",\"mode\":\"current\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min\"}}",
+  "rilevato_utc": "2026-10-10T18:30:44.497355+00:00",
+  "tentativi": [
+    {
+      "url_richiesto": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=current",
+      "url_finale": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=current",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "application/json",
+        "Content-Length": "187"
+      },
+      "byte_testo_salvati": 187,
+      "rilevato_utc": "2026-10-10T18:03:16.888759+00:00"
+    },
+    {
+      "url_richiesto": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=current",
+      "url_finale": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=current",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "application/json",
+        "Content-Length": "187"
+      },
+      "byte_testo_salvati": 187,
+      "rilevato_utc": "2026-10-10T18:30:44.497355+00:00"
+    }
+  ]
+}

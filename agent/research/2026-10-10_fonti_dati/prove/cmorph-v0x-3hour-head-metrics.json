@@ -1,0 +1,42 @@
+{
+  "retrieved_utc": "2026-10-11T12:58:23.950808+00:00",
+  "valid_time_proxy": "daily file spans 00Z..21Z at 3-hour intervals per official V0.x CTL",
+  "measurements": [
+    {
+      "valid_date": "20261007",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261007.bz2",
+      "http_status": 200,
+      "headers": {
+        "Content-Length": "1981012",
+        "Last-Modified": "Thu, 08 Oct 2026 19:56:17 GMT",
+        "Date": "Sun, 11 Oct 2026 12:58:49 GMT",
+        "Content-Type": "application/x-bzip2"
+      },
+      "last_step_to_last_modified_hours": 22.938055555555554
+    },
+    {
+      "valid_date": "20261008",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261008.bz2",
+      "http_status": 200,
+      "headers": {
+        "Content-Length": "1933093",
+        "Last-Modified": "Fri, 09 Oct 2026 19:56:15 GMT",
+        "Date": "Sun, 11 Oct 2026 12:58:49 GMT",
+        "Content-Type": "application/x-bzip2"
+      },
+      "last_step_to_last_modified_hours": 22.9375
+    },
+    {
+      "valid_date": "20261009",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261009.bz2",
+      "http_status": 200,
+      "headers": {
+        "Content-Length": "1948433",
+        "Last-Modified": "Sat, 10 Oct 2026 19:56:39 GMT",
+        "Date": "Sun, 11 Oct 2026 12:58:50 GMT",
+        "Content-Type": "application/x-bzip2"
+      },
+      "last_step_to_last_modified_hours": 22.944166666666668
+    }
+  ]
+}

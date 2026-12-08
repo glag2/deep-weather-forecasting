@@ -1,0 +1,3 @@
+# Coda del terminale B (scripts\coda_prove.ps1 -Elenco scripts\coda_b.txt), in parallelo a coda_a.txt.
+h_6h_prova_mudd40
+h_6h_rif_f2

@@ -1,0 +1,39 @@
+{
+  "dataset": "tawes-v1-10min",
+  "historical_endpoint": "https://dataset.api.hub.geosphere.at/v1/station/historical/tawes-v1-10min",
+  "station_id": "11201",
+  "parameter": "RR",
+  "target_current_valid_time_utc": "2026-10-11T09:50:00+00:00",
+  "requested_window_utc": [
+    "2026-10-11T09:40:00+00:00",
+    "2026-10-11T10:00:00+00:00"
+  ],
+  "retrieved_at_utc": "2026-10-11T10:51:54.420009+00:00",
+  "http_status": 200,
+  "response_headers": {
+    "Content-Length": "425",
+    "Date": "Sun, 11 Oct 2026 10:51:59 GMT",
+    "Content-Type": "application/json"
+  },
+  "response_bytes": 425,
+  "sha256": "3d98e5b5706d093c91e07c56240748e55db3edf55153840eb5559831b0bdf41a",
+  "request_elapsed_seconds": 0.867,
+  "historical_summary": {
+    "feature_count": 1,
+    "station_ids": [
+      "11201"
+    ],
+    "timestamp_count": 3,
+    "first_valid_time_utc": "2026-10-11T09:40:00+00:00",
+    "last_valid_time_utc": "2026-10-11T10:00:00+00:00",
+    "target_valid_time_found": true,
+    "matching_valid_times_utc": [
+      "2026-10-11T09:50:00+00:00"
+    ],
+    "rr_value_count": 3,
+    "rr_non_missing_count": 3,
+    "observation_values_retained": false
+  },
+  "sample_deleted": true,
+  "interpretation": "Timestamp overlap does not prove numeric equality or full historical/current product parity."
+}

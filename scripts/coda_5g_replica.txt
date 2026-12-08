@@ -1,0 +1,4 @@
+# Replica della prova in quota con un altro seme (todo A21.1): misura il rumore fra corse.
+# Si lancia a mano dopo la scelta della ricetta, con -Worker 2 -ValutaIfs -Riferimento
+# h_6h_5g_sat_quota40: la valutazione e' il confronto appaiato con la corsa originale.
+h_6h_5g_sat_quota40_replica

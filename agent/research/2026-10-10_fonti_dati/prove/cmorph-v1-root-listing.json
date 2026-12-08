@@ -1,0 +1,29 @@
+{
+  "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/",
+  "retrieved_utc": "2026-10-11T12:56:37.677174+00:00",
+  "http_status": 200,
+  "headers": {
+    "Content-Type": "text/html;charset=UTF-8",
+    "Content-Length": "377",
+    "Date": "Sun, 11 Oct 2026 12:57:00 GMT"
+  },
+  "response_bytes": 881,
+  "entries": [
+    {
+      "name": "Parent Directory",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/"
+    },
+    {
+      "name": "CMORPH_V1.0_README.txt",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/CMORPH_V1.0_README.txt"
+    },
+    {
+      "name": "CTL/",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/CTL/"
+    },
+    {
+      "name": "REF/",
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/REF/"
+    }
+  ]
+}

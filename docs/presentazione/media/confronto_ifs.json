@@ -1,0 +1,385 @@
+{
+ "periodo": [
+  "2026-10-06",
+  "2026-11-27"
+ ],
+ "emissioni": 53,
+ "escluse": [],
+ "stazioni_riquadro": 423,
+ "reti": {
+  "arpav": 173,
+  "bolzano": 73,
+  "dwd": 67,
+  "geosphere": 110
+ },
+ "stazioni_vigo": [
+  "Auronzo",
+  "Santo Stefano di Cadore",
+  "Domegge di Cadore"
+ ],
+ "blocchi_degli_intervalli": {
+  "giorni": 5,
+  "blocchi": 11,
+  "giorni_lunghi": 10,
+  "blocchi_lunghi": 6
+ },
+ "ampio": {
+  "t2m_mae": {
+   "per_modello": {
+    "H": [
+     1.8853,
+     2.1809,
+     2.4192,
+     2.5854,
+     2.7663
+    ],
+    "sicurezza": [
+     1.9109,
+     2.211,
+     2.4691,
+     2.6704,
+     2.7775
+    ],
+    "IFS": [
+     1.8797,
+     1.98,
+     2.0745,
+     2.1375,
+     2.2563
+    ],
+    "persistenza": [
+     2.2136,
+     2.7166,
+     3.0144,
+     3.2671,
+     3.4278
+    ],
+    "climatologia": [
+     2.5694,
+     2.6178,
+     2.6403,
+     2.6513,
+     2.6653
+    ]
+   },
+   "H_contro_IFS_pct": [
+    0.300542,
+    10.148677,
+    16.618781,
+    20.956431,
+    22.603291
+   ],
+   "H_contro_IFS_ic": [
+    [
+     -5.203761,
+     -0.56458,
+     0.151046,
+     3.182442,
+     1.947699
+    ],
+    [
+     6.124451,
+     22.01619,
+     35.794289,
+     41.792129,
+     47.443906
+    ]
+   ],
+   "complessiva_pct": 14.519765,
+   "complessiva_ic": [
+    1.494972,
+    29.216022
+   ],
+   "coppie": 343290,
+   "H_contro_IFS_ic_blocchi_10_giorni": [
+    [
+     -6.768684,
+     -5.274568,
+     -9.408546,
+     -7.656867,
+     -5.652681
+    ],
+    [
+     7.905789,
+     28.083143,
+     50.123875,
+     58.435799,
+     59.321611
+    ]
+   ],
+   "complessiva_ic_blocchi_10_giorni": [
+    -6.867213,
+    40.818039
+   ]
+  },
+  "pioggia_brier": {
+   "per_modello": {
+    "H": [
+     0.1565,
+     0.1832,
+     0.2004,
+     0.2028,
+     0.2051
+    ],
+    "sicurezza": [
+     0.1677,
+     0.1876,
+     0.2024,
+     0.2034,
+     0.1979
+    ],
+    "IFS": [
+     0.1649,
+     0.1624,
+     0.1592,
+     0.1559,
+     0.1814
+    ],
+    "persistenza": [
+     0.323,
+     0.3223,
+     0.3096,
+     0.3213,
+     0.3414
+    ],
+    "climatologia": [
+     0.1621,
+     0.1605,
+     0.1596,
+     0.1539,
+     0.1529
+    ]
+   },
+   "H_contro_IFS_pct": [
+    -5.087836,
+    12.804763,
+    25.930349,
+    30.05886,
+    13.093033
+   ],
+   "H_contro_IFS_ic": [
+    [
+     -17.549977,
+     -5.188654,
+     5.449102,
+     12.596759,
+     -12.745379
+    ],
+    [
+     9.25793,
+     34.212994,
+     50.389644,
+     50.229075,
+     46.582886
+    ]
+   ],
+   "complessiva_pct": 14.968752,
+   "complessiva_ic": [
+    5.144633,
+    25.710781
+   ],
+   "coppie": 351485,
+   "H_contro_IFS_ic_blocchi_10_giorni": [
+    [
+     -21.316466,
+     0.011502,
+     6.917332,
+     11.729655,
+     -8.149335
+    ],
+    [
+     14.48798,
+     27.234512,
+     48.324435,
+     51.394963,
+     39.248138
+    ]
+   ],
+   "complessiva_ic_blocchi_10_giorni": [
+    4.765751,
+    26.165411
+   ]
+  }
+ },
+ "vigo": {
+  "t2m_mae": {
+   "per_modello": {
+    "H": [
+     2.1882,
+     2.5533,
+     2.9508,
+     3.1144,
+     3.2573
+    ],
+    "sicurezza": [
+     2.1897,
+     2.5732,
+     2.9928,
+     3.1636,
+     3.1273
+    ],
+    "IFS": [
+     2.042,
+     2.2187,
+     2.2493,
+     2.2706,
+     2.492
+    ],
+    "persistenza": [
+     2.2139,
+     2.7723,
+     3.1312,
+     3.1367,
+     3.0107
+    ],
+    "climatologia": [
+     2.887,
+     2.9422,
+     2.9834,
+     2.9743,
+     2.9191
+    ]
+   },
+   "H_contro_IFS_pct": [
+    7.16038,
+    15.081558,
+    31.186296,
+    37.164025,
+    30.711953
+   ],
+   "H_contro_IFS_ic": [
+    [
+     -19.188132,
+     -22.202452,
+     -12.011841,
+     3.519047,
+     -11.522759
+    ],
+    [
+     42.099758,
+     70.233708,
+     95.592729,
+     81.744038,
+     93.107452
+    ]
+   ],
+   "complessiva_pct": 24.496713,
+   "complessiva_ic": [
+    -9.30223,
+    70.890988
+   ],
+   "coppie": 2592,
+   "H_contro_IFS_ic_blocchi_10_giorni": [
+    [
+     -17.355728,
+     -22.50726,
+     -21.544673,
+     -8.114185,
+     -18.028048
+    ],
+    [
+     38.949098,
+     70.903301,
+     119.358518,
+     104.753799,
+     108.432448
+    ]
+   ],
+   "complessiva_ic_blocchi_10_giorni": [
+    -15.213542,
+    82.805508
+   ]
+  },
+  "pioggia_brier": {
+   "per_modello": {
+    "H": [
+     0.166,
+     0.1835,
+     0.1886,
+     0.1958,
+     0.2001
+    ],
+    "sicurezza": [
+     0.1918,
+     0.169,
+     0.2007,
+     0.2071,
+     0.1994
+    ],
+    "IFS": [
+     0.1574,
+     0.1914,
+     0.1267,
+     0.1708,
+     0.1445
+    ],
+    "persistenza": [
+     0.2849,
+     0.2933,
+     0.2829,
+     0.3116,
+     0.3253
+    ],
+    "climatologia": [
+     0.15,
+     0.1473,
+     0.147,
+     0.1344,
+     0.1323
+    ]
+   },
+   "H_contro_IFS_pct": [
+    5.472358,
+    -4.128061,
+    48.916207,
+    14.624215,
+    38.508938
+   ],
+   "H_contro_IFS_ic": [
+    [
+     -22.344604,
+     -38.903487,
+     -10.306686,
+     -30.062143,
+     -20.649543
+    ],
+    [
+     43.253643,
+     50.441134,
+     147.242918,
+     87.862644,
+     141.772092
+    ]
+   ],
+   "complessiva_pct": 17.785506,
+   "complessiva_ic": [
+    -12.817021,
+    59.129975
+   ],
+   "coppie": 2580,
+   "H_contro_IFS_ic_blocchi_10_giorni": [
+    [
+     -30.169652,
+     -47.31886,
+     -22.81227,
+     -36.519413,
+     -36.03255
+    ],
+    [
+     59.306357,
+     74.472851,
+     187.300025,
+     106.972103,
+     199.913878
+    ]
+   ],
+   "complessiva_ic_blocchi_10_giorni": [
+    -23.057956,
+    80.31007
+   ]
+  }
+ },
+ "sintesi_ampia": "At the 423 stations of the Eastern Alps: temperature error of WindowGist +15% against IFS over days 1-5 (95% interval [+1, +29], with 10-day blocks [-7, +41]: no clear difference; day 1 +0%, day 5 +23%); rain occurrence Brier +15% ([+5, +26], with 10-day blocks [+5, +26]: IFS better).",
+ "sintesi_vigo": "At the three valley stations around Vigo: temperature error of WindowGist +24% against IFS over days 1-5 (95% interval [-9, +71], with 10-day blocks [-15, +83]: no clear difference; day 1 +7%, day 5 +31%); rain occurrence Brier +18% ([-13, +59], with 10-day blocks [-23, +80]: no clear difference).",
+ "sintesi_slide": "Error of WindowGist relative to IFS, negative = WindowGist better; 53 forecasts from 6 October to 27 November 2026, never seen in training; a difference is clear only if its 95% interval excludes zero with 5- and 10-day blocks.\n**Day 1, 423 stations of the Eastern Alps:** temperature +0% (no clear difference), rain occurrence -5% (no clear difference).\n**Days 1-5 together:** temperature +15% [+1, +29], with 10-day blocks [-7, +41]: no clear difference; rain occurrence +15% [+5, +26], with 10-day blocks [+5, +26]: IFS better.\n**Valley stations around Vigo:** temperature +7% on day 1 to +31% on day 5: no clear difference."
+}

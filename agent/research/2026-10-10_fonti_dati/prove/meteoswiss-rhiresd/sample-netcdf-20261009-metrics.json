@@ -1,0 +1,22 @@
+{
+  "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/20261009-ch/ogd-surface-derived-grid.rprelimd_ch01h.swiss.lv95_20261009000000_20261009000000.nc",
+  "valid_date_from_filename": "20261009",
+  "retrieved_at_utc": "2026-10-11T12:42:25.687636+00:00",
+  "observation_values_retained": false,
+  "http_status": 200,
+  "response_headers": {
+    "Content-Type": "application/x-netcdf",
+    "Content-Length": "1211647",
+    "Last-Modified": "Sat, 10 Oct 2026 12:17:09 GMT",
+    "ETag": "\"5f769c3ae924e369b19e756f1b94947a-1\"",
+    "Date": "Sun, 11 Oct 2026 12:42:49 GMT"
+  },
+  "response_bytes": 1211647,
+  "sha256": "c7526eb2cc501a01f3e4cac2743d8584f1171711e2cabfe21ecaef6911a3aa7c",
+  "file_header_hex": "894844460d0a1a0a",
+  "file_header_format": "HDF5 container; NetCDF4-compatible format not confirmed",
+  "error_type": "TypeError",
+  "error": "Error: %TEMP%\\fonti_dati_campioni\\meteoswiss_rhiresd_8584b037eb054cd38efb77fb0cbb7e35.nc is not a valid NetCDF 3 file\n            If this is a NetCDF4 file, you may need to install the\n            netcdf4 library, e.g.,\n\n            $ pip install netcdf4\n            ",
+  "request_elapsed_seconds": 0.937,
+  "sample_deleted": true
+}

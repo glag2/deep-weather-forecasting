@@ -1,0 +1,40 @@
+{
+  "url_richiesto": "https://weather.uwyo.edu/upperair/",
+  "url_finale": "https://weather.uwyo.edu/upperair/",
+  "host_finale": "weather.uwyo.edu",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "text/html; charset=UTF-8",
+    "Date": "Sat, 10 Oct 2026 19:17:58 GMT"
+  },
+  "byte_testo_salvati": 2295,
+  "testo_troncato_a_1mb": false,
+  "limite_estratto_caratteri": 100000,
+  "tempo_totale_s": 0.828,
+  "estratto": "<HTML>\n<HEAD>\n<TITLE>Wyoming Weather Web</TITLE>\n\n<link rel=\"stylesheet\" href=\"/resources/weather.css\" type=\"text/css\">\n\n</HEAD>\n\n<BODY>\n<link rel=\"stylesheet\" href=\"/resources/weather.css\" type=\"text/css\">\n<div id=\"masthead\">\n<table style=\"min-width:1005px; max-width:2400px;\" width=\"100%\" border=\"0\" \n  cellpadding=\"0\" cellspacing=\"0\">\n <tr>\n  <td><div id=\"logo-container\">\n   <img src=\"/images/uwlogo.png\" border=\"0\"></div></td>\n  <td valign=\"top\" align=\"right\">\n   <table>\n    <tr>\n     <td valign=\"top\" align=\"right\"><div id=\"wywx\"><a href=\"/index.shtml\">\n      Wyoming Weather Web</A></div></td>\n    </tr>\n    <tr>\n     <td valign=\"top\" align=\"right\" width=\"600\">\n     <div id=\"depts\">\n      <a href=\"http://www.uwyo.edu/atsc\">Atmospheric Science</A> |\n      <a href=\"http://www.uwyo.edu/ceas\">Engineering and Applied Science</A> |\n      <a href=\"http://www.uwyo.edu/\">UWyo Home</A>\n     </div>\n     </td>\n    </tr>\n   </table>\n  </td>\n </tr>\n</table>\n</div>\n\n\n<!-- left menu -->\n<div id=\"leftmenu\">\n<P/>\n<P/>\n<UL>\n<!--\n <LI><a href=\"/wyoming/\">Wyoming</a></LI>\n <LI><a href=\"/cities/\">US Cities</a></LI>\n-->\n <LI><a href=\"/surface/\">Surface</a></LI>\n <LI><a href=\"/upperair/\">Upper Air</a></LI>\n<!--\n <LI><a href=\"/models/fcst/\">Models</a></LI>\n-->\n</UL>\n</div>\n\n\n<!-- Main Body -->\n<div id=\"maincolumn\">\n<H2>Upperair Air Data</H2>\n<UL>\n<LI><H4><A HREF=\"sounding.shtml\" TARGET=\"_top\">Soundings</A></H4></LI>\n<LI><H4><A HREF=\"uamap.shtml\" TARGET=\"_top\">Upper Air Maps</A></H4></LI>\n<!--\n<LI><H4><A HREF=\"uamap.shtml\" TARGET=\"_top\">Upper Air Maps</A></H4></LI>\n<LI><H4><A HREF=\"balloon_traj.html\" TARGET=\"_top\">\n  Balloon Trajectory Forecasts</A></H4></LI>\n-->\n</UL>\n</div>\n\n<div id=\"footer\">\n<p/>\n<HR SIZE=\"1\">\n<I>Interested in graduate studies in atmospheric science?\nCheck out our program at the\n<a href=\"https://www.uwyo.edu/atsc/howtoapply/\"\ntarget=_top>University of Wyoming\n</a></I>\n<HR SIZE=\"1\">\nContributions to support this server may be made to the \n<a href=\"https://www.givecampus.com/campaigns/84169/donations/new\">\nUniversity of Wyoming Foundation</a>\n<HR SIZE=\"1\"><FONT SIZE=\"-1\">\nQuestions about the weather data provided by this site can be\naddressed to <A HREF=\"mailto:ldoolman@uwyo.edu\">\nLarry Oolman (ldoolman@uwyo.edu)</A></FONT>\n<HR SIZE=\"1\">\n</div>\n\n\n</BODY>\n</HTML>\n",
+  "rilevato_utc": "2026-10-10T19:17:54.292952+00:00",
+  "tentativi": [
+    {
+      "url_richiesto": "https://weather.uwyo.edu/upperair/",
+      "url_finale": "https://weather.uwyo.edu/upperair/",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Sat, 10 Oct 2026 19:10:32 GMT"
+      },
+      "byte_testo_salvati": 2295,
+      "rilevato_utc": "2026-10-10T19:10:28.052121+00:00"
+    },
+    {
+      "url_richiesto": "https://weather.uwyo.edu/upperair/",
+      "url_finale": "https://weather.uwyo.edu/upperair/",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "text/html; charset=UTF-8",
+        "Date": "Sat, 10 Oct 2026 19:17:58 GMT"
+      },
+      "byte_testo_salvati": 2295,
+      "rilevato_utc": "2026-10-10T19:17:54.292952+00:00"
+    }
+  ]
+}

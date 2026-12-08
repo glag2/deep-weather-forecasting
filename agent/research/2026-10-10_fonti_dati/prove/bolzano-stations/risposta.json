@@ -1,0 +1,64 @@
+{
+  "url_richiesto": "https://meteo.provincia.bz.it/",
+  "url_finale": "https://meteo.provincia.bz.it/it",
+  "host_finale": "meteo.provincia.bz.it",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "text/html",
+    "Content-Length": "1330",
+    "Last-Modified": "Tue, 28 Jul 2026 14:32:16 GMT",
+    "ETag": "\"0d81ce39d1edd1:0\"",
+    "Date": "Sat, 10 Oct 2026 19:59:52 GMT"
+  },
+  "byte_testo_salvati": 2466,
+  "testo_troncato_a_1mb": false,
+  "limite_estratto_caratteri": 100000,
+  "tempo_totale_s": 1.406,
+  "estratto": "<!DOCTYPE html>\n<html lang=\"de\" data-theme=\"light-theme\">\n\n<head>\n  <meta charset=\"utf-8\">\n  <meta content=\"IE=edge\" http-equiv=\"X-UA-Compatible\">\n  <title></title>\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\">\n  <meta name=\"description\" property=\"og:description\" content=\"\">\n  <meta name=\"title\" property=\"og:title\" content=\"\">\n  <meta name=\"image\" property=\"og:image\" content=\"\">\n  <meta property=\"og:type\" content=\"website\">\n  <meta name=\"prerender-status-code\" content=\"\">\n  <base href=\"/\">\n  <link rel=\"stylesheet\" href=\"/css/shp.css?v=2026-07-27T14:55:00.000Z\" crossorigin=\"anonymous\">\n  <link rel=\"icon\" type=\"image/png\" href=\"/fav/favicon-96x96.png\" sizes=\"96x96\" />\n  <link rel=\"icon\" type=\"image/svg+xml\" href=\"/fav/favicon.svg\" />\n  <link rel=\"shortcut icon\" href=\"/fav/favicon.ico\" />\n  <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/fav/apple-touch-icon.png\" />\n  <meta name=\"apple-mobile-web-app-title\" content=\"Provinz S\u00c3\u00bcdtirol\" />\n  <meta name=\"application-name\" content=\"\">\n  <link rel=\"manifest\" href=\"fav/site.webmanifest\" id=\"app-manifest\" />\n  <script src=\"https://static.provinz.bz.it/shared/widgets/cookieiub/scw-cookie-iub.min.js?v=2026-07-27T14:55:00.000Z\"></script>\n  <script type=\"text/javascript\">\n    /*<![CDATA[*/\n    function loadSiteImproveAnalytics() {\n      var sz = document.createElement('script');\n      sz.type = 'text/javascript';\n      sz.async = true;\n      sz.src = '//siteimproveanalytics.com/js/siteanalyze_6048813.js';\n      var s = document.getElementsByTagName('script')[0];\n      s.parentNode.insertBefore(sz, s);\n    }\n    document.addEventListener('DOMContentLoaded', function() {\n      setTimeout(loadSiteImproveAnalytics, 1000); // 5000 milliseconds = 5 seconds\n    });\n    /*]]>*/\n  </script>\n</head>\n\n<body class=\"project\">\n  <div class=\"js-main-content\"></div>\n  <div class=\"modal fade show\" data-backdrop=\"static\" aria-hidden=\"true\" data-keyboard=\"false\" id=\"js-page-loading\" tabindex=\"-1\">\n    <div class=\"modal-dialog modal-dialog-centered modal-sm\">\n      <div class=\"modal-content mx-auto\" style=\"width:3em;height:3em;\">\n        <div class=\"d-flex justify-content-center\">\n          <div class=\"fa fa-spinner fa-spin fa-3x text-primary\" role=\"status\"> <span class=\"sr-only\">Loading...</span>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n  <script type=\"text/javascript\" src=\"/shp.js?v=2026-07-27T14:55:00.000Z\"></script>\n</body>\n\n</html>",
+  "json_completo_salvato": false,
+  "rilevato_utc": "2026-10-10T19:59:47.566426+00:00",
+  "tentativi": [
+    {
+      "url_richiesto": "https://meteo.provincia.bz.it/",
+      "url_finale": "https://meteo.provincia.bz.it/it",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "text/html",
+        "Content-Length": "1330",
+        "Last-Modified": "Tue, 28 Jul 2026 14:32:16 GMT",
+        "ETag": "\"0d81ce39d1edd1:0\"",
+        "Date": "Sat, 10 Oct 2026 19:10:25 GMT"
+      },
+      "byte_testo_salvati": 2466,
+      "rilevato_utc": "2026-10-10T19:10:20.694057+00:00"
+    },
+    {
+      "url_richiesto": "https://meteo.provincia.bz.it/",
+      "url_finale": "https://meteo.provincia.bz.it/it",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "text/html",
+        "Content-Length": "1330",
+        "Last-Modified": "Tue, 28 Jul 2026 14:32:16 GMT",
+        "ETag": "\"0d81ce39d1edd1:0\"",
+        "Date": "Sat, 10 Oct 2026 19:17:52 GMT"
+      },
+      "byte_testo_salvati": 2466,
+      "rilevato_utc": "2026-10-10T19:17:48.151259+00:00"
+    },
+    {
+      "url_richiesto": "https://meteo.provincia.bz.it/",
+      "url_finale": "https://meteo.provincia.bz.it/it",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "text/html",
+        "Content-Length": "1330",
+        "Last-Modified": "Tue, 28 Jul 2026 14:32:16 GMT",
+        "ETag": "\"0d81ce39d1edd1:0\"",
+        "Date": "Sat, 10 Oct 2026 19:59:52 GMT"
+      },
+      "byte_testo_salvati": 2466,
+      "rilevato_utc": "2026-10-10T19:59:47.566426+00:00"
+    }
+  ]
+}

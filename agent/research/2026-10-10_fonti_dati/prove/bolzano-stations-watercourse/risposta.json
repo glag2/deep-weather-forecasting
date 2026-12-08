@@ -1,0 +1,18 @@
+{
+  "url_richiesto": "https://static-meteo.provincia.bz.it/stations-data/website/watercourse.json",
+  "url_finale": "https://static-meteo.provincia.bz.it/stations-data/website/watercourse.json",
+  "host_finale": "static-meteo.provincia.bz.it",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "application/json",
+    "Last-Modified": "Sun, 11 Oct 2026 11:11:06 GMT",
+    "Date": "Sun, 11 Oct 2026 11:20:33 GMT",
+    "ETag": "W/\"0x8DF278858CD1158\""
+  },
+  "byte_testo_salvati": 27959,
+  "testo_troncato_a_1mb": false,
+  "tempo_totale_s": 0.153,
+  "rilevato_utc": "2026-10-11T11:20:28.219624+00:00",
+  "estratto": "Response body removed after parsing; see bolzano-live-sample-metrics.json.",
+  "body_redacted": true
+}

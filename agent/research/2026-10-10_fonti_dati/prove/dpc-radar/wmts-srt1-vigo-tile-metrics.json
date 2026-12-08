@@ -1,0 +1,31 @@
+{
+  "retrieved_utc": "2026-10-11T12:49:40.247964+00:00",
+  "product": "DPC radar:srt1",
+  "sample_kind": "single WMTS PNG tile; rendered image, not raw raster",
+  "sample_deleted": true,
+  "observation_values_retained": false,
+  "capabilities_http_status": 200,
+  "capabilities_bytes": 248145,
+  "style": "srt",
+  "tile_matrix": "EPSG:4326:10",
+  "tile_row": 247,
+  "tile_column": 1094,
+  "vigo_pixel_index": {
+    "column": 244,
+    "row": 118
+  },
+  "tile_bounds_lon_lat": [
+    12.3046875,
+    46.40625,
+    12.48046875,
+    46.58203125
+  ],
+  "tile_resolution_degrees_per_pixel": 0.0006866455078125,
+  "tile_url": "https://radar-geowebcache.protezionecivile.it/gwc/service/wmts/rest/radar:srt1/srt/EPSG:4326/EPSG:4326:10/247/1094?format=image/png",
+  "http_status": 200,
+  "headers": {
+    "Content-Type": "application/xml",
+    "Date": "Sun, 11 Oct 2026 12:50:03 GMT"
+  },
+  "error_excerpt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><ows:ExceptionReport xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:ows=\"http://www.opengis.net/ows\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" version=\"1.0.0\" xsi:schemaLocation=\"http://www.opengis.net/ows https://radar-geowebcache.protezionecivile.it/schemas/ows/1.0.0/owsExceptionReport.xsd\">\n  <ows:Exception exceptionCode=\"NoApplicableCode\">\n    <ows:ExceptionText>No such workspace 'gwc'</ows:ExceptionText>\n  </ows:Exception>\n</ows:ExceptionReport>\n"
+}

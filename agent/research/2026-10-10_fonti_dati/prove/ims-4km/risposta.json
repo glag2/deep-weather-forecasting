@@ -1,0 +1,98 @@
+{
+  "url_richiesto": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/",
+  "url_finale": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/",
+  "host_finale": "noaadata.apps.nsidc.org",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "text/html",
+    "Date": "Sat, 10 Oct 2026 18:30:26 GMT"
+  },
+  "byte_testo_salvati": 2697,
+  "testo_troncato_a_1mb": false,
+  "limite_estratto_caratteri": 125000,
+  "tempo_totale_s": 0.703,
+  "estratto": "<html>\r\n<head><title>Index of /NOAA/G02156/4km/</title></head>\r\n<body>\r\n<h1>Index of /NOAA/G02156/4km/</h1><hr><pre><a href=\"../\">../</a>\r\n<a href=\"2004/\">2004/</a>                                              13-Feb-2024 23:59                   -\r\n<a href=\"2005/\">2005/</a>                                              18-Apr-2022 16:20                   -\r\n<a href=\"2006/\">2006/</a>                                              18-Apr-2022 16:20                   -\r\n<a href=\"2007/\">2007/</a>                                              18-Apr-2022 16:20                   -\r\n<a href=\"2008/\">2008/</a>                                              18-Apr-2022 16:20                   -\r\n<a href=\"2009/\">2009/</a>                                              18-Apr-2022 16:20                   -\r\n<a href=\"2010/\">2010/</a>                                              18-Apr-2022 16:19                   -\r\n<a href=\"2011/\">2011/</a>                                              18-Apr-2022 16:19                   -\r\n<a href=\"2012/\">2012/</a>                                              18-Apr-2022 16:19                   -\r\n<a href=\"2013/\">2013/</a>                                              18-Apr-2022 16:19                   -\r\n<a href=\"2014/\">2014/</a>                                              18-Apr-2022 16:19                   -\r\n<a href=\"2015/\">2015/</a>                                              18-Apr-2022 16:19                   -\r\n<a href=\"2016/\">2016/</a>                                              18-Apr-2022 16:19                   -\r\n<a href=\"2017/\">2017/</a>                                              18-Apr-2022 16:19                   -\r\n<a href=\"2018/\">2018/</a>                                              18-Apr-2022 16:19                   -\r\n<a href=\"2019/\">2019/</a>                                              18-Apr-2022 16:20                   -\r\n<a href=\"2020/\">2020/</a>                                              18-Apr-2022 16:20                   -\r\n<a href=\"2021/\">2021/</a>                                              18-Apr-2022 16:20                   -\r\n<a href=\"2022/\">2022/</a>                                              31-Dec-2022 14:10                   -\r\n<a href=\"2023/\">2023/</a>                                              31-Dec-2023 14:10                   -\r\n<a href=\"2024/\">2024/</a>                                              31-Dec-2024 14:10                   -\r\n<a href=\"2025/\">2025/</a>                                              31-Dec-2025 14:10                   -\r\n<a href=\"2026/\">2026/</a>                                              10-Oct-2026 13:10                   -\r\n</pre><hr></body>\r\n</html>\r\n",
+  "rilevato_utc": "2026-10-10T18:30:22.587031+00:00",
+  "tentativi": [
+    {
+      "url_richiesto": "https://www.nesdis.noaa.gov/our-environment/ice-and-snow/ims-snow-and-ice-products",
+      "codice_http": null,
+      "errore": "HTTPError: 404 Client Error: Not Found for url: https://www.nesdis.noaa.gov/our-environment/ice-and-snow/ims-snow-and-ice-products",
+      "rilevato_utc": "2026-10-10T18:02:58.149760+00:00"
+    },
+    {
+      "url_richiesto": "https://www.ncei.noaa.gov/data/ims-snow-ice/data/",
+      "codice_http": 404,
+      "errore": "HTTPError: 404 Client Error: Not Found for url: https://www.ncei.noaa.gov/data/ims-snow-ice/data/",
+      "rilevato_utc": "2026-10-10T18:06:16.718956+00:00"
+    },
+    {
+      "url_richiesto": "https://www.ncei.noaa.gov/products/ims-snow-ice-analysis",
+      "codice_http": 404,
+      "errore": "HTTPError: 404 Client Error: Not Found for url: https://www.ncei.noaa.gov/products/ims-snow-ice-analysis",
+      "rilevato_utc": "2026-10-10T18:06:33.037671+00:00"
+    },
+    {
+      "url_richiesto": "https://www.nesdis.noaa.gov/our-environment/ice-and-snow/ims-snow-and-ice-products",
+      "codice_http": 404,
+      "errore": "HTTPError: 404 Client Error: Not Found for url: https://www.nesdis.noaa.gov/our-environment/ice-and-snow/ims-snow-and-ice-products",
+      "rilevato_utc": "2026-10-10T18:06:49.417133+00:00"
+    },
+    {
+      "url_richiesto": "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=Interactive%20Multisensor%20Snow%20and%20Ice%20Mapping%20System&page_size=10",
+      "url_finale": "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=Interactive%20Multisensor%20Snow%20and%20Ice%20Mapping%20System&page_size=10",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "application/json;charset=utf-8",
+        "Date": "Sat, 10 Oct 2026 18:09:14 GMT"
+      },
+      "byte_testo_salvati": 25536,
+      "rilevato_utc": "2026-10-10T18:09:10.011088+00:00"
+    },
+    {
+      "url_richiesto": "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=Interactive%20Multisensor%20Snow%20and%20Ice%20Mapping%20System&page_size=10",
+      "url_finale": "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=Interactive%20Multisensor%20Snow%20and%20Ice%20Mapping%20System&page_size=10",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "application/json;charset=utf-8",
+        "Date": "Sat, 10 Oct 2026 18:10:23 GMT"
+      },
+      "byte_testo_salvati": 25536,
+      "rilevato_utc": "2026-10-10T18:10:18.800002+00:00"
+    },
+    {
+      "url_richiesto": "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=IMS&provider=NSIDC_ECS&page_size=100",
+      "url_finale": "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=IMS&provider=NSIDC_ECS&page_size=100",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "application/json;charset=utf-8",
+        "Content-Length": "201",
+        "Date": "Sat, 10 Oct 2026 18:11:55 GMT"
+      },
+      "byte_testo_salvati": 201,
+      "rilevato_utc": "2026-10-10T18:11:50.612581+00:00"
+    },
+    {
+      "url_richiesto": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/",
+      "url_finale": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "text/html",
+        "Date": "Sat, 10 Oct 2026 18:14:29 GMT"
+      },
+      "byte_testo_salvati": 2697,
+      "rilevato_utc": "2026-10-10T18:14:25.493118+00:00"
+    },
+    {
+      "url_richiesto": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/",
+      "url_finale": "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "text/html",
+        "Date": "Sat, 10 Oct 2026 18:30:26 GMT"
+      },
+      "byte_testo_salvati": 2697,
+      "rilevato_utc": "2026-10-10T18:30:22.587031+00:00"
+    }
+  ]
+}

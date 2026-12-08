@@ -1,0 +1,19 @@
+{
+  "url": "https://chrsdata.eng.uci.edu/statistics",
+  "retrieved_utc": "2026-10-11T13:20:58.518993+00:00",
+  "http_status": 200,
+  "headers": {
+    "Content-Length": "15808",
+    "Last-Modified": "Wed, 07 Jan 2026 00:36:42 GMT",
+    "Date": "Sun, 11 Oct 2026 13:21:21 GMT",
+    "Content-Type": "text/html; charset=UTF-8"
+  },
+  "response_bytes_read": 15808,
+  "visible_text": "CHRS Statistics CHRS User Statistics User Location Active user within 24 hrs Overall CHRS Homepage iRain RainSphere Data Portal CONNECT Total Visits: {{sum | number}} since {{overall_data_since | date : 'dd-MMM-yyyy' : 'UTC'}} Countries: {{total_country_num}} countries registered # Country Total Visits {{$index+1}} {{getCountryName(overall_user[$index].name)}} {{overall_user[$index].num | number}} Total Visits: {{total_request_chrs | number}} since {{chrs_data_since | date : 'dd-MMM-yyyy' : 'UTC'}} Countries: {{total_country_num_chrs}} countries registered # Country Last Visited Total Visits {{$index+1}} {{getCountryName(total_user_chrs[$index].name)}} {{total_user_chrs[$index].last_visit}} {{total_user_chrs[$index].num | number}} Total Visits: {{total_request_gwadi | number}} since {{gwadi_data_since | date : 'dd-MMM-yyyy' : 'UTC'}} Countries: {{total_country_num_gwadi}} countries registered # Country Last Visited Total Visits {{$index+1}} {{getCountryName(total_user_gwadi[$index].name)}} {{total_user_gwadi[$index].last_visit}} {{total_user_gwadi[$index].num | number}} Total Visits: {{total_request_irain | number}} since {{irain_data_since | date : 'dd-MMM-yyyy' : 'UTC'}} Countries: {{total_country_num_irain}} countries registered # Country Last Visited Total Visits {{$index+1}} {{getCountryName(total_user_irain[$index].name)}} {{total_user_irain[$index].last_visit}} {{total_user_irain[$index].num | number}} Total Visits: {{total_request_rainsphere | number}} since {{rainsphere_data_since | date : 'dd-MMM-yyyy' : 'UTC'}} Countries: {{total_country_num_rainsphere}} countries registered # Country Last Visited Total Visits {{$index+1}} {{getCountryName(total_user_rainsphere[$index].name)}} {{total_user_rainsphere[$index].last_visit}} {{total_user_rainsphere[$index].num | number}} Data Download Total requests: {{total_request | number}} Distinct users: {{distinct_user | number}} Total downloads: {{total_byte | number: 2}} GB PERSIANN downloads: {{persiann_byte | number: 2}} GB PERSIANN-CCS downloads: {{ccs_byte | number: 2}} GB PERSIANN-CDR downloads: {{cdr_byte | number: 2}} GB PDIRNow downloads: {{pdir_byte | number: 2}} GB PERSIANN-CCS-CDR downloads: {{ccscdr_byte | number: 2}} GB Total Visits: {{total_request_portal | number}} since {{portal_data_since | date : 'dd-MMM-yyyy' : 'UTC'}} Countries: {{total_country_num_portal}} countries registered # Country Last Visited Total Visits {{$index+1}} {{getCountryName(total_user_portal[$index].name)}} {{total_user_portal[$index].last_visit}} {{total_user_portal[$index].num | number}} Total Visits: {{total_request_connect | number}} since {{connect_data_since | date : 'dd-MMM-yyyy' : 'UTC'}} Countries: {{total_country_num_connect}} countries registered # Country Last Visited Total Visits {{$index+1}} {{getCountryName(total_user_connect[$index].name)}} {{total_user_connect[$index].last_visit}} {{total_user_connect[$index].num | number}} Total Visits: {{total_request_connect | number}} Countries: {{total_country_num_connect}} countries registered # Country Last Visited Total Visits {{$index+1}} {{getCountryName(total_user_KSA[$index].name)}} {{total_user_KSA[$index].last_visit}} {{total_user_KSA[$index].num | number}}",
+  "relevant_links": [
+    {
+      "text": "Data Portal",
+      "href": "#portalVisitTab"
+    }
+  ]
+}

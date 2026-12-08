@@ -1,0 +1,59 @@
+{
+  "documentazione": {
+    "pagina_ufficiale": "https://mappe.protezionecivile.gov.it/it/mappe-e-dashboard-rischi/piattaforma-radar/",
+    "api_rest": "https://dpc-radar.readthedocs.io/it/latest/api.html",
+    "download": "https://dpc-radar.readthedocs.io/it/latest/clientwss.html",
+    "servizi_ogc": "https://dpc-radar.readthedocs.io/it/latest/services.html"
+  },
+  "origin_header": "https://radar.protezionecivile.it",
+  "product_type": "SRT1",
+  "requests": [],
+  "measurements": [],
+  "robots_backoff_events": [],
+  "api_robots_error": "robots.txt non verificabile: HTTP 503",
+  "api_measurement_stopped": true,
+  "wms_capabilities": {
+    "url": "https://radar-geowebcache.protezionecivile.it/service/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetCapabilities&TILED=true",
+    "http_status": 200,
+    "headers": {
+      "Content-Type": "application/vnd.ogc.wms_xml;charset=UTF-8",
+      "Content-Length": "49239",
+      "Date": "Sun, 11 Oct 2026 09:41:48 GMT"
+    },
+    "body_bytes": 49239,
+    "retrieved_utc": "2026-10-11T09:41:44.097314+00:00",
+    "srt1_layer_name": "radar:srt1",
+    "srt1_title": "srt1",
+    "srt1_crs": [
+      "EPSG:4326",
+      "EPSG:900913"
+    ],
+    "srt1_bounds_as_advertised": [
+      {
+        "tag": "LatLonBoundingBox",
+        "minx": "0.0",
+        "miny": "0.0",
+        "maxx": "90.0",
+        "maxy": "90.0"
+      },
+      {
+        "tag": "BoundingBox",
+        "SRS": "EPSG:4326",
+        "minx": "0.0",
+        "miny": "0.0",
+        "maxx": "90.0",
+        "maxy": "90.0"
+      },
+      {
+        "tag": "BoundingBox",
+        "SRS": "EPSG:900913",
+        "minx": "0.0",
+        "miny": "0.0",
+        "maxx": "1.0018754169999998E7",
+        "maxy": "1.0018754169999998E7"
+      }
+    ],
+    "srt1_time_dimension_advertised": false
+  },
+  "measurement_limitation": "API robots.txt returned HTTP 503; raw product API was not queried. WMS image bytes are not raw product-file dimensions."
+}

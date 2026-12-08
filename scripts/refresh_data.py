@@ -19,13 +19,14 @@ import polars as pl
 from dwf.config import Config
 from dwf.data.freshness import extend_end_date, query_availability, summarize_freshness
 from dwf.data.refresh import refresh_data
+from dwf.registro import registra_esecuzione
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=PROJECT_ROOT / "configs" / "default.yaml")
+    parser.add_argument("--config", type=Path, default=PROJECT_ROOT / "configs" / "realtime_full.yaml")
     parser.add_argument(
         "--check", action="store_true", help="Mostra lo stato senza scaricare nulla."
     )
@@ -93,4 +94,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    with registra_esecuzione("refresh_data"):
+        main()

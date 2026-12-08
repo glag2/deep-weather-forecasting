@@ -19,6 +19,7 @@ import torch
 from dwf.config import Config
 from dwf.data.features import InputLayout, NormStats
 from dwf.models.heads import OutputLayout
+from dwf.models.losses import LOG_TWO_PI, gaussian_nll
 from dwf.predict import (
     PredictionError,
     forecast_to_table,
@@ -265,6 +266,20 @@ def test_l_incertezza_e_positiva(
     for valore in (-8.0, 0.0, 8.0):
         previsione = prevedi(config, layout, output_layout, valore=valore)
         assert (previsione.t2m_std > 0).all()
+
+
+def test_l_incertezza_usa_la_limitazione_della_loss(
+    config: Config, layout: InputLayout, output_layout: OutputLayout
+) -> None:
+    """Sigma pubblicata = sigma della NLL anche ai bordi: il taglio secco la gonfiava di 1,41
+    volte a log-varianza 10 e la stringeva di altrettanto a -10."""
+    for log_var in (-15.0, -10.0, -7.0, -3.0, 0.0, 3.0, 7.0, 10.0, 15.0):
+        previsione = prevedi(config, layout, output_layout, valore=log_var)
+        # Con residuo nullo la NLL vale 0,5 (log 2 pi + log-varianza limitata).
+        nll = gaussian_nll(torch.zeros(1), torch.tensor([log_var]), torch.zeros(1))
+        sigma_della_loss = np.exp(float(nll) - 0.5 * LOG_TWO_PI)
+        # Deviazione standard delle statistiche finte: 2.
+        np.testing.assert_allclose(previsione.t2m_std, 2.0 * sigma_della_loss, rtol=1e-5)
 
 
 def test_le_probabilita_restano_in_zero_uno(

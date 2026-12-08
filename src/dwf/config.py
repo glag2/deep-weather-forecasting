@@ -14,7 +14,14 @@ from typing import Annotated, Any, Literal, Self
 
 import numpy as np
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    AliasChoices,
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_validator,
+    model_validator,
+)
 
 from dwf.slots import (
     SplitLayout,
@@ -26,6 +33,7 @@ from dwf.slots import (
     required_hours,
     shift_layout,
     slot_times_between,
+    trailing_required_hours,
     validate_accumulation_fits,
 )
 from dwf.variables import VariableSpec, pressure_spec, spec_by_cds_name
@@ -112,6 +120,9 @@ class TimeConfig(_Base):
     end: Annotated[str, Field(pattern=r"^\d{4}-\d{2}-\d{2}$")]
     slot_hours: Annotated[list[Annotated[int, Field(ge=0, le=23)]], Field(min_length=1)]
     accum_window_hours: Annotated[int, Field(ge=1, le=24)] = 8
+    # `precedente`: la finestra termina sullo slot, come i cumulati ECMWF (fase 2).
+    accum_alignment: Literal["centrata", "precedente"] = "centrata"
+    accumulated_download_hours: list[Annotated[int, Field(ge=0, le=23)]] = []
 
     @model_validator(mode="after")
     def _check_period(self) -> Self:
@@ -126,18 +137,26 @@ class TimeConfig(_Base):
             raise ValueError("slot_hours deve essere ordinato in modo crescente")
         if len(set(self.slot_hours)) != len(self.slot_hours):
             raise ValueError("slot_hours contiene duplicati")
-        validate_accumulation_fits(self.slot_hours, self.accum_window_hours)
+        if self.accum_alignment == "centrata":
+            validate_accumulation_fits(self.slot_hours, self.accum_window_hours)
         return self
 
     @property
     def accumulation_coverage(self) -> tuple[int, int]:
         """Ore del giorno coperte dalle finestre di accumulo e conteggi ridondanti."""
+        if self.accum_alignment == "precedente":
+            coperte = len(trailing_required_hours(self.slot_hours, self.accum_window_hours))
+            return coperte, len(self.slot_hours) * self.accum_window_hours - coperte
         return accumulation_coverage(self.slot_hours, self.accum_window_hours)
 
     @property
     def hourly_hours(self) -> list[int]:
         """Ore da richiedere al CDS per le variabili cumulate."""
-        return required_hours(self.slot_hours, self.accum_window_hours)
+        if self.accum_alignment == "precedente":
+            ore = trailing_required_hours(self.slot_hours, self.accum_window_hours)
+        else:
+            ore = required_hours(self.slot_hours, self.accum_window_hours)
+        return sorted(set(ore) | set(self.accumulated_download_hours))
 
     @property
     def slots_per_day(self) -> int:
@@ -294,6 +313,12 @@ class TargetConfig(_Base):
     threshold: Annotated[float, Field(ge=0.0)] | None = None
     # Variabile di riferimento; obbligatoria per `fraction_of`.
     reference: str | None = None
+    # Solo per `fraction_of` (neve): soglie in mm di SWE fresca su 24 h. Ogni soglia aggiunge
+    # un logit di superamento, addestrato sulla somma degli ultimi 4 slot (todo 7.1).
+    soglie_24h_mm: list[Annotated[float, Field(gt=0.0)]] | None = None
+    # Frequenza climatologica su terra di ogni evento di soglia nel train: la testa k pesa
+    # H(p_0) / H(p_k), con H l'entropia binaria (prova E, todo A16).
+    soglie_24h_frequenze: list[Annotated[float, Field(gt=0.0, lt=0.5)]] | None = None
 
     @model_validator(mode="after")
     def _check_head_arguments(self) -> Self:
@@ -314,12 +339,35 @@ class TargetConfig(_Base):
             raise ValueError(
                 f"target {self.name!r}: 'reference' e' ammesso solo con la testa 'fraction_of'"
             )
+        if self.soglie_24h_mm is not None:
+            if self.head != "fraction_of":
+                raise ValueError(
+                    f"target {self.name!r}: 'soglie_24h_mm' e' ammesso solo con 'fraction_of'"
+                )
+            if not self.soglie_24h_mm or self.soglie_24h_mm != sorted(set(self.soglie_24h_mm)):
+                raise ValueError(
+                    f"target {self.name!r}: 'soglie_24h_mm' deve essere crescente e senza doppioni"
+                )
+        if self.soglie_24h_frequenze is not None:
+            if self.soglie_24h_mm is None:
+                raise ValueError(
+                    f"target {self.name!r}: 'soglie_24h_frequenze' richiede 'soglie_24h_mm'"
+                )
+            if len(self.soglie_24h_frequenze) != len(self.soglie_24h_mm):
+                raise ValueError(
+                    f"target {self.name!r}: 'soglie_24h_frequenze' vuole una frequenza per soglia"
+                )
+            if self.soglie_24h_frequenze != sorted(self.soglie_24h_frequenze, reverse=True):
+                raise ValueError(
+                    f"target {self.name!r}: 'soglie_24h_frequenze' non puo' crescere con la soglia"
+                )
         return self
 
     @property
     def n_output_channels(self) -> int:
         """Canali prodotti per ogni lead time da questa testa."""
-        return {"gaussian": 2, "hurdle": 2, "fraction_of": 1}[self.head]
+        base = {"gaussian": 2, "hurdle": 2, "fraction_of": 1}[self.head]
+        return base + len(self.soglie_24h_mm or ())
 
 
 class FeaturesConfig(_Base):
@@ -330,14 +378,93 @@ class FeaturesConfig(_Base):
     include_time_encoding: bool = True
     include_static: bool = True
     include_latitude_encoding: bool = True
+    include_longitude_encoding: bool = True
+    include_solar_geometry: bool = False
+    # Insolazione sul versante a t0 e a ogni slot previsto, piu' la durata del giorno.
+    include_slope_exposure: bool = False
+    # Distanza dalla costa marina con segno (terra positiva), come asinh(km / 50).
+    include_coast_distance: bool = False
     # Raggi, in punti di griglia, dei descrittori topografici di vicinato ricavati dalla
     # quota. Vuoto significa disattivati: l'effetto va misurato prima di adottarlo.
     topographic_radii: list[Annotated[int, Field(ge=1)]] = []
+    # Variabili dinamiche lette dallo store ma tolte dagli ingressi (restano bersagli):
+    # serve a misurare un modello che in esercizio non riceve, per esempio, la pioggia.
+    exclude_input_variables: list[str] = []
+    # Pioggia osservata IMERG Late (store a 6 ore sotto data_root) come ingresso, con un
+    # canale di disponibilita'. In esercizio gli ultimi slot non sono ancora pubblicati: in
+    # addestramento se ne nascondono a caso fra [min, max], in valutazione sempre lo stesso
+    # numero.
+    include_imerg: bool = False
+    imerg_store: str = "imerg_late_6h.zarr"
+    imerg_mascherati_addestramento: list[Annotated[int, Field(ge=0)]] = [1, 3]
+    imerg_mascherati_valutazione: Annotated[int, Field(ge=0)] = 2
+    # Nuvole Meteosat (maschera CLM gia' sul reticolo e sull'asse di slot di ERA5, dal 2009):
+    # per ogni slot d'ingresso frazione nuvolosa e disponibilita'.
+    include_nuvole_satellite: bool = False
+    nuvole_store: str = "msg_clm_griglia.zarr"
+    # Neve MODIS/VIIRS giornaliera: per la finestra, neve sul sereno dell'ultimo giorno
+    # abbastanza sereno e sua eta'. Il giorno prima esce circa un giorno dopo: il ritardo in
+    # giorni e' a caso fra [min, max] in addestramento, fisso in valutazione.
+    include_neve_satellite: bool = False
+    neve_store: str = "neve_satellite.zarr"
+    neve_ritardo_addestramento: list[Annotated[int, Field(ge=1)]] = [1, 2]
+    neve_ritardo_valutazione: Annotated[int, Field(ge=1)] = 2
+    # Stazioni in tempo reale (store sull'asse degli slot ERA5, `dwf.data.stazioni_ingresso`):
+    # per ogni slot d'ingresso temperatura e pioggia a 6 ore nelle celle con stazioni, con la
+    # disponibilita'.
+    include_stazioni: bool = False
+    stazioni_store: str = "stazioni_ingresso_una_6h.zarr"
+    # Solo in addestramento: per finestra si estrae p uniforme in [0, valore] e ogni cella con
+    # stazioni si spegne su tutta la finestra con probabilita' p, come una stazione che non
+    # trasmette; 0 = mai. Le reti hanno storie di lunghezza diversa (Bolzano dal 2021).
+    stazioni_spente_addestramento: Annotated[float, Field(ge=0.0, le=1.0)] = 0.0
+    # Stazioni come punti (`dwf.data.stazioni_ingresso`, store per stazione): un token per
+    # stazione con posizione, quota e valori degli slot d'ingresso, nessun canale sulla griglia.
+    # Lo spegnimento casuale qui vale per stazione.
+    include_stazioni_puntuali: bool = False
+    stazioni_punti_store: str = "stazioni_punti_6h.zarr"
+    # Innesto INCA a 1 km (`dwf.data.inca`, `dwf.models.window_gist.innesto`): seconda griglia di
+    # token sul riquadro INCA con i pixel a 1 km degli slot d'ingresso e, per `inca_bersagli`,
+    # uscite a 1 km addestrate su INCA. Solo `window_gist`, senza ritagli.
+    include_inca: bool = False
+    inca_store: str = "inca_vigo_6h.zarr"
+    # La v2 raccordata alla v1 riempie gli slot che la v1 non ha (dal 2027); None = solo v1.
+    inca_store_v2: str | None = "inca_v2_vigo_6h.zarr"
+    inca_raccordo: str | None = "raccordo_inca_v2_v1.npz"
+    # La pioggia INCA e' esclusa: sul lato italiano il rapporto coi pluviometri ARPAV va da
+    # 0,32 a 0,86 fra gli anni (verifica 2012-2026 del 26/11).
+    inca_variabili: list[str] = ["t2m", "td2m", "u10", "v10", "gl"]
+    inca_bersagli: list[str] = ["t2m", "td2m", "u10", "v10"]
+    # Solo in addestramento: probabilita' che INCA manchi per tutta la finestra, come prima del
+    # 2011 o in un'interruzione del servizio.
+    inca_spenta_addestramento: Annotated[float, Field(ge=0.0, le=1.0)] = 0.0
+    # Ingressi grezzi con la correzione accanto (todo A26): per ogni variabile di stato, la
+    # correzione IFS -> ERA5 attesa per cella, ora UTC e periodo dell'anno
+    # (`scripts/stima_correzione_mensile.py`) alle ore UTC dell'ultimo slot d'ingresso e dei tre
+    # precedenti, e un canale di provenienza: 1 con ingressi da analisi IFS, 0 con ERA5, dove
+    # le correzioni valgono 0. Grezzo + correzione = analisi corretta.
+    correzione_ifs_canali: bool = False
+    correzione_ifs_mensile: str = "correzione_ifs_era5_mensile.npz"
+    # ERA5 globale a 2 gradi come terza griglia di token (todo A27, `dwf.data.era5_globale`,
+    # `dwf.models.window_gist.griglia_globale`): i 16 campi dello store negli slot d'ingresso,
+    # in token che passano dagli stessi blocchi della rete. Solo `window_gist`, senza ritagli.
+    include_era5_globale: bool = False
+    era5_globale_store: str = "era5_globale_2p0.zarr"
 
     @model_validator(mode="after")
     def _check_lags(self) -> Self:
+        if len(self.imerg_mascherati_addestramento) != 2 or (
+            self.imerg_mascherati_addestramento[0] > self.imerg_mascherati_addestramento[1]
+        ):
+            raise ValueError("features.imerg_mascherati_addestramento deve essere [min, max]")
+        if len(self.neve_ritardo_addestramento) != 2 or (
+            self.neve_ritardo_addestramento[0] > self.neve_ritardo_addestramento[1]
+        ):
+            raise ValueError("features.neve_ritardo_addestramento deve essere [min, max]")
         if len(set(self.tendency_lags)) != len(self.tendency_lags):
             raise ValueError("features.tendency_lags contiene duplicati")
+        if len(set(self.exclude_input_variables)) != len(self.exclude_input_variables):
+            raise ValueError("features.exclude_input_variables contiene duplicati")
         if len(set(self.topographic_radii)) != len(self.topographic_radii):
             raise ValueError("features.topographic_radii contiene duplicati")
         if self.topographic_radii != sorted(self.topographic_radii):
@@ -347,6 +474,35 @@ class FeaturesConfig(_Base):
                 "features.topographic_radii richiede include_static: i descrittori si "
                 "ricavano dal campo di quota, che senza i campi statici non viene letto"
             )
+        if (self.include_slope_exposure or self.include_coast_distance) and not (
+            self.include_static
+        ):
+            raise ValueError(
+                "features.include_slope_exposure e include_coast_distance richiedono "
+                "include_static: si ricavano da quota e maschera terra/mare"
+            )
+        if self.include_stazioni and self.include_stazioni_puntuali:
+            raise ValueError(
+                "features.include_stazioni e include_stazioni_puntuali si escludono: le stesse "
+                "stazioni entrerebbero due volte"
+            )
+        if self.include_inca:
+            from dwf.data.inca import BERSAGLI_INCA_AMMESSI, VARIABILI_INCA
+
+            for nome, valori, ammessi in (
+                ("inca_variabili", self.inca_variabili, VARIABILI_INCA),
+                ("inca_bersagli", self.inca_bersagli, BERSAGLI_INCA_AMMESSI),
+            ):
+                if len(set(valori)) != len(valori) or not set(valori) <= set(ammessi):
+                    raise ValueError(
+                        f"features.{nome} deve essere un sottoinsieme senza doppioni di {ammessi}"
+                    )
+            if not self.inca_variabili:
+                raise ValueError("features.inca_variabili non puo' essere vuoto")
+            if (self.inca_store_v2 is None) != (self.inca_raccordo is None):
+                raise ValueError(
+                    "features.inca_store_v2 e inca_raccordo vanno dati entrambi o nessuno"
+                )
         return self
 
 
@@ -419,6 +575,14 @@ class SplitConfig(_Base):
         return self
 
 
+NOMI_STORICI_ARCHITETTURA = {"atlas": "window_gist"}
+
+
+def nome_architettura(nome: str) -> str:
+    """Traduce un nome di architettura storico in quello attuale."""
+    return NOMI_STORICI_ARCHITETTURA.get(nome, nome)
+
+
 class ModelConfig(_Base):
     """Dimensionamento della rete e parametrizzazione della sua uscita."""
 
@@ -438,11 +602,15 @@ class ModelConfig(_Base):
     # perde contro la persistenza. Con 1.1 si parte da circa 0,75 dove ieri pioveva e
     # 0,25 dove non pioveva.
     occurrence_anchor_logit: Annotated[float, Field(ge=0.0, le=4.0)] = 0.0
+    # Le teste delle variabili in `features.exclude_input_variables` partono dalla media di
+    # addestramento invece che dal riferimento diurno: la rete non vede quel campo.
+    ancora_solo_ingressi: bool = False
     # Nome della variante di blocco da usare nel corpo della rete.
     variant: str = "conv"
     # Quale architettura costruire. `unet` e' lo scheletro a U convoluzionale, dove
-    # `variant` sceglie il blocco; `global` e' la rete rivale, che sostituisce il
-    # ragionamento locale con attenzione fra tutti i token di una griglia grossolana.
+    # `variant` sceglie il blocco; `global` usa attenzione densa su una griglia
+    # grossolana; `window_gist` usa finestre locali spostate piu' un riassunto globale
+    # compresso (fino al 25/09/2026 si chiamava `atlas`, nome ancora accettato).
     # Convivono perche' il confronto va misurato: il campo recettivo *efficace* della
     # rete a U, misurato sul modello addestrato, concentra meta' dell'influenza su una
     # previsione entro 130 km, mentre a tre giorni l'informazione che conta parte da
@@ -455,8 +623,8 @@ class ModelConfig(_Base):
     # contro 2780, cioe' a pari tempo di calcolo `global` vede cinque volte piu' dati, che
     # e' precisamente il limite dominante oggi (0,94 passate sui dati). Per questo e' il
     # default: non perche' sia piu' brava, ma perche' a pari tempo puo' diventarlo.
-    architecture: Literal["unet", "global"] = "global"
-    # Parametri della sola architettura `global`. Il costo dell'attenzione cresce col
+    architecture: Literal["unet", "global", "window_gist"] = "global"
+    # Parametri condivisi dalle architetture a token. Il costo dell'attenzione cresce col
     # quadrato del numero di token, quindi cala con la quarta potenza di `patch`:
     # dimezzare `patch` costa sedici volte tanto.
     patch: Annotated[int, Field(ge=2, le=32)] = 8
@@ -480,6 +648,48 @@ class ModelConfig(_Base):
     # parametri; un valore tipico e' 1e-4. E' la generalizzazione per canale
     # dell'inizializzazione a zero gia' usata per `output_conv` e `hca_merge`.
     layer_scale_init: Annotated[float, Field(ge=0.0, le=1.0)] = 0.0
+    # Esperimenti opzionali di H: entrambi sono residui a inizializzazione nulla.
+    temporal_mixer: bool = Field(
+        default=False, validation_alias=AliasChoices("temporal_mixer", "atlas_temporal_mixer")
+    )
+    post_refinement: bool = Field(
+        default=False,
+        validation_alias=AliasChoices("post_refinement", "atlas_post_refinement"),
+    )
+    variable_embedding: bool = False
+    # Porta sigmoide per elemento sull'uscita dell'attenzione; solo `window_gist`.
+    gated_attention: bool = False
+    # XSA nel ramo locale e miscela densa degli ingressi dei blocchi (Limite 1B); solo
+    # `window_gist`.
+    exclusive_attention: bool = False
+    dense_mixing: bool = False
+    # Griglia fine dell'innesto INCA (`features.include_inca`): canali, lato del token in km
+    # (pixel INCA) e teste.
+    innesto_canali: Annotated[int, Field(ge=16, le=512)] = 128
+    innesto_patch: Annotated[int, Field(ge=1, le=16)] = 4
+    innesto_teste: Annotated[int, Field(ge=1, le=16)] = 4
+    # True: i token INCA attraversano gli stessi blocchi della griglia grossa, larghi
+    # `embed_channels` (`dwf.models.window_gist.inca_integrata`); canali e teste dell'innesto
+    # non contano.
+    innesto_integrato: bool = False
+    # Solo con `innesto_integrato`: raggruppamento dei token INCA fra le chiavi del ramo globale
+    # dei blocchi; null = la compressione dei blocchi (4), 1 = ogni token INCA e' una chiave. I
+    # blocchi grossi e i token grossi attorno al riquadro non cambiano.
+    innesto_raggruppamento_chiavi: Annotated[int, Field(ge=1, le=16)] | None = None
+    # Griglia ERA5 globale (`features.include_era5_globale`): lato del token in celle da 2 gradi
+    # e raggruppamento dei token globali fra le chiavi del ramo globale dei blocchi (1 = ogni
+    # token e' una chiave; i blocchi INCA usano la compressione dei blocchi, 4).
+    globale_patch: Annotated[int, Field(ge=1, le=8)] = 4
+    globale_compressione: Annotated[int, Field(ge=1, le=8)] = 1
+    # Solo con la griglia globale: interrogazioni per pezzo dell'attenzione del ramo globale dei
+    # blocchi, con checkpoint di ogni pezzo (memoria dell'addestramento); null = tutte insieme.
+    globale_interrogazioni_per_pezzo: Annotated[int, Field(ge=1)] | None = None
+
+    @field_validator("architecture", mode="before")
+    @classmethod
+    def _nome_attuale(cls, valore: object) -> object:
+        """Le configurazioni e i checkpoint scritti prima del rinomina dicono `atlas`."""
+        return nome_architettura(valore) if isinstance(valore, str) else valore
 
     @model_validator(mode="after")
     def _nucleo_globale_coerente(self) -> Self:
@@ -499,6 +709,11 @@ class ModelConfig(_Base):
             raise ValueError(
                 "model.hca_pool 1 non comprime nulla: usare 0 per spegnere il ramo"
             )
+        if self.gated_attention and self.architecture != "window_gist":
+            raise ValueError("model.gated_attention e' implementato solo per window_gist")
+        for nome in ("exclusive_attention", "dense_mixing"):
+            if getattr(self, nome) and self.architecture != "window_gist":
+                raise ValueError(f"model.{nome} e' implementato solo per window_gist")
         return self
 
     @field_validator("variant")
@@ -540,6 +755,8 @@ class LossWeights(_Base):
     precip_occurrence: Annotated[float, Field(ge=0.0)] = 0.5
     precip_amount: Annotated[float, Field(ge=0.0)] = 1.0
     snow_fraction: Annotated[float, Field(ge=0.0)] = 0.5
+    # Entropia incrociata delle teste per soglia della neve a 24 h (`soglie_24h_mm`).
+    snow_thresholds: Annotated[float, Field(ge=0.0)] = 0.0
     # Termine spettrale contro la doppia penalizzazione. Zero lo disattiva, cosi' il
     # suo effetto si misura invece di darlo per acquisito.
     spectral: Annotated[float, Field(ge=0.0)] = 0.0
@@ -557,6 +774,8 @@ class LossWeights(_Base):
     # Bias medio con segno della temperatura per fasce di quota: in orografia complessa
     # l'errore ha una componente sistematica che il solo errore quadratico non distingue.
     elevation_bias: Annotated[float, Field(ge=0.0)] = 0.0
+    # Log-verosimiglianza gaussiana delle uscite a 1 km dell'innesto INCA, media sulle variabili.
+    innesto: Annotated[float, Field(ge=0.0)] = 1.0
 
 
 class SpatialWeighting(_Base):
@@ -592,6 +811,8 @@ class TrainingConfig(_Base):
     # risultati del paper sono a 675M parametri e lotto 1024: qui resta spento finche' non
     # vince sul banco.
     optimizer: Literal["adamw", "cmuon"] = "adamw"
+    # Con `cmuon`, spezza anche query e chiavi per testa (DeepSeek-V4.1, sezione 2.5).
+    muon_per_testa: bool = False
     # Media esponenziale dei pesi. 0 la spegne. Non e' una scommessa: a ogni epoca la
     # validazione misura sia i pesi veri sia quelli medi e si conserva il migliore, con il
     # nome di chi ha vinto scritto nei metadati del checkpoint. Costa una passata di
@@ -626,9 +847,33 @@ class TrainingConfig(_Base):
     # di addestramento identifica quella cella in modo univoco. Resta da misurare se
     # escludere i canali statici faccia meglio.
     input_noise_std: Annotated[float, Field(ge=0.0)] = 0.0
-    lr_schedule: Literal["constant", "cosine"] = "constant"
+    # `dinamici`: solo stato ERA5 degli slot, sue tendenze e velocita' del vento (prova D).
+    input_noise_canali: Literal["tutti", "dinamici"] = "tutti"
+    # Prova B (todo A13): ai primi `input_slots` slot di ogni finestra di addestramento si somma
+    # una sequenza consecutiva di differenze IFS - ERA5 reali di t2m, u10, v10, presa a caso fra
+    # quelle che iniziano alla stessa ora UTC (store di `scripts/costruisci_differenze_ifs.py`).
+    # Bersagli, validazione e test restano ERA5.
+    aumento_differenze_ifs: bool = False
+    differenze_ifs_store: str = "differenze_ifs_era5.zarr"
+    # Sigma in giorni del peso stagionale exp(-0.5 (d / sigma)^2), d = distanza circolare fra i
+    # giorni dell'anno del primo slot della finestra e della sequenza; 0 = estrazione uniforme.
+    differenze_ifs_stagione_giorni: Annotated[float, Field(ge=0.0)] = 0.0
+    # Variabili a cui si sommano le differenze (prova B: t2m, u10, v10) e probabilita' che una
+    # finestra di addestramento le riceva; le altre finestre restano ERA5.
+    differenze_ifs_variabili: list[str] = ["t2m", "u10", "v10"]
+    differenze_ifs_probabilita: Annotated[float, Field(gt=0.0, le=1.0)] = 1.0
+    # Validazione, e quindi scelta dell'epoca, con le analisi IFS vere negli slot d'ingresso:
+    # grezze con `features.correzione_ifs_canali`, corrette con lo scarto medio altrimenti.
+    validazione_ingressi_ifs: bool = False
+    lr_schedule: Literal["constant", "cosine", "plateau"] = "constant"
     # Frazione dei passi totali spesa a salire dal passo nullo a quello pieno.
     warmup_fraction: Annotated[float, Field(ge=0.0, lt=0.5)] = 0.05
+    # Solo con `plateau`: dopo `plateau_pazienza` epoche senza un nuovo minimo della validazione
+    # il passo si moltiplica per `plateau_riduzione`, senza scendere sotto `plateau_minimo` volte
+    # il passo pieno.
+    plateau_pazienza: Annotated[int, Field(ge=1)] = 4
+    plateau_riduzione: Annotated[float, Field(gt=0.0, lt=1.0)] = 0.5
+    plateau_minimo: Annotated[float, Field(gt=0.0, le=1.0)] = 0.05
     weight_decay: Annotated[float, Field(ge=0.0)] = 1e-5
     grad_clip_norm: Annotated[float, Field(gt=0.0)] | None = 1.0
     num_workers: Annotated[int, Field(ge=0)] = 0
@@ -640,6 +885,8 @@ class TrainingConfig(_Base):
     # non lo supporta nativamente e l'autocast lo emula. Per questo non esiste un
     # interruttore per la mezza precisione: sarebbe un modo di peggiorare.
     channels_last: bool = True
+    # Teste per soglia della neve mediate sulle sole celle di terra, lsm >= 0,5 (prova E).
+    soglie_neve_solo_terra: bool = False
     loss_weights: LossWeights = LossWeights()
     spatial_weighting: SpatialWeighting = SpatialWeighting()
 
@@ -658,6 +905,15 @@ class TrainingConfig(_Base):
                 f"batch_size {self.batch_size} non e' divisibile per windows_per_batch "
                 f"{self.windows_per_batch}: le finestre contribuirebbero un numero "
                 f"diverso di ritagli e il lotto sarebbe sbilanciato"
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _check_rumore(self) -> Self:
+        if self.input_noise_canali != "tutti" and self.input_noise_std == 0.0:
+            raise ValueError(
+                f"training.input_noise_canali {self.input_noise_canali!r} richiede "
+                "input_noise_std maggiore di zero"
             )
         return self
 
@@ -694,6 +950,26 @@ class DownloadConfig(_Base):
     retry_backoff_seconds: Annotated[float, Field(ge=0.0)] = 30.0
 
 
+# Analisi IFS nel formato di H e scarto medio IFS - ERA5, sotto data_root (todo A1, A11).
+IFS_STORE_DEFAULT = "era5_slots_ifs_oper.zarr"
+IFS_CORRECTION_DEFAULT = "correzione_ifs_era5.npz"
+# Analisi IFS globali a 2 gradi nel formato dello store ERA5 globale (todo A27): con
+# `training.validazione_ingressi_ifs` e la griglia globale, la validazione le legge da qui.
+IFS_GLOBALE_STORE_DEFAULT = "ifs_globale_2p0.zarr"
+
+
+class RifinituraConfig(_Base):
+    """Rifinitura sugli ingressi IFS veri di una corsa addestrata su ERA5 (todo A11)."""
+
+    # Config della corsa sorgente, relativa alla radice del progetto.
+    sorgente: str
+    store_ifs: str = IFS_STORE_DEFAULT
+    # null = ingressi IFS senza la correzione media.
+    correzione: str | None = IFS_CORRECTION_DEFAULT
+    quota_ifs: Annotated[float, Field(gt=0.0, le=1.0)] = 0.5
+    peso_inverno: Annotated[int, Field(ge=1)] = 2
+
+
 class Config(_Base):
     """Configurazione completa del progetto."""
 
@@ -708,6 +984,7 @@ class Config(_Base):
     training: TrainingConfig = TrainingConfig()
     paths: PathsConfig = PathsConfig()
     download: DownloadConfig = DownloadConfig()
+    rifinitura: RifinituraConfig | None = None
 
     # Radice usata per risolvere `paths.data_root` quando questo e' relativo.
     project_root: Path = Path.cwd()
@@ -750,6 +1027,124 @@ class Config(_Base):
             raise ValueError(
                 f"tendency_lags contiene un ritardo ({max_lag}) non minore di "
                 f"input_slots ({self.windows.input_slots})"
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _check_innesto(self) -> Self:
+        if self.model.innesto_integrato and not self.features.include_inca:
+            raise ValueError("model.innesto_integrato richiede features.include_inca")
+        if self.model.innesto_raggruppamento_chiavi is not None and not (
+            self.model.innesto_integrato
+        ):
+            raise ValueError("model.innesto_raggruppamento_chiavi richiede model.innesto_integrato")
+        if not self.features.include_inca:
+            return self
+        from dwf.data.inca import NORMALIZZAZIONE_INCA
+
+        if self.model.architecture != "window_gist":
+            raise ValueError("features.include_inca richiede model.architecture window_gist")
+        if self.training.crop_size is not None:
+            raise ValueError(
+                "features.include_inca vuole il dominio intero (training.crop_size null)"
+            )
+        usate = set(self.features.inca_variabili) | set(self.features.inca_bersagli)
+        mancanti = sorted(
+            NORMALIZZAZIONE_INCA[nome][0]
+            for nome in usate - {"gl"}
+            if NORMALIZZAZIONE_INCA[nome][0] not in self.variables.dynamic_short_names
+        )
+        if mancanti:
+            raise ValueError(
+                f"INCA usa le statistiche ERA5 di {mancanti}, assenti fra le variabili dinamiche"
+            )
+        if self.model.innesto_integrato and self.model.dense_mixing:
+            raise ValueError("model.innesto_integrato non e' implementato con dense_mixing")
+        if self.model.innesto_canali % self.model.innesto_teste:
+            raise ValueError("model.innesto_canali deve essere divisibile per innesto_teste")
+        from dwf.data.features import ELEVATION_VARIABLE
+
+        # Lo scarto fra quota INCA e quota della cella del modello e' un ingresso a 1 km.
+        if not self.features.include_static or (
+            ELEVATION_VARIABLE not in self.variables.static_short_names
+        ):
+            raise ValueError(
+                f"features.include_inca richiede {ELEVATION_VARIABLE!r} fra le variabili "
+                "statiche e features.include_static"
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _check_correzione_ifs(self) -> Self:
+        stato = [
+            nome for nome in self.variables.dynamic_short_names
+            if nome not in self.features.exclude_input_variables
+        ]
+        differenze = self.training.differenze_ifs_variabili
+        if len(set(differenze)) != len(differenze):
+            raise ValueError("training.differenze_ifs_variabili contiene duplicati")
+        if self.training.aumento_differenze_ifs:
+            fuori = sorted(set(differenze) - set(stato))
+            if fuori:
+                raise ValueError(
+                    f"training.differenze_ifs_variabili {fuori} non sono ingressi di stato"
+                )
+        if not self.features.correzione_ifs_canali:
+            return self
+        if self.time.slots_per_day * 6 != 24:
+            raise ValueError("features.correzione_ifs_canali vuole slot ogni 6 ore")
+        # Senza errori IFS in addestramento le correzioni varrebbero sempre 0.
+        if not self.training.aumento_differenze_ifs or set(differenze) != set(stato):
+            raise ValueError(
+                "features.correzione_ifs_canali richiede training.aumento_differenze_ifs su "
+                f"tutte le variabili di stato {stato}"
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _check_era5_globale(self) -> Self:
+        if not self.features.include_era5_globale:
+            if self.model.globale_interrogazioni_per_pezzo is not None:
+                raise ValueError(
+                    "model.globale_interrogazioni_per_pezzo richiede features.include_era5_globale"
+                )
+            return self
+        if self.model.architecture != "window_gist":
+            raise ValueError(
+                "features.include_era5_globale richiede model.architecture window_gist"
+            )
+        if self.training.crop_size is not None:
+            raise ValueError(
+                "features.include_era5_globale vuole il dominio intero (training.crop_size null)"
+            )
+        if self.model.dense_mixing:
+            raise ValueError("features.include_era5_globale non e' implementato con dense_mixing")
+        if self.features.include_inca and not self.model.innesto_integrato:
+            raise ValueError(
+                "features.include_era5_globale con INCA richiede model.innesto_integrato"
+            )
+        # Lo store globale e' sugli slot dello store regionale a 6 ore.
+        if self.time.slots_per_day * 6 != 24:
+            raise ValueError("features.include_era5_globale vuole slot ogni 6 ore")
+        return self
+
+    @model_validator(mode="after")
+    def _check_soglie_solo_terra(self) -> Self:
+        if not self.training.soglie_neve_solo_terra:
+            return self
+        from dwf.data.features import LAND_SEA_VARIABLE
+
+        if not any(target.soglie_24h_mm for target in self.targets):
+            raise ValueError(
+                "training.soglie_neve_solo_terra richiede un bersaglio con 'soglie_24h_mm'"
+            )
+        # La terra si legge dal canale statico normalizzato dentro `features`.
+        if not self.features.include_static or (
+            LAND_SEA_VARIABLE not in self.variables.static_short_names
+        ):
+            raise ValueError(
+                f"training.soglie_neve_solo_terra richiede {LAND_SEA_VARIABLE!r} fra le "
+                "variabili statiche e features.include_static"
             )
         return self
 
@@ -843,6 +1238,66 @@ class Config(_Base):
     @property
     def static_path(self) -> Path:
         return self._under_data_root(self.paths.static_name)
+
+    @property
+    def imerg_path(self) -> Path:
+        return self._under_data_root(self.features.imerg_store)
+
+    @property
+    def nuvole_path(self) -> Path:
+        return self._under_data_root(self.features.nuvole_store)
+
+    @property
+    def neve_path(self) -> Path:
+        return self._under_data_root(self.features.neve_store)
+
+    @property
+    def stazioni_path(self) -> Path:
+        return self._under_data_root(self.features.stazioni_store)
+
+    @property
+    def stazioni_punti_path(self) -> Path:
+        return self._under_data_root(self.features.stazioni_punti_store)
+
+    @property
+    def inca_path(self) -> Path:
+        return self._under_data_root(self.features.inca_store)
+
+    @property
+    def inca_v2_path(self) -> Path | None:
+        nome = self.features.inca_store_v2
+        return None if nome is None else self._under_data_root(nome)
+
+    @property
+    def inca_raccordo_path(self) -> Path | None:
+        nome = self.features.inca_raccordo
+        return None if nome is None else self._under_data_root(nome)
+
+    @property
+    def differenze_ifs_path(self) -> Path:
+        return self._under_data_root(self.training.differenze_ifs_store)
+
+    @property
+    def correzione_ifs_mensile_path(self) -> Path:
+        return self._under_data_root(self.features.correzione_ifs_mensile)
+
+    @property
+    def era5_globale_path(self) -> Path:
+        return self._under_data_root(self.features.era5_globale_store)
+
+    @property
+    def ifs_store_path(self) -> Path:
+        nome = self.rifinitura.store_ifs if self.rifinitura else IFS_STORE_DEFAULT
+        return self._under_data_root(nome)
+
+    @property
+    def ifs_correction_path(self) -> Path | None:
+        nome = self.rifinitura.correzione if self.rifinitura else IFS_CORRECTION_DEFAULT
+        return None if nome is None else self._under_data_root(nome)
+
+    @property
+    def ifs_globale_path(self) -> Path:
+        return self._under_data_root(IFS_GLOBALE_STORE_DEFAULT)
 
     @property
     def tables_dir(self) -> Path:

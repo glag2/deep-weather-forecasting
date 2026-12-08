@@ -1,0 +1,19 @@
+{
+    "url_richiesto":  "https://www.meteotrentino.it/wp-json/wp/v2/pages/176",
+    "url_finale":  "https://www.meteotrentino.it/wp-json/wp/v2/pages/176",
+    "host_finale":  "www.meteotrentino.it",
+    "codice_http":  200,
+    "intestazioni":  {
+                         "Content-Type":  "application/json; charset=UTF-8",
+                         "Date":  "Sat, 10 Oct 2026 20:01:37 GMT"
+                     },
+    "byte_testo_salvati":  10286,
+    "testo_troncato_a_1mb":  false,
+    "limite_estratto_caratteri":  100000,
+    "tempo_totale_s":  0.781,
+    "estratto":  "Homepage JSON body redacted after inspection; response metadata retained.",
+    "json_completo_salvato":  false,
+    "rilevato_utc":  "2026-10-10T20:01:32.791626+00:00",
+    "file_corpo_json":  null,
+    "body_redacted":  true
+}

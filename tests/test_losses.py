@@ -226,6 +226,7 @@ def test_un_peso_nullo_annulla_il_contributo(
         precip_occurrence = 1.0
         precip_amount = 0.0
         snow_fraction = 0.0
+        snow_thresholds = 0.0
         spectral = 0.0
         gradient = 0.0
         tendency = 0.0
@@ -356,3 +357,10 @@ def test_il_riepilogo_e_serializzabile(config: Config, layout: OutputLayout) -> 
     valori = esito.detached()
     assert "total" in valori
     assert all(isinstance(valore, float) for valore in valori.values())
+
+
+def test_peso_spaziale_trasmesso_sulle_scadenze_non_moltiplica_la_media() -> None:
+    valori = torch.zeros(1, 9, 4, 4)
+    semplice = gaussian_nll(valori, valori, valori)
+    pesata = gaussian_nll(valori, valori, valori, torch.ones(1, 1, 4, 4))
+    assert float(pesata) == pytest.approx(float(semplice))

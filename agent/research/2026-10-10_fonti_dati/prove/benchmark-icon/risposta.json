@@ -1,0 +1,7 @@
+{
+  "url_richiesto": "https://opendata.dwd.de/weather/nwp/icon/",
+  "codice_http": null,
+  "errore": "SSLError: HTTPSConnectionPool(host='opendata.dwd.de', port=443): Max retries exceeded with url: /weather/nwp/icon/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)')))",
+  "tempo_totale_s": 14.782,
+  "rilevato_utc": "2026-10-10T18:31:33.124886+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "url_richiesto": "https://jra.kishou.go.jp/JRA-3Q/",
+  "codice_http": null,
+  "errore": "ConnectionError: HTTPSConnectionPool(host='jra.kishou.go.jp', port=443): Max retries exceeded with url: /robots.txt (Caused by NameResolutionError(\"HTTPSConnection(host='jra.kishou.go.jp', port=443): Failed to resolve 'jra.kishou.go.jp' ([Errno 11001] getaddrinfo failed)\"))",
+  "tempo_totale_s": 14.125,
+  "rilevato_utc": "2026-10-10T19:16:28.210284+00:00",
+  "tentativi": [
+    {
+      "url_richiesto": "https://jra.kishou.go.jp/JRA-3Q/",
+      "codice_http": null,
+      "errore": "ConnectionError: HTTPSConnectionPool(host='jra.kishou.go.jp', port=443): Max retries exceeded with url: /robots.txt (Caused by NameResolutionError(\"HTTPSConnection(host='jra.kishou.go.jp', port=443): Failed to resolve 'jra.kishou.go.jp' ([Errno 11001] getaddrinfo failed)\"))",
+      "rilevato_utc": "2026-10-10T19:08:55.499476+00:00"
+    },
+    {
+      "url_richiesto": "https://jra.kishou.go.jp/JRA-3Q/",
+      "codice_http": null,
+      "errore": "ConnectionError: HTTPSConnectionPool(host='jra.kishou.go.jp', port=443): Max retries exceeded with url: /robots.txt (Caused by NameResolutionError(\"HTTPSConnection(host='jra.kishou.go.jp', port=443): Failed to resolve 'jra.kishou.go.jp' ([Errno 11001] getaddrinfo failed)\"))",
+      "rilevato_utc": "2026-10-10T19:16:28.210284+00:00"
+    }
+  ]
+}

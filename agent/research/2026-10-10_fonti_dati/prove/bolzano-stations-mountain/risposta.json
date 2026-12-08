@@ -1,0 +1,18 @@
+{
+  "url_richiesto": "https://static-meteo.provincia.bz.it/stations-data/website/mountain.json",
+  "url_finale": "https://static-meteo.provincia.bz.it/stations-data/website/mountain.json",
+  "host_finale": "static-meteo.provincia.bz.it",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "application/json",
+    "Last-Modified": "Sun, 11 Oct 2026 11:11:06 GMT",
+    "Date": "Sun, 11 Oct 2026 11:20:32 GMT",
+    "ETag": "W/\"0x8DF278858BE1F68\""
+  },
+  "byte_testo_salvati": 60227,
+  "testo_troncato_a_1mb": false,
+  "tempo_totale_s": 0.189,
+  "rilevato_utc": "2026-10-11T11:20:27.268335+00:00",
+  "estratto": "Response body removed after parsing; see bolzano-live-sample-metrics.json.",
+  "body_redacted": true
+}

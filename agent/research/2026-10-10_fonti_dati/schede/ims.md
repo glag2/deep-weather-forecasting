@@ -1,0 +1,41 @@
+# NOAA IMS snow and ice
+
+- **id**: ims
+- **nome**: NOAA IMS snow and ice
+- **ente**: NOAA NESDIS
+- **tipo**: neve
+- **variabili**: n.d.: classe neve/ghiaccio e quality metadata; variabili del file non decodificate
+- **unita**: n.d.: unita' del file/campione non decodificate
+- **risoluzione_spaziale**: n.d.: non ricavata da un file prodotto decodificato
+- **griglia_proiezione**: n.d.: griglia/proiezione non estratte da un campione
+- **copre_dominio_H**: parziale:  emisfero nord; intersezione completa con il dominio H non calcolata
+- **copre_vigo**: n.d.:  footprint/coordinate dell'asset non verificati sul punto
+- **risoluzione_temporale**: giornaliera
+- **inizio_archivio_verificato**: n.d.: non verificati primo/ultimo asset; documentazione: periodo/prodotto da verificare
+- **fine_archivio_verificata**: n.d.: non verificati primo/ultimo asset; documentazione: periodo/prodotto da verificare
+- **latenza_min_mediana_max**: n.d.: nessuna coppia valid-time/pubblicazione misurata su 3 istanti
+- **fonte_latenza**: n.d.:  nessun timestamp di pubblicazione raccolto; consultare note e prove
+- **tempo_reale_entro_24h**: n.d.:  disponibilita' misurata su 3 valid-time non verificata
+- **stesso_prodotto_archivio_e_tempo_reale**: n.d.:  stream/versioni archive e NRT non confrontati
+- **byte_per_file**: n.d.: nessun file scientifico misurato
+- **file_per_giorno**: n.d.: listing completo non acquisito
+- **gb_per_anno_grezzo**: n.d.: file/day e dimensioni del periodo non misurati
+- **gb_totale_grezzo_periodo_utile**: n.d.: estremi e listing archivio non verificati
+- **gb_su_griglia_H**: n.d.: regridding non eseguito; formula: istanti x 104661 x byte/variabile
+- **formato**: n.d.: formato del prodotto/file non verificato
+- **metodo_accesso**: Accesso prodotto da individuare
+- **account_necessario**: n.d.:  requisito del prodotto specifico non verificato
+- **licenza**: n.d.: termini del prodotto/versione non verificati
+- **attribuzione**: n.d.: obblighi di attribuzione non verificati
+- **conforme_vincoli**: n.d.:  coerenza archive/NRT, natura osservativa e licenza non verificate
+- **utilita_obiettivo_1**: bassa:  idoneita' e prestazioni per SWE fresca non validate
+- **utilita_obiettivo_2**: bassa:  campione/valore al punto e rappresentativita' non verificati
+- **utilita_obiettivo_3**: bassa:  pubblicazione entro 24 h e parita' archive/NRT non dimostrate
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://www.nesdis.noaa.gov/our-environment/ice-and-snow/ims-snow-and-ice-products
+- **url_accesso**: https://www.nesdis.noaa.gov/our-environment/ice-and-snow/ims-snow-and-ice-products
+- **data_accesso**: 2026-10-10
+- **prove**: prove/ims/risposta.json
+- **note**: URL candidato NOAA gia' provato; HTTP 404 per URL specifico; 404 del path non prova assenza del prodotto; griglia grossolana
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

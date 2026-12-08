@@ -1,0 +1,45 @@
+{
+  "url": "https://chrs.web.uci.edu/research_areas.php",
+  "retrieved_utc": "2026-10-11T13:16:47.046666+00:00",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 11 Oct 2026 13:17:10 GMT",
+    "Content-Type": "text/html; charset=UTF-8"
+  },
+  "response_bytes_read": 23743,
+  "visible_text": "CHRS - The Center for Hydrometeorology and Remote Sensing at UCI ☰ Home About CHRS Directory Maps & Directions Research Areas Hydrologic Prediction Satellite Precipitation Water Resources Hydrologic Education Research Projects NOAA NASA NSF DoD-ARO CA-DWR CERC-Wet DOE Resources About CHRS Directory Maps & Directions Research Areas Hydrologic Prediction Satellite Precipitation Water Resources Hydrologic Education Research Projects NOAA NASA NSF DoD-ARO CA-DWR CERC-Wet DOE Resources iRain Products / Tools CHRS Research Areas The Research Areas are organized into 4 sections as outlined below. Please click on the link to go to that section. Hydrologic Prediction Motivation Premises Approach Activities Improve Meoscale Modeling Improve time-varying boundary conditions using EOS SST data Improving the stimulated triggering of convective events in urban areas Ensemble Weather Forecasting Improving snow modeling component in Land Surface Models Assimilation of Satellite Snow Data Usage of Remote-Sensing Data Surface Hydrology Forecasting and Prediction System Satellite Precipitation Motivation Premises Approach ANN Training Input Variables Activities The PERSIANN System The PERSIANN System Fine Resolution Precipitation Estimates Using PERSIANN-Cloud Classifcation System Data Merging from Multiple Sensors Error Analysis of Precipitation Estimates Water Resources Hydrologic Education Sponsors Home | About | Research Areas | Research Projects | Resources | iRain UC Irvine | Engineering | Civil & Environmental Engineering | Physical Sciences | Earth System Sciences | OIT © 2017 Center for Hydrometeorology and Remote Sensing UCI Engineering Hall Suite 5300 (Building #308) Irvine, CA 92617 Back to Top",
+  "relevant_links": [
+    {
+      "text": "Satellite Precipitation",
+      "href": "https://chrs.web.uci.edu/satellite_precipitation.php"
+    },
+    {
+      "text": "Satellite Precipitation",
+      "href": "https://chrs.web.uci.edu/satellite_precipitation.php"
+    },
+    {
+      "text": "",
+      "href": "https://chrsdata.eng.uci.edu/"
+    },
+    {
+      "text": "",
+      "href": "https://chrsdata.eng.uci.edu/statistics"
+    },
+    {
+      "text": "",
+      "href": "https://chrsdata.eng.uci.edu/statistics"
+    },
+    {
+      "text": "",
+      "href": "https://chrsdata.eng.uci.edu/"
+    },
+    {
+      "text": "",
+      "href": "https://chrs.web.uci.edu/UCI_Realtime_Precipitation.kmz"
+    },
+    {
+      "text": "Satellite Precipitation",
+      "href": "https://chrs.web.uci.edu/satellite_precipitation.php"
+    }
+  ]
+}

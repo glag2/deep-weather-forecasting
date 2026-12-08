@@ -13,6 +13,9 @@ fra corse perderebbero significato.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import torch
 
 from dwf.config import TrainingConfig
@@ -146,3 +149,26 @@ class TestSoloInAddestramento:
     def test_con_deviazione_nulla_l_addestramento_e_invariato(self) -> None:
         ricevuti = self.esegui(allena=True, deviazione=0.0)
         assert torch.equal(ricevuti[0], torch.ones(1, 4, 3, 3))
+
+
+def test_l_avanzamento_riceve_ogni_batch_fatto() -> None:
+    from dwf.data.dataset import KEY_FEATURES
+    from dwf.train import run_epoch
+
+    lotto = {KEY_FEATURES: torch.ones(1, 4, 3, 3), "t2m": torch.zeros(1, 4, 3, 3)}
+    fatti: list[int] = []
+    run_epoch(
+        RegistraIngressi(), [lotto, lotto, lotto], CriterioFinto(), None, None, LayoutFinto(),
+        avanzamento=fatti.append,
+    )
+    assert fatti == [1, 2, 3]
+
+
+def test_lo_stato_di_avanzamento_si_riscrive_intero(tmp_path: Path) -> None:
+    from dwf.train import _scrivi_avanzamento
+
+    percorso = tmp_path / "avanzamento.json"
+    _scrivi_avanzamento(percorso, {"fatti": 1})
+    _scrivi_avanzamento(percorso, {"fatti": 2})
+    assert json.loads(percorso.read_text(encoding="utf-8")) == {"fatti": 2}
+    assert [voce.name for voce in tmp_path.iterdir()] == ["avanzamento.json"]

@@ -1,0 +1,15 @@
+{
+  "url_richiesto": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=historical",
+  "url_finale": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=historical",
+  "host_finale": "dataset.api.hub.geosphere.at",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "application/json",
+    "Content-Length": "2291"
+  },
+  "byte_testo_salvati": 2291,
+  "testo_troncato_a_1mb": false,
+  "tempo_totale_s": 0.281,
+  "estratto": "{\"/station/historical/histalp-v1-1y\":{\"type\":\"station\",\"mode\":\"historical\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/historical/histalp-v1-1y\"},\"/station/historical/klima-v1-1d\":{\"type\":\"station\",\"mode\":\"historical\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v1-1d\"},\"/station/historical/klima-v1-1h\":{\"type\":\"station\",\"mode\":\"historical\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v1-1h\"},\"/station/historical/klima-v1-1m\":{\"type\":\"station\",\"mode\":\"historical\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v1-1m\"},\"/station/historical/klima-v1-10min\":{\"type\":\"station\",\"mode\":\"historical\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v1-10min\"},\"/station/historical/klima-v2-1d\":{\"type\":\"station\",\"mode\":\"historical\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1d\"},\"/station/historical/klima-v2-1h\":{\"type\":\"station\",\"mode\":\"historical\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1h\"},\"/station/historical/klima-v2-1m\":{\"type\":\"station\",\"mode\":\"historical\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1m\"},\"/station/historical/klima-v2-10min\":{\"type\":\"station\",\"mode\":\"historical\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-10min\"},\"/station/historical/klima-v2-1y\":{\"type\":\"station\",\"mode\":\"historical\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1y\"},\"/station/historical/tawes-v1-10min\":{\"type\":\"station\",\"mode\":\"historical\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/historical/tawes-v1-10min\"},\"/station/historical/synop-v1-1h\":{\"type\":\"station\",\"mode\":\"historical\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/historical/synop-v1-1h\"}}",
+  "rilevato_utc": "2026-10-10T17:07:23.723193+00:00"
+}

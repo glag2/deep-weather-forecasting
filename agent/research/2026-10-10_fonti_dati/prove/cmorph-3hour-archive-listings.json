@@ -1,0 +1,68 @@
+{
+  "retrieved_utc": "2026-10-11T12:54:21.335540+00:00",
+  "location_basis": "official NOAA termination notice; exact new location for 3-hourly 0.25-degree stream",
+  "listings": [
+    {
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2002/200212/",
+      "http_status": 404,
+      "headers": {
+        "Content-Type": "text/html; charset=iso-8859-1",
+        "Content-Length": "173",
+        "Date": "Sun, 11 Oct 2026 12:54:47 GMT"
+      },
+      "error": "HTTPError: 404 Client Error: Not Found for url: https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2002/200212/"
+    },
+    {
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "text/html;charset=UTF-8",
+        "Content-Length": "455",
+        "Date": "Sun, 11 Oct 2026 12:54:45 GMT"
+      },
+      "response_bytes_read": 2269,
+      "entries": [
+        {
+          "name": "Parent Directory",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/"
+        },
+        {
+          "name": "CMORPH_V0.x_RAW_0.25deg-3HLY_20261001.bz2",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261001.bz2"
+        },
+        {
+          "name": "CMORPH_V0.x_RAW_0.25deg-3HLY_20261002.bz2",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261002.bz2"
+        },
+        {
+          "name": "CMORPH_V0.x_RAW_0.25deg-3HLY_20261003.bz2",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261003.bz2"
+        },
+        {
+          "name": "CMORPH_V0.x_RAW_0.25deg-3HLY_20261004.bz2",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261004.bz2"
+        },
+        {
+          "name": "CMORPH_V0.x_RAW_0.25deg-3HLY_20261005.bz2",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261005.bz2"
+        },
+        {
+          "name": "CMORPH_V0.x_RAW_0.25deg-3HLY_20261006.bz2",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261006.bz2"
+        },
+        {
+          "name": "CMORPH_V0.x_RAW_0.25deg-3HLY_20261007.bz2",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261007.bz2"
+        },
+        {
+          "name": "CMORPH_V0.x_RAW_0.25deg-3HLY_20261008.bz2",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261008.bz2"
+        },
+        {
+          "name": "CMORPH_V0.x_RAW_0.25deg-3HLY_20261009.bz2",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261009.bz2"
+        }
+      ]
+    }
+  ]
+}

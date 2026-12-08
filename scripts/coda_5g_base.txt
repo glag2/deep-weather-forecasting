@@ -1,0 +1,4 @@
+# Base a 5 giorni senza satelliti (h_6h_5g_base40), rete di sicurezza in P (decisione dell'autore
+# 03/11 sera). Parte da sola dopo la prova E a 5 giorni (scripts\avvia_dopo.ps1) con -AttendiXpu
+# -ValutaIfs -Riferimento h_6h_5g_sat40: la sua valutazione e' anche il confronto con la satellite.
+h_6h_5g_base40

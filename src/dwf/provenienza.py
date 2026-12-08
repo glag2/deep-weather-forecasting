@@ -23,9 +23,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 from dwf.config import Config
@@ -38,10 +40,16 @@ __all__ = [
 ]
 
 CHIAVE_PROVENIENZA = "provenienza"
+# Impostata da `dwf.registro.registra_esecuzione` con il percorso del log dell'esecuzione.
+VARIABILE_REGISTRO = "DWF_REGISTRO_ESECUZIONE"
 
 # `project_root` e' un percorso assoluto della macchina: includerlo darebbe impronte diverse
 # alla stessa configurazione su due computer, che e' l'opposto di quello che serve.
 CAMPI_ESCLUSI_DALL_IMPRONTA = ("project_root",)
+CAMPI_INCA = (
+    "include_inca", "inca_store", "inca_store_v2", "inca_raccordo", "inca_variabili",
+    "inca_bersagli", "inca_spenta_addestramento",
+)
 
 
 def _configurazione_canonica(config: Config) -> dict[str, Any]:
@@ -49,6 +57,91 @@ def _configurazione_canonica(config: Config) -> dict[str, Any]:
     dati = config.model_dump(mode="json")
     for campo in CAMPI_ESCLUSI_DALL_IMPRONTA:
         dati.pop(campo, None)
+    for sezione, campo in (
+        ("model", "variable_embedding"),
+        ("model", "gated_attention"),
+        ("model", "exclusive_attention"),
+        ("model", "dense_mixing"),
+        ("model", "ancora_solo_ingressi"),
+        ("model", "innesto_integrato"),
+        ("model", "innesto_raggruppamento_chiavi"),
+        ("model", "globale_interrogazioni_per_pezzo"),
+        ("features", "include_slope_exposure"),
+        ("features", "include_coast_distance"),
+        ("training", "muon_per_testa"),
+        ("training", "soglie_neve_solo_terra"),
+    ):
+        if not dati[sezione][campo]:
+            dati[sezione].pop(campo)
+    if not dati["features"]["exclude_input_variables"]:
+        dati["features"].pop("exclude_input_variables")
+    if not dati["features"]["include_imerg"]:
+        for campo in ("include_imerg", "imerg_store", "imerg_mascherati_addestramento",
+                      "imerg_mascherati_valutazione"):
+            dati["features"].pop(campo)
+    if not dati["features"]["include_nuvole_satellite"]:
+        for campo in ("include_nuvole_satellite", "nuvole_store"):
+            dati["features"].pop(campo)
+    if not dati["features"]["include_neve_satellite"]:
+        for campo in ("include_neve_satellite", "neve_store", "neve_ritardo_addestramento",
+                      "neve_ritardo_valutazione"):
+            dati["features"].pop(campo)
+    stazioni = dati["features"]["include_stazioni"] or dati["features"]["include_stazioni_puntuali"]
+    if not dati["features"]["include_stazioni"]:
+        for campo in ("include_stazioni", "stazioni_store"):
+            dati["features"].pop(campo)
+    if not dati["features"]["include_stazioni_puntuali"]:
+        for campo in ("include_stazioni_puntuali", "stazioni_punti_store"):
+            dati["features"].pop(campo)
+    if not stazioni or not dati["features"]["stazioni_spente_addestramento"]:
+        dati["features"].pop("stazioni_spente_addestramento")
+    if not dati["features"]["include_inca"]:
+        for campo in CAMPI_INCA:
+            dati["features"].pop(campo)
+        for campo in ("innesto_canali", "innesto_patch", "innesto_teste"):
+            dati["model"].pop(campo)
+        dati["training"]["loss_weights"].pop("innesto")
+    elif dati["model"].get("innesto_integrato"):
+        for campo in ("innesto_canali", "innesto_teste"):
+            dati["model"].pop(campo)
+    if dati["training"]["lr_schedule"] != "plateau":
+        for campo in ("plateau_pazienza", "plateau_riduzione", "plateau_minimo"):
+            dati["training"].pop(campo)
+    if not dati["training"]["aumento_differenze_ifs"]:
+        for campo in ("aumento_differenze_ifs", "differenze_ifs_store",
+                      "differenze_ifs_stagione_giorni", "differenze_ifs_variabili",
+                      "differenze_ifs_probabilita"):
+            dati["training"].pop(campo)
+    else:
+        if not dati["training"]["differenze_ifs_stagione_giorni"]:
+            dati["training"].pop("differenze_ifs_stagione_giorni")
+        if dati["training"]["differenze_ifs_variabili"] == ["t2m", "u10", "v10"]:
+            dati["training"].pop("differenze_ifs_variabili")
+        if dati["training"]["differenze_ifs_probabilita"] == 1.0:
+            dati["training"].pop("differenze_ifs_probabilita")
+    if not dati["training"]["validazione_ingressi_ifs"]:
+        dati["training"].pop("validazione_ingressi_ifs")
+    if not dati["features"]["correzione_ifs_canali"]:
+        for campo in ("correzione_ifs_canali", "correzione_ifs_mensile"):
+            dati["features"].pop(campo)
+    if not dati["features"]["include_era5_globale"]:
+        for campo in ("include_era5_globale", "era5_globale_store"):
+            dati["features"].pop(campo)
+        for campo in ("globale_patch", "globale_compressione"):
+            dati["model"].pop(campo)
+    if dati["training"]["input_noise_canali"] == "tutti":
+        dati["training"].pop("input_noise_canali")
+    if dati.get("rifinitura", "assente") is None:
+        dati.pop("rifinitura")
+    if not dati["training"]["loss_weights"]["snow_thresholds"]:
+        dati["training"]["loss_weights"].pop("snow_thresholds")
+    for bersaglio in dati["targets"]:
+        if bersaglio.get("soglie_24h_mm") is None:
+            bersaglio.pop("soglie_24h_mm", None)
+        if bersaglio.get("soglie_24h_frequenze") is None:
+            bersaglio.pop("soglie_24h_frequenze", None)
+    if dati["time"]["accum_alignment"] == "centrata":
+        dati["time"].pop("accum_alignment")
     return dati
 
 
@@ -76,6 +169,8 @@ def _git(*argomenti: str) -> str | None:
             text=True,
             timeout=10,
             check=False,
+            # Senza, git risponde per la cartella da cui e' stato lanciato lo script.
+            cwd=Path(__file__).resolve().parents[2],
         )
     except (OSError, subprocess.SubprocessError):
         return None
@@ -117,6 +212,8 @@ def provenienza(config: Config) -> dict[str, Any]:
         "ore_degli_slot": list(config.time.slot_hours),
         "cartella_dei_modelli": config.paths.models_subdir,
         "codice": _stato_del_codice(),
+        # Con l'albero sporco il commit non basta: il log accanto ha lo zip dei sorgenti.
+        "registro_esecuzione": os.environ.get(VARIABILE_REGISTRO),
         "ambiente": {
             "python": sys.version.split()[0],
             "torch": _versione_di_torch(),

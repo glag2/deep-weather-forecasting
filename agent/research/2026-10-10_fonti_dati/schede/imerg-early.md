@@ -1,0 +1,41 @@
+# GPM IMERG Early V07
+
+- **id**: imerg-early
+- **nome**: GPM IMERG Early V07
+- **ente**: NASA GPM
+- **tipo**: satellite
+- **variabili**: IMERG precipitation rate and quality flags; granule payload not decoded
+- **unita**: mm/h according to product family; granule layers not inspected
+- **risoluzione_spaziale**: 0.1 degree nominal from product family; no grid sample decoded
+- **griglia_proiezione**: latitude/longitude product grid; granule payload not inspected
+- **copre_dominio_H**: parziale:  product family covers 60S-60N, while H extends to 75N
+- **copre_vigo**: si: by product-family latitude/longitude extent; no pixel value sampled
+- **risoluzione_temporale**: 30 minutes per granule
+- **inizio_archivio_verificato**: primo granulo CMR catalogato 1998-01-01T00:00:00Z (V07B); file non scaricato
+- **fine_archivio_verificata**: single CMR granule valid 2026-10-10T13:30:00.000Z/2026-10-10T13:59:59.999Z
+- **latenza_min_mediana_max**: n.d.: one CMR metadata-update proxy 4.39 h; not publication latency
+- **fonte_latenza**: n.d.: proxy singolo, non latenza di pubblicazione; CMR entry.updated minus granule time_end; metadata update is not confirmed file publication time
+- **tempo_reale_entro_24h**: n.d.: CMR metadata update 4.39 h after valid end; this is not measured file publication latency, and anonymous GET requires Earthdata Login
+- **stesso_prodotto_archivio_e_tempo_reale**: no:  Early/Late/Final are distinct processing streams; archive parity not checked
+- **byte_per_file**: 7,173,944 bytes from an anonymous HEAD response; ranged GET redirected to Earthdata Login and returned no payload bytes
+- **file_per_giorno**: 48 nominal granules/day from 30-minute cadence; daily listing not counted
+- **gb_per_anno_grezzo**: n.d.: granule payload size not measured
+- **gb_totale_grezzo_periodo_utile**: n.d.: archive listing and actual granule sizes not measured
+- **gb_su_griglia_H**: n.d.: no granule sample or regridding performed
+- **formato**: HDF5 according to the CMR granule identifier; payload signature not verified because unauthenticated GET returned no bytes
+- **metodo_accesso**: Public CMR metadata; GES DISC HEAD redirect returned HTTP 200; unauthenticated ranged GET redirected to Earthdata Login
+- **account_necessario**: si: for file content:  unauthenticated ranged GET returned HTTP 302 and redirected to urs.earthdata.nasa.gov/oauth/authorize; CMR metadata and HEAD were public
+- **licenza**: NASA GPM Data Usage Policy says processed GPM data are freely available; no CC/SPDX identifier is stated on that policy page
+- **attribuzione**: Citation required: acknowledge the dataset source; cite producer, release date, title/version, archive, access date, and DOI or persistent data locator
+- **conforme_vincoli**: no: conformita' parziale;  the GPM policy permits free use with citation, but unauthenticated content GET requires Earthdata Login; one metadata-update proxy only; 60S-60N coverage does not span all of H
+- **utilita_obiettivo_1**: media: comparison candidate; satellite-derived estimate is not a local gauge observation
+- **utilita_obiettivo_2**: media: regional precipitation covariate; 0.1 degree is coarse for Alpine terrain
+- **utilita_obiettivo_3**: media: for Early/Late stream comparison only; one metadata timestamp does not establish operational latency
+- **stato**: BLOCCATO_DA_ACCESSO
+- **url_documentazione**: https://gpm.nasa.gov/data/imerg
+- **url_accesso**: https://data.gesdisc.earthdata.nasa.gov/data/GPM_L3/GPM_3IMERGHHE.07/2026/283/3B-HHR-E.MS.MRG.3IMERG.20261010-S133000-E135959.0810.V07C.HDF5
+- **data_accesso**: 2026-10-10
+- **prove**: prove/imerg-early-granules/risposta.json; prove/imerg-early-access-metrics.json; prove/imerg-v07-first-granules.json
+- **note**: CMR HTTP 200, granule 3B-HHR-E.MS.MRG.3IMERG.20261010-S133000-E135959.0810.V07C.HDF5; valid 2026-10-10T13:30:00.000Z/2026-10-10T13:59:59.999Z; updated 2026-10-10T18:23:24.000Z (4.39 h metadata proxy). Anonymous HEAD: HTTP 303 to CloudFront, then HTTP 200, Content-Length 7,173,944 bytes. Anonymous Range GET bytes=0-7: HTTP 303 to CloudFront then HTTP 302 to Earthdata Login; 0 payload bytes received, no signed URL or response body retained. NASA GPM policy says processed data are freely available and requests citation. CMR metadata and HEAD are public; HTTP 200 object HEAD measured at 7,173,944 bytes; ranged GET redirected to urs.earthdata.nasa.gov/oauth/authorize with zero payload bytes received; One metadata-update proxy is not publication latency; file content requires Earthdata authentication; no payload, pixel, archive parity, or three-time latency check; 60S-60N does not cover all H latitudes
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

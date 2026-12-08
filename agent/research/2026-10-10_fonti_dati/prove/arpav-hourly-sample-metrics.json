@@ -1,0 +1,45 @@
+{
+  "station": "Domegge di Cadore",
+  "station_id": "59",
+  "sensor": "PREC",
+  "sensor_code": "3110",
+  "year": 2026,
+  "request_url": "https://www.ambienteveneto.it/datiorari/datiSensOrari.php?cd=3110&an=2026",
+  "retrieved_at_utc": "2026-10-11T09:46:20.098472+00:00",
+  "head_status": 200,
+  "head_headers": {
+    "Content-Type": "text/html; charset=UTF-8",
+    "Date": "Sun, 11 Oct 2026 09:46:26 GMT"
+  },
+  "http_status": 200,
+  "response_headers": {
+    "Content-Type": "text/html; charset=UTF-8",
+    "Content-Length": "13115",
+    "Content-Encoding": "gzip",
+    "Date": "Sun, 11 Oct 2026 09:46:34 GMT"
+  },
+  "decoded_body_bytes": 257224,
+  "content_length_header_bytes": "13115",
+  "sha256": "0e39bf5441f2cac3f72b55e5f222046a180c7f941ce865ac486b66b32e23fdcd",
+  "page_title": "Dati meteorologici ultimi anni",
+  "script_sources": [
+    "./jquery/3.3.1/jquery.min.js",
+    "./bootstrap/3.3.7/js/bootstrap.min.js",
+    "./bootstrap/3.3.7/js/locales/it.min.js",
+    "./bootstrap/3.3.7/js/datepicker.min.js"
+  ],
+  "data_routes": [
+    "./datiSensOrari.php?cd=3110&an=2026",
+    "./getXmlSensore.php?cd=3110&an=2026",
+    "./getXmlSensore.php?cd=3110&an=2026&csv"
+  ],
+  "table_rows": 746,
+  "table_cells": 6710,
+  "content_classification": "HTML view; table contents not semantically decoded",
+  "timestamp_tokens_found": 32,
+  "first_timestamp_token": "02/09/2026",
+  "last_timestamp_token": "03/10/2026",
+  "request_elapsed_seconds": 11.092,
+  "sample_deleted": true,
+  "latency_note": "Request duration is not publication latency."
+}

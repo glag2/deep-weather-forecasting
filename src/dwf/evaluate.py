@@ -33,15 +33,16 @@ import torch
 
 from dwf.calibration import ProbabilityCalibrator, calibration_error
 from dwf.data.dataset import (
-    KEY_FEATURES,
     KEY_SLOT,
     WeatherWindowDataset,
+    chiama_rete,
     split_baselines,
     target_specs,
 )
 from dwf.data.features import NormStats
 from dwf.models.heads import OutputLayout
 from dwf.models.losses import soft_clamp
+from dwf.models.window_gist.innesto import uscita_grossa
 from dwf.tables import METRICS, RELIABILITY, cast_to_schema
 
 if TYPE_CHECKING:  # pragma: no cover - solo per i tipi
@@ -91,6 +92,15 @@ def millimetri_di_pioggia(valori_normalizzati: np.ndarray, stats: NormStats) -> 
 
 
 @dataclass(frozen=True, slots=True)
+class GaussianPrediction:
+    """Previsione e incertezza di una singola testa gaussiana."""
+
+    mean: np.ndarray
+    target: np.ndarray
+    sigma: np.ndarray
+
+
+@dataclass(frozen=True, slots=True)
 class Prediction:
     """Previsioni e osservazioni accumulate su uno split, in memoria compatta."""
 
@@ -114,6 +124,9 @@ class Prediction:
     # alla domanda "quanti millimetri" non esisteva nessuna metrica.
     tp_amount: np.ndarray | None = None
     tp_amount_target: np.ndarray | None = None
+    # Serie opzionali per le teste gaussiane ulteriori. I campi storici sopra restano
+    # invariati per non cambiare i consumer che valutano t2m, pioggia e neve.
+    gaussian: dict[str, GaussianPrediction] | None = None
 
     def with_calibrated_tp(self, calibrator: ProbabilityCalibrator) -> Prediction:
         """Copia con le probabilita' di pioggia corrette dalla mappa di calibrazione.
@@ -144,6 +157,7 @@ class Prediction:
             t2m_sigma=self.t2m_sigma,
             tp_amount=self.tp_amount,
             tp_amount_target=self.tp_amount_target,
+            gaussian=self.gaussian,
         )
 
 
@@ -201,6 +215,21 @@ def brier_score(probability: np.ndarray, outcome: np.ndarray) -> float:
     if probability.size == 0:
         return float("nan")
     return float(np.mean((probability - outcome) ** 2))
+
+
+def gaussian_metrics(
+    mean: np.ndarray, target: np.ndarray, sigma: np.ndarray
+) -> dict[str, float]:
+    """Metriche in spazio normalizzato per una testa gaussiana."""
+    error = np.asarray(mean, dtype=np.float64) - np.asarray(target, dtype=np.float64)
+    safe_sigma = np.clip(np.asarray(sigma, dtype=np.float64), np.finfo(np.float64).tiny, None)
+    log_var = 2.0 * np.log(safe_sigma)
+    nll = 0.5 * (math.log(2.0 * math.pi) + log_var + np.square(error) / np.square(safe_sigma))
+    return {
+        "rmse_normalized": float(np.sqrt(np.mean(np.square(error)))),
+        "mae_normalized": float(np.mean(np.abs(error))),
+        "nll_normalized": float(np.mean(nll)),
+    }
 
 
 def brier_skill_score(
@@ -347,6 +376,11 @@ def collect_predictions(
     t2m_sigma: list[np.ndarray] = []
     t2m_pred: list[np.ndarray] = []
     t2m_vero: list[np.ndarray] = []
+    gaussiane: dict[str, dict[str, list[np.ndarray]]] = {
+        variabile: {"mean": [], "target": [], "sigma": []}
+        for variabile in layout.variables
+        if layout.head_of(variabile) == "gaussian"
+    }
     tp_prob: list[np.ndarray] = []
     tp_occ: list[np.ndarray] = []
     tp_quantita: list[np.ndarray] = []
@@ -364,12 +398,22 @@ def collect_predictions(
     )
     for posizione in range(n_finestre):
         campione = dataset[posizione * dataset.crops_per_window]
-        caratteristiche = campione[KEY_FEATURES].unsqueeze(0)
         _, riferimenti = split_baselines(campione)
         previsione = layout.apply_anchor(
-            network(caratteristiche),
+            uscita_grossa(chiama_rete(network, campione, aggiungi_lotto=True)),
             {nome: valore.unsqueeze(0) for nome, valore in riferimenti.items()},
         )
+
+        predizioni_gaussiane = {
+            variabile: (
+                layout.select(previsione, variabile, "mean")[0].numpy(),
+                torch.exp(
+                    0.5 * soft_clamp(layout.select(previsione, variabile, "log_var"))
+                )[0].numpy(),
+                campione[f"target_{variabile}"].numpy(),
+            )
+            for variabile in gaussiane
+        }
 
         media = layout.select(previsione, "t2m", "mean")[0].numpy()
         # La testa dichiara la log-varianza: la deviazione standard e' cio' che si puo'
@@ -407,6 +451,11 @@ def collect_predictions(
             t2m_pred.append(media[slot].reshape(-1)[scelti])
             t2m_sigma.append(deviazione[slot].reshape(-1)[scelti])
             t2m_vero.append(bersaglio_t2m[slot].reshape(-1)[scelti])
+            for variabile, (media_gaussiana, sigma_gaussiana, bersaglio_gaussiano) in predizioni_gaussiane.items():
+                accumulo = gaussiane[variabile]
+                accumulo["mean"].append(media_gaussiana[slot].reshape(-1)[scelti])
+                accumulo["sigma"].append(sigma_gaussiana[slot].reshape(-1)[scelti])
+                accumulo["target"].append(bersaglio_gaussiano[slot].reshape(-1)[scelti])
             tp_prob.append(probabilita[slot].reshape(-1)[scelti])
             tp_occ.append(bersaglio_tp[slot].reshape(-1)[scelti])
             if ha_quantita:
@@ -433,6 +482,14 @@ def collect_predictions(
         t2m_sigma=np.concatenate(t2m_sigma),
         tp_amount=np.concatenate(tp_quantita) if tp_quantita else None,
         tp_amount_target=np.concatenate(tp_quantita_vera) if tp_quantita_vera else None,
+        gaussian={
+            variabile: GaussianPrediction(
+                mean=np.concatenate(accumulo["mean"]),
+                target=np.concatenate(accumulo["target"]),
+                sigma=np.concatenate(accumulo["sigma"]),
+            )
+            for variabile, accumulo in gaussiane.items()
+        },
     )
 
 
@@ -511,6 +568,34 @@ def metrics_table(
                         "n_values": int(selezione.sum()),
                     }
                 )
+
+        if prediction.gaussian is not None:
+            for variabile, previsione_gaussiana in prediction.gaussian.items():
+                valori_gaussiani = gaussian_metrics(
+                    previsione_gaussiana.mean[selezione],
+                    previsione_gaussiana.target[selezione],
+                    previsione_gaussiana.sigma[selezione],
+                )
+                # t2m conserva RMSE e MAE storici in gradi; per gli altri campi la
+                # scala normalizzata evita di inventare unita' per trasformazioni diverse.
+                if variabile == "t2m":
+                    valori_gaussiani = {
+                        "nll_normalized": valori_gaussiani["nll_normalized"]
+                    }
+                for nome, valore in valori_gaussiani.items():
+                    righe.append(
+                        {
+                            "model": model,
+                            "split": split,
+                            "fold": fold,
+                            "variable": variabile,
+                            "lead_slot": -1 if scadenza is None else scadenza,
+                            "month": -1 if mese is None else mese,
+                            "metric": nome,
+                            "value": valore,
+                            "n_values": int(selezione.sum()),
+                        }
+                    )
 
         righe.append(
             {
@@ -768,6 +853,7 @@ __all__ = [
     "SNOW_FRACTION_THRESHOLD",
     "ClassificationScore",
     "EvaluationError",
+    "GaussianPrediction",
     "Prediction",
     "best_f1_threshold",
     "brier_score",
@@ -775,6 +861,7 @@ __all__ = [
     "classification_score",
     "climatology_from_slots",
     "collect_predictions",
+    "gaussian_metrics",
     "incertezza_dichiarata",
     "metrics_table",
     "millimetri_di_pioggia",

@@ -19,6 +19,12 @@
 
 # Credenziali CDS: mai committare. La procedura e le variabili richieste sono nel README.
 .cdsapirc
+# Credenziali EUMETSAT: stesso motivo.
+EUMETSAT_CREDENTIALS_SETUP.txt
+
+# Registro delle esecuzioni (`dwf.registro`): log e zip del codice di ogni corsa.
+# Fuori da git perche' cresce a ogni esecuzione, ma NON e' usa-e-getta: non cancellarlo.
+/registro/
 
 # Area di lavoro: log delle esecuzioni, diagnostiche usa-e-getta, schermate, bozze.
 # Tutto cio' che serve a produrre un risultato ma non e' il risultato finisce qui, cosi'
@@ -29,6 +35,12 @@
 # Previsione stampata: la rigenera `scripts/report_forecast.py`, pesa oltre un megabyte
 # e cambia a ogni esecuzione.
 /report_previsione.pdf
+# GIF, grafici e anteprime della presentazione: li rigenerano gli script di
+# `scripts/presentazione/` (circa 35 MB). Restano versionati l'ODP, il PDF delle note e i JSON
+# con i numeri delle diapositive (quello di R viene da un log che sta solo in TEMP).
+/docs/presentazione/media/*
+!/docs/presentazione/media/*.json
+/docs/presentazione/anteprime/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -192,3 +204,6 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+
+# Runtime logs
+/logs/

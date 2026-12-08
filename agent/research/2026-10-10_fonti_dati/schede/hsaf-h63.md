@@ -1,0 +1,41 @@
+# H SAF H63 P-IN-SEVIRI_E
+
+- **id**: hsaf-h63
+- **nome**: H SAF H63 P-IN-SEVIRI_E
+- **ente**: EUMETSAT H SAF
+- **tipo**: satellite
+- **variabili**: stima del precipitation rate al suolo GEO/IR supportata da LEO/MW (descrizione catalogo; campione non decodificato)
+- **unita**: n.d.: unità e codifica non estratte dal PUM o da un asset
+- **risoluzione_spaziale**: n.d.: non ricavata da asset
+- **griglia_proiezione**: n.d.: griglia/proiezione dell'asset non verificata
+- **copre_dominio_H**: parziale:  prodotto-specifica IODC; footprint dell'asset non verificato sul dominio H
+- **copre_vigo**: n.d.:  footprint del prodotto e cella al punto non verificati
+- **risoluzione_temporale**: prodotto operativo; disponibilita' dichiarata in 30 minuti
+- **inizio_archivio_verificato**: n.d.: nessun asset/estremo archivio; n.d.: estremi asset non individuati
+- **fine_archivio_verificata**: n.d.: nessun asset/estremo archivio; n.d.: estremi asset non individuati
+- **latenza_min_mediana_max**: n.d.: catalogo dichiara disponibilità in 30 minuti; nessuna latency misurata su 3 valid-time
+- **fonte_latenza**: documentazione:  catalogo H SAF dichiara disponibilità in 30 minuti; non misurata su timestamp di prodotto
+- **tempo_reale_entro_24h**: si: documentato:  disponibilità dichiarata in 30 minuti; asset operativo non campionato)
+- **stesso_prodotto_archivio_e_tempo_reale**: n.d.:  versioni near-real-time e archivio non confrontate
+- **byte_per_file**: n.d.: nessun file prodotto scaricato
+- **file_per_giorno**: n.d.: cadenza e listing asset non verificati
+- **gb_per_anno_grezzo**: n.d.: nessun file o listing giornaliero misurato
+- **gb_totale_grezzo_periodo_utile**: n.d.: periodo e dimensioni dell'archivio non verificati
+- **gb_su_griglia_H**: n.d.: griglia H/regridding non verificati; il prodotto non è stato scaricato
+- **formato**: n.d.: formato dell'asset non verificato; PUM/PVR collegati ma PDF non estratti
+- **metodo_accesso**: Centro di download H SAF; la scheda mostra Quick download, ma la richiesta non è stata eseguita
+- **account_necessario**: n.d.:  requisito di autenticazione del download non verificato
+- **licenza**: n.d.: termini di riuso del prodotto/versione non verificati
+- **attribuzione**: n.d.: clausola di attribuzione del prodotto non verificata
+- **conforme_vincoli**: no: conformita' parziale;  scheda/catalogo ufficiali verificati; nessun asset, cella, latency misurata o licenza acquisiti
+- **utilita_obiettivo_1**: bassa:  rate istantaneo satellite non è precipitazione osservata al suolo indipendente
+- **utilita_obiettivo_2**: media: come prodotto satellitare di confronto; campione e pixel al punto assenti
+- **utilita_obiettivo_3**: media:  disponibilità 30 minuti dichiarata nel catalogo, ma non misurata né verificata sullo stream archivio
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://hsaf.meteoam.it/service/detail.php?product=h63
+- **url_accesso**: https://hsaf.meteoam.it/products/download-products
+- **data_accesso**: 2026-10-10
+- **prove**: prove/hsaf-h63/risposta.json; prove/hsaf-products-map/risposta.json; prove/hsaf-products-index/risposta.json
+- **note**: H SAF H63; VERIFICATO_PARZIALE: codice, nome, natura e disponibilita' dal catalogo H SAF; H63 non ancora acquisito come dettaglio/prodotto; unità, griglia, periodo, licenza, account, campione e latency misurata non verificati; scheda PDF linkata ma non estratta: unità, formato, periodo, licenza e accesso binario restano n.d.
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

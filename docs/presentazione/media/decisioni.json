@@ -1,0 +1,174 @@
+{
+ "descrizione": "Decisioni di progetto prese con un confronto appaiato a ingressi IFS: per ognuna la metrica che ha deciso, variazione % contro la stessa ricetta senza la modifica (negativa = meglio) dal rapporto in fonte e intervallo al 95% jackknife-t a blocchi di 5 giorni (in uso dal 05/12/2026), che grafici_decisioni.py ricalcola dalle somme salvate indicate in confronto (stessi blocchi del confronto originale) insieme a esclude_zero. intervallo_pct_al_giudizio e' l'intervallo del rapporto, percentile del bootstrap a blocchi con 1000 ripetizioni, con cui la decisione fu presa e che resta valida com'era. Le scritte in inglese (decisione, metrica) sono quelle della figura 06_decisioni.png di scripts/presentazione/grafici_decisioni.py.",
+ "metodo_fonte": "agent/research/2026-11-10_prova_quota_esito.md:13-14",
+ "metodo_intervallo": "src/dwf/valutazione_quota.py, intervallo_variazione_relativa: jackknife a blocchi sul logaritmo del rapporto delle metriche, t di Student con blocchi - 1 gradi",
+ "decisioni": [
+  {
+   "decisione": "Stations as tokens",
+   "metrica": "Dolomites rain Brier",
+   "metrica_nella_fonte": "Brier dell'occorrenza di pioggia, Dolomiti intere",
+   "confronto": {
+    "candidata": "configs/h_6h_5g_stazioni_punti40.yaml",
+    "riferimento": "configs/h_6h_5g_sat_quota40.yaml",
+    "valutazione": "valutazione_quota_val_ifs.npz",
+    "gruppo": "dolomiti/tutte",
+    "metrica": "tp_brier"
+   },
+   "variazione_pct": -1.27,
+   "intervallo_pct": [
+    -2.63,
+    0.11
+   ],
+   "esclude_zero": false,
+   "intervallo_pct_al_giudizio": [
+    -2.43,
+    -0.19
+   ],
+   "decimali": 2,
+   "esito": "tenuta",
+   "fonte": "agent/research/2026-11-16_prova_stazioni_punti_esito.md:25",
+   "esito_fonte": "agent/research/2026-11-16_prova_stazioni_punti_esito.md:48"
+  },
+  {
+   "decisione": "Winds and humidity aloft",
+   "metrica": "domain wind",
+   "metrica_nella_fonte": "MAE del vento, dominio",
+   "confronto": {
+    "candidata": "configs/h_6h_5g_sat_quota40.yaml",
+    "riferimento": "configs/h_6h_5g_sat40.yaml",
+    "valutazione": "valutazione_quota_val_ifs.npz",
+    "gruppo": "dominio/tutte",
+    "metrica": "wind_mae_m_s"
+   },
+   "variazione_pct": -0.97,
+   "intervallo_pct": [
+    -1.73,
+    -0.2
+   ],
+   "esclude_zero": true,
+   "intervallo_pct_al_giudizio": [
+    -1.65,
+    -0.35
+   ],
+   "decimali": 2,
+   "esito": "tenuta",
+   "fonte": "agent/research/2026-11-10_prova_quota_esito.md:23",
+   "esito_fonte": "agent/research/2026-11-10_prova_quota_esito.md:35"
+  },
+  {
+   "decisione": "Extra regularisation",
+   "metrica": "Dolomites snow",
+   "metrica_nella_fonte": "MAE della frazione di neve, Dolomiti intere",
+   "confronto": {
+    "candidata": "configs/h_6h_prova_reg40.yaml",
+    "riferimento": "configs/h_6h_prova_base40.yaml",
+    "valutazione": "valutazione_quota_val_ifs.npz",
+    "gruppo": "dolomiti/tutte",
+    "metrica": "sf_fraction_mae"
+   },
+   "variazione_pct": 4.05,
+   "intervallo_pct": [
+    -0.28,
+    8.57
+   ],
+   "esclude_zero": false,
+   "intervallo_pct_al_giudizio": [
+    0.82,
+    8.1
+   ],
+   "decimali": 2,
+   "esito": "scartata",
+   "fonte": "agent/research/2026-11-03_prova_d_esito.md:49",
+   "esito_fonte": "agent/research/2026-11-03_prova_d_esito.md:62"
+  },
+  {
+   "decisione": "Weighted snow heads",
+   "metrica": "Dolomites snow",
+   "metrica_nella_fonte": "MAE della frazione di neve, Dolomiti intere",
+   "confronto": {
+    "candidata": "configs/h_6h_5g_sat_neve40.yaml",
+    "riferimento": "configs/h_6h_5g_sat40.yaml",
+    "valutazione": "valutazione_quota_val_ifs.npz",
+    "gruppo": "dolomiti/tutte",
+    "metrica": "sf_fraction_mae"
+   },
+   "variazione_pct": 2.7,
+   "intervallo_pct": [
+    -0.14,
+    5.62
+   ],
+   "esclude_zero": false,
+   "intervallo_pct_al_giudizio": [
+    0.06,
+    4.98
+   ],
+   "decimali": 2,
+   "esito": "scartata",
+   "fonte": "agent/research/2026-11-08_prova_e_esito.md:19",
+   "esito_fonte": "agent/research/2026-11-08_prova_e_esito.md:32"
+  },
+  {
+   "decisione": "IFS fine-tuning",
+   "metrica": "snow above 1,700 m",
+   "metrica_nella_fonte": "MAE della frazione di neve, Dolomiti sopra 1700 m",
+   "confronto": {
+    "candidata": "configs/h_6h_rif_f0.yaml",
+    "riferimento": "configs/h_6h_prova_base40.yaml",
+    "valutazione": "valutazione_quota_val_ifs.npz",
+    "gruppo": "dolomiti/>1700",
+    "metrica": "sf_fraction_mae"
+   },
+   "variazione_pct": 7.4,
+   "intervallo_pct": [
+    3.1,
+    11.9
+   ],
+   "esclude_zero": true,
+   "intervallo_pct_al_giudizio": [
+    4.5,
+    11.3
+   ],
+   "decimali": 1,
+   "esito": "scartata",
+   "fonte": "agent/research/2026-10-25_piano_ingressi_satellite.md:252",
+   "esito_fonte": "agent/research/2026-10-25_piano_ingressi_satellite.md:252",
+   "anche": "agent/DECISIONS.md:229"
+  },
+  {
+   "decisione": "28-km grid with INCA",
+   "metrica": "Dolomites rainfall",
+   "metrica_nella_fonte": "MAE della quantita' di pioggia, Dolomiti intere (griglia grossa della versione con INCA contro il modello congelato)",
+   "confronto": {
+    "candidata": "configs/h_6h_5g_innesto.yaml",
+    "riferimento": "configs/h_6h_5g_finale.yaml",
+    "valutazione": "valutazione_quota_val_ifs.npz",
+    "gruppo": "dolomiti/tutte",
+    "metrica": "tp_amount_mae_mm"
+   },
+   "variazione_pct": 1.92,
+   "intervallo_pct": [
+    0.35,
+    3.52
+   ],
+   "esclude_zero": true,
+   "intervallo_pct_al_giudizio": [
+    0.64,
+    2.94
+   ],
+   "decimali": 2,
+   "esito": "scartata",
+   "fonte": "agent/research/2026-12-02_innesto_inca_esito.md:53",
+   "esito_fonte": "agent/research/2026-12-02_innesto_inca_esito.md:66-69",
+   "nota": "la griglia da 28 km del modello congelato resta senza INCA; la versione con INCA gira accanto per le uscite a 1 km",
+   "nota_fonte": "agent/research/2026-12-02_innesto_inca_esito.md:134",
+   "scelta_della_metrica": "delle due secondarie oltre l'1% per cui la griglia grossa perde con la regola del 02/11, la piu' netta: la frazione di neve sul dominio (+1,07%) ha la taglia del rumore fra semi su quella metrica (replica -1,08%), la quantita' di pioggia nelle Dolomiti no (replica -0,38%)",
+   "scelta_fonte": "agent/research/2026-12-02_innesto_inca_esito.md:51,66-68; agent/research/2026-11-14_replica_esito.md:20,22"
+  }
+ ],
+ "rumore_fra_semi": {
+  "valore_pct": 0.7,
+  "fonte": "agent/research/2026-11-14_replica_esito.md:49",
+  "misura": "validazione 2,3916 contro 2,3759 della stessa ricetta con un altro seme (+0,66%)",
+  "misura_fonte": "agent/research/2026-11-14_replica_esito.md:11"
+ }
+}

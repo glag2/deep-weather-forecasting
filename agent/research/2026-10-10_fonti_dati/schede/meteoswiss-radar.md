@@ -1,0 +1,41 @@
+# Compositi radar MeteoSwiss
+
+- **id**: meteoswiss-radar
+- **nome**: Compositi radar MeteoSwiss (PRECIP, PRECIP-SV, CPC)
+- **ente**: MeteoSwiss
+- **tipo**: radar
+- **variabili**: precipitazione al suolo; il catalogo distingue PRECIP, PRECIP-SV e CombiPrecip (CPC); dataset del campione non decodificato
+- **unita**: n.d.: attributi del campione HDF5 non letti
+- **risoluzione_spaziale**: n.d.: non ricavata da un file prodotto decodificato
+- **griglia_proiezione**: n.d.: griglia/proiezione non estratte da un campione
+- **copre_dominio_H**: parziale:  Svizzera; intersezione completa con il dominio H non calcolata
+- **copre_vigo**: no: il bbox STAC termina a 10.49 E, Vigo e' a 12.4726 E
+- **risoluzione_temporale**: CPC accumulo mobile 60 min, asset ogni 5 min; 288/giorno nominali
+- **inizio_archivio_verificato**: 2026-09-26, primo item nel listing acquisito; non e' l'inizio storico del prodotto
+- **fine_archivio_verificata**: 2026-10-10 23:00 UTC, ultimo valid-time CPC con asset; item 2026-10-11 senza asset CPC
+- **latenza_min_mediana_max**: 4,89/4,89/5,65 minuti su tre asset CPC delle 00 UTC
+- **fonte_latenza**: timestamp STAC `created` meno valid-time ricavato dal nome asset; proxy di pubblicazione, non Last-Modified HTTP
+- **tempo_reale_entro_24h**: si, i tre asset misurati sono stati creati entro 5,65 minuti dal valid-time; non e' una garanzia di continuita'
+- **stesso_prodotto_archivio_e_tempo_reale**: n.d.: listing STAC recente, finestra documentata di 14 giorni; nessuna serie storica compatibile dal 2002 o pre-2019 dimostrata
+- **byte_per_file**: 654417, 190749 e 354812 byte da tre HEAD HTTP 200; campione GET 354812 byte
+- **file_per_giorno**: 288 nominali; conteggi STAC 288 nei giorni completi, 277 il 2026-10-10 e 0 il 2026-10-11 al momento della misura
+- **gb_per_anno_grezzo**: STIMATO 42,05 GB decimali = 399992,67 B (media dei tre HEAD) x 288 x 365 / 10^9; dimensione variabile, stima non da archivio annuale
+- **gb_totale_grezzo_periodo_utile**: STIMATO 1,613 GB decimali per 14 giorni = 399992,67 B x 288 x 14 / 10^9; finestra discordante con i 16 item date nel listing
+- **gb_su_griglia_H**: n.d.: regridding non eseguito; formula: istanti x 104661 x byte/variabile
+- **formato**: HDF5; firma HDF5 a offset 0, contenuto non aperto per assenza di parser disponibile
+- **metodo_accesso**: API STAC e asset HTTPS diretto su `data.geo.admin.ch`
+- **account_necessario**: no per il catalogo e gli asset misurati (HTTP 200 anonimo)
+- **licenza**: CC BY dichiarata nella collezione STAC
+- **attribuzione**: richiesta dalla licenza CC BY; modalita' precisa da verificare nella documentazione della licenza
+- **conforme_vincoli**: no per l'ingresso primario: non copre Vigo e non e' dimostrato un archivio pre-2019; prodotto ufficiale osservativo utile solo come benchmark alpino
+- **utilita_obiettivo_1**: bassa: nessuna copertura di Vigo e archivio lungo non dimostrato
+- **utilita_obiettivo_2**: nessuna: Vigo e' fuori dal bbox pubblicato
+- **utilita_obiettivo_3**: bassa: tre asset recenti sono stati pubblicati in pochi minuti, ma non e' una copertura del punto ne' una garanzia del feed
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://opendatadocs.meteoswiss.ch/ ; metadati collezione https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-radar-precip
+- **url_accesso**: https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-radar-precip/items
+- **data_accesso**: 2026-10-10
+- **prove**: `prove/meteoswiss-radar/risposta.json`, `prove/meteoswiss-radar-stac/risposta.json`, `prove/meteoswiss-radar-stac-items/risposta.json`, `prove/meteoswiss-radar-sample-metrics.json`
+- **note**: Il catalogo dichiara disponibili gli ultimi 14 giorni, ma il listing mostra 16 date (2026-09-26/2026-10-11); la data piu' recente non contiene asset CPC e il 2026-10-10 e' parziale al momento della misura. File HDF5 scaricato e cancellato; il parser assente impedisce di verificare variabili, unita', griglia e pixel. Le dimensioni annue e a 14 giorni sono stime basate su tre file, non misure esaustive.
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

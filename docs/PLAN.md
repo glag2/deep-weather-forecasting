@@ -1,5 +1,11 @@
 # Work plan
 
+> **Superseded (August 2026, kept as history).** The live plan is
+> [agent/todo.md](../agent/todo.md); the state at the P freeze (23/11/2026) is in
+> [agent/HANDOFF.md](../agent/HANDOFF.md) sections 2-4; the state at 02/12/2026 is in
+> [agent/STATE.md](../agent/STATE.md) and, in Italian,
+> [2026-12-02_punto_della_situazione.pdf](2026-12-02_punto_della_situazione.pdf).
+
 Living document. It replaces the "What I would do next" section of `PROGRESS.md`, which
 had fallen behind. Every entry has a truthful status: if something has not been measured,
 it says so.

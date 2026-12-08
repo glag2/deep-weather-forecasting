@@ -1,0 +1,51 @@
+{
+  "url": "https://sharaku.eorc.jaxa.jp/GSMaP/registration.html",
+  "retrieved_utc": "2026-10-11T13:13:09.025524+00:00",
+  "http_status": 200,
+  "headers": {
+    "Content-Length": "23920",
+    "Last-Modified": "Wed, 10 Aug 2022 07:08:01 GMT",
+    "Date": "Sun, 11 Oct 2026 13:13:32 GMT",
+    "Content-Type": "text/html"
+  },
+  "response_bytes_read": 23920,
+  "visible_text": "JAXA Global Rainfall Watch - User Registration User Registration Terms of Use Please see \"User Guide\" for papers describing the Global Satellite Mapping of Precipitation (GSMaP). \"Terms of Use of Research Data\" ( https://earth.jaxa.jp/policy/en.html ) is applicable to the following services. JAXA Realtime Rainfall Watch ( https://sgaraku.eorc.jaxa.jp/GSMaP_NOW/index.htm ) JAXA GLOBAL RAINFALL WATCH ( https://sharaku.eorc.jaxa.jp/GSMaP/index.htm ) JAXA Climate Rainfall Watch ( https://sharaku.eorc.jaxa.jp/GSMaP_CLM/index.htm ) GSMaP RNC : RIKEN Nowcast ( https://sharaku.eorc.jaxa.jp/GSMaP_RNC/index_e.htm ) Please refer to the following example for indication of the credit of the GSMaP data. \"GSMaP data by Japan Aerospace Exploration Agency (JAXA).\" (1) Protection of Personal Information & Handling of Personal Information JAXA handles the personal information such as names and e-mail addresses in accordance with the Code and other laws and regulations regarding personal information including GDPR and JAXA's rules on protection of personal information. For details, refer to \" Consent form for handling personal information based on GDPR \" and \" JAXA Privacy Policy \". JAXA doesn't use registered personal information except for the following purposes: Statistic and analysis of data use Questionnaire surveys to users for improvement of the Service Response to inquiries from users In addition, JAXA employs other companies to perform functions on our behalf. The functions include the system management, user management, and Help Desk operation. They may access to personal information to perform the functions, but may not use it for other purposes. (2) Management of account and password User account and password are managed and used under the responsibility of user. JAXA is not responsible to you for any loss or damage or due to any other cause beyond the control of JAXA that may be caused by misuse of user account and password by another person. (3) Ownership of Data etc. The copyrights of the standard products and other materials provided in the Service are the property of JAXA. Do you agree to the Terms of Service? Agree (Next) Disagree (Back) User Registration Step 1. Input Step 2. Input check Step 3. E-mail check Step 4. Complete To get binary data of near-real-time version (GSMaP_NRT) and/or realtime version (GSMaP_NOW), please fill following items and press \"Confirm\" button. You can use data free of charge not only for research, education and personal use, but also for commercial and business within \"Terms of Use of Research Data\" ( https://earth.jaxa.jp/policy/en.html ). 1. Name: Firstname: MiddleName: Lastname: 2. E-Mail: 3. Type of affiliation: -- Please select -- Government agency/local government Research institute University Other educational institute Private company Nonprofit body No affiliation Others 4. Organization/Affiliation: (without abbreviation) 5. Country: Afghanistan Albania Algeria Andorra Angola Antigua and Barbuda Argentina Armenia Australia Austria Azerbaijan Bahamas Bahrain Bangladesh Barbados Belarus Belgium Belize Benin Bhutan Bolivia Bosnia and Herzegovina Botswana Brazil Brunei Darussalam Bulgaria Burkina Faso Burundi Cambodia Cameroon Canada Cape Verde Central African Republic Chad Chile China Colombia Comoros Congo (Republic of the) Costa Rica Cote d'Ivoire Croatia Cuba Cyprus Czech Republic Democratic People's Republic of Korea Democratic Republic of the Congo Denmark Djibouti Dominica Dominican Republic Ecuador Egypt El Salvador Equatorial Guinea Eritrea Estonia Ethiopia Fiji Finland France Gabon Gambia Georgia Germany Ghana Greece Grenada Guatemala Guinea Guinea-Bissau Guyana Haiti Honduras Hungary Iceland India Indonesia Iran Iraq Ireland Israel Italy Jamaica Japan Jordan Kazakhstan Kenya Kiribati Kuwait Kyrgyz Republic Lao People's Democratic Republic Latvia Lebanon Lesotho Liberia Libya Liechtenstein Lithuania Luxembourg Madagascar Malawi Malaysia Maldives Mali Malta Marshall Islands Mauritania Mauritius Mexico Micronesia (Federated States of) Monaco Mongolia Montenegro Morocco Mozambique Myanmar Namibia Nauru Nepal Netherlands New Zealand Nicaragua Niger Nigeria Norway Oman Pakistan Palau Panama Papua New Guinea Paraguay Peru Philippines Poland Portugal Qatar Republic of Korea Republic of Moldova Romania Russian Federation Rwanda Saint Kitts and Nevis Saint Lucia Saint Vincent and the Grenadines Samoa San Marino Sao Tome and Principe Saudi Arabia Senegal Serbia Seychelles Sierra Leone Singapore Slovakia Slovenia Solomon Islands Somalia South Africa South Sudan Spain Sri Lanka Sudan Suriname Swaziland Sweden Switzerland Syria Taiwan Tajikistan Thailand The formar Yugoslav Republic of Macedonia Timor Leste Togo Tonga Trinidad and Tobago Tunisia Turkey Turkmenistan Tuvalu Uganda Ukraine United Arab Emirates United Kingdom United of Republic of Tanzania United States Uruguay Uzbekistan Vanuatu Venezuela Viet Nam Yemen Zambia Zimbabwe other 6. Category of data usage: Research Education Personal Commertial/Buisiness Other ï¼ ï¼ 7. Field of interests: (Mark all that apply) Meteorology Climatology Oceanology Hydrology Floods Droughts Other disasters Ecosystem Agriculture Health Numerical model Validation Algorithm development Education Others ï¼ ï¼ 8. Purpose: For example: • I'm examining rainfall at the Philippines, and I want to compare satellite rainfall data with ground observation data, and investigate rainfall characteristic during typhoons. • I want to use satellite rainfall data as an input of flood analysis system for a hydrology study at the Bangladesh. NOTE: After user registration in this page, this site notifies that user registration completed to the registered e-mail address. If you don't receive the notification e-mail, or if you receive an unfamiliar e-mail, send inquiries to . Japan Aerospace Exploration Agency / Earth Observation Research Center Copyright© Japan Aerospace Exploration Agency, Earth Observation Research Center",
+  "links": [
+    {
+      "text": "\"User Guide\"",
+      "href": "https://sharaku.eorc.jaxa.jp/GSMaP/guide.html"
+    },
+    {
+      "text": "https://earth.jaxa.jp/policy/en.html",
+      "href": "https://earth.jaxa.jp/policy/en.html"
+    },
+    {
+      "text": "https://sgaraku.eorc.jaxa.jp/GSMaP_NOW/index.htm",
+      "href": "https://sharaku.eorc.jaxa.jp/GSMaP_NOW/index.htm"
+    },
+    {
+      "text": "https://sharaku.eorc.jaxa.jp/GSMaP/index.htm",
+      "href": "https://sharaku.eorc.jaxa.jp/GSMaP/index.htm"
+    },
+    {
+      "text": "https://sharaku.eorc.jaxa.jp/GSMaP_CLM/index.htm",
+      "href": "https://sharaku.eorc.jaxa.jp/GSMaP_CLM/index.htm"
+    },
+    {
+      "text": "https://sharaku.eorc.jaxa.jp/GSMaP_RNC/index_e.htm",
+      "href": "https://sharaku.eorc.jaxa.jp/GSMaP_RNC/index_e.htm"
+    },
+    {
+      "text": "Consent form for handling personal information based on GDPR",
+      "href": "//www.eorc.jaxa.jp/contact/GDPR/GDPR_Consent_Form_GSMaP.pdf"
+    },
+    {
+      "text": "JAXA Privacy Policy",
+      "href": "//global.jaxa.jp/policy.html"
+    },
+    {
+      "text": "https://earth.jaxa.jp/policy/en.html",
+      "href": "https://earth.jaxa.jp/policy/en.html"
+    }
+  ]
+}

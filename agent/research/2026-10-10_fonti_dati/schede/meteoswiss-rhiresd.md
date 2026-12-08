@@ -1,0 +1,41 @@
+# MeteoSwiss RhiresD
+
+- **id**: meteoswiss-rhiresd
+- **nome**: MeteoSwiss RhiresD e RprelimD
+- **ente**: MeteoSwiss
+- **tipo**: griglia_pluviometri
+- **variabili**: precipitazione giornaliera; il campione NetCDF non e' stato decodificato, quindi nomi variabili e flags restano n.d.
+- **unita**: n.d.: unita' non estratte dal NetCDF HDF5
+- **risoluzione_spaziale**: 1 km secondo la documentazione della famiglia; griglia del file non verificata
+- **griglia_proiezione**: la documentazione descrive una griglia sulla Svizzera; i nomi asset indicano `swiss.lv95`, ma la proiezione non e' stata estratta dal file
+- **copre_dominio_H**: parziale: Svizzera; bbox STAC 5.96-10.49 E e 45.82-47.81 N
+- **copre_vigo**: no: Vigo e' a 12.4726 E, oltre il limite orientale 10.49 E del bbox osservato
+- **risoluzione_temporale**: RhiresD finale mensile, 10 asset osservati da 2025-12 a 2026-09; RprelimD preliminare giornaliero, 59 asset dal 2026-08-12 al 2026-10-10, con 2026-08-18 assente nel listing campionato
+- **inizio_archivio_verificato**: n.d.: 2025-12 e' il primo asset RhiresD finale osservato nelle 15 pagine STAC acquisite, non un primo archivio certificato
+- **fine_archivio_verificata**: ultimo asset RhiresD finale osservato: 2026-09; ultimo RprelimD giornaliero osservato: 2026-10-10; la paginazione STAC non e' stata completata
+- **latenza_min_mediana_max**: proxy Last-Modified meno timestamp finale nel nome file, validita' non confermata: RhiresD ultimi 3 mesi 256.021/640.156/640.175 h; RprelimD 3 giorni 36.286/36.299/36.301 h
+- **fonte_latenza**: header HTTP Last-Modified e timestamp codificato nel nome asset; non e' una latenza di pubblicazione certificata finche' non e' confermata la convenzione di validita' del prodotto
+- **tempo_reale_entro_24h**: n.d.: sono stati osservati asset RprelimD recenti, ma il timestamp valido e la convenzione del giorno non sono stati confermati; RhiresD e' mensile
+- **stesso_prodotto_archivio_e_tempo_reale**: no: RhiresD e' finale mensile e RprelimD e' preliminare giornaliero; compatibilita' documentata di algoritmo/reprocessing non verificata
+- **byte_per_file**: RhiresD 12.586.087-12.978.287 B su 5 HEAD mensili; RprelimD 1.211.647 B su 3 HEAD giornalieri
+- **file_per_giorno**: RhiresD: 1 asset mensile nei mesi osservati; RprelimD: 59 asset in 60 date dal 2026-08-12 al 2026-10-10, una data senza asset nel listing campionato
+- **gb_per_anno_grezzo**: STIMATO RhiresD 0.153857 GB/anno = media dei 5 HEAD x 12; STIMATO RprelimD 0.442251 GB/anno = 1.211.647 B x 365; prodotti nazionali svizzeri, non volumi verificati anno intero
+- **gb_totale_grezzo_periodo_utile**: n.d.: primo asset storico completo e intervallo d'archivio non individuati
+- **gb_su_griglia_H**: n.d.: Vigo e' fuori dal bbox; nessun ritaglio o regridding
+- **formato**: NetCDF dichiarato da MIME e suffisso `.nc`; header campione HDF5 `894844460d0a1a0a`; parsing xarray/SciPy fallito per formato NetCDF non-classic, backend NetCDF4 non installato
+- **metodo_accesso**: API STAC pubblica e asset HTTPS; metadata con GET, dimensioni asset con HEAD, un campione RprelimD scaricato temporaneamente
+- **account_necessario**: no per collection STAC, HEAD e campione GET provati
+- **licenza**: CC-BY dichiarata nei metadati STAC della collection
+- **attribuzione**: si', richiesta dalla licenza CC-BY dichiarata
+- **conforme_vincoli**: no: il bbox non copre Vigo; RhiresD finale e RprelimD non sono lo stesso prodotto e la compatibilita' non e' documentata; periodo d'archivio completo e latenza di pubblicazione non verificati
+- **utilita_obiettivo_1**: bassa: precipitazione giornaliera, fuori copertura di Vigo e non misura SWE fresca
+- **utilita_obiettivo_2**: nessuna: il bbox misurato esclude il punto prodotto
+- **utilita_obiettivo_3**: bassa: asset preliminari recenti osservati, ma pubblicazione entro 24 h sul valid-time non dimostrata e copertura locale assente
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://opendatadocs.meteoswiss.ch/c-climate-data/c3-ground-based-climate-data
+- **url_accesso**: https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-surface-derived-grid
+- **data_accesso**: 2026-10-11
+- **prove**: prove/meteoswiss-rhiresd/risposta.json; prove/meteoswiss-rhiresd/stac-collection-metrics.json; prove/meteoswiss-rhiresd/stac-collection.json; prove/meteoswiss-rhiresd/stac-items-metrics.json; prove/meteoswiss-rhiresd/stac-items.json; prove/meteoswiss-rhiresd/stac-pagination-summary.json; prove/meteoswiss-rhiresd/stac-items-page15-metrics.json; prove/meteoswiss-rhiresd/stac-items-page15.json; prove/meteoswiss-rhiresd/file-head-metrics.json; prove/meteoswiss-rhiresd/latest-monthly-head-metrics.json; prove/meteoswiss-rhiresd/sample-netcdf-20261009-metrics.json; prove/meteoswiss-rhiresd/sample-netcdf-20261010-metrics.json
+- **note**: La pagina ufficiale descrive la famiglia come griglia statistica a 1 km sulla Svizzera, basata su misure di stazioni/satellite/radar e aggiornata near-real-time; collega i PDF RhiresD e RprelimD, ma l'estrazione testuale dei PDF non e' riuscita. La collection dichiara CC-BY e bbox WGS84 5.96-10.49 E, 45.82-47.81 N. Nei 15 item pages completi: 10 asset finali mensili 2025-12/2026-09; 59 asset preliminari giornalieri 2026-08-12/2026-10-10, con buco 2026-08-18. Il GET della pagina 16 non ha prodotto JSON completo accettato dal collector; status e causa esatti non furono salvati, quindi non si inferiscono cap o fine archivio. HEAD di 5 mesi finali e 3 giorni preliminari; i proxy sono riferiti al timestamp finale nel nome file, la semantica del valid-time resta non confermata. Il campione 2026-10-09 era 1.211.647 B, firma HDF5; senza backend disponibile il contenuto non e' stato letto. Campione temporaneo cancellato e valori osservativi non conservati.
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

@@ -1,0 +1,21 @@
+{
+  "url": "https://radar-api.protezionecivile.it/findLastProductByType?type=SRI",
+  "origin_header": "https://radar.protezionecivile.it",
+  "retrieved_utc_date": "2026-10-11",
+  "http_status": 200,
+  "content_type": "application/json",
+  "response_bytes": 87,
+  "response": {
+    "total": 1,
+    "lastProducts": [
+      {
+        "productType": "SRI",
+        "time_epoch_ms": 1791674400000,
+        "time_utc": "2026-10-10T23:20:00Z",
+        "period": "PT5M"
+      }
+    ]
+  },
+  "retrieved_time_exact_saved": false,
+  "limitation": "Single exploratory GET before checking robots.txt; does not establish repeatable access, publication latency, or product-file availability."
+}

@@ -342,3 +342,88 @@ def test_un_andamento_sconosciuto_e_rifiutato() -> None:
     ottimizzatore = torch.optim.AdamW([peso], lr=1.0)
     with pytest.raises(TrainingError, match="non riconosciuto"):
         build_scheduler(ottimizzatore, "lineare", 0.05, 100)
+
+
+def _epoca_plateau(ottimizzatore, scheduler, passi: int, perdita: float) -> float | None:
+    from dwf.train import riduci_su_plateau
+
+    for _ in range(passi):
+        ottimizzatore.step()
+        scheduler.step()
+    return riduci_su_plateau(scheduler, perdita)
+
+
+def test_il_plateau_riduce_il_passo_solo_quando_la_validazione_si_ferma() -> None:
+    """Riscaldamento, poi passo pieno finche' la validazione migliora; dopo `pazienza` epoche
+    ferme si dimezza subito, e non scende sotto il minimo."""
+    import torch
+
+    from dwf.train import build_scheduler
+
+    peso = torch.nn.Parameter(torch.zeros(1))
+    ottimizzatore = torch.optim.AdamW([peso], lr=2.0)
+    scheduler = build_scheduler(
+        ottimizzatore, "plateau", 0.1, 100, pazienza=2, riduzione=0.5, minimo=0.2
+    )
+    assert scheduler is not None
+    assert ottimizzatore.param_groups[0]["lr"] == pytest.approx(0.2)
+
+    livelli = [
+        _epoca_plateau(ottimizzatore, scheduler, 10, perdita)
+        for perdita in (5.0, 4.0, 4.0, 4.5, 3.0, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5, 3.5)
+    ]
+    assert livelli == [None, None, None, 0.5, None, None, 0.25, None, 0.2, None, None, None]
+    assert ottimizzatore.param_groups[0]["lr"] == pytest.approx(0.4)
+    _epoca_plateau(ottimizzatore, scheduler, 1, 3.5)
+    assert ottimizzatore.param_groups[0]["lr"] == pytest.approx(0.4)
+
+
+def test_il_plateau_riprende_livello_e_contatori_dallo_snapshot(tmp_path) -> None:
+    import torch
+
+    from dwf.checkpoint import load_training_state, restore_training_state, save_training_state
+    from dwf.train import build_scheduler
+
+    def nuovo() -> tuple[torch.optim.Optimizer, torch.optim.lr_scheduler.LRScheduler]:
+        ottimizzatore = torch.optim.AdamW([torch.nn.Parameter(torch.zeros(1))], lr=1.0)
+        scheduler = build_scheduler(ottimizzatore, "plateau", 0.05, 100, pazienza=2)
+        assert scheduler is not None
+        return ottimizzatore, scheduler
+
+    ottimizzatore, scheduler = nuovo()
+    # Lo snapshot prima di ogni validazione deve gia' essere JSON valido.
+    save_training_state(
+        tmp_path / "vuoto", epoch=0, best_epoch=0, best_val_loss=1.0, history=[],
+        completed=False, optimizer=ottimizzatore, scheduler=scheduler, media=None,
+    )
+    for perdita in (3.0, 3.0, 3.0):
+        _epoca_plateau(ottimizzatore, scheduler, 5, perdita)
+    save_training_state(
+        tmp_path, epoch=2, best_epoch=0, best_val_loss=3.0, history=[], completed=False,
+        optimizer=ottimizzatore, scheduler=scheduler, media=None,
+    )
+    ripreso_ottimizzatore, ripreso = nuovo()
+    restore_training_state(
+        load_training_state(tmp_path), optimizer=ripreso_ottimizzatore, scheduler=ripreso,
+        media=None,
+    )
+
+    # Dopo la prima riduzione il contatore riparte: la seconda arriva dopo altre due epoche
+    # ferme, anche nello scheduler ripreso (uno nuovo prenderebbe 3.0 per un miglioramento).
+    assert _epoca_plateau(ottimizzatore, scheduler, 5, 3.0) is None
+    assert _epoca_plateau(ripreso_ottimizzatore, ripreso, 5, 3.0) is None
+    assert _epoca_plateau(ottimizzatore, scheduler, 5, 3.0) == 0.25
+    assert _epoca_plateau(ripreso_ottimizzatore, ripreso, 5, 3.0) == 0.25
+    assert ripreso_ottimizzatore.param_groups[0]["lr"] == pytest.approx(0.25)
+
+
+def test_il_coseno_ignora_la_validazione() -> None:
+    import torch
+
+    from dwf.train import build_scheduler, riduci_su_plateau
+
+    ottimizzatore = torch.optim.AdamW([torch.nn.Parameter(torch.zeros(1))], lr=1.0)
+    scheduler = build_scheduler(ottimizzatore, "cosine", 0.1, 100)
+    for _ in range(20):
+        assert riduci_su_plateau(scheduler, 1.0) is None
+    assert riduci_su_plateau(None, 1.0) is None

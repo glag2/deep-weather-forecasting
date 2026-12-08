@@ -1,0 +1,42 @@
+# NOAA IMS snow cover 1 km
+
+- **id**: ims-1km
+- **nome**: NOAA IMS snow cover 1 km
+- **ente**: NOAA NESDIS
+- **tipo**: neve
+- **variabili**: classi categorical 0-4: fuori emisfero nord, acque libere, terra senza neve, ghiaccio, terra innevata
+- **unita**: flag categorico adimensionale, BYTE/I1; 0-4 dichiarati nel file
+- **risoluzione_spaziale**: 1km; dimensioni campione 24576x24576
+- **griglia_proiezione**: Polar Stereographic emisfero nord; origine (1,1) lower left; 24576x24576; parametri proiezione non inclusi nel campione
+- **copre_dominio_H**: parziale:  emisfero nord dichiarato; il dominio H è a nord ma l'intersezione con la griglia non è stata calcolata
+- **copre_vigo**: si:  emisfero nord dichiarato; cella e valore di Vigo non verificati
+- **risoluzione_temporale**: giornaliera; un file per giorno nei tre giorni misurati
+- **inizio_archivio_verificato**: 2014-12-02 data day da header del primo asset; filename 2014-12-03
+- **fine_archivio_verificata**: 2026-10-09 data day da header dell'ultimo file campionato; filename 2026-10-10
+- **latenza_min_mediana_max**: 37.171/37.171/37.171 h; misurata su 3 giorni recenti, Last-Modified meno data interna
+- **fonte_latenza**: misurata:  HEAD NOAA Last-Modified meno il giorno Julian letto nell'header; proxy d'archivio, non timestamp operativo garantito
+- **tempo_reale_entro_24h**: no:  proxy misurato 37.171 h; NSIDC non garantisce consegna tempestiva dall'archivio
+- **stesso_prodotto_archivio_e_tempo_reale**: n.d.:  archivio NSIDC misurato; server operativo USNIC non interrogato
+- **byte_per_file**: 3000192/3021280/3062370 byte min/mediana/max su 3 file consecutivi recenti
+- **file_per_giorno**: 1/giorno: tre filename consecutivi e tre data day consecutivi campionati
+- **gb_per_anno_grezzo**: STIMATO 1.105201 GB/anno decimali dai 3 file recenti; non misurato sull'intero anno
+- **gb_totale_grezzo_periodo_utile**: STIMATO 13.111012 GB compressi sull'intervallo; media dei 3 file recenti x giorni da filename
+- **gb_su_griglia_H**: STIMATO uint8 categorico 0.453182 GB: giorni x 104661 celle H x 1 byte; non è il tensore H float32 né un regridding eseguito
+- **formato**: gzip-compressed ASCII I1; IMS BYTE 0-4; griglia 24576x24576; checksum dei campioni in sample-metrics.json
+- **metodo_accesso**: Listing, HEAD and campioni anonimi riusciti il 10/10; il 11/10 robots.txt ha vietato i percorsi dei file dati campionati, senza avviare HEAD/GET
+- **account_necessario**: no: according to official DIF access constraints; anonymous listing and sample GETs succeeded
+- **licenza**: Official DIF metadata says the data are freely available to use without restrictions, provided they are cited; no CC/SPDX license identifier is stated
+- **attribuzione**: Cite U.S. National Ice Center (2008), IMS Daily Northern Hemisphere Snow and Ice Analysis, G02156 Version 1, DOI 10.7265/N52R3PMC; use the full recommended citation
+- **conforme_vincoli**: no: conformita' parziale;  8 campioni sotto 50 MiB ciascuno scaricati e cancellati; valore Vigo non estratto; NRT entro 24 h non dimostrato
+- **utilita_obiettivo_1**: bassa:  classe daily di snow/ice extent, non SWE o snowfall fresca e non cadenza 6h
+- **utilita_obiettivo_2**: media: come covariata neve storica; pixel al punto e confronto con osservazioni non verificati
+- **utilita_obiettivo_3**: bassa:  latency proxy su 3 date 37.171 h e avviso NSIDC di non garanzia operativa
+- **stato**: VERIFICATO_PARZIALE
+- **url_documentazione**: https://nsidc.org/data/g02156/versions/1
+- **url_accesso**: https://noaadata.apps.nsidc.org/NOAA/G02156/1km/
+- **data_accesso**: 2026-10-11
+- **prove**: prove/ims-1km/risposta.json; prove/ims-1km-first/risposta.json; prove/ims-1km-latest/risposta.json; prove/ims-1km/sample-metrics.json; prove/ims-nsidc-landing/risposta.json; prove/ims-nsidc-metadata/risposta.json
+- **note**: Official NSIDC DIF metadata records unrestricted public access and use subject to citation; it does not state a CC/SPDX license. The same record says near-real-time products are typically processed within 24 hours but explicitly warns that NSIDC/USNIC do not guarantee timely archive delivery. NOAA/NSIDC samples: 11950413 temporary bytes, checksums/headers recorded, files deleted. Median GET 1.262 s at 2.343 MiB/s; theoretical transfer time 1.48 h for the estimated archive, not generalizable and excluding overhead. The file data day precedes its filename date by one day. Annual/archive sizes are extrapolated from three recent files; the first grid row is all 0 (outside NH), not representative of Vigo. Endpoint candidato HTTP 200; prova prove/ims-1km/risposta.json; VERIFICATO_PARZIALE: prove/ims-1km/risposta.json, prove/ims-1km-first/risposta.json, prove/ims-1km-latest/risposta.json, prove/ims-1km/sample-metrics.json, prove/ims-nsidc-landing/risposta.json; header e 4 campioni temporanei verificati; eliminati; campione: gzip ASCII I1, Polar Stereographic, 24576x24576, BYTE flag 0-4; latency Last-Modified meno data interna 37.171 h su 3 giorni, proxy di archivio e non garanzia NRT; size grezza/annuale e totale sono stime dai 3 file recenti; cella Vigo, parametri proiezione e licenza non verificati; NSIDC avverte che l'archivio non garantisce consegna tempestiva
+- **note_ultimo_controllo**: L'11/10 robots.txt ha vietato il GET di `ims2014337_00UTC_1km_v1.3.asc.gz`; tentativo terminato prima di HEAD/GET all'asset, 0 byte campionati. Nessun mirror cercato. Prova del tentativo in `prove/ims-1km/sample-metrics.json`; l'ultima disponibilita' del prodotto resta quella misurata il 10/10 e non prova disponibilita' odierna.
+
+`n.d.` indica dato non determinato; la motivazione e' riportata nel campo.

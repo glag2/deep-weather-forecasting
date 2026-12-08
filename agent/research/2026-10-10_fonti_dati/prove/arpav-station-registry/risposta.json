@@ -1,0 +1,18 @@
+{
+    "url_richiesto":  "https://api.arpa.veneto.it/REST/v1/meteo_meteogrammi?rete=MGRAMMI\u0026coordcd=18\u0026orario=0\u0026rnd=0.08030207994478744",
+    "url_finale":  "https://api.arpa.veneto.it/REST/v1/meteo_meteogrammi?rete=MGRAMMI\u0026coordcd=18\u0026orario=0\u0026rnd=0.08030207994478744",
+    "host_finale":  "api.arpa.veneto.it",
+    "codice_http":  200,
+    "intestazioni":  {
+                         "Content-Type":  "application/json",
+                         "Date":  "Sat, 10 Oct 2026 19:42:02 GMT"
+                     },
+    "byte_testo_salvati":  92495,
+    "testo_troncato_a_1mb":  false,
+    "limite_estratto_caratteri":  100000,
+    "tempo_totale_s":  0.859,
+    "estratto":  "Public live endpoint returned 222 current temperature observations from 3 temperature sensor types; raw observation payload removed after station/distance analysis.",
+    "json_completo_salvato":  false,
+    "rilevato_utc":  "2026-10-10T19:41:58.101644+00:00",
+    "raw_payload_deleted":  true
+}

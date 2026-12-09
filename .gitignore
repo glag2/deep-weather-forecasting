@@ -207,3 +207,6 @@ cython_debug/
 
 # Runtime logs
 /logs/
+
+# Area di lavoro locale per test e file temporanei
+ztemp/

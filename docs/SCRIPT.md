@@ -64,6 +64,7 @@ misure di passo (`.venv-xpu`). "Supervisore" = lanciato da `scripts/supervisore.
 | `evaluate_model.py`, `predict_forecast.py`, `report_forecast.py` | valutazione, previsione e report della prima versione |
 | `previsione_punto.py` | previsione di un checkpoint al punto, con quota reale |
 | `misura_passo.py`, `misura_dataloader.py`, `misura_norme_perdita.py`, `benchmark_model.py` | misure di costo e di gradienti |
+| `misura_passo_igpu.py` | passo di A27 (con INCA, griglia globale e stazioni) su CPU o iGPU senza FP64 con `--ripiego` (`dwf.ripiego_xpu`); `--confronta` controlla uscite, gradienti e aggiornamento contro la CPU ([agent/research/2026-12-09_igpu_iris_xe.md](../agent/research/2026-12-09_igpu_iris_xe.md)) |
 | `esegui_esperimenti.ps1`, `lancia_addestramento.ps1` | lanciatori delle campagne di agosto (superati dalla coda) |
 
 ## Ingressi IFS e osservazioni

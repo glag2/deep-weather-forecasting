@@ -1,0 +1,6 @@
+# Corsa finale a 5 giorni, la quota piu' le stazioni come punti, al piu' 200 epoche col passo sul
+# plateau (todo A21.2 e A23, decisioni del 14/11 e del 16/11). Si lancia solo a mano, dopo il
+# giudizio di A23, con la guardia di questo elenco (decisione dell'autore 10/11: ripresa
+# automatica dopo le cadute per memoria) e -Worker 2 -AttendiXpu -ValutaIfs -Riferimento
+# h_6h_5g_sat_quota40: la valutazione e' il confronto con la prova da 40 epoche.
+h_6h_5g_finale

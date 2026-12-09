@@ -1,0 +1,18 @@
+{
+  "url_richiesto": "https://www.ambienteveneto.it/datiorari/getXmlSensore.php?cd=3110&an=2026&csv",
+  "url_finale": "https://www.ambienteveneto.it/datiorari/getXmlSensore.php?cd=3110&an=2026&csv",
+  "host_finale": "www.ambienteveneto.it",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "text/html; charset=UTF-8",
+    "Content-Length": "0",
+    "Date": "Sat, 10 Oct 2026 23:19:36 GMT"
+  },
+  "byte_testo_salvati": 0,
+  "testo_troncato_a_1mb": false,
+  "limite_estratto_caratteri": 100000,
+  "tempo_totale_s": 1.015,
+  "estratto": "",
+  "json_completo_salvato": false,
+  "rilevato_utc": "2026-10-10T23:19:31.912932+00:00"
+}

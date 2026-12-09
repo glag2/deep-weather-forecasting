@@ -574,12 +574,13 @@ def confronto_visivo(
     import torch
 
     from dwf.data.dataset import (
-        KEY_FEATURES,
         WeatherWindowDataset,
         build_reader,
+        chiama_rete,
         sample_starts,
         split_baselines,
     )
+    from dwf.models.window_gist.innesto import uscita_grossa
     from dwf.train import load_checkpoint
 
     rete, stats, input_layout, output_layout = load_checkpoint(config, fold)
@@ -598,7 +599,7 @@ def confronto_visivo(
     rete.eval()
     with torch.no_grad():
         uscita = output_layout.apply_anchor(
-            rete(campione[KEY_FEATURES].unsqueeze(0)),
+            uscita_grossa(chiama_rete(rete, campione, aggiungi_lotto=True)),
             {nome: valore.unsqueeze(0) for nome, valore in riferimenti.items()},
         )
         media = output_layout.select(uscita, "t2m", "mean")[0].numpy()
@@ -675,12 +676,13 @@ def mappa_errori(
             return archivio["mappa"], int(archivio["finestre"])
 
     from dwf.data.dataset import (
-        KEY_FEATURES,
         WeatherWindowDataset,
         build_reader,
+        chiama_rete,
         sample_starts,
         split_baselines,
     )
+    from dwf.models.window_gist.innesto import uscita_grossa
     from dwf.train import load_checkpoint
 
     rete, stats, input_layout, output_layout = load_checkpoint(config, fold)
@@ -701,7 +703,7 @@ def mappa_errori(
         _, riferimenti = split_baselines(campione)
         with torch.no_grad():
             uscita = output_layout.apply_anchor(
-                rete(campione[KEY_FEATURES].unsqueeze(0)),
+                uscita_grossa(chiama_rete(rete, campione, aggiungi_lotto=True)),
                 {nome: valore.unsqueeze(0) for nome, valore in riferimenti.items()},
             )
             media = output_layout.select(uscita, "t2m", "mean")[0].numpy()
@@ -923,12 +925,13 @@ def ispeziona_uscite(
     import torch
 
     from dwf.data.dataset import (
-        KEY_FEATURES,
         WeatherWindowDataset,
         build_reader,
+        chiama_rete,
         sample_starts,
         split_baselines,
     )
+    from dwf.models.window_gist.innesto import uscita_grossa
     from dwf.train import load_checkpoint
 
     rete, stats, input_layout, output_layout = load_checkpoint(config, fold)
@@ -947,7 +950,7 @@ def ispeziona_uscite(
     rete.eval()
     with torch.no_grad():
         uscita = output_layout.apply_anchor(
-            rete(campione[KEY_FEATURES].unsqueeze(0)),
+            uscita_grossa(chiama_rete(rete, campione, aggiungi_lotto=True)),
             {nome: valore.unsqueeze(0) for nome, valore in riferimenti.items()},
         )
         media = output_layout.select(uscita, variabile, "mean")[0].numpy()

@@ -1,0 +1,5 @@
+{
+  "url": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_mean_0.25deg_reg_v33.0e.nc",
+  "retrieved_utc": "2026-10-11T13:10:09.490354+00:00",
+  "error": "HTTPError: robots.txt non verificabile: HTTP 403"
+}

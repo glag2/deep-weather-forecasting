@@ -11,6 +11,9 @@ payload inerte.
 from __future__ import annotations
 
 import json
+import os
+import shutil
+import stat
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +28,7 @@ from dwf.persistence import (
     load_metadata,
     load_model,
     load_weights,
+    rimuovi_cartella,
     save_metadata,
     save_model,
     save_weights,
@@ -291,3 +295,27 @@ class TestCoerenzaConLaConfigurazione:
         per un'informazione che allora non veniva salvata.
         """
         verifica_piano_dei_canali({"in_channels": 245}, self._layout(tmp_path))
+
+
+def test_il_salvataggio_non_lascia_file_temporanei_e_sovrascrive(tmp_path: Path) -> None:
+    save_model(tmp_path, {"peso": np.zeros(3, dtype=np.float32)}, {"epoca": 1})
+    save_model(tmp_path, {"peso": np.ones(3, dtype=np.float32)}, {"epoca": 2})
+
+    pesi, metadati = load_model(tmp_path)
+    assert pesi["peso"].tolist() == [1.0, 1.0, 1.0]
+    assert metadati["epoca"] == 2
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+@pytest.mark.skipif(os.name != "nt", reason="la sola lettura sulle cartelle conta solo su Windows")
+def test_rimuove_cartelle_in_sola_lettura_come_quelle_di_onedrive(tmp_path: Path) -> None:
+    cartella = tmp_path / "epoca_012"
+    save_model(cartella / "dentro", {"peso": np.zeros(3, dtype=np.float32)}, {"epoca": 12})
+    for percorso in (cartella / "dentro", cartella):
+        os.chmod(percorso, stat.S_IREAD)
+    with pytest.raises(PermissionError):
+        shutil.rmtree(cartella)
+
+    rimuovi_cartella(cartella)
+
+    assert not cartella.exists()

@@ -1,0 +1,23 @@
+{
+  "source": "Meteotrentino official map client (maps-layer view.js)",
+  "url": "https://www.meteotrentino.it/wp-content/plugins/maps-layer/build/view.js?ver=46489b09583c8d6e7f39",
+  "http_status": 200,
+  "decoded_response_bytes": 657075,
+  "client_last_modified": "Wed, 09 Sep 2026 15:04:15 GMT",
+  "retrieved_on_utc_date": "2026-10-11",
+  "exact_request_time_saved": false,
+  "method": "In-memory inspection of unitOfMeasure tooltip cases and derived-property assignments; client body not saved.",
+  "daily_aggregate_field_display_units": [
+    {"feed_field": "Minima", "client_property": "minimoMinima", "label": "Temperatura Minima", "display_unit": "degC", "aggregation_in_client": "minimum over selected past days"},
+    {"feed_field": "Massima", "client_property": "massimoMassima", "label": "Temperatura Massima", "display_unit": "degC", "aggregation_in_client": "maximum over selected past days"},
+    {"feed_field": "PrecTotale", "client_property": "precTotale (from sommaPrecTotale)", "label": "Precipitazioni Totali", "display_unit": "mm", "aggregation_in_client": "sum over selected past days"},
+    {"feed_field": "vento_max", "client_property": "ventomax", "label": "Velocita vento", "display_unit": "m/s", "aggregation_in_client": "maximum over selected past days"}
+  ],
+  "snow_feed_field_display_units": [
+    {"feed_field": "HS", "label": "Campo neve - Altezza neve al suolo", "display_unit": "cm"},
+    {"feed_field": "HN", "label": "Campo neve - Altezza neve fresca", "display_unit": "cm"}
+  ],
+  "not_mapped": ["Media", "numDati", "MinimoDiDataMisura", "MassimoDiDataMisura"],
+  "observation_values_retained": false,
+  "scope_note": "Units are display labels in the official client, not a formal data dictionary; HN accumulation period and SWE are not stated."
+}

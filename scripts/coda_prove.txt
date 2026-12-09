@@ -1,0 +1,10 @@
+# Prove in coda per la coda della XPU (scripts\coda_prove.ps1), una config per riga, in ordine.
+# Le righe che iniziano con # si ignorano. Le config con la sezione `rifinitura:` passano da
+# scripts\rifinisci_modello.py, le altre da scripts\train_model.py.
+h_6h_prova_base40
+h_6h_prova_xsa40
+h_6h_prova_mudd40
+# h_6h_prova_ls40: fermata il 18/10 all'epoca 28, +2,1% di val su T0 a parita' di epoca
+h_6h_rif_f0
+h_6h_rif_f1
+h_6h_rif_f2

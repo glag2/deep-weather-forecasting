@@ -1,0 +1,14 @@
+{
+  "url": "https://radar-geowebcache.protezionecivile.it/service/wms?SERVICE=WMTS&REQUEST=GetCapabilities&VERSION=1.0.0",
+  "retrieved_utc": "2026-10-11T12:48:17.064340+00:00",
+  "method": "WMTS GetCapabilities only; no raster requested",
+  "http_status": 200,
+  "headers": {
+    "Content-Type": "application/vnd.ogc.wms_xml;charset=UTF-8",
+    "Content-Length": "8674",
+    "Date": "Sun, 11 Oct 2026 12:48:39 GMT"
+  },
+  "response_bytes": 8674,
+  "layers": [],
+  "tile_matrix_sets": []
+}

@@ -1,0 +1,12 @@
+{
+  "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/CTL/CMORPH_V0.x_RAW_0.25deg-3HLY.ctl",
+  "retrieved_utc": "2026-10-11T12:58:12.558807+00:00",
+  "http_status": 200,
+  "headers": {
+    "Content-Length": "346",
+    "Last-Modified": "Tue, 20 Jan 2015 20:31:11 GMT",
+    "Date": "Sun, 11 Oct 2026 12:58:38 GMT"
+  },
+  "response_bytes": 346,
+  "text": "DSET ^../RAW/0.25deg-3HLY/%y4/%y4%m2/CMORPH_V0.x_RAW_0.25deg-3HLY_%y4%m2%d2\nOPTIONS template little_endian\nUNDEF  -999.0\nTITLE  Precipitation estimates\nXDEF 1440 LINEAR    0.125  0.25\nYDEF  480 LINEAR  -59.875  0.25\nZDEF   01 LEVELS 1\nTDEF 9999 LINEAR  00z01jan2010 3hr\nVARS 1\ncmorph   1   99 yyyyy combined microwave estimates [mm/3hr] \nENDVARS\n"
+}

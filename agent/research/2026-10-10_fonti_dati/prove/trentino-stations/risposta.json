@@ -1,0 +1,69 @@
+{
+    "url_richiesto":  "https://www.meteotrentino.it/",
+    "url_finale":  "https://www.meteotrentino.it/",
+    "host_finale":  "www.meteotrentino.it",
+    "codice_http":  200,
+    "intestazioni":  {
+                         "Content-Type":  "text/html; charset=UTF-8",
+                         "Content-Length":  "29372",
+                         "Date":  "Sat, 10 Oct 2026 20:11:06 GMT"
+                     },
+    "byte_testo_salvati":  169437,
+    "testo_troncato_a_1mb":  false,
+    "limite_estratto_caratteri":  1000000,
+    "tempo_totale_s":  1.282,
+    "estratto":  "Station-page body redacted after inspection; response metadata retained.",
+    "json_completo_salvato":  false,
+    "rilevato_utc":  "2026-10-10T20:11:02.456660+00:00",
+    "tentativi":  [
+                      {
+                          "url_richiesto":  "https://www.meteotrentino.it/",
+                          "url_finale":  "https://www.meteotrentino.it/",
+                          "codice_http":  200,
+                          "intestazioni":  {
+                                               "Content-Type":  "text/html; charset=UTF-8",
+                                               "Content-Length":  "29372",
+                                               "Date":  "Sat, 10 Oct 2026 19:10:25 GMT"
+                                           },
+                          "byte_testo_salvati":  169437,
+                          "rilevato_utc":  "2026-10-10T19:10:21.288956+00:00"
+                      },
+                      {
+                          "url_richiesto":  "https://www.meteotrentino.it/",
+                          "url_finale":  "https://www.meteotrentino.it/",
+                          "codice_http":  200,
+                          "intestazioni":  {
+                                               "Content-Type":  "text/html; charset=UTF-8",
+                                               "Content-Length":  "29372",
+                                               "Date":  "Sat, 10 Oct 2026 19:17:52 GMT"
+                                           },
+                          "byte_testo_salvati":  169437,
+                          "rilevato_utc":  "2026-10-10T19:17:48.837549+00:00"
+                      },
+                      {
+                          "url_richiesto":  "https://www.meteotrentino.it/",
+                          "url_finale":  "https://www.meteotrentino.it/",
+                          "codice_http":  200,
+                          "intestazioni":  {
+                                               "Content-Type":  "text/html; charset=UTF-8",
+                                               "Content-Length":  "29372",
+                                               "Date":  "Sat, 10 Oct 2026 19:59:49 GMT"
+                                           },
+                          "byte_testo_salvati":  169437,
+                          "rilevato_utc":  "2026-10-10T19:59:46.139443+00:00"
+                      },
+                      {
+                          "url_richiesto":  "https://www.meteotrentino.it/",
+                          "url_finale":  "https://www.meteotrentino.it/",
+                          "codice_http":  200,
+                          "intestazioni":  {
+                                               "Content-Type":  "text/html; charset=UTF-8",
+                                               "Content-Length":  "29372",
+                                               "Date":  "Sat, 10 Oct 2026 20:11:06 GMT"
+                                           },
+                          "byte_testo_salvati":  169437,
+                          "rilevato_utc":  "2026-10-10T20:11:02.456660+00:00"
+                      }
+                  ],
+    "body_redacted":  true
+}

@@ -1,0 +1,7 @@
+{
+  "source_id": "ims-4km",
+  "status": "failed",
+  "error_type": "ValueError",
+  "error": "robots.txt vieta la richiesta: https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2004/ims2004056_00UTC_4km_v1.2.asc.gz",
+  "measured_at_utc": "2026-10-11T09:56:36.951087+00:00"
+}

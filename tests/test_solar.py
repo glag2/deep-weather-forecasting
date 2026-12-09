@@ -1,226 +1,140 @@
-"""Verifiche della geometria solare contro valori astronomici noti.
-
-I confronti usano valori indipendenti dal codice (obliquita' dell'eclittica, date di
-perielio e afelio, durata del giorno all'equatore): un test che si limitasse alla
-coerenza interna passerebbe anche con le formule sbagliate.
-"""
-
-from __future__ import annotations
-
-from datetime import UTC, datetime
+"""Test della geometria solare deterministica."""
+from datetime import UTC, datetime, timedelta, timezone
+from math import asin, degrees
 
 import numpy as np
 import pytest
 
-from dwf.solar import (
-    SOLAR_CHANNEL_NAMES,
-    SOLAR_CONSTANT,
-    cos_solar_zenith,
-    day_length_hours,
-    earth_sun_distance_factor,
-    equation_of_time,
-    solar_declination,
-    solar_fields,
-    toa_insolation,
+from dwf.data.solar import solar_geometry
+
+
+def test_equinox_equator_noon_is_near_zenith() -> None:
+    declination, cos_zenith, toa = solar_geometry(
+        datetime(2026, 3, 20, 12, tzinfo=UTC),
+        np.array([0.0], dtype=np.float32),
+        np.array([0.0], dtype=np.float32),
+    )
+
+    assert declination == pytest.approx(-0.00079, abs=0.001)
+    assert cos_zenith[0, 0] > 0.995
+    assert toa[0, 0] > 1_300.0
+
+
+def test_solstices_distinguish_polar_day_and_night() -> None:
+    latitude = np.array([90.0], dtype=np.float32)
+    longitude = np.array([0.0], dtype=np.float32)
+
+    june_declination, _, june_toa = solar_geometry(
+        datetime(2026, 6, 21, 12, tzinfo=UTC), latitude, longitude
+    )
+    december_declination, _, december_toa = solar_geometry(
+        datetime(2026, 12, 21, 12, tzinfo=UTC), latitude, longitude
+    )
+
+    assert june_declination == pytest.approx(0.4093, abs=0.003)
+    assert june_toa[0, 0] == pytest.approx(524.0, abs=5.0)
+    assert december_declination == pytest.approx(-0.4088, abs=0.003)
+    assert december_toa[0, 0] == 0.0
+
+
+def test_night_has_no_top_of_atmosphere_insolation() -> None:
+    _, cos_zenith, toa = solar_geometry(
+        datetime(2026, 3, 20, 0, tzinfo=UTC),
+        np.array([0.0], dtype=np.float32),
+        np.array([0.0], dtype=np.float32),
+    )
+
+    assert cos_zenith[0, 0] < 0.0
+    assert toa[0, 0] == 0.0
+
+
+def test_grid_shape_and_physical_bounds_are_preserved() -> None:
+    _, cos_zenith, toa = solar_geometry(
+        datetime(2026, 3, 20, 12, tzinfo=UTC),
+        np.array([-80.0, 0.0, 80.0], dtype=np.float32),
+        np.array([-120.0, 0.0, 120.0, 179.0], dtype=np.float32),
+    )
+
+    assert cos_zenith.shape == (3, 4)
+    assert toa.shape == (3, 4)
+    assert np.all((-1.0 <= cos_zenith) & (cos_zenith <= 1.0))
+    assert np.all(toa >= 0.0)
+
+
+def test_naive_timestamp_is_rejected() -> None:
+    with pytest.raises(ValueError, match="UTC consapevole"):
+        solar_geometry(
+            datetime(2026, 3, 20, 12),
+            np.array([0.0], dtype=np.float32),
+            np.array([0.0], dtype=np.float32),
+        )
+
+
+def test_same_instant_is_independent_of_timezone_representation() -> None:
+    utc_moment = datetime(2024, 2, 29, 23, 59, 30, tzinfo=UTC)
+    local_moment = utc_moment.astimezone(timezone(timedelta(hours=5, minutes=30)))
+    latitudes = np.array([-60.0, 0.0, 60.0], dtype=np.float32)
+    longitudes = np.array([-170.0, 0.0, 170.0], dtype=np.float32)
+
+    utc_result = solar_geometry(utc_moment, latitudes, longitudes)
+    local_result = solar_geometry(local_moment, latitudes, longitudes)
+
+    assert local_result[0] == pytest.approx(utc_result[0])
+    assert np.array_equal(local_result[1], utc_result[1])
+    assert np.array_equal(local_result[2], utc_result[2])
+
+
+def test_antimeridian_has_consistent_solar_geometry() -> None:
+    _, cos_zenith, toa = solar_geometry(
+        datetime(2024, 6, 21, 12, tzinfo=UTC),
+        np.array([-45.0, 0.0, 45.0], dtype=np.float32),
+        np.array([-180.0, 180.0], dtype=np.float32),
+    )
+
+    assert np.array_equal(cos_zenith[:, 0], cos_zenith[:, 1])
+    assert np.array_equal(toa[:, 0], toa[:, 1])
+
+
+def test_complete_leap_year_calendar_is_finite_and_physically_bounded() -> None:
+    latitudes = np.array([-90.0, -66.5, -23.5, 0.0, 23.5, 66.5, 90.0], dtype=np.float32)
+    longitudes = np.array([-180.0, -120.0, -60.0, 0.0, 60.0, 120.0, 180.0], dtype=np.float32)
+    start = datetime(2024, 1, 1, tzinfo=UTC)
+    declinations: list[float] = []
+
+    for offset_hours in range(0, 366 * 24, 6):
+        declination, cos_zenith, toa = solar_geometry(
+            start + timedelta(hours=offset_hours), latitudes, longitudes
+        )
+        declinations.append(declination)
+        assert cos_zenith.shape == (len(latitudes), len(longitudes))
+        assert toa.shape == (len(latitudes), len(longitudes))
+        assert np.all(np.isfinite(cos_zenith))
+        assert np.all(np.isfinite(toa))
+        assert np.all((-1.0 <= cos_zenith) & (cos_zenith <= 1.0))
+        assert np.all(toa >= 0.0)
+
+    assert min(declinations) < -0.40
+    assert max(declinations) > 0.40
+
+
+@pytest.mark.parametrize(
+    ("moment", "latitude", "longitude", "expected_declination", "expected_altitude"),
+    [
+        (datetime(2002, 1, 15, 12, tzinfo=UTC), 45.4642, 9.1900, -21.102210, 23.142919),
+        (datetime(2012, 6, 21, 12, tzinfo=UTC), 69.6492, 18.9553, 23.435177, 42.493109),
+        (datetime(2020, 12, 21, 12, tzinfo=UTC), 69.6492, 18.9553, -23.437104, -4.124207),
+        (datetime(2024, 2, 29, 6, tzinfo=UTC), -33.8688, 151.2093, -7.767485, 30.669261),
+        (datetime(2026, 3, 20, 12, tzinfo=UTC), 0.0, 0.0, -0.045442, 88.140231),
+    ],
 )
+def test_matches_usno_geocentric_references(
+    moment: datetime, latitude: float, longitude: float, expected_declination: float, expected_altitude: float
+) -> None:
+    declination, cos_zenith, _ = solar_geometry(
+        moment, np.array([latitude]), np.array([longitude])
+    )
 
-# Giorni dell'anno degli eventi astronomici, in anno non bisestile.
-EQUINOZIO_MARZO = 79
-SOLSTIZIO_GIUGNO = 172
-EQUINOZIO_SETTEMBRE = 266
-SOLSTIZIO_DICEMBRE = 355
-
-# Inclinazione dell'asse terrestre in gradi: e' il valore che la declinazione deve
-# raggiungere ai solstizi.
-OBLIQUITA = 23.44
-
-
-class TestDeclinazione:
-    def test_solstizio_giugno_raggiunge_obliquita(self) -> None:
-        gradi = np.rad2deg(solar_declination(SOLSTIZIO_GIUGNO))
-        assert gradi == pytest.approx(OBLIQUITA, abs=0.3)
-
-    def test_solstizio_dicembre_raggiunge_obliquita_negativa(self) -> None:
-        gradi = np.rad2deg(solar_declination(SOLSTIZIO_DICEMBRE))
-        assert gradi == pytest.approx(-OBLIQUITA, abs=0.3)
-
-    def test_equinozi_annullano_la_declinazione(self) -> None:
-        for giorno in (EQUINOZIO_MARZO, EQUINOZIO_SETTEMBRE):
-            gradi = np.rad2deg(solar_declination(giorno))
-            assert abs(gradi) < 1.0
-
-    def test_resta_entro_obliquita_tutto_lanno(self) -> None:
-        gradi = np.rad2deg(solar_declination(np.arange(1, 366)))
-        assert np.all(np.abs(gradi) <= OBLIQUITA + 0.3)
-
-    def test_accetta_array(self) -> None:
-        risultato = solar_declination(np.array([1.0, 100.0, 200.0]))
-        assert risultato.shape == (3,)
-
-
-class TestDistanzaDalSole:
-    def test_massima_al_perielio_di_inizio_gennaio(self) -> None:
-        fattore = earth_sun_distance_factor(np.arange(1, 366))
-        assert int(np.argmax(fattore)) + 1 == pytest.approx(3, abs=4)
-
-    def test_minima_allafelio_di_inizio_luglio(self) -> None:
-        fattore = earth_sun_distance_factor(np.arange(1, 366))
-        assert int(np.argmin(fattore)) + 1 == pytest.approx(185, abs=5)
-
-    def test_modulazione_dell_irradianza_di_circa_sette_percento(self) -> None:
-        fattore = earth_sun_distance_factor(np.arange(1, 366))
-        assert float(fattore.max()) == pytest.approx(1.0345, abs=0.002)
-        assert float(fattore.min()) == pytest.approx(0.9666, abs=0.002)
-
-    def test_media_annuale_unitaria(self) -> None:
-        fattore = earth_sun_distance_factor(np.arange(1, 366))
-        assert float(fattore.mean()) == pytest.approx(1.0, abs=0.001)
-
-
-class TestEquazioneDelTempo:
-    def test_resta_entro_il_quarto_dora(self) -> None:
-        minuti = equation_of_time(np.arange(1, 366))
-        assert float(minuti.max()) == pytest.approx(16.4, abs=1.0)
-        assert float(minuti.min()) == pytest.approx(-14.2, abs=1.0)
-
-    def test_media_annuale_quasi_nulla(self) -> None:
-        minuti = equation_of_time(np.arange(1, 366))
-        assert abs(float(minuti.mean())) < 0.5
-
-
-class TestDurataDelGiorno:
-    def test_equatore_dodici_ore_in_ogni_stagione(self) -> None:
-        for giorno in (1, 90, 180, 270, 365):
-            ore = day_length_hours(np.array([0.0]), giorno)
-            assert float(ore[0]) == pytest.approx(12.0, abs=0.01)
-
-    def test_sole_di_mezzanotte_oltre_il_circolo_polare(self) -> None:
-        ore = day_length_hours(np.array([70.0]), SOLSTIZIO_GIUGNO)
-        assert float(ore[0]) == pytest.approx(24.0, abs=0.01)
-
-    def test_notte_polare_al_solstizio_dinverno(self) -> None:
-        ore = day_length_hours(np.array([70.0]), SOLSTIZIO_DICEMBRE)
-        assert float(ore[0]) == pytest.approx(0.0, abs=0.01)
-
-    def test_cresce_verso_nord_in_estate(self) -> None:
-        ore = day_length_hours(np.array([10.0, 30.0, 50.0, 65.0]), SOLSTIZIO_GIUGNO)
-        assert np.all(np.diff(ore) > 0)
-
-    def test_cala_verso_nord_in_inverno(self) -> None:
-        ore = day_length_hours(np.array([10.0, 30.0, 50.0, 65.0]), SOLSTIZIO_DICEMBRE)
-        assert np.all(np.diff(ore) < 0)
-
-    def test_somma_solstizi_vale_ventiquattro_ore(self) -> None:
-        # Fuori dai circoli polari la durata del giorno d'estate e quella d'inverno
-        # sono simmetriche rispetto alle dodici ore.
-        latitudini = np.array([0.0, 20.0, 45.0, 60.0])
-        estate = day_length_hours(latitudini, SOLSTIZIO_GIUGNO)
-        inverno = day_length_hours(latitudini, SOLSTIZIO_DICEMBRE)
-        assert np.allclose(estate + inverno, 24.0, atol=0.1)
-
-
-class TestCosenoZenitale:
-    def test_sole_allo_zenit_a_mezzogiorno_sullequatore_allequinozio(self) -> None:
-        istante = datetime(2025, 3, 20, 12, 0, tzinfo=UTC)
-        coseno = cos_solar_zenith(np.array([0.0]), np.array([0.0]), istante)
-        assert float(coseno[0, 0]) > 0.99
-
-    def test_notte_produce_zero(self) -> None:
-        istante = datetime(2025, 3, 20, 0, 0, tzinfo=UTC)
-        coseno = cos_solar_zenith(np.array([0.0]), np.array([0.0]), istante)
-        assert float(coseno[0, 0]) == 0.0
-
-    def test_mai_negativo_ne_oltre_uno(self) -> None:
-        latitudini = np.linspace(10.0, 75.0, 20)
-        longitudini = np.linspace(-40.0, 60.0, 30)
-        for ora in (0, 6, 12, 18):
-            istante = datetime(2025, 7, 15, ora, tzinfo=UTC)
-            coseno = cos_solar_zenith(latitudini, longitudini, istante)
-            assert float(coseno.min()) >= 0.0
-            assert float(coseno.max()) <= 1.0
-
-    def test_forma_della_griglia(self) -> None:
-        coseno = cos_solar_zenith(
-            np.linspace(75.0, 10.0, 261),
-            np.linspace(-40.0, 60.0, 401),
-            datetime(2025, 6, 1, 12, tzinfo=UTC),
-        )
-        assert coseno.shape == (261, 401)
-
-    def test_est_illuminato_prima_dell_ovest_al_mattino(self) -> None:
-        # Alle 06 UTC il sole e' gia' sorto sull'Europa orientale ma non sull'Atlantico.
-        istante = datetime(2025, 6, 21, 6, 0, tzinfo=UTC)
-        coseno = cos_solar_zenith(np.array([45.0]), np.array([-40.0, 60.0]), istante)
-        assert float(coseno[0, 1]) > float(coseno[0, 0])
-
-    def test_notte_polare_resta_buia_tutto_il_giorno(self) -> None:
-        for ora in range(0, 24, 3):
-            istante = datetime(2025, 12, 21, ora, tzinfo=UTC)
-            coseno = cos_solar_zenith(np.array([75.0]), np.array([0.0]), istante)
-            assert float(coseno[0, 0]) == 0.0
-
-
-class TestInsolazione:
-    def test_non_supera_la_costante_solare_corretta(self) -> None:
-        istante = datetime(2025, 1, 3, 12, tzinfo=UTC)
-        valori = toa_insolation(np.linspace(10.0, 75.0, 40), np.linspace(-40.0, 60.0, 40), istante)
-        assert float(valori.max()) <= SOLAR_CONSTANT * 1.035
-
-    def test_perielio_piu_intenso_dellafelio_a_parita_di_zenit(self) -> None:
-        # All'equatore a mezzogiorno la differenza residua e' quasi solo la distanza.
-        equatore = (np.array([0.0]), np.array([0.0]))
-        gennaio = toa_insolation(*equatore, datetime(2025, 1, 3, 12, tzinfo=UTC))
-        luglio = toa_insolation(*equatore, datetime(2025, 7, 4, 12, tzinfo=UTC))
-        assert float(gennaio[0, 0]) > float(luglio[0, 0])
-
-
-class TestCampiSolari:
-    def test_restituisce_i_canali_dichiarati(self) -> None:
-        campi = solar_fields(
-            np.linspace(75.0, 10.0, 10),
-            np.linspace(-40.0, 60.0, 12),
-            datetime(2025, 6, 21, 12, tzinfo=UTC),
-        )
-        assert tuple(campi) == SOLAR_CHANNEL_NAMES
-
-    def test_tutti_i_canali_hanno_la_forma_della_griglia(self) -> None:
-        campi = solar_fields(
-            np.linspace(75.0, 10.0, 10),
-            np.linspace(-40.0, 60.0, 12),
-            datetime(2025, 6, 21, 12, tzinfo=UTC),
-        )
-        for valori in campi.values():
-            assert valori.shape == (10, 12)
-            assert valori.dtype == np.float32
-
-    def test_tutti_i_canali_stanno_in_zero_uno(self) -> None:
-        # I canali solari non passano dalle statistiche di train, quindi la scala
-        # dichiarata deve valere per costruzione in ogni stagione e a ogni ora.
-        for mese in (1, 4, 7, 10):
-            for ora in (0, 6, 12, 18):
-                campi = solar_fields(
-                    np.linspace(75.0, 10.0, 20),
-                    np.linspace(-40.0, 60.0, 20),
-                    datetime(2025, mese, 15, ora, tzinfo=UTC),
-                )
-                for nome, valori in campi.items():
-                    assert float(valori.min()) >= 0.0, nome
-                    assert float(valori.max()) <= 1.0, nome
-
-    def test_durata_del_giorno_costante_lungo_il_parallelo(self) -> None:
-        campi = solar_fields(
-            np.array([45.0]),
-            np.linspace(-40.0, 60.0, 15),
-            datetime(2025, 6, 21, 12, tzinfo=UTC),
-        )
-        assert float(campi["day_length"].std()) == 0.0
-
-    def test_il_coseno_zenitale_varia_lungo_il_parallelo(self) -> None:
-        # Se fosse costante in longitudine il canale non porterebbe l'informazione
-        # sull'ora locale, che e' la ragione per cui esiste.
-        campi = solar_fields(
-            np.array([45.0]),
-            np.linspace(-40.0, 60.0, 15),
-            datetime(2025, 6, 21, 12, tzinfo=UTC),
-        )
-        assert float(campi["cos_zenith"].std()) > 0.01
+    assert degrees(declination) == pytest.approx(expected_declination, abs=0.01)
+    assert degrees(asin(float(cos_zenith[0, 0]))) == pytest.approx(
+        expected_altitude, abs=0.01
+    )

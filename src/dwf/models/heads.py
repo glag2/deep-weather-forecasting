@@ -33,6 +33,9 @@ ANCORA_PER_TESTA: dict[str, str] = {
     "hurdle": "occurrence_logit",
 }
 
+# Componenti aggiuntive delle teste per soglia a 24 h: `soglia_<indice in soglie_24h_mm>`.
+PREFISSO_SOGLIA = "soglia_"
+
 
 @dataclass(frozen=True, slots=True)
 class ChannelBlock:
@@ -88,7 +91,11 @@ class OutputLayout:
         )
 
     def components_of(self, variable: str) -> tuple[str, ...]:
-        return HEAD_COMPONENTS[self.head_of(variable)]
+        return tuple(block.component for block in self.blocks if block.variable == variable)
+
+    def threshold_components(self, variable: str) -> tuple[str, ...]:
+        """Componenti delle teste per soglia a 24 h (`soglia_0`, `soglia_1`, ...), se presenti."""
+        return tuple(c for c in self.components_of(variable) if c.startswith(PREFISSO_SOGLIA))
 
     def select(self, prediction: torch.Tensor, variable: str, component: str) -> torch.Tensor:
         """Estrae ``(B, output_slots, H, W)`` per una coppia (variabile, componente)."""
@@ -135,7 +142,11 @@ class OutputLayout:
                     f"Testa non supportata per {name!r}: {head!r}. "
                     f"Ammesse: {sorted(HEAD_COMPONENTS)}"
                 )
-            for component in HEAD_COMPONENTS[head]:
+            soglie = getattr(target, "soglie_24h_mm", None) or ()
+            for component in (
+                *HEAD_COMPONENTS[head],
+                *(f"{PREFISSO_SOGLIA}{indice}" for indice in range(len(soglie))),
+            ):
                 blocks.append(
                     ChannelBlock(
                         variable=name,

@@ -35,6 +35,8 @@ from dwf.slots import (
     slot_times_between,
     split_labels,
     time_encoding,
+    trailing_accumulation_times,
+    trailing_required_hours,
     validate_accumulation_fits,
 )
 
@@ -108,6 +110,19 @@ def test_finestra_da_sei_ore_non_ha_sovrapposizioni() -> None:
     covered, overlapping = accumulation_coverage(SLOT_HOURS, 6)
     assert overlapping == 0
     assert covered == 18
+
+
+def test_la_finestra_precedente_termina_sullo_slot_e_attraversa_la_mezzanotte() -> None:
+    ore = trailing_accumulation_times(datetime(2026, 5, 1, 0, tzinfo=UTC), 6)
+    assert ore[0] == datetime(2026, 4, 30, 19, tzinfo=UTC)
+    assert ore[-1] == datetime(2026, 5, 1, 0, tzinfo=UTC)
+    assert len(ore) == 6
+
+
+def test_quattro_slot_con_finestra_precedente_di_sei_ore_coprono_tutto_il_giorno() -> None:
+    # Ogni ora e' usata una volta sola: nessuna pioggia contata due volte, nessuna persa.
+    assert trailing_required_hours([0, 6, 12, 18], 6) == list(range(24))
+    assert trailing_required_hours([0, 6, 12, 18], 1) == [0, 6, 12, 18]
 
 
 # --------------------------------------------------------------------------- #

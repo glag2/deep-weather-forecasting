@@ -1,0 +1,11 @@
+{
+  "url": "https://www.meteoswiss.admin.ch/home/search.subpage.html/en/data/products/2015/alpine-precipitation.html",
+  "retrieved_utc": "2026-10-11T13:11:52.042494+00:00",
+  "http_status": 404,
+  "headers": {
+    "Date": "Sun, 11 Oct 2026 13:12:14 GMT",
+    "ETag": "W/\"6a8c4ba3-acdf\"",
+    "Content-Type": "text/html"
+  },
+  "error": "HTTPError: 404 Client Error: Not Found for url: https://www.meteoswiss.admin.ch/home/search.subpage.html/en/data/products/2015/alpine-precipitation.html"
+}

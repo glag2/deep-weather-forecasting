@@ -146,6 +146,7 @@ features:
   include_time_encoding: true
   include_static: true
   include_latitude_encoding: true
+  include_longitude_encoding: false
   # Descrittori topografici derivati dal geopotenziale invariante: per ogni raggio la
   # deviazione standard, l'indice di posizione topografica e il rilievo, piu' le due
   # pendenze, in tutto 8 canali. Due raggi, circa 50 e 150 km, distinguono la valle dal

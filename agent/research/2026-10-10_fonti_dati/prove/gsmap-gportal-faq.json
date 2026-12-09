@@ -1,0 +1,13 @@
+{
+  "url": "https://sharaku.eorc.jaxa.jp/GSMaP/faq/GSMaP_faq20.html",
+  "retrieved_utc": "2026-10-11T13:14:57.776524+00:00",
+  "http_status": 200,
+  "headers": {
+    "Content-Length": "3660",
+    "Last-Modified": "Mon, 27 Jul 2020 02:08:03 GMT",
+    "Date": "Sun, 11 Oct 2026 13:15:20 GMT",
+    "Content-Type": "text/html"
+  },
+  "response_bytes_read": 3660,
+  "visible_text": "JAXA Global Rainfall Watch - FAQ Q20. I want to know the difference from the GSMaP data provided from G-Portal. A20. The JAXA G-Portal ( https://www.gportal.jaxa.jp/ ) provides HDF formatted data of the GSMaP_NRT, GSMaP_MVK, GSMaP_Gauge products, and this site provides binary or text formatted data of them. FAQ list Page Topâ² Japan Aerospace Exploration Agency / Earth Observation Research Center Copyright© Japan Aerospace Exploration Agency, Earth Observation Research Center"
+}

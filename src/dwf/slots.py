@@ -76,6 +76,26 @@ def validate_accumulation_fits(slot_hours: Sequence[int], window_hours: int) -> 
         accumulation_hours(slot_hour, window_hours)
 
 
+def trailing_accumulation_times(slot_time: datetime, window_hours: int) -> list[datetime]:
+    """Istanti orari ERA5 da sommare per coprire le ``window_hours`` ore che finiscono sullo slot.
+
+    Con la convenzione ERA5 la somma copre ``(slot - window_hours, slot]``: e' la stessa
+    quantita' che ECMWF pubblica al passo ``window_hours`` della corsa partita a
+    ``slot - window_hours``. A differenza della finestra centrata non usa ore successive
+    allo slot e puo' attraversare la mezzanotte.
+    """
+    if not 1 <= window_hours <= 24:
+        raise ValueError(f"window_hours fuori range 1..24: {window_hours}")
+    return [slot_time - timedelta(hours=offset) for offset in range(window_hours - 1, -1, -1)]
+
+
+def trailing_required_hours(slot_hours: Sequence[int], window_hours: int) -> list[int]:
+    """Ore del giorno da scaricare per le finestre che terminano sugli slot."""
+    if not 1 <= window_hours <= 24:
+        raise ValueError(f"window_hours fuori range 1..24: {window_hours}")
+    return sorted({(hour - offset) % 24 for hour in slot_hours for offset in range(window_hours)})
+
+
 def required_hours(slot_hours: Sequence[int], window_hours: int) -> list[int]:
     """Ore che il download delle variabili cumulate deve coprire, ordinate e univoche."""
     needed: set[int] = set()

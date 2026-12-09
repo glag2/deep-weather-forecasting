@@ -1,0 +1,40 @@
+{
+  "url_richiesto": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=VJ110A1&page_size=5",
+  "url_finale": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=VJ110A1&page_size=5",
+  "host_finale": "cmr.earthdata.nasa.gov",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "application/json;charset=utf-8",
+    "Date": "Sat, 10 Oct 2026 18:30:26 GMT"
+  },
+  "byte_testo_salvati": 4676,
+  "testo_troncato_a_1mb": false,
+  "limite_estratto_caratteri": 700000,
+  "tempo_totale_s": 3.016,
+  "estratto": "{\"feed\":{\"updated\":\"2026-10-10T18:30:26.107Z\",\"id\":\"https://cmr.earthdata.nasa.gov:443/search/collections.json?short_name=VJ110A1&page_size=5\",\"title\":\"ECHO dataset metadata\",\"entry\":[{\"processing_level_id\":\"3\",\"cloud_hosted\":true,\"boxes\":[\"-90 -180 90 180\"],\"has_combine\":false,\"time_start\":\"2018-01-05T00:00:00.000Z\",\"version_id\":\"2\",\"dataset_id\":\"VIIRS/JPSS1 Snow Cover Daily L3 Global 375m SIN Grid V002\",\"entry_id\":\"VJ110A1_2\",\"has_spatial_subsetting\":false,\"has_transforms\":false,\"associations\":{\"services\":[\"S2472217299-NSIDC_CPRD\",\"S3107386427-NSIDC_CPRD\"],\"tools\":[\"TL3010466318-NSIDC_CPRD\",\"TL3914219125-NSIDC_CPRD\",\"TL4019517520-NSIDC_CPRD\",\"TL1860232272-LPDAAC_ECS\",\"TL4019511337-NSIDC_CPRD\",\"TL4019507017-NSIDC_CPRD\"]},\"has_variables\":false,\"data_center\":\"NSIDC_CPRD\",\"short_name\":\"VJ110A1\",\"organizations\":[\"NASA NSIDC DAAC\",\"NASA/GSFC/SED/ESD/TISL/LandSIPS\"],\"title\":\"VIIRS/JPSS1 Snow Cover Daily L3 Global 375m SIN Grid V002\",\"coordinate_system\":\"CARTESIAN\",\"summary\":\"This data set contains daily snow cover derived from radiance data acquired by the Visible Infrared Imaging Radiometer Suite (VIIRS) on board the Joint Polar Satellite System's first satellite (JPSS-1). The data is a gridded composite, generated from 6 minute swaths, and projected to a 375 m Sinusoidal grid. Snow cover is identified using the Normalized Difference Snow Index (NDSI) and a series of screens designed to alleviate errors and flag uncertain snow cover detections.\",\"service_features\":{\"opendap\":{\"has_formats\":false,\"has_variables\":false,\"has_transforms\":false,\"has_combine\":false,\"has_spatial_subsetting\":false,\"has_temporal_subsetting\":false},\"esi\":{\"has_formats\":false,\"has_variables\":false,\"has_transforms\":false,\"has_combine\":false,\"has_spatial_subsetting\":false,\"has_temporal_subsetting\":false},\"harmony\":{\"has_formats\":false,\"has_variables\":false,\"has_transforms\":false,\"has_combine\":false,\"has_spatial_subsetting\":false,\"has_temporal_subsetting\":false}},\"orbit_parameters\":{},\"id\":\"C3173453979-NSIDC_CPRD\",\"has_formats\":false,\"consortiums\":[\"GEOSS\",\"EOSDIS\"],\"original_format\":\"ISO19115\",\"archive_center\":\"NASA NSIDC DAAC\",\"has_temporal_subsetting\":false,\"browse_flag\":false,\"platforms\":[\"JPSS-1\",\"NOAA-20\"],\"association_details\":{\"services\":[{\"concept_id\":\"S2472217299-NSIDC_CPRD\"},{\"concept_id\":\"S3107386427-NSIDC_CPRD\"}],\"tools\":[{\"concept_id\":\"TL3010466318-NSIDC_CPRD\"},{\"concept_id\":\"TL3914219125-NSIDC_CPRD\"},{\"concept_id\":\"TL4019517520-NSIDC_CPRD\"},{\"concept_id\":\"TL1860232272-LPDAAC_ECS\"},{\"concept_id\":\"TL4019511337-NSIDC_CPRD\"},{\"concept_id\":\"TL4019507017-NSIDC_CPRD\"}]},\"online_access_flag\":true,\"links\":[{\"length\":\"0.0KB\",\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/data#\",\"hreflang\":\"en-US\",\"href\":\"https://search.earthdata.nasa.gov/search/granules?p=C3173453979-NSIDC_CPRD\"},{\"length\":\"0.0KB\",\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/data#\",\"hreflang\":\"en-US\",\"href\":\"https://nsidc.org/data/data-access-tool/VJ110A1/versions/2/\"},{\"length\":\"0.0KB\",\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/data#\",\"hreflang\":\"en-US\",\"href\":\"https://cmr.earthdata.nasa.gov/virtual-directory/collections/C3173453979-NSIDC_CPRD\"},{\"length\":\"0.0KB\",\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/data#\",\"hreflang\":\"en-US\",\"href\":\"https://earthaccess.readthedocs.io/en/stable/\"},{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/metadata#\",\"hreflang\":\"en-US\",\"href\":\"https://doi.org/10.5067/UAJGR7WVWDDI\"},{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://doi.org/10.5067/UAJGR7WVWDDI\"},{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://nsidc.org/sites/default/files/documents/user-guide/multi_vnp10a1-v002-userguide.pdf\"},{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://nsidc.org/sites/default/files/documents/technical-reference/snpp_jpss1_viirs_snow_cover_products_collection_2_user_guide.pdf\"},{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://doi.org/10.3390/rs12223781\"},{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://nsidc.org/sites/default/files/viirs_bandsandbandwidths.pdf\"},{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://nsidc.org/sites/default/files/viirs_snow_cover_atbd_2015.pdf\"},{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://nsidc.org/sites/default/files/jpss-atbd-viirs-sdr-c.pdf\"},{\"rel\":\"http://esipfed.org/ns/fedsearch/1.1/documentation#\",\"hreflang\":\"en-US\",\"href\":\"https://nsidc.org/sites/default/files/viirs-sdr-users-guide.pdf\"}]}]}}",
+  "rilevato_utc": "2026-10-10T18:30:21.873491+00:00",
+  "tentativi": [
+    {
+      "url_richiesto": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=VJ110A1&page_size=5",
+      "url_finale": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=VJ110A1&page_size=5",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "application/json;charset=utf-8",
+        "Date": "Sat, 10 Oct 2026 18:02:45 GMT"
+      },
+      "byte_testo_salvati": 4676,
+      "rilevato_utc": "2026-10-10T18:02:41.199219+00:00"
+    },
+    {
+      "url_richiesto": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=VJ110A1&page_size=5",
+      "url_finale": "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=VJ110A1&page_size=5",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "application/json;charset=utf-8",
+        "Date": "Sat, 10 Oct 2026 18:30:26 GMT"
+      },
+      "byte_testo_salvati": 4676,
+      "rilevato_utc": "2026-10-10T18:30:21.873491+00:00"
+    }
+  ]
+}

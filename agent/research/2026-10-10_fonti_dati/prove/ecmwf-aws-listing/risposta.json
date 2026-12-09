@@ -1,0 +1,14 @@
+{
+  "url_richiesto": "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=20260920/00z/ifs/0p25/oper/&max-keys=5",
+  "url_finale": "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=20260920/00z/ifs/0p25/oper/&max-keys=5",
+  "host_finale": "ecmwf-forecasts.s3.eu-central-1.amazonaws.com",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "application/xml",
+    "Date": "Sat, 10 Oct 2026 16:55:49 GMT"
+  },
+  "byte_testo_salvati": 2183,
+  "testo_troncato_a_1mb": false,
+  "estratto": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<ListBucketResult xmlns=\"http://s3.amazonaws.com/doc/2006-03-01/\"><Name>ecmwf-forecasts</Name><Prefix>20260920/00z/ifs/0p25/oper/</Prefix><NextContinuationToken>1iILUFceZELHmloDxbYnOPqj01cIMVVcn3VDGzjbVHJgLfiYYwuyImyH7ziT2pNv+ntBJ/L2fIjEfxvxNv0ozpvlAIQw70BsB3fxzGnG0AyXpXNI/JQztmQ==</NextContinuationToken><KeyCount>5</KeyCount><MaxKeys>5</MaxKeys><IsTruncated>true</IsTruncated><Contents><Key>20260920/00z/ifs/0p25/oper/20260920000000-0h-oper-fc.grib2</Key><LastModified>2026-09-20T07:34:02.000Z</LastModified><ETag>&quot;398af0cd097d329d618cde0498d3f730&quot;</ETag><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>135697784</Size><StorageClass>INTELLIGENT_TIERING</StorageClass></Contents><Contents><Key>20260920/00z/ifs/0p25/oper/20260920000000-0h-oper-fc.index</Key><LastModified>2026-09-20T07:34:03.000Z</LastModified><ETag>&quot;4acd34afa241dfb800cf3b2d0c483670&quot;</ETag><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>40568</Size><StorageClass>STANDARD</StorageClass></Contents><Contents><Key>20260920/00z/ifs/0p25/oper/20260920000000-102h-oper-fc.grib2</Key><LastModified>2026-09-20T07:34:19.000Z</LastModified><ETag>&quot;30db63e5ef160c18e98b8aaf7ff4691c&quot;</ETag><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>141625603</Size><StorageClass>INTELLIGENT_TIERING</StorageClass></Contents><Contents><Key>20260920/00z/ifs/0p25/oper/20260920000000-102h-oper-fc.index</Key><LastModified>2026-09-20T07:34:19.000Z</LastModified><ETag>&quot;62d3872f0ef246b52b9fb2567b902480&quot;</ETag><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>40394</Size><StorageClass>STANDARD</StorageClass></Contents><Contents><Key>20260920/00z/ifs/0p25/oper/20260920000000-105h-oper-fc.grib2</Key><LastModified>2026-09-20T07:34:19.000Z</LastModified><ETag>&quot;83b52107444fc56813291adaadd4282f&quot;</ETag><ChecksumAlgorithm>CRC32</ChecksumAlgorithm><ChecksumType>FULL_OBJECT</ChecksumType><Size>141434602</Size><StorageClass>INTELLIGENT_TIERING</StorageClass></Contents></ListBucketResult>",
+  "rilevato_utc": "2026-10-10T16:55:44.004005+00:00"
+}

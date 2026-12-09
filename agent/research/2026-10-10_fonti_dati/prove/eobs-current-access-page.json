@@ -1,0 +1,413 @@
+{
+  "url": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php",
+  "retrieved_utc": "2026-10-11T13:09:22.698301+00:00",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 11 Oct 2026 13:09:45 GMT",
+    "Content-Type": "text/html; charset=UTF-8"
+  },
+  "response_bytes_read": 170516,
+  "visible_text": "E-OBS data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU E-OBS data access You are here Home » E-OBS data access This is the download page for the daily gridded observational dataset for precipitation, temperature, sea level pressure, global radiation and wind speed in Europe called E-OBS. For questions regarding E-OBS, please contact us at eca@knmi.nl . Actual version and update policy Version Release date Period covered Modification 33.0e May 2026 1950-01-01 - 2025-12-31 New data for Iceland has been included. Station level pressure has been changed to sea level pressure for Austria in 2021 and for the regions Sicily and Trentino in Italy. Updated the quality control for sea level pressure on the underlying station series to flag values lower than 900 hPa as suspect (used to be 600 which turned out to be a typo in the script). Continued monthly, half-yearly and yearly updates for Germany, Czech Republic, Bosnia and Herzegovina, Norway, Finland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy (several regions), Montenegro, Belgium, France, Denmark, UK, Latvia, Hungary, Austria, Poland, Spain and the regional meteorological service of Catalonia (Spain).  Wind speed is available from 1980 onwards, all other elements are available from 1950 onwards. The full ensemble can be made available on request. 32.0e November 2025 1950-01-01 - 2025-06-30 Included new wind data for France. Continued monthly, half-yearly and yearly updates\r\nfor Germany, Czech Republic, Bosnia and Herzegovina, Norway, Finland,\r\nIreland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain,\r\nSwitzerland, Italy (several regions), Montenegro, Belgium, France,\r\nDenmark, UK, Latvia, Hungary, Austria, Poland, Spain and the regional\r\nmeteorological service of Catalonia (Spain).  Wind speed is available\r\nfrom 1980 onwards, all other elements are available from 1950\r\nonwards. The full ensemble can be made available on\r\nrequest. Status 8 December 2025 : June 2025 was missing for the files for mean temperature. This month has been added. 31.0e March 2025 1950-01-01 - 2024-12-31 Included new stations and updates for Spain\r\nand several regions in Italy. Re-included humidity, wind speed and\r\npressure for Poland. Continued monthly, half-yearly and yearly updates\r\nfor Germany, Czech Republic, Bosnia and Herzegovina, Norway, Finland,\r\nIreland, Estonia, Sweden, Luxembourg, Netherlands, Portugal, Spain,\r\nSwitzerland, Italy (several regions), Montenegro, Belgium, France,\r\nDenmark, UK, Latvia, Hungary, Austria, Poland, Spain and the regional\r\nmeteorological service of Catalonia (Spain).  Wind speed is available\r\nfrom 1980 onwards, all other elements are available from 1950\r\nonwards. The full ensemble can be made available on\r\nrequest. Relative humidity shows larger changes in Spain compared to previous versions. This is due to a large number of new stations and the change from the average of 3 hourly values to the average of 24 hourly values. Status 25 March 2025 : Sea level pressure was\r\nincluded as station level pressure in Spain, so this element is not\r\nyet released. Status 10 June 2025 : Global radiation has been released. 30.0e September 2024 1950-01-01 - 2024-06-30 Included new stations and updates for Hungary, France, Romania and\r\nAustria. Continued monthly, half-yearly and yearly updates for\r\nGermany, Czech Republic, Bosnia and Herzegovina, Norway, \r\nFinland, Ireland, Estonia, Sweden, Luxembourg, Netherlands, Portugal,\r\nSpain, Switzerland, Italy (Emilia-Romagna), Montenegro, Belgium,\r\nFrance, Denmark, UK, Latvia, Hungary, Austria, Poland and the regional\r\nmeteorological service of Catalonia (Spain). Global radiation is added on 21 November 2024.\r\nWind speed is available from 1980 onwards, all other\r\nelements are available from 1950 onwards. The full ensemble can be\r\nmade available on request. 29.0e March 2024 1950-01-01 - 2023-12-31 Included new stations and updates for Ukraine, Portugal and Belgium\r\nIncluded data from Global Summary of the Day for southeast Europe\r\nUpdated Polish precipitation series that were wrongly\r\nincluded. Included radiation series for Trentino in Italy. Continued\r\nmonthly, half-yearly and yearly updates for Germany, Czech Republic,\r\nBosnia and Herzegovina, Norway, Slovenia, Finland, Ireland, Estonia,\r\nSweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy\r\n(Emilia-Romagna), Montenegro, Belgium, France, Denmark, UK and the\r\nregional meteorological service of Catalonia (Spain). Wind speed is\r\nnot available.  All other elements are available from 1950\r\nonwards. The full ensemble can be made available on request. 28.0e October 2023 1950-01-01 - 2023-06-30 New series are included for Campania and Trentino in Italy and the\r\nelevation is corrected for German precipitation stations. Continued\r\nmonthly, half-yearly and yearly updates for Germany, Czech Republic,\r\nBosnia and Herzegovina, Norway, Slovenia, Finland, Ireland, Estonia,\r\nSweden, Luxembourg, Netherlands, Portugal, Spain, Switzerland, Italy\r\n(Emilia-Romagna), Montenegro, Belgium, France, Denmark, UK and the\r\nregional meteorological service of Catalonia (Spain). Wind speed is\r\navailable from 1980 onwards, all other elements from 1950 onwards. The\r\nfull ensemble can be made available on request. 27.0e April 2023 1950-01-01 - 2022-12-31 Included a large number of new stations and series for Denmark and a few for Finland. Fixed a temperature problem for Polish temperature series.\r\nContinued monthly, half-yearly and yearly updates for Germany, Czech\r\n\t\t\tRepublic, Bosnia and Herzegovina, Norway,\r\n\t\t\tSlovenia, Finland, Ireland, Estonia, Sweden,\r\n\t\t\tLuxembourg, Netherlands, Portugal, Spain,\r\n\t\t\tSwitzerland, Italy (Emilia-Romagna),\r\n\t\t\tMontenegro, Belgium, France, Denmark, UK and\r\n\t\t\tthe regional meteorological service of\r\n\t\t\tCatalonia (Spain). Wind speed is available\r\n\t\t\tfrom 1980 onwards, all other elements from\r\n\t\t\t1950 onwards. The full ensemble can be\r\n\t\t\tmade available on request. 8 May 2023 Update: Mean temperature for the period 1960-1969 has been replaced as the earlier version only included the northern part of Europe. Other periods and elements remained unchanged. pre1950 September 2020 1920-01-01 - 1949-12-31 Dataset with daily values for temperature\r\n\t\t\t(minimum, mean and maximum) and precipitation\r\n\t\t\tsum from 1920 to the end of 1949. This dataset\r\n\t\t\thas a research status and will therefore not\r\n\t\t\tbe updated regularly. Although some effort has\r\n\t\t\tgone into increasing the station density,\r\n\t\t\tespecially for the years 1920 and 1921, there\r\n\t\t\tare periods and areas in the domain for which\r\n\t\t\tthe station density is low. For this first\r\n\t\t\tversion, the quality control has been minimal\r\n\t\t\tdue to constraints on the resources. The\r\n\t\t\tcombination of low station density and minimal\r\n\t\t\tquality control makes that unrealistic values\r\n\t\t\tcan be expected at the outer edge of the\r\n\t\t\tdomain and in areas where an outlier is in a\r\n\t\t\tdata-poor area in the interior. There are a\r\n\t\t\tfew examples of this for the precipitation\r\n\t\t\tdataset. E-OBS datafiles E-OBS comes as an ensemble dataset and is available on a 0.1 and 0.25\r\ndegree regular grid for the elements daily mean temperature TG ,\r\ndaily minimum temperature TN , daily maximum temperature TX , daily precipitation\r\nsum RR , daily averaged sea level pressure PP , daily\r\naveraged relative humidity HU , daily mean wind speed FG and daily mean global radiation QQ . They cover the area:\r\n25N-71.5N x 25W-45E. The data files are in NetCDF-4 format. The Global\r\n30 Arc-Second Elevation Data Set\r\n( GTOPO30 ), a global raster Digital Elevation Model\r\n(DEM) with a horizontal grid spacing of 30 arc seconds (approximately\r\n1 kilometer) developed by USGS is used for the elevation file as\r\nwell. The ensemble dataset is constructed through a conditional simulation\r\nprocedure. For each of the members of the ensemble a spatially\r\ncorrelated random field is produced using a pre-calculated spatial\r\ncorrelation function. The mean across the members is calculated and is\r\nprovided as the \"best-guess\" fields. The spread is calculated as the\r\ndifference between the 5th and 95th percentiles over the ensemble to\r\nprovide a measure indicate of the 90% uncertainty range. As of\r\nE-OBSv24.0e, all elements now have a 20-member ensemble. For more\r\ndetails see Cornes et al. (2018) and the guidance on how to use\r\nensemble datasets . The dataset for relative humidity is based on the in-situ data\r\nholdings of the ECA&D dataset similar as the other E-OBS\r\ndatasets. The gridding method used for this element is the same as the\r\none used for temperature, precipitation and sea level pressure. To\r\nremove some of the skewness in the data, the relative humidity values\r\n(and the background field used in the gridding method) were\r\ntransformed by \\(\\sqrt{100-hu}\\) prior to fitting. This also ensures that\r\nall interpolated values, when converted back to the unit of %, are\r\nequal or smaller than 100%. The dataset for wind speed is also based on the in-situ data holdings\r\nof the ECA&D dataset. The daily mean wind speed dataset uses\r\nvarious covariates to compute an monthly background grid. These\r\ncovariates are: latitude, longitude, ERA5 800 hPa monthly averaged\r\nwindspeed, altitude, slope, topographic position index (TPI, the\r\ndifference between a central pixel and the mean of its surrounding\r\ncells), distance to coast and surface roughness length. For wind speed\r\nand some of the covariates, a log-transform is applied. The daily\r\nanomaly are then gridded using kriging regression. Through\r\nbootstrapping, a 20-member ensemble is created. The wind speed dataset\r\nstarts on 1 January 1980. The global radiation dataset not only uses ground-based in-situ\r\nobservations, but, in order to properly estimate spatial variability,\r\nit also incorporates the CERES global radiation satellite derived\r\nproduct and includes elevation and distance-to-coast as spatial\r\npredictors. On daily time-scales the global radiation is mainly\r\ndependent on cloud patterns. This makes daily global radiation\r\nspatially and temporally highly variable. The in-situ observations are\r\ninterpolated using Multiple Adaptive Regression Splines (MARS). The\r\ndimension reduced satellite data is used to interpolate between the\r\nin-situ observations, where the in-situ observations are the 'anchor\r\npoints'. The E-OBSpre1950 dataset is based on a considerably sparser network of\r\ndata than the datasets that cover the post 1950 period despite some\r\ndata rescue efforts in the ERA4CS project INDECIS and a query at the European\r\nNMHSs. The combination of a sparse dataset and possible outliers in\r\nthe data makes that unrealistic values can be expected at the outer\r\nedge of the domain and in areas where an outlier is in a data-poor\r\narea in the interior. The precipitation dataset suffers from this\r\nissue more than the temperature dataset. A page with\r\nseveral known issues in the E-OBS dataset has been provided. Version 33.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 32.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements 0.25 deg. regular grid TG TN TX RR PP HU FG TG TN TX RR PP HU FG all elements Version 31.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR HU FG QQ TG TN TX RR HU FG QQ all elements Version 30.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 29.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU QQ TG TN TX RR PP HU QQ all elements Version 28.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version 27.0e Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements 0.25 deg. regular grid TG TN TX RR PP HU FG QQ TG TN TX RR PP HU FG QQ all elements Version pre1950 Ensemble mean Ensemble spread Elevation 0.1 deg. regular grid TG TN TX RR TG TN TX RR all elements 0.25 deg. regular grid TG TN TX RR TG TN TX RR all elements Access to smaller chunks Follow this link if you want to download E-OBS in about 15 year chunks. Meta data input stations Files with meta data about the input stations are available: TG (v33.0e) TN (v33.0e) TX (v33.0e) RR (v33.0e) PP (v33.0e) HU (v33.0e) FG (v33.0e) QQ (v33.0e) TG (v32.0e) TN (v32.0e) TX (v32.0e) RR (v32.0e) PP (v32.0e) HU (v32.0e) FG (v32.0e) TG (v31.0e) TN (v31.0e) TX (v31.0e) RR (v31.0e) HU (v31.0e) FG (v31.0e) QQ (v31.0e) TG (v30.0e) TN (v30.0e) TX (v30.0e) RR (v30.0e) PP (v30.0e) HU (v30.0e) FG (v30.0e) QQ (v30.0e) TG (v29.0e) TN (v29.0e) TX (v29.0e) RR (v29.0e) PP (v29.0e) HU (v29.0e) QQ (v29.0e) TG (v28.0e) TN (v28.0e) TX (v28.0e) RR (v28.0e) PP (v28.0e) HU (v28.0e) FG (v28.0e) QQ (v28.0e) TG (v27.0e) TN (v27.0e) TX (v27.0e) RR (v27.0e) PP (v27.0e) HU (v27.0e) FG (v27.0e) QQ (v27.0e) Datafiles for running year Follow this link if you want to download gridded datafiles for full months of the running year. They are released on a monthly basis. These files will be replaced with every monthly update and removed after the next full update of the E-OBS dataset. Visualize daily maps Follow\r\n\t\tthis link if\r\n\t\tyou want to visualize the daily gridded E-OBS fields. Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. Ensemble version: \"We acknowledge the E-OBS dataset from the EU-FP6 project UERRA (https://www.uerra.eu) and the Copernicus Climate Change Service, and the data providers in the ECA&D project (https://www.ecad.eu)\" \"Cornes, R., G. van der Schrier, E.J.M. van den Besselaar, and P.D. Jones. 2018: An Ensemble Version of the E-OBS Temperature and Precipitation Datasets, J. Geophys. Res. Atmos., 123 . doi:10.1029/2017JD028200\" Website Terms of use The ECA&D/E-OBS data policy applies. These observational data are strictly for use in non-commercial research and non-commercial education projects only. Scientific results based on these data must be submitted for publication in the open literature without any delay linked to commercial objectives. If you are unsure about the terms \"commercial\", \"research\", and \"education\", please contact the ECA&D staff at eca@knmi.nl for clarification. News 11 September 2026 Monthly E-OBS updates released 13 August 2026 Monthly E-OBS updates released 15 July 2026 Monthly E-OBS updates released 12 June 2026 Monthly E-OBS updates released 29 May 2026 E-OBSv33.0e has been released 15 May 2026 Monthly E-OBS updates released 29 April 2026 Monthly E-OBS updates released 12 February 2026 Monthly E-OBS updates (except global radiation) and monthly E-OBS indices released 22 January 2026 Monthly E-OBS updates (except global radiation) and monthly E-OBS indices released 17 December 2025 Monthly E-OBS updates (except global radiation) and monthly E-OBS indices released 8 December 2025 June 2025 was missing for mean temperature for E-OBSv32.0e . This month has now been added. 20 November 2025 Monthly E-OBS updates (except global radiation) and monthly E-OBS indices released 18 Novmeber 2025 E-OBSv32.0e has been released (except global radiation) 18 September 2025 Monthly E-OBS updates (except global radiation) and monthly E-OBS indices released 26 August 2025 Monthly E-OBS updates (except global radiation and wind speed) and monthly E-OBS indices released 25 July 2025 Monthly E-OBS updates (except global radiation) and monthly E-OBS indices released 18 June 2025 Monthly E-OBS updates (except global radiation) and monthly E-OBS indices released 11 June 2025 E-OBS indices based on E-OBSv31.0e released 10 June 2025 Global radiation for E-OBSv31.0e has been released 19 May 2025 Monthly E-OBS updates (except global radiation) and monthly E-OBS indices released 29 April 2025 Monthly E-OBS updates released (except global radiation) 26 March 2025 E-OBSv31.0e has been released (except global radiation and sea level pressure) 24 March 2025 Monthly E-OBS updates released 14 February 2025 Monthly E-OBS updates and monthly E-OBS indices released 24 January 2025 Monthly E-OBS updates released (only 0.1deg) 26 November 2024 Monthly E-OBS updates and monthly E-OBS indices updates released (except radiation) 21 November 2024 Global radiation has been added to E-OBSv30.0e 30 September 2024 E-OBSv30.0e has been released 18 September 2024 Monthly E-OBS updates and monthly E-OBS indices updates released 9 July 2024 Monthly E-OBS updates and monthly E-OBS indices updates released 27 June 2024 Monthly E-OBS updates for global radiation and monthly E-OBS indices updates released 25 June 2024 Monthly E-OBS updates (except wind speed and radiation) released 8 April 2024 E-OBS indices based on E-OBSv29.0e released 12 March 2024 Monthly E-OBS updates (except wind speed) released 11 March 2024 E-OBSv29.0e has been released 1 March 2024 Monthly E-OBS updates (except wind speed and radiation) released 14 December 2023 Monthly E-OBS updates (except wind speed) and monthly E-OBS indices updates released 17 November 2023 Monthly E-OBS updates and monthly E-OBS indices updates released 3 November 2023 E-OBS indices based on E-OBSv25.0e and E-OBSv27.0e released 15 October 2023 Monthly E-OBS updates and monthly E-OBS indices updates released 12 October 2023 E-OBSv28.0e has been released 20 September 2023 Monthly E-OBS updates and monthly E-OBS indices updates released 11 August 2023 Monthly E-OBS updates and monthly E-OBS indices updates released 12 July 2023 Monthly E-OBS updates and monthly E-OBS indices updates released 13 June 2023 Monthly E-OBS updates and monthly E-OBS indices updates released 20 May 2023 Monthly E-OBS updates and monthly E-OBS indices updates released 8 May 2023 Mean temperature for the period 1960-1969 has been replaced in E-OBSv27.0e as only the northern part of Europe was included. Other periods and elements remained unchanged. 20 April 2023 Annual State-of-the-climate 2022 released 13 April 2023 Monthly E-OBS updates and monthly E-OBS indices updates released 11 April 2023 E-OBSv27.0e has been released More news Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictiona",
+  "links": [
+    {
+      "text": "Skip to main content",
+      "href": ""
+    },
+    {
+      "text": "C3S",
+      "href": "https://climate.copernicus.eu"
+    },
+    {
+      "text": "Home",
+      "href": "https://surfobs.climate.copernicus.eu/surfobs.php"
+    },
+    {
+      "text": "Data",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS (Daily)",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "NGCD (Daily)",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_ngcd.php"
+    },
+    {
+      "text": "NGCD_Rec (Monthly)",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_ngcd_rec.php"
+    },
+    {
+      "text": "LAPrec (Monthly)",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_laprec.php"
+    },
+    {
+      "text": "APGD (Daily, external)",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "CarpatClim (Daily, external)",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_carpatclim.php"
+    },
+    {
+      "text": "Indicators",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices.php"
+    },
+    {
+      "text": "NGCD",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_ngcd_indices.php"
+    },
+    {
+      "text": "APGD",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_apgd_indices.php"
+    },
+    {
+      "text": "CarpatClim",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_carpatclim_indices.php"
+    },
+    {
+      "text": "State-of-the-climate",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Monthly reports",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "May 2021",
+      "href": "https://surfobs.climate.copernicus.eu/stateoftheclimate/may2021.php"
+    },
+    {
+      "text": "April 2021",
+      "href": "https://surfobs.climate.copernicus.eu/stateoftheclimate/april2021.php"
+    },
+    {
+      "text": "March 2021",
+      "href": "https://surfobs.climate.copernicus.eu/stateoftheclimate/march2021.php"
+    },
+    {
+      "text": "February 2021",
+      "href": "https://surfobs.climate.copernicus.eu/stateoftheclimate/february2021.php"
+    },
+    {
+      "text": "January 2021",
+      "href": "https://surfobs.climate.copernicus.eu/stateoftheclimate/january2021.php"
+    },
+    {
+      "text": "December 2020",
+      "href": "https://surfobs.climate.copernicus.eu/stateoftheclimate/december2020.php"
+    },
+    {
+      "text": "All reports",
+      "href": "https://surfobs.climate.copernicus.eu/stateoftheclimate/all_monthly_reports.php"
+    },
+    {
+      "text": "Annual reports",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "2023",
+      "href": "https://climate.copernicus.eu/ESOTC/2023"
+    },
+    {
+      "text": "2022",
+      "href": "https://climate.copernicus.eu/ESOTC/2022"
+    },
+    {
+      "text": "2021",
+      "href": "https://climate.copernicus.eu/ESOTC/2021"
+    },
+    {
+      "text": "2020",
+      "href": "https://climate.copernicus.eu/ESOTC/2020"
+    },
+    {
+      "text": "2019",
+      "href": "https://climate.copernicus.eu/ESOTC/2019"
+    },
+    {
+      "text": "2018",
+      "href": "https://climate.copernicus.eu/ESOTC/2018"
+    },
+    {
+      "text": "2017",
+      "href": "https://surfobs.climate.copernicus.eu/stateoftheclimate/year2017.php"
+    },
+    {
+      "text": "All reports",
+      "href": "https://surfobs.climate.copernicus.eu/stateoftheclimate/all_annual_reports.php"
+    },
+    {
+      "text": "Observed temperature extremes",
+      "href": "https://surfobs.climate.copernicus.eu/stateoftheclimate/observed_extremes.php"
+    },
+    {
+      "text": "User guidance",
+      "href": "/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "How to use ensemble datasets",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/use_ensembles.php"
+    },
+    {
+      "text": "Differences daily, monthly and full E-OBS updates",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/daily_vs_full_eobs.php"
+    },
+    {
+      "text": "Indices dictionary",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/indicesdictionary.php"
+    },
+    {
+      "text": "Uncertainty on the indices",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/uncertainty_indices.php"
+    },
+    {
+      "text": "User manuals",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/manuals.php"
+    },
+    {
+      "text": "Known issues in E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/known_issues_eobs.php"
+    },
+    {
+      "text": "MENU",
+      "href": ""
+    },
+    {
+      "text": "Home",
+      "href": "../surfobs.php"
+    },
+    {
+      "text": "E-OBS data access",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "eca@knmi.nl",
+      "href": "mailto:eca@knmi.nl"
+    },
+    {
+      "text": "33.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "32.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "31.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "30.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "29.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "28.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "27.0e",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "temperature problem",
+      "href": "../userguidance/known_issues_eobs.php"
+    },
+    {
+      "text": "pre1950",
+      "href": "access_eobs.php"
+    },
+    {
+      "text": "GTOPO30",
+      "href": "https://eros.usgs.gov/"
+    },
+    {
+      "text": "the guidance on how to use ensemble datasets",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/use_ensembles.php"
+    },
+    {
+      "text": "INDECIS",
+      "href": "\r\nhttp://www.indecis.eu/"
+    },
+    {
+      "text": "page",
+      "href": "../userguidance/known_issues_eobs.php"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_mean_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tg_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tn_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/tx_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/rr_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/pp_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/hu_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/fg_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/qq_ens_spread_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "all elements",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.1deg_reg_ensemble/elev_ens_0.1deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "QQ",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/qq_ens_mean_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tg_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TN",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tn_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "TX",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/tx_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "RR",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/rr_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "PP",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/pp_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "HU",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/hu_ens_spread_0.25deg_reg_v33.0e.nc"
+    },
+    {
+      "text": "FG",
+      "href": "https://knmi-ecad-assets-prd.s3.amazonaws.com/ensembles/data/Grid_0.25deg_reg_ensemble/fg_ens_spread_0.25deg_reg_v33.0e.nc"
+    }
+  ]
+}

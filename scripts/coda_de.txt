@@ -1,0 +1,6 @@
+# Prova D (weight decay 1e-2 e rumore 0,03 sui canali dinamici) e prova E (teste per soglia pesate
+# per rarita' e solo su terra) in fila (todo A15). La coda parte con -AttendiXpu: aspetta che la
+# catena della prova C e C stessa lascino la XPU. Una prova si salta se la sua config non esiste
+# ancora quando tocca a lei.
+# 02/11: prova E tolta (decisione dell'autore: orizzonte a 5 giorni, coda scripts\coda_5g.txt).
+h_6h_prova_reg40

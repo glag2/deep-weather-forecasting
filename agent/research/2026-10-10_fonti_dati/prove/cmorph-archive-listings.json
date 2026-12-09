@@ -1,0 +1,3949 @@
+{
+  "retrieved_utc": "2026-10-11T12:53:04.577252+00:00",
+  "official_documented_ftp_links": [
+    "precip/global_CMORPH/3-hourly_025deg/",
+    "precip/global_CMORPH/30min_8km/"
+  ],
+  "transport_tested": "HTTPS directory indexes on ftp.cpc.ncep.noaa.gov",
+  "max_listing_bytes": 1000000,
+  "listings": [
+    {
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "text/html;charset=UTF-8",
+        "Date": "Sun, 11 Oct 2026 12:53:41 GMT"
+      },
+      "response_bytes_read": 18845,
+      "entries": [
+        {
+          "name": "Name",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/?C=N;O=D"
+        },
+        {
+          "name": "Last modified",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/?C=M;O=A"
+        },
+        {
+          "name": "Size",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/?C=S;O=A"
+        },
+        {
+          "name": "Parent Directory",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170101.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170101.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170102.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170102.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170103.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170103.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170104.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170104.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170105.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170105.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170106.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170106.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170107.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170107.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170108.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170108.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170109.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170109.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170110.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170110.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170111.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170111.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170112.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170112.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170113.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170113.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170114.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170114.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170115.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170115.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170116.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170116.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170117.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170117.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170118.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170118.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170119.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170119.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170120.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170120.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170121.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170121.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170122.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170122.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170123.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170123.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170124.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170124.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170125.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170125.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170126.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170126.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170127.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170127.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170128.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170128.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170129.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170129.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170130.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170130.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170131.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170131.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170201.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170201.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170202.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170202.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170203.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170203.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170204.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170204.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170205.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170205.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170206.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170206.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170207.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170207.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170208.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170208.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170209.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170209.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170210.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170210.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170211.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170211.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170212.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170212.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170213.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170213.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170214.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170214.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170215.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170215.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170216.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170216.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170217.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170217.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170218.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170218.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170219.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170219.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170220.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170220.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170221.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170221.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170222.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170222.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170223.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170223.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170224.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170224.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170225.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170225.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170226.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170226.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170227.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170227.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170228.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170228.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170301.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170301.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170302.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170302.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170303.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170303.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170304.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170304.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170305.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170305.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170306.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170306.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170307.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170307.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170308.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170308.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170309.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170309.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170310.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170310.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170311.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170311.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170312.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170312.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170313.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170313.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170314.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170314.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170315.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170315.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170316.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170316.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170317.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170317.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170318.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170318.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170319.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170319.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170320.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170320.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170321.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170321.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170322.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170322.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170323.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170323.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170324.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170324.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170325.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170325.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170326.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170326.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170327.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170327.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170328.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170328.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170329.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170329.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170330.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170330.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170331.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170331.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170401.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170401.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170402.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170402.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170403.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170403.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170404.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170404.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170405.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170405.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170406.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170406.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170407.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170407.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20170408.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20170408.Z"
+        },
+        {
+          "name": "CMORPH+MWCOMB_3HRLY-025DEG_20171002.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH+MWCOMB_3HRLY-025DEG_20171002.Z"
+        },
+        {
+          "name": "CMORPH-025DEG-3HRLY_FILENAME-CHANGE-NOTICE",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/CMORPH-025DEG-3HRLY_FILENAME-CHANGE-NOTICE"
+        },
+        {
+          "name": "cmorph-precip_3hrly-025deg.gif",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/cmorph-precip_3hrly-025deg.gif"
+        },
+        {
+          "name": "NOTICE-OF-CMORPH-PRODUCT-RECOVERY-20141021-20141023",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/NOTICE-OF-CMORPH-PRODUCT-RECOVERY-20141021-20141023"
+        },
+        {
+          "name": "NOTICE-OF-TEMINATION-OF-THESE-CMORPH-DATA-LOCATIONS",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/3-hourly_025deg/NOTICE-OF-TEMINATION-OF-THESE-CMORPH-DATA-LOCATIONS"
+        }
+      ]
+    },
+    {
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "text/html;charset=UTF-8",
+        "Date": "Sun, 11 Oct 2026 12:53:42 GMT"
+      },
+      "response_bytes_read": 140412,
+      "entries": [
+        {
+          "name": "Name",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/?C=N;O=D"
+        },
+        {
+          "name": "Last modified",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/?C=M;O=A"
+        },
+        {
+          "name": "Size",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/?C=S;O=A"
+        },
+        {
+          "name": "Parent Directory",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/"
+        },
+        {
+          "name": "CMORPH-8KM-30MIN_FILENAME-CHANGE-NOTICE",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH-8KM-30MIN_FILENAME-CHANGE-NOTICE"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030100.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030100.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030101.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030101.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030102.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030102.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030103.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030103.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030104.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030104.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030105.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030105.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030106.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030106.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030107.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030107.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030108.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030108.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030109.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030109.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030110.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030110.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030111.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030111.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030112.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030112.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030113.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030113.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030114.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030114.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030115.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030115.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030116.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030116.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030117.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030117.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030118.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030118.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030119.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030119.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030120.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030120.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030121.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030121.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030122.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030122.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030123.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030123.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030200.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030200.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030201.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030201.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030202.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030202.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030203.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030203.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030204.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030204.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030205.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030205.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030206.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030206.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030207.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030207.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030208.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030208.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030209.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030209.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030210.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030210.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030211.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030211.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030212.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030212.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030213.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030213.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030214.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030214.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030215.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030215.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030216.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030216.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030217.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030217.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030218.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030218.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030219.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030219.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030220.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030220.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030221.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030221.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030222.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030222.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030223.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030223.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030300.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030300.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030301.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030301.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030302.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030302.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030303.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030303.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030304.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030304.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030305.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030305.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030306.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030306.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030307.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030307.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030308.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030308.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030309.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030309.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030310.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030310.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030311.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030311.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030312.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030312.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030313.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030313.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030314.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030314.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030315.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030315.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030316.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030316.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030317.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030317.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030318.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030318.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030319.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030319.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030320.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030320.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030321.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030321.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030322.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030322.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030323.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030323.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030400.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030400.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030401.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030401.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030402.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030402.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030403.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030403.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030404.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030404.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030405.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030405.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030406.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030406.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030407.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030407.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030408.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030408.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030409.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030409.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030410.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030410.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030411.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030411.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030412.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030412.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030413.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030413.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030414.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030414.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030415.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030415.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030416.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030416.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030417.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030417.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030418.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030418.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030419.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030419.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030420.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030420.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030421.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030421.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030422.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030422.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030423.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030423.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030500.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030500.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030501.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030501.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030502.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030502.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030503.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030503.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030504.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030504.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030505.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030505.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030506.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030506.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030507.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030507.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030508.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030508.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030509.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030509.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030510.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030510.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030511.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030511.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030512.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030512.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030513.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030513.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030514.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030514.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030515.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030515.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030516.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030516.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030517.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030517.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030518.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030518.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030519.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030519.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030520.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030520.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030521.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030521.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030522.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030522.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030523.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030523.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030600.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030600.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030601.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030601.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030602.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030602.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030603.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030603.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030604.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030604.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030605.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030605.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030606.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030606.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030607.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030607.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030608.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030608.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030609.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030609.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030610.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030610.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030611.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030611.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030612.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030612.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030613.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030613.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030614.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030614.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030615.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030615.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030616.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030616.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030617.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030617.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030618.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030618.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030619.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030619.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030620.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030620.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030621.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030621.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030622.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030622.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030623.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030623.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030700.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030700.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030701.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030701.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030702.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030702.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030703.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030703.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030704.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030704.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030705.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030705.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030706.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030706.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030707.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030707.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030708.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030708.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030709.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030709.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030710.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030710.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030711.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030711.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030712.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030712.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030713.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030713.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030714.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030714.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030715.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030715.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030716.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030716.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030717.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030717.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030718.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030718.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030719.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030719.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030720.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030720.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030721.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030721.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030722.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030722.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030723.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030723.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030800.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030800.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030801.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030801.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030802.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030802.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030803.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030803.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030804.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030804.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030805.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030805.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030806.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030806.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030807.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030807.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030808.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030808.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030809.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030809.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030810.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030810.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030811.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030811.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030812.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030812.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030813.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030813.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030814.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030814.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030815.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030815.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030816.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030816.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030817.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030817.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030818.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030818.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030819.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030819.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030820.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030820.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030821.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030821.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030822.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030822.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030823.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030823.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030900.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030900.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030901.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030901.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030902.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030902.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030903.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030903.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030904.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030904.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030905.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030905.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030906.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030906.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030907.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030907.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030908.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030908.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030909.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030909.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030910.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030910.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030911.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030911.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030912.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030912.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030913.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030913.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030914.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030914.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030915.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030915.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030916.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030916.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030917.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030917.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030918.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030918.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030919.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030919.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030920.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030920.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030921.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030921.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030922.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030922.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017030923.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017030923.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031000.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031000.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031001.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031001.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031002.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031002.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031003.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031003.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031004.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031004.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031005.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031005.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031006.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031006.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031007.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031007.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031008.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031008.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031009.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031009.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031010.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031010.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031011.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031011.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031012.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031012.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031013.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031013.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031014.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031014.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031015.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031015.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031016.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031016.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031017.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031017.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031018.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031018.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031019.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031019.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031020.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031020.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031021.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031021.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031022.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031022.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031023.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031023.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031100.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031100.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031101.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031101.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031102.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031102.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031103.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031103.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031104.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031104.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031105.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031105.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031106.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031106.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031107.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031107.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031108.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031108.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031109.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031109.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031110.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031110.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031111.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031111.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031112.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031112.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031113.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031113.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031114.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031114.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031115.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031115.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031116.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031116.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031117.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031117.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031118.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031118.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031119.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031119.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031120.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031120.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031121.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031121.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031122.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031122.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031123.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031123.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031200.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031200.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031201.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031201.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031202.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031202.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031203.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031203.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031204.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031204.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031205.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031205.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031206.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031206.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031207.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031207.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031208.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031208.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031209.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031209.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031210.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031210.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031211.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031211.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031212.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031212.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031213.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031213.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031214.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031214.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031215.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031215.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031216.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031216.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031217.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031217.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031218.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031218.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031219.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031219.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031220.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031220.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031221.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031221.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031222.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031222.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031223.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031223.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031300.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031300.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031301.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031301.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031302.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031302.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031303.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031303.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031304.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031304.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031305.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031305.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031306.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031306.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031307.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031307.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031308.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031308.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031309.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031309.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031310.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031310.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031311.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031311.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031312.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031312.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031313.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031313.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031314.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031314.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031315.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031315.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031316.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031316.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031317.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031317.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031318.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031318.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031319.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031319.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031320.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031320.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031321.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031321.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031322.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031322.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031323.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031323.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031400.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031400.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031401.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031401.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031402.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031402.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031403.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031403.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031404.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031404.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031405.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031405.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031406.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031406.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031407.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031407.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031408.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031408.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031409.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031409.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031410.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031410.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031411.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031411.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031412.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031412.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031413.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031413.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031414.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031414.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031415.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031415.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031416.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031416.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031417.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031417.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031418.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031418.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031419.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031419.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031420.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031420.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031421.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031421.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031422.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031422.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031423.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031423.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031500.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031500.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031501.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031501.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031502.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031502.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031503.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031503.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031504.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031504.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031505.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031505.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031506.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031506.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031507.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031507.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031508.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031508.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031509.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031509.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031510.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031510.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031511.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031511.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031512.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031512.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031513.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031513.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031514.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031514.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031515.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031515.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031516.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031516.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031517.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031517.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031518.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031518.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031519.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031519.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031520.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031520.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031521.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031521.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031522.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031522.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031523.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031523.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031600.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031600.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031601.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031601.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031602.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031602.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031603.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031603.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031604.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031604.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031605.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031605.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031606.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031606.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031607.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031607.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031608.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031608.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031609.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031609.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031610.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031610.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031611.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031611.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031612.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031612.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031613.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031613.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031614.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031614.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031615.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031615.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031616.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031616.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031617.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031617.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031618.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031618.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031619.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031619.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031620.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031620.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031621.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031621.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031622.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031622.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031623.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031623.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031700.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031700.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031701.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031701.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031702.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031702.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031703.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031703.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031704.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031704.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031705.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031705.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031706.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031706.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031707.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031707.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031708.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031708.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031709.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031709.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031710.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031710.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031711.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031711.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031712.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031712.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031713.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031713.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031714.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031714.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031715.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031715.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031716.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031716.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031717.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031717.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031718.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031718.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031719.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031719.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031720.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031720.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031721.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031721.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031722.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031722.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031723.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031723.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031800.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031800.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031801.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031801.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031802.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031802.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031803.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031803.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031804.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031804.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031805.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031805.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031806.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031806.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031807.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031807.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031808.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031808.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031809.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031809.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031810.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031810.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031811.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031811.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031812.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031812.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031813.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031813.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031814.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031814.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031815.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031815.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031816.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031816.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031817.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031817.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031818.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031818.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031819.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031819.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031820.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031820.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031821.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031821.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031822.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031822.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031823.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031823.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031900.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031900.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031901.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031901.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031902.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031902.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031903.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031903.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031904.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031904.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031905.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031905.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031906.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031906.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031907.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031907.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031908.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031908.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031909.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031909.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031910.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031910.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031911.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031911.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031912.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031912.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031913.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031913.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031914.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031914.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031915.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031915.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031916.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031916.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031917.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031917.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031918.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031918.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031919.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031919.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031920.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031920.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031921.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031921.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031922.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031922.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017031923.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017031923.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032000.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032000.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032001.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032001.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032002.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032002.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032003.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032003.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032004.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032004.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032005.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032005.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032006.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032006.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032007.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032007.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032008.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032008.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032009.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032009.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032010.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032010.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032011.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032011.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032012.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032012.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032013.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032013.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032014.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032014.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032015.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032015.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032016.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032016.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032017.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032017.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032018.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032018.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032019.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032019.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032020.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032020.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032021.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032021.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032022.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032022.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032023.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032023.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032100.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032100.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032101.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032101.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032102.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032102.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032103.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032103.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032104.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032104.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032105.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032105.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032106.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032106.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032107.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032107.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032108.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032108.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032109.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032109.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032110.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032110.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032111.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032111.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032112.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032112.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032113.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032113.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032114.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032114.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032115.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032115.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032116.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032116.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032117.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032117.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032118.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032118.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032119.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032119.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032120.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032120.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032121.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032121.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032122.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032122.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032123.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032123.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032200.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032200.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032201.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032201.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032202.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032202.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032203.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032203.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032204.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032204.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032205.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032205.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032206.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032206.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032207.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032207.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032208.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032208.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032209.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032209.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032210.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032210.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032211.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032211.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032212.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032212.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032213.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032213.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032214.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032214.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032215.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032215.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032216.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032216.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032217.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032217.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032218.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032218.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032219.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032219.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032220.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032220.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032221.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032221.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032222.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032222.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032223.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032223.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032300.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032300.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032301.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032301.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032302.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032302.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032303.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032303.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032304.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032304.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032305.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032305.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032306.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032306.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032307.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032307.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032308.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032308.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032309.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032309.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032310.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032310.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032311.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032311.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032312.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032312.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032313.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032313.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032314.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032314.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032315.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032315.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032316.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032316.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032317.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032317.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032318.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032318.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032319.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032319.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032320.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032320.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032321.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032321.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032322.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032322.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032323.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032323.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032400.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032400.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032401.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032401.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032402.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032402.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032403.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032403.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032404.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032404.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032405.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032405.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032406.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032406.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032407.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032407.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032408.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032408.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032409.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032409.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032410.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032410.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032411.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032411.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032412.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032412.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032413.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032413.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032414.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032414.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032415.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032415.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032416.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032416.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032417.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032417.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032418.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032418.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032419.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032419.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032420.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032420.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032421.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032421.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032422.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032422.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032423.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032423.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032500.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032500.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032501.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032501.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032502.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032502.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032503.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032503.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032504.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032504.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032505.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032505.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032506.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032506.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032507.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032507.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032508.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032508.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032509.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032509.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032510.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032510.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032511.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032511.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032512.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032512.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032513.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032513.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032514.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032514.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032515.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032515.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032516.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032516.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032517.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032517.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032518.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032518.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032519.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032519.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032520.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032520.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032521.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032521.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032522.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032522.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032523.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032523.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032600.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032600.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032601.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032601.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032602.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032602.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032603.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032603.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032604.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032604.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032605.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032605.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032606.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032606.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032607.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032607.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032608.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032608.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032609.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032609.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032610.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032610.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032611.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032611.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032612.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032612.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032613.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032613.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032614.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032614.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032615.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032615.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032616.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032616.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032617.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032617.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032618.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032618.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032619.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032619.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032620.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032620.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032621.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032621.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032622.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032622.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032623.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032623.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032700.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032700.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032701.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032701.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032702.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032702.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032703.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032703.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032704.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032704.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032705.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032705.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032706.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032706.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032707.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032707.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032708.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032708.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032709.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032709.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032710.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032710.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032711.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032711.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032712.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032712.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032713.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032713.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032714.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032714.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032715.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032715.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032716.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032716.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032717.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032717.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032718.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032718.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032719.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032719.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032720.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032720.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032721.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032721.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032722.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032722.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032723.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032723.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032800.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032800.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032801.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032801.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032802.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032802.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032803.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032803.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032804.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032804.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032805.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032805.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032806.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032806.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032807.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032807.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032808.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032808.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032809.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032809.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032810.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032810.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032811.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032811.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032812.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032812.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032813.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032813.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032814.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032814.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032815.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032815.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032816.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032816.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032817.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032817.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032818.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032818.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032819.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032819.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032820.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032820.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032821.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032821.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032822.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032822.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032823.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032823.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032900.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032900.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032901.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032901.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032902.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032902.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032903.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032903.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032904.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032904.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032905.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032905.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032906.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032906.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032907.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032907.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032908.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032908.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032909.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032909.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032910.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032910.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032911.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032911.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032912.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032912.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032913.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032913.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032914.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032914.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032915.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032915.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032916.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032916.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032917.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032917.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032918.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032918.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032919.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032919.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032920.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032920.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032921.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032921.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032922.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032922.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017032923.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017032923.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033000.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033000.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033001.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033001.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033002.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033002.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033003.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033003.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033004.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033004.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033005.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033005.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033006.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033006.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033007.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033007.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033008.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033008.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033009.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033009.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033010.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033010.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033011.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033011.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033012.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033012.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033013.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033013.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033014.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033014.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033015.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033015.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033016.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033016.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033017.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033017.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033018.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033018.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033019.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033019.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033020.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033020.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033021.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033021.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033022.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033022.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033023.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033023.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033100.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033100.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033101.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033101.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033102.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033102.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033103.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033103.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033104.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033104.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033105.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033105.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033106.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033106.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033107.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033107.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033108.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033108.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033109.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033109.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033110.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033110.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033111.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033111.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033112.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033112.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033113.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033113.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033114.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033114.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033115.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033115.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033116.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033116.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033117.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033117.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033118.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033118.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033119.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033119.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033120.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033120.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033121.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033121.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033122.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033122.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017033123.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017033123.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040100.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040100.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040101.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040101.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040102.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040102.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040103.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040103.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040104.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040104.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040105.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040105.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040106.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040106.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040107.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040107.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040108.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040108.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040109.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040109.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040110.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040110.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040111.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040111.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040112.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040112.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040113.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040113.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040114.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040114.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040115.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040115.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040116.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040116.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040117.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040117.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040118.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040118.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040119.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040119.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040120.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040120.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040121.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040121.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040122.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040122.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040123.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040123.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040200.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040200.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040201.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040201.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040202.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040202.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040203.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040203.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040204.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040204.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040205.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040205.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040206.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040206.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040207.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040207.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040208.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040208.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040209.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040209.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040210.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040210.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040211.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040211.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040212.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040212.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040213.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040213.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040214.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040214.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040215.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040215.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040216.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040216.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040217.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040217.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040218.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040218.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040219.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040219.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040220.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040220.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040221.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040221.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040222.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040222.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040223.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040223.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040300.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040300.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040301.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040301.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040302.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040302.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040303.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040303.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040304.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040304.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040305.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040305.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040306.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040306.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040307.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040307.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040308.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040308.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040309.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040309.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040310.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040310.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040311.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040311.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040312.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040312.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040313.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040313.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040314.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040314.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040315.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040315.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040316.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040316.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040317.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040317.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040318.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040318.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040319.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040319.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040320.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040320.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040321.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040321.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040322.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040322.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040323.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040323.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040400.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040400.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040401.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040401.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040402.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040402.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040403.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040403.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040404.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040404.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040405.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040405.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040406.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040406.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040407.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040407.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040408.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040408.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040409.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040409.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040410.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040410.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040411.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040411.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040412.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040412.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040413.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040413.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040414.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040414.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040415.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040415.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040416.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040416.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040417.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040417.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040418.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040418.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040419.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040419.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040420.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040420.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040421.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040421.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040422.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040422.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017040423.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017040423.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100200.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100200.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100201.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100201.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100202.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100202.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100203.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100203.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100204.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100204.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100205.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100205.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100206.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100206.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100207.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100207.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100208.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100208.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100209.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100209.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100210.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100210.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100211.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100211.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100212.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100212.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100213.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100213.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100214.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100214.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100215.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100215.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100216.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100216.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100217.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100217.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100218.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100218.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100219.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100219.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100220.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100220.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100221.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100221.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100222.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100222.Z"
+        },
+        {
+          "name": "CMORPH_8KM-30MIN_2017100223.Z",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/CMORPH_8KM-30MIN_2017100223.Z"
+        },
+        {
+          "name": "IMMEDIATE-ATTN-NEEDED-FROM-USERS",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/IMMEDIATE-ATTN-NEEDED-FROM-USERS"
+        },
+        {
+          "name": "NOTICE-OF-CMORPH-PRODUCT-RECOVERY-20141021-20141023",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/NOTICE-OF-CMORPH-PRODUCT-RECOVERY-20141021-20141023"
+        },
+        {
+          "name": "NOTICE-OF-TEMINATION-OF-THESE-CMORPH-DATA-LOCATIONS",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/NOTICE-OF-TEMINATION-OF-THESE-CMORPH-DATA-LOCATIONS"
+        }
+      ]
+    }
+  ]
+}

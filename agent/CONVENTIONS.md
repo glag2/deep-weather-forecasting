@@ -15,6 +15,26 @@ Descriptive, spelled out names, even long ones. No opaque abbreviations and no
 single letter variables, except for obvious mathematical conventions. A function called
 `rmse_su_validazione` says what it returns; one called `ev` does not.
 
+**Experiment runs** are named `<architecture>_<version>_<word>`, for example
+`h_2_mixer_temporale`: the version is a number that grows with every experiment, the word
+says what changes. The config file, `paths.models_subdir` and `paths.artifacts_subdir` use
+the same name. Earlier runs (`g_lungo`, `h_lungo`, `g2_lungo`) keep their names.
+
+**Architecture names** describe the mechanism, not a brand: `window_gist` is local windows
+plus a compressed global summary. The old name `atlas` is still accepted when reading
+configs and checkpoints (`dwf.config.nome_architettura`).
+
+## Run log
+
+`scripts/train_model.py`, `evaluate_model.py`, `predict_forecast.py`,
+`preflight_addestramento.py`, `archivio_operativo.py`, `refresh_data.py`,
+`download_era5.py` and `ingest_era5.py` write into `registro/` a log with command, git
+state, full output and outcome. Training and evaluation also save a zip of the source
+code as it was at start, and `metadata.json` points to that log. `registro/` is outside
+git but **must not be deleted**. New scripts that produce results use
+`dwf.registro.registra_esecuzione`. Evaluation moves previous tables into `storico/`
+instead of overwriting them.
+
 ## Git
 
 - **One branch per task**, with a name that describes the task.
@@ -49,6 +69,28 @@ the first three bytes.
 `datasets/`, not `data/`, otherwise it collides with the tracked folder. And in
 `.gitignore` the rule is anchored (`/datasets/`), because without the anchor it also hid
 `src/dwf/data/`.
+
+**`to_zarr(mode="a")` replaces the store's global attributes** with those of the dataset
+being written, even when that dataset only adds one variable. On 26/11 the INCA orography wiped
+`dataset_inca` and the daily v2 update stopped for six days (`67e5d62`): carry the existing
+attributes over when appending. `append_dim` is append mode too: on 02/12 the monthly extension
+of the INCA axis wiped them again (fixed in `prepara_store`). After any append, reopen the store
+and check its attributes.
+
+**Operational inputs are checked against validation, network by network.** The real-time services
+do not behave like the archives: Bolzano returns rows newest first and DWD leaves the hour before
+the last midnight in neither file, so Bolzano rain was missing from 15/11 and DWD rain at every
+emission slot, unnoticed until 02/12. After any change to an input path, compare the coverage per
+network and UTC hour of the recent store with the validation months.
+
+**A saved index is checked before it is reused.** ECMWF first published the index of the 30/11
+18 UTC analysis with `sd` in place of `sf` and corrected it later; `archivio_operativo.py` reused
+the saved copy, so every retry failed with "Campi mancanti: sf" until the index was moved away by
+hand. Since 05/12 a saved index counts only if it reads and lists every requested field, otherwise
+it is set aside as `<name>.incompleto-<UTC>` (kept, one copy per content) and downloaded again; a
+fresh download without every field is set aside too, so the next attempt fetches it again. A GRIB
+on disk is reused only if its size matches the messages the index selects. If the AWS mirror keeps
+serving the incomplete index, rerun with `--source ecmwf` while ECMWF still lists the run.
 
 ## Domain traps
 

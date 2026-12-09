@@ -45,6 +45,17 @@ def test_configurazione_di_default_e_valida() -> None:
     assert config.region.name == "euro_atlantic"
 
 
+def test_i_nomi_storici_di_h_restano_leggibili(payload: dict[str, Any]) -> None:
+    # I checkpoint di H scritti prima del 25/09/2026 dicono `atlas` e `atlas_temporal_mixer`.
+    payload["model"].update(
+        architecture="atlas", atlas_temporal_mixer=True, atlas_post_refinement=True
+    )
+    config = build(payload)
+    assert config.model.architecture == "window_gist"
+    assert config.model.temporal_mixer and config.model.post_refinement
+    assert build({**payload, "model": config.model.model_dump()}).model == config.model
+
+
 def test_griglia_di_default_corrisponde_ai_dati_esplorati() -> None:
     """261 x 401 e' la forma dei GRIB gia' scaricati (numberOfPoints 104661)."""
     config = Config.load(CONFIG_PATH)
@@ -372,6 +383,16 @@ def test_campo_sconosciuto_e_rifiutato(payload: dict[str, Any]) -> None:
     """`extra=forbid` impedisce che un refuso nello YAML passi inosservato."""
     payload["training"]["learnig_rate"] = 0.1
     with pytest.raises(ValidationError):
+        build(payload)
+
+
+def test_sigma_negativa_della_stagione_delle_differenze_e_rifiutata(
+    payload: dict[str, Any],
+) -> None:
+    payload["training"]["differenze_ifs_stagione_giorni"] = 30.0
+    assert build(payload).training.differenze_ifs_stagione_giorni == 30.0
+    payload["training"]["differenze_ifs_stagione_giorni"] = -1.0
+    with pytest.raises(ValidationError, match="differenze_ifs_stagione_giorni"):
         build(payload)
 
 

@@ -1,0 +1,17 @@
+{
+  "url_richiesto": "https://www.meteotrentino.it/wp-content/uploads/jsonfiles/campineve.json",
+  "url_finale": "https://www.meteotrentino.it/wp-content/uploads/jsonfiles/campineve.json",
+  "host_finale": "www.meteotrentino.it",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "application/json",
+    "Content-Length": "36228",
+    "Last-Modified": "Sun, 11 Oct 2026 11:33:01 GMT",
+    "Date": "Sun, 11 Oct 2026 11:43:41 GMT",
+    "ETag": "\"8d84-65d8ef1a5b798\""
+  },
+  "byte_testo_salvati": 36228,
+  "rilevato_utc": "2026-10-11T11:43:37.260055+00:00",
+  "estratto": "Response body removed after parsing; see trentino-live-sample-metrics.json.",
+  "body_redacted": true
+}

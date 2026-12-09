@@ -20,13 +20,21 @@ from dwf.config import Config
 from dwf.data.dataset import (
     KEY_FEATURES,
     KEY_SLOT,
+    ChiaveCampione,
     DatasetError,
     WeatherWindowDataset,
     WindowBatchSampler,
     build_targets,
     target_specs,
 )
-from dwf.data.features import InputLayout, NormStats
+from dwf.data.features import (
+    STAZIONE_DESCRITTORI,
+    STAZIONE_GEOMETRIA,
+    WIND_SPEED,
+    InputLayout,
+    NormStats,
+)
+from dwf.train import avanza_campionatore
 
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "configs" / "default.yaml"
 
@@ -326,6 +334,22 @@ def test_il_limite_di_batch_e_rispettato() -> None:
     assert len(campionatore) == 7
 
 
+def test_una_ripresa_continua_la_sequenza_delle_finestre() -> None:
+    def nuovo() -> WindowBatchSampler:
+        return WindowBatchSampler(
+            n_windows=100, crops_per_window=1, batch_size=1, max_batches=5, seed=3
+        )
+
+    continua = nuovo()
+    epoche = [list(continua) for _ in range(4)]
+    ripresa = nuovo()
+
+    avanza_campionatore(ripresa, 3)
+
+    assert list(ripresa) == epoche[3]
+    assert epoche[3] != epoche[0]
+
+
 def test_senza_mescolamento_l_ordine_e_deterministico() -> None:
     primo = list(WindowBatchSampler(n_windows=4, crops_per_window=2, batch_size=2, shuffle=False))
     secondo = list(WindowBatchSampler(n_windows=4, crops_per_window=2, batch_size=2, shuffle=False))
@@ -336,6 +360,29 @@ def test_semi_diversi_danno_ordini_diversi() -> None:
     primo = list(WindowBatchSampler(n_windows=30, crops_per_window=1, batch_size=1, seed=1))
     secondo = list(WindowBatchSampler(n_windows=30, crops_per_window=1, batch_size=1, seed=2))
     assert primo != secondo
+
+
+def test_le_chiavi_portano_epoca_ed_estrazione_anche_in_ripresa() -> None:
+    """Con `chiavi` ogni indice esce con l'epoca contata dai giri, quelli di
+    `avanza_campionatore` compresi: una ripresa ritrova le chiavi della corsa continua, nello
+    stesso ordine del campionatore senza chiavi."""
+
+    def nuovo(**argomenti) -> WindowBatchSampler:
+        return WindowBatchSampler(
+            n_windows=10, crops_per_window=2, batch_size=2, max_batches=4, seed=3, **argomenti
+        )
+
+    continuo = nuovo(chiavi=True)
+    epoche = [list(continuo) for _ in range(3)]
+    semplice = nuovo()
+    for epoca, lotti in enumerate(epoche):
+        assert all(
+            chiave == ChiaveCampione(chiave.indice, epoca, 0) for lotto in lotti for chiave in lotto
+        )
+        assert [[chiave.indice for chiave in lotto] for lotto in lotti] == list(semplice)
+    ripresa = nuovo(chiavi=True)
+    avanza_campionatore(ripresa, 2)
+    assert list(ripresa) == epoche[2]
 
 
 # --------------------------------------------------------------------------- #
@@ -455,12 +502,12 @@ def test_il_lettore_sopravvive_alla_serializzazione(config: Config) -> None:
             "slot": np.arange(n_slot, dtype=np.int32),
             "latitude": np.linspace(50.0, 47.0, altezza).astype(np.float32),
             "longitude": np.linspace(5.0, 9.0, larghezza).astype(np.float32),
-            "valid_time": ("slot", np.array(istanti, dtype="datetime64[ns]")),
+            "valid_time": ("slot", np.array([istante.replace(tzinfo=None) for istante in istanti], dtype="datetime64[ns]")),
         },
     )
     percorso = config.zarr_path
     percorso.parent.mkdir(parents=True, exist_ok=True)
-    store.to_zarr(percorso, mode="w", consolidated=True)
+    store.to_zarr(percorso, mode="w", consolidated=True, zarr_format=2)
 
     lettore = ZarrWindowReader(percorso, ["t2m"])
     prima = lettore.read_window(0, 3)
@@ -473,6 +520,524 @@ def test_il_lettore_sopravvive_alla_serializzazione(config: Config) -> None:
         assert np.array_equal(dopo[nome], valori), nome
     assert rinato.shape == lettore.shape
     assert rinato.valid_time(0) == lettore.valid_time(0)
+
+
+def test_il_lettore_legge_nuvole_e_neve_da_satellite(tmp_path: Path) -> None:
+    """Store finti con la forma di quelli veri: nuvole per slot, neve per giorno in centesimi."""
+    import pickle
+
+    import xarray as xr
+
+    from dwf.data.dataset import ZarrWindowReader
+
+    n_slot, altezza, larghezza = 8, 3, 4
+    tempi = np.array("2024-01-01T00", dtype="datetime64[ns]") + np.arange(n_slot) * np.timedelta64(6, "h")
+    griglia = {
+        "latitude": np.linspace(50.0, 49.5, altezza).astype(np.float32),
+        "longitude": np.linspace(5.0, 5.75, larghezza).astype(np.float32),
+    }
+    xr.Dataset(
+        {"t2m": (("slot", "latitude", "longitude"), np.full((n_slot, altezza, larghezza), 270.0, dtype=np.float32))},
+        coords={"slot": np.arange(n_slot, dtype=np.int32), "valid_time": ("slot", tempi), **griglia},
+    ).to_zarr(tmp_path / "era5.zarr", consolidated=True, zarr_format=2)
+    xr.Dataset(
+        {"lsm": (("latitude", "longitude"), np.ones((altezza, larghezza), dtype=np.float32))},
+        coords=griglia,
+    ).to_zarr(tmp_path / "statico.zarr", consolidated=True, zarr_format=2)
+
+    frazioni = np.zeros((n_slot, 4, altezza, larghezza), dtype=np.uint8)
+    frazioni[:, 1], frazioni[:, 2] = 153, 102  # 60% sereno su terra, 40% nuvola
+    frazioni[:, :, 0, 0] = (0, 0, 55, 200)  # cella quasi tutta fuori disco: ignota
+    osservato = np.ones(n_slot, dtype=np.uint8)
+    osservato[2] = 0
+    xr.Dataset(
+        {
+            "frazioni": (("slot", "classe", "latitude", "longitude"), frazioni),
+            "osservato": (("slot",), osservato),
+        },
+        coords={
+            "slot": np.arange(n_slot, dtype=np.int32), "valid_time": ("slot", tempi),
+            "classe": np.array(["sereno_acqua", "sereno_terra", "nuvola", "senza_dato"], dtype=object),
+            **griglia,
+        },
+    ).to_zarr(tmp_path / "nuvole.zarr", consolidated=True, zarr_format=2)
+
+    giorni = np.array("2023-12-25", dtype="datetime64[ns]") + np.arange(10) * np.timedelta64(1, "D")
+    neve = np.full((10, altezza, larghezza), 255, dtype=np.uint8)
+    sereno = np.full((10, altezza, larghezza), 255, dtype=np.uint8)
+    neve[4], sereno[4] = 60, 80  # 29/12 sereno
+    neve[5], sereno[5] = 5, 20  # 30/12 nuvoloso
+    xr.Dataset(
+        {"neve": (("giorno", "latitude", "longitude"), neve), "sereno": (("giorno", "latitude", "longitude"), sereno)},
+        coords={"giorno": giorni, **griglia},
+    ).to_zarr(
+        tmp_path / "neve.zarr", consolidated=True, zarr_format=2,
+        encoding={"neve": {"_FillValue": 255}, "sereno": {"_FillValue": 255}},
+    )
+
+    lettore = ZarrWindowReader(
+        tmp_path / "era5.zarr", ["t2m"], static_path=tmp_path / "statico.zarr",
+        static_variables=["lsm"], nuvole_path=tmp_path / "nuvole.zarr",
+        neve_path=tmp_path / "neve.zarr",
+    )
+    nuvole = pickle.loads(pickle.dumps(lettore)).read_window(0, 4)["nuvole_sat"]
+    assert nuvole.shape == (4, altezza, larghezza)
+    assert np.isnan(nuvole[2]).all() and np.isnan(nuvole[:, 0, 0]).all()
+    assert nuvole[0, 1, 1] == pytest.approx(0.4, abs=0.01)
+
+    # Riferimento 01/01, ritardo 2: utile fino al 30/12 (nuvoloso), quindi il 29/12.
+    canali = lettore.neve_composita(datetime(2024, 1, 1).date(), 2)
+    assert canali.shape == (2, altezza, larghezza)
+    assert canali[0, 1, 1] == pytest.approx(0.75)
+    assert canali[1, 1, 1] == pytest.approx(3 / 12)
+
+
+def test_lettore_con_le_stazioni(tmp_path: Path) -> None:
+    import pickle
+
+    import pandas as pd
+    import xarray as xr
+
+    from dwf.data.dataset import DatasetError, ZarrWindowReader
+    from dwf.data.features import STAZIONI_T2M, STAZIONI_TP
+    from dwf.data.stazioni_ingresso import assegna_celle, scrivi_store
+    from dwf.osservazioni import Stazione
+
+    n_slot, altezza, larghezza = 8, 3, 4
+    passo = np.timedelta64(6, "h")
+    tempi = np.array("2024-01-01T00", dtype="datetime64[ns]") + np.arange(n_slot) * passo
+    latitudini = np.linspace(50.0, 49.5, altezza).astype(np.float32)
+    longitudini = np.linspace(5.0, 5.75, larghezza).astype(np.float32)
+    temperatura_era5 = np.full((n_slot, altezza, larghezza), 270.0, dtype=np.float32)
+    xr.Dataset(
+        {"t2m": (("slot", "latitude", "longitude"), temperatura_era5)},
+        coords={"slot": np.arange(n_slot, dtype=np.int32), "valid_time": ("slot", tempi),
+                "latitude": latitudini, "longitude": longitudini},
+    ).to_zarr(tmp_path / "era5.zarr", consolidated=True, zarr_format=2)
+    celle = assegna_celle(
+        [Stazione("rete", "1", "uno", 49.75, 5.25, 500.0)],
+        latitudini, longitudini, np.zeros((altezza, larghezza)),
+    )
+    istanti = list(pd.DatetimeIndex(tempi).to_pydatetime())
+    valori = {"t2m": np.arange(n_slot, dtype=np.float32)[:, None], "tp6": np.full((n_slot, 1), 4.0)}
+    valori["t2m"][3] = np.nan
+    scrivi_store(tmp_path / "stazioni.zarr", istanti, valori, celle, primo_slot=0)
+
+    lettore = ZarrWindowReader(
+        tmp_path / "era5.zarr", ["t2m"], stazioni_path=tmp_path / "stazioni.zarr"
+    )
+    finestra = pickle.loads(pickle.dumps(lettore)).read_window(2, 4)
+    temperatura, pioggia = finestra[STAZIONI_T2M], finestra[STAZIONI_TP]
+    assert temperatura.shape == pioggia.shape == (4, altezza, larghezza)
+    assert temperatura[0, 1, 1] == 2.0 and np.isnan(temperatura[1, 1, 1])
+    assert pioggia[0, 1, 1] == pytest.approx(4e-3)
+    assert int(np.isfinite(temperatura[0]).sum()) == 1
+    with pytest.raises(DatasetError, match="stazioni finisce"):
+        lettore.read_window(6, 4)
+
+    spostati = {nome: serie[1:] for nome, serie in valori.items()}
+    scrivi_store(tmp_path / "spostato.zarr", istanti[1:], spostati, celle, primo_slot=1)
+    with pytest.raises(DatasetError, match="non e' allineato"):
+        ZarrWindowReader(tmp_path / "era5.zarr", ["t2m"], stazioni_path=tmp_path / "spostato.zarr")
+
+
+CELLE_STAZIONI = [(2, 3), (5, 7), (9, 1), (11, 13)]
+
+
+def _con_stazioni(config: Config, spente: float) -> tuple[Config, InputLayout]:
+    dati = config.model_dump()
+    dati["features"]["include_stazioni"] = True
+    dati["features"]["stazioni_spente_addestramento"] = spente
+    acceso = Config.model_validate(dati)
+    return acceso, InputLayout.from_config(acceso)
+
+
+def _dataset_con_stazioni(
+    config: Config, layout: InputLayout, **kwargs
+) -> WeatherWindowDataset:
+    from dwf.data.features import STAZIONI_T2M, STAZIONI_TP
+
+    lettore = LettoreFinto(layout)
+    for nome in (STAZIONI_T2M, STAZIONI_TP):
+        campo = np.full((60, 12, 14), np.nan, dtype=np.float32)
+        for riga, colonna in CELLE_STAZIONI:
+            campo[:, riga, colonna] = 0.001
+        lettore._dati[nome] = campo
+    parametri = {"crop_size": None, "crops_per_window": 1, "seed": 0}
+    parametri.update(kwargs)
+    # Come `dataset_finto`: niente inizi con l'ultimo slot d'ingresso alle 00, ora non configurata.
+    inizi = [inizio for inizio in range(28) if inizio % 4 != 3]
+    return WeatherWindowDataset(
+        config, layout, stats_neutre(layout), inizi, lettore, **parametri
+    )
+
+
+def test_le_stazioni_si_spengono_a_caso_per_cella_solo_in_addestramento(config: Config) -> None:
+    """Spente su tutti gli slot e per entrambe le variabili, solo nelle celle con stazioni e
+    solo nei canali delle stazioni; validazione, cache del lettore e IMERG/neve intatti."""
+    from dwf.data.features import GROUP_STAZIONI, GROUP_STAZIONI_DISPONIBILE
+
+    acceso, layout = _con_stazioni(config, 1.0)
+    _, layout_spento = _con_stazioni(config, 0.0)
+    assert layout.describe() == layout_spento.describe()
+    canali_stazioni = {
+        canale.index
+        for canale in layout.channels
+        if canale.group in (GROUP_STAZIONI, GROUP_STAZIONI_DISPONIBILE)
+    }
+    disponibili = sorted(
+        canale.index for canale in layout.channels if canale.group == GROUP_STAZIONI_DISPONIBILE
+    )
+    senza = _dataset_con_stazioni(_con_stazioni(config, 0.0)[0], layout)
+    con = _dataset_con_stazioni(acceso, layout)
+    letti = {nome: valori.copy() for nome, valori in con.reader._dati.items()}
+
+    spente_viste = set()
+    for indice in range(len(con)):
+        prima, dopo = senza[indice][KEY_FEATURES], con[indice][KEY_FEATURES]
+        diverse = torch.nonzero(prima != dopo)
+        assert {int(canale) for canale in diverse[:, 0]} <= canali_stazioni
+        assert {(int(riga), int(colonna)) for riga, colonna in diverse[:, 1:]} <= set(
+            CELLE_STAZIONI
+        )
+        for riga, colonna in CELLE_STAZIONI:
+            disponibilita = dopo[disponibili, riga, colonna]
+            # Una cella e' accesa o spenta per tutta la finestra e per entrambe le variabili.
+            assert disponibilita.min() == disponibilita.max()
+            if disponibilita.max() == 0:
+                spente_viste.add((indice, riga, colonna))
+    accese_viste = len(con) * len(CELLE_STAZIONI) - len(spente_viste)
+    assert spente_viste and accese_viste > 0
+    assert all(
+        np.array_equal(con.reader._dati[nome], valori, equal_nan=True)
+        for nome, valori in letti.items()
+    )
+
+    validazione = _dataset_con_stazioni(acceso, layout, deterministic_crops=True)
+    riferimento = _dataset_con_stazioni(
+        _con_stazioni(config, 0.0)[0], layout, deterministic_crops=True
+    )
+    for indice in range(len(validazione)):
+        assert torch.equal(validazione[indice][KEY_FEATURES], riferimento[indice][KEY_FEATURES])
+
+
+def test_gli_aumenti_seguono_la_chiave_non_l_operaio_ne_la_ripresa(config: Config) -> None:
+    """Stazioni spente e ritagli dalla chiave del campionatore: uguali comunque i campioni si
+    dividano fra operai (copie del dataset, ognuna col suo ordine) e dopo una ripresa (dataset
+    nuovo), diversi fra un'epoca e l'altra."""
+    import pickle
+
+    acceso, layout = _con_stazioni(config, 1.0)
+
+    def dataset() -> WeatherWindowDataset:
+        return _dataset_con_stazioni(acceso, layout, crop_size=8, crops_per_window=2)
+
+    campionatore = WindowBatchSampler(
+        n_windows=len(dataset().starts), crops_per_window=2, batch_size=2, seed=1, chiavi=True
+    )
+    epoche = [[chiave for lotto in campionatore for chiave in lotto] for _ in range(2)]
+    continuo = dataset()
+    attesi = [[continuo[chiave][KEY_FEATURES] for chiave in chiavi] for chiavi in epoche]
+    operai = [pickle.loads(pickle.dumps(dataset())) for _ in range(2)]
+    for chiavi, campioni in zip(epoche, attesi, strict=True):
+        for posizione, (chiave, atteso) in enumerate(zip(chiavi, campioni, strict=True)):
+            # Lotti di due campioni, a turno fra i due operai.
+            assert torch.equal(operai[(posizione // 2) % 2][chiave][KEY_FEATURES], atteso)
+    ripreso = dataset()
+    for chiave, atteso in zip(epoche[1], attesi[1], strict=True):
+        assert torch.equal(ripreso[chiave][KEY_FEATURES], atteso)
+    prima = {chiave.indice: campione for chiave, campione in zip(epoche[0], attesi[0], strict=True)}
+    assert any(
+        not torch.equal(campione, prima[chiave.indice])
+        for chiave, campione in zip(epoche[1], attesi[1], strict=True)
+    )
+
+
+def test_gli_aumenti_hanno_generatori_distinti_e_quelli_accesi_estraggono_come_prima(
+    config: Config, layout: InputLayout, tmp_path: Path
+) -> None:
+    """Col generatore del campione celle e stazioni puntuali, che hanno lo stesso seme, estraevano
+    la stessa sequenza: le celle hanno ora un'etichetta. Gli altri aumenti estraggono come prima,
+    dal generatore di (seme del dataset, aumento, epoca, finestra, ritaglio, estrazione); per
+    indice non cambia nulla, e le celle spente non sono accese in nessuna configurazione."""
+    from dwf.data import dataset as modulo
+    from dwf.data.corse_ifs import SEME_CORSE_SPENTE
+
+    dataset = dataset_finto(config, layout, crops_per_window=2, seed=7)
+    dataset._chiave = ChiaveCampione(indice=5, epoca=3, estrazione=1)
+    semi = (
+        modulo.SEME_RITAGLIO,
+        modulo.SEME_IMERG_NASCOSTI,
+        modulo.SEME_DIFFERENZE_IFS,
+        modulo.SEME_STAZIONI_SPENTE,
+        modulo.SEME_INCA_SPENTA,
+        modulo.SEME_RITARDO_NEVE,
+        SEME_CORSE_SPENTE,
+    )
+    estrazioni = set()
+    for seme in semi:
+        # L'indice 5 con due ritagli e' la finestra 2, ritaglio 1.
+        attese = np.random.default_rng((7, seme, 3, 2, 1, 1)).random(4)
+        for generatore in (dataset._generatore_dell_operaio({}, seme), dataset._casuale(seme)):
+            assert np.array_equal(generatore.random(4), attese)
+        estrazioni.add(tuple(attese))
+    celle = dataset._generatore_dell_operaio(
+        {}, modulo.SEME_STAZIONI_SPENTE, modulo.ETICHETTA_CELLE_SPENTE
+    )
+    estrazioni.add(tuple(celle.random(4)))
+    assert len(estrazioni) == len(semi) + 1
+
+    dataset._chiave = None
+    generatori: dict[int, np.random.Generator] = {}
+    comune = dataset._generatore_dell_operaio(generatori, modulo.SEME_STAZIONI_SPENTE)
+    assert comune is dataset._generatore_dell_operaio(
+        generatori, modulo.SEME_STAZIONI_SPENTE, modulo.ETICHETTA_CELLE_SPENTE
+    )
+    configurazioni = sorted(CONFIG_PATH.parent.glob("*.yaml"))
+    accese = []
+    for percorso in configurazioni:
+        caratteristiche = Config.load(percorso, project_root=tmp_path).features
+        if caratteristiche.include_stazioni and caratteristiche.stazioni_spente_addestramento > 0:
+            accese.append(percorso.name)
+    assert len(configurazioni) > 40 and accese == []
+
+
+class LettoreConPunti(LettoreFinto):
+    """`LettoreFinto` con lo store per stazione: 5 stazioni, valori diversi per slot."""
+
+    def __init__(self, layout: InputLayout) -> None:
+        super().__init__(layout)
+        n_stazioni = 5
+        temperatura = np.arange(60 * n_stazioni, dtype=np.float32).reshape(60, n_stazioni)
+        self.punti = {"staz_t2m": temperatura, "staz_tp": temperatura * 1e-4}
+        self.metadati_stazioni_punti = np.zeros(
+            (n_stazioni, len(STAZIONE_GEOMETRIA) + len(STAZIONE_DESCRITTORI)), dtype=np.float32
+        )
+        self.metadati_stazioni_punti[:, 0] = np.arange(n_stazioni) * 2.0
+        self.metadati_stazioni_punti[:, 1] = 3.0
+
+    def stazioni_punti(self, start: int, length: int) -> dict[str, np.ndarray]:
+        return {nome: valori[start : start + length] for nome, valori in self.punti.items()}
+
+
+def test_le_stazioni_puntuali_viaggiano_come_token_e_si_spengono_solo_in_addestramento(
+    config: Config,
+) -> None:
+    from dwf.data.dataset import KEY_STAZIONI, ingressi_rete, split_baselines
+    from dwf.data.features import n_caratteristiche_stazione, token_stazioni
+
+    dati = config.model_dump()
+    dati["features"]["include_stazioni_puntuali"] = True
+    dati["features"]["stazioni_spente_addestramento"] = 1.0
+    acceso = Config.model_validate(dati)
+    layout = InputLayout.from_config(acceso)
+    assert layout.describe() == InputLayout.from_config(config).describe()
+    inizi = [inizio for inizio in range(28) if inizio % 4 != 3]
+
+    def dataset(**kwargs) -> WeatherWindowDataset:
+        parametri = {"crop_size": None, "crops_per_window": 1, "seed": 0, **kwargs}
+        return WeatherWindowDataset(
+            acceso, layout, stats_neutre(layout), inizi, LettoreConPunti(layout), **parametri
+        )
+
+    forma = (5, n_caratteristiche_stazione(acceso.windows.input_slots))
+    disponibilita = slice(forma[1] - 2 * acceso.windows.input_slots, forma[1])
+    addestramento, validazione = dataset(), dataset(deterministic_crops=True)
+    spente = accese = 0
+    for indice in range(len(addestramento)):
+        campione = addestramento[indice]
+        token = campione[KEY_STAZIONI].numpy()
+        assert token.shape == forma
+        presenti = token[:, disponibilita].max(axis=1)
+        spente += int((presenti == 0).sum())
+        accese += int((presenti == 1).sum())
+        assert KEY_STAZIONI not in split_baselines(campione)[0]
+        atteso = validazione[indice][KEY_STAZIONI].numpy()
+        assert np.array_equal(token[presenti == 1], atteso[presenti == 1])
+    assert spente and accese
+
+    lettore = LettoreConPunti(layout)
+    valori = lettore.stazioni_punti(inizi[2], acceso.windows.input_slots)
+    atteso = token_stazioni(
+        valori["staz_t2m"], valori["staz_tp"], lettore.metadati_stazioni_punti,
+        stats_neutre(layout),
+    )
+    campione = validazione[2]
+    assert np.array_equal(campione[KEY_STAZIONI].numpy(), atteso)
+    caratteristiche, stazioni = ingressi_rete(campione, aggiungi_lotto=True)
+    assert caratteristiche.shape[0] == stazioni.shape[0] == 1
+    assert len(ingressi_rete({KEY_FEATURES: caratteristiche[0]})) == 1
+
+    ritagliato = dataset(crop_size=4, deterministic_crops=True)[0][KEY_STAZIONI].numpy()
+    assert (ritagliato[:, :2] <= lettore.metadati_stazioni_punti[:, :2]).all()
+
+
+# --------------------------------------------------------------------------- #
+# Aumento con le differenze IFS - ERA5 (prova B)
+# --------------------------------------------------------------------------- #
+
+
+def motivo_finto(altezza: int = 12, larghezza: int = 14) -> np.ndarray:
+    """Motivo spaziale irregolare in righe e colonne: un ritaglio spostato non lo riproduce."""
+    righe, colonne = np.indices((altezza, larghezza))
+    return (((3 * righe + 5 * colonne) % 7) / 8.0).astype(np.float32)
+
+
+def differenze_finte(percorso: Path, n_istanti: int = 120, lunghezza: int = 21):
+    """Differenze ogni 6 ore dal 21/11/2025 00 UTC sul reticolo di `LettoreFinto`: in t2m
+    l'istante k vale k piu' il motivo, in u10 l'opposto, in v10 la meta'."""
+    import xarray as xr
+
+    from dwf.data.ingressi_ifs import VARIABILE_SCRITTO, LettoreDifferenzeIfs
+
+    campo = np.arange(n_istanti, dtype=np.float32)[:, None, None] + motivo_finto()
+    tempi = np.datetime64("2025-11-21T00", "ns") + np.arange(n_istanti) * np.timedelta64(6, "h")
+    dimensioni = ("istante", "latitude", "longitude")
+    xr.Dataset(
+        {
+            "t2m": (dimensioni, campo),
+            "u10": (dimensioni, -campo),
+            "v10": (dimensioni, 0.5 * campo),
+            VARIABILE_SCRITTO: ("istante", np.ones(n_istanti, dtype=np.uint8)),
+        },
+        coords={
+            "valid_time": ("istante", tempi),
+            "slot": ("istante", np.arange(n_istanti, dtype=np.int32)),
+            "latitude": np.linspace(75.0, 10.0, 12),
+            "longitude": np.linspace(-40.0, 60.0, 14),
+        },
+    ).to_zarr(percorso, consolidated=True, zarr_format=2)
+    return LettoreDifferenzeIfs(
+        percorso, lunghezza=lunghezza, forma=(12, 14), ore=(0, 6, 12, 18)
+    )
+
+
+def test_le_differenze_ifs_toccano_solo_gli_ingressi_di_addestramento(
+    config: Config, layout: InputLayout, tmp_path: Path
+) -> None:
+    """Cambiano solo stato e tendenze di t2m, u10, v10, la velocita' del vento e
+    l'ancoraggio di t2m; bersagli, ritagli e cache del lettore restano quelli di prima."""
+    import pickle
+
+    differenze = differenze_finte(tmp_path / "differenze.zarr")
+    senza = dataset_finto(config, layout, crop_size=4, crops_per_window=2)
+    con = dataset_finto(config, layout, crop_size=4, crops_per_window=2, differenze_ifs=differenze)
+    letti = {nome: valori.copy() for nome, valori in con.reader._dati.items()}
+    attesi = {
+        canale.index
+        for canale in layout.channels
+        if canale.source_variable in ("t2m", "u10", "v10", WIND_SPEED)
+    }
+
+    # Stesso seme: i ritagli coincidono solo se l'aumento non consuma il generatore `_rng`.
+    for indice in range(len(con)):
+        prima, dopo = senza[indice], con[indice]
+        assert set(prima) == set(dopo)
+        cambiati = {
+            canale
+            for canale in range(layout.n_channels)
+            if not torch.equal(prima[KEY_FEATURES][canale], dopo[KEY_FEATURES][canale])
+        }
+        assert cambiati == attesi
+        assert not torch.equal(prima["baseline_t2m"], dopo["baseline_t2m"])
+        for chiave in prima.keys() - {KEY_FEATURES, "baseline_t2m"}:
+            assert torch.equal(prima[chiave], dopo[chiave]), chiave
+
+    assert all(np.array_equal(con.reader._dati[nome], valori) for nome, valori in letti.items())
+    copia = pickle.loads(pickle.dumps(con))
+    assert copia.differenze_ifs.sequenze_per_ora == differenze.sequenze_per_ora
+    assert not torch.equal(copia[0][KEY_FEATURES], senza[0][KEY_FEATURES])
+
+
+def test_le_differenze_ifs_non_toccano_la_validazione(
+    config: Config, layout: InputLayout, tmp_path: Path
+) -> None:
+    differenze = differenze_finte(tmp_path / "differenze.zarr")
+    senza = dataset_finto(config, layout, deterministic_crops=True)
+    con = dataset_finto(config, layout, deterministic_crops=True, differenze_ifs=differenze)
+    for indice in range(len(con)):
+        prima, dopo = senza[indice], con[indice]
+        assert all(torch.equal(prima[chiave], dopo[chiave]) for chiave in prima)
+
+
+def test_le_differenze_ifs_sono_consecutive_e_partono_alla_stessa_ora(
+    config: Config, layout: InputLayout, tmp_path: Path
+) -> None:
+    dataset = dataset_finto(
+        config, layout, differenze_ifs=differenze_finte(tmp_path / "differenze.zarr")
+    )
+    origine = datetime(2025, 11, 21, tzinfo=UTC)
+    totale = dataset.input_slots + dataset.output_slots
+    for inizio in dataset.starts:
+        finestra = dataset.reader.read_window(inizio, totale)
+        for _ in range(10):
+            aumentata, _ = dataset._con_differenze_ifs(finestra, inizio, 0, 0)
+            aggiunte = aumentata["t2m"] - finestra["t2m"]
+            # Il motivo vale 0 nella prima cella: li' resta il solo istante.
+            istanti = np.rint(aggiunte[: dataset.input_slots, 0, 0]).astype(int)
+            assert np.array_equal(np.diff(istanti), np.ones(dataset.input_slots - 1))
+            primo = origine + timedelta(hours=6 * int(istanti[0]))
+            assert primo.hour == dataset.reader.valid_time(inizio).hour
+            assert not aggiunte[dataset.input_slots :].any()
+
+
+def test_le_differenze_ifs_usano_il_giorno_del_primo_slot_e_la_sigma_della_config(
+    config: Config, layout: InputLayout, tmp_path: Path
+) -> None:
+    """Ora e giorno dell'anno del primo slot d'ingresso, sigma della config: 0 di default,
+    cioe' l'estrazione uniforme di prima."""
+    differenze = differenze_finte(tmp_path / "differenze.zarr")
+    originale = differenze.sequenza
+    chiamate: list[tuple[int, dict[str, float]]] = []
+
+    def spia(ora, generatore, **stagione):
+        chiamate.append((ora, stagione))
+        return originale(ora, generatore, **stagione)
+
+    differenze.sequenza = spia
+    stagionale = config.model_copy(
+        update={
+            "training": config.training.model_copy(
+                update={"differenze_ifs_stagione_giorni": 30.0}
+            )
+        }
+    )
+    for configurazione, sigma in ((config, 0.0), (stagionale, 30.0)):
+        dataset = dataset_finto(configurazione, layout, differenze_ifs=differenze)
+        totale = dataset.input_slots + dataset.output_slots
+        chiamate.clear()
+        for inizio in (0, 3, 9):
+            dataset._con_differenze_ifs(dataset.reader.read_window(inizio, totale), inizio, 0, 0)
+        # Slot 0, 3 e 9: 01/01/2024 alle 06, 02/01 alle 00, 03/01 alle 12 UTC.
+        assert chiamate == [
+            (6, {"giorno_dell_anno": 1, "sigma_giorni": sigma}),
+            (0, {"giorno_dell_anno": 2, "sigma_giorni": sigma}),
+            (12, {"giorno_dell_anno": 3, "sigma_giorni": sigma}),
+        ]
+
+
+def test_le_differenze_ifs_si_ritagliano_come_la_finestra(
+    config: Config, layout: InputLayout, tmp_path: Path
+) -> None:
+    dataset = dataset_finto(
+        config, layout, crop_size=8, differenze_ifs=differenze_finte(tmp_path / "differenze.zarr")
+    )
+    riga, colonna = 2, 3
+    totale = dataset.input_slots + dataset.output_slots
+    ritagliata = dataset._crop(dataset.reader.read_window(0, totale), riga, colonna)
+    aumentata, _ = dataset._con_differenze_ifs(ritagliata, 0, riga, colonna)
+    # u10 riceve l'opposto di istante + motivo: tolto il motivo del ritaglio resta l'istante.
+    resto = -(aumentata["u10"] - ritagliata["u10"])[: dataset.input_slots]
+    resto -= motivo_finto()[riga : riga + 8, colonna : colonna + 8]
+    assert np.allclose(resto, np.rint(resto[:, :1, :1]), atol=1e-4)
+
+
+def test_le_differenze_ifs_devono_coprire_gli_slot_d_ingresso(
+    config: Config, layout: InputLayout, tmp_path: Path
+) -> None:
+    corte = differenze_finte(tmp_path / "differenze.zarr", lunghezza=10)
+    with pytest.raises(DatasetError, match="10 istanti per 21"):
+        dataset_finto(config, layout, differenze_ifs=corte)
 
 
 class TestPeriodoEscluso:
@@ -741,6 +1306,77 @@ def test_una_testa_senza_componente_ancorabile_viene_rifiutata(config: Config) -
     with pytest.raises(ValueError, match="ancorabil"):
         uscita.apply_anchor(
             previsione, {"sf": torch.zeros(1, config.windows.output_slots, 3, 3)}
+        )
+
+
+# --------------------------------------------------------------------------- #
+# Ancoraggio dei soli ingressi
+# --------------------------------------------------------------------------- #
+
+ESCLUSE_DAGLI_INGRESSI = ("tp", "sf", "tcc", "sd")
+
+
+def _come_le_prove_satellite(config: Config, solo_ingressi: bool) -> Config:
+    """Come le prove A e B: `tcc` resta bersaglio gaussiano ma esce dagli ingressi."""
+    dati = config.model_dump()
+    dati["targets"] += [{"name": nome, "head": "gaussian"} for nome in ("tcc", "u10", "v10")]
+    dati["features"]["exclude_input_variables"] = list(ESCLUSE_DAGLI_INGRESSI)
+    dati["model"].update(ancora_solo_ingressi=solo_ingressi, occurrence_anchor_logit=1.1)
+    return Config.model_validate(dati)
+
+
+def _finestra_senza(config: Config, *assenti: str) -> dict[str, np.ndarray]:
+    totale = config.windows.input_slots + config.windows.output_slots
+    return {
+        nome: np.ones((totale, 4, 5), dtype=np.float32)
+        for nome in ("t2m", "tp", "sf", "tcc", "u10", "v10")
+        if nome not in assenti
+    }
+
+
+def test_l_ancora_dei_soli_ingressi_azzera_solo_le_escluse(config: Config) -> None:
+    campioni = {}
+    for solo_ingressi in (False, True):
+        variante = _come_le_prove_satellite(config, solo_ingressi)
+        campioni[solo_ingressi] = dataset_finto(variante, InputLayout.from_config(variante))[0]
+    prima, dopo = campioni[False], campioni[True]
+
+    for chiave in ("baseline_tcc", "baseline_tp"):
+        assert torch.count_nonzero(prima[chiave]) > 0
+        assert torch.count_nonzero(dopo[chiave]) == 0
+        assert dopo[chiave].shape == prima[chiave].shape
+        assert dopo[chiave].dtype == prima[chiave].dtype
+    assert {"baseline_t2m", "baseline_u10", "baseline_v10"} <= prima.keys()
+    for chiave in prima.keys() - {"baseline_tcc", "baseline_tp"}:
+        assert torch.equal(dopo[chiave], prima[chiave]), chiave
+
+
+def test_con_l_ancora_dei_soli_ingressi_le_escluse_possono_mancare(
+    config: Config, layout: InputLayout
+) -> None:
+    """In esercizio `tcc` non arriva dagli ingressi: non deve servire per ancorare."""
+    from dwf.data.dataset import diurnal_baselines
+
+    riferimenti = diurnal_baselines(
+        _come_le_prove_satellite(config, True),
+        stats_neutre(layout),
+        _finestra_senza(config, *ESCLUSE_DAGLI_INGRESSI),
+    )
+    for nome in ("tcc", "tp"):
+        assert riferimenti[nome].shape == (config.windows.output_slots, 4, 5)
+        assert torch.count_nonzero(riferimenti[nome]) == 0
+
+
+def test_senza_l_ancora_dei_soli_ingressi_una_gaussiana_mancante_e_segnalata(
+    config: Config, layout: InputLayout
+) -> None:
+    from dwf.data.dataset import diurnal_baselines
+
+    with pytest.raises(DatasetError, match="Manca la variabile 'tcc'"):
+        diurnal_baselines(
+            _come_le_prove_satellite(config, False),
+            stats_neutre(layout),
+            _finestra_senza(config, "tcc"),
         )
 
 

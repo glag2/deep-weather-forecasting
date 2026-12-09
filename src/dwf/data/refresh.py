@@ -237,7 +237,11 @@ def refresh_data(
     catalogo = build_catalogue(config, set(available_months(config)), stats)
     write_catalogue(config, catalogo)
     utilizzabili = catalogo.get_column("usable").to_numpy()
-    write_folds_table(config, build_folds_table(config, utilizzabili))
+    try:
+        write_folds_table(config, build_folds_table(config, utilizzabili))
+    except ValueError as error:
+        rapporto.notes.append(f'Fold non costruiti: {error}')
+        racconta(f'Fold non costruiti per il feed corrente: {error}')
     write_variables_table(config)
 
     rapporto.usable_slots = int(utilizzabili.sum())

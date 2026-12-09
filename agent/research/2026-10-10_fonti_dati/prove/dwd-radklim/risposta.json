@@ -1,0 +1,6 @@
+{
+  "url_richiesto": "https://opendata.dwd.de/climate_environment/CDC/grids_germany/hourly/radolan/",
+  "codice_http": null,
+  "errore": "SSLError: HTTPSConnectionPool(host='opendata.dwd.de', port=443): Max retries exceeded with url: /climate_environment/CDC/grids_germany/hourly/radolan/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1010)')))",
+  "rilevato_utc": "2026-10-10T16:58:03.928515+00:00"
+}

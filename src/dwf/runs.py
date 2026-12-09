@@ -34,6 +34,7 @@ from dwf.config import Config
 
 REGISTRO = "run.json"
 DIARIO = "training.log"
+CONFIGURAZIONE = "config.yaml"
 
 # Un nome di esecuzione finisce in un percorso: si ammettono solo caratteri che non
 # possono cambiarne il significato.
@@ -79,20 +80,28 @@ class Esecuzione:
 
         Chi avvia il processo e' la pagina web, che non e' li' quando il processo
         finisce e non puo' quindi scriverne l'esito: fidarsi del registro farebbe
-        risultare "interrotta" anche una corsa arrivata in fondo. Le epoche
-        effettivamente scritte, confrontate con quelle chieste, lo dicono senza
-        bisogno di un guardiano sempre acceso.
+        risultare "interrotta" anche una corsa arrivata in fondo. Senza bisogno di un
+        guardiano sempre acceso lo dicono lo snapshot `latest`, che train.py segna
+        completato anche quando a fermare la corsa e' l'arresto anticipato, e le epoche
+        scritte, confrontate con quelle della configurazione salvata (quelle di default
+        non stanno fra i parametri sovrascritti).
         """
         if self.attiva:
             return "in corso"
         if self.esito:
             return self.esito
-        chieste = self.parametri.get("epochs")
-        concluse = len(cronologia(self, int(self.parametri.get("fold", 0))))
-        if chieste and concluse >= int(chieste):
+        fold = int(self.parametri.get("fold", 0))
+        chieste = _epoche_chieste(self)
+        ultimo = _metadati_ultima_epoca(self, fold)
+        epoca = ultimo.get("epoch") if ultimo else None
+        concluse = max(len(cronologia(self, fold)), epoca + 1 if isinstance(epoca, int) else 0)
+        if (ultimo and ultimo.get("completed") is True) or (chieste and concluse >= chieste):
+            if chieste and concluse < chieste:
+                return f"conclusa (arresto anticipato a {concluse}/{chieste} epoche)"
             return "conclusa"
         if concluse:
-            return f"interrotta a {concluse}/{chieste} epoche"
+            totale = f"/{chieste}" if chieste else ""
+            return f"interrotta a {concluse}{totale} epoche"
         return "interrotta prima della prima epoca"
 
 
@@ -181,7 +190,15 @@ def config_con_parametri(base: Config, nome: str, parametri: dict[str, Any]) -> 
         "grad_clip_norm",
         "num_workers",
     }
-    ammessi_modello = {"variant", "anchor_diurnal", "base_channels", "depth", "blocks_per_level"}
+    ammessi_modello = {
+        "variant",
+        "anchor_diurnal",
+        "base_channels",
+        "depth",
+        "blocks_per_level",
+        "temporal_mixer",
+        "post_refinement",
+    }
 
     sconosciuti = set(parametri) - ammessi_training - ammessi_modello - {"loss_weights"}
     if sconosciuti:
@@ -193,25 +210,26 @@ def config_con_parametri(base: Config, nome: str, parametri: dict[str, Any]) -> 
     # `model_copy` **non rivalida**: accetterebbe zero epoche o un passo di apprendimento
     # negativo senza protestare, e il difetto emergerebbe solo a meta' addestramento.
     # Ricostruire dal dizionario fa passare i valori attraverso lo schema, che e' l'unico
-    # punto in cui i vincoli sono dichiarati.
-    base_training = base.training.model_dump()
+    # punto in cui i vincoli sono dichiarati. Si rivalida la configurazione intera, non le
+    # sole sezioni toccate: anche i vincoli fra sezioni (INCA vuole il dominio intero)
+    # valgono come da riga di comando. `project_root` viaggia nel dizionario.
+    completa = base.model_dump()
+    training = completa["training"]
     if "loss_weights" in parametri:
-        base_training["loss_weights"] = {
-            **base_training["loss_weights"],
+        training["loss_weights"] = {
+            **training["loss_weights"],
             **dict(parametri["loss_weights"]),
         }
-    training = type(base.training).model_validate({**base_training, **aggiornamenti_training})
-    modello = type(base.model).model_validate({**base.model.model_dump(), **aggiornamenti_modello})
-    percorsi = base.paths.model_copy(update={"models_subdir": f"runs/{nome}"})
-    return base.model_copy(
-        update={"training": training, "model": modello, "paths": percorsi}
-    )
+    training.update(aggiornamenti_training)
+    completa["model"].update(aggiornamenti_modello)
+    completa["paths"]["models_subdir"] = f"runs/{nome}"
+    return Config.model_validate(completa)
 
 
 def salva_configurazione(config: Config, destinazione: Path) -> Path:
     """Scrive la configurazione dell'esecuzione, cosi' resta ripetibile da terminale."""
     destinazione.mkdir(parents=True, exist_ok=True)
-    percorso = destinazione / "config.yaml"
+    percorso = destinazione / CONFIGURAZIONE
     percorso.write_text(
         yaml.safe_dump(config.model_dump(mode="json"), sort_keys=False, allow_unicode=True),
         encoding="utf-8",
@@ -353,6 +371,27 @@ def cronologia(esecuzione: Esecuzione, fold: int = 0) -> list[dict[str, Any]]:
         return []
 
 
+def _metadati_ultima_epoca(esecuzione: Esecuzione, fold: int = 0) -> dict[str, Any] | None:
+    """Metadati di `latest`, che train.py riscrive a fine epoca; None se assenti o illeggibili."""
+    percorso = esecuzione.cartella / f"fold_{fold:02d}" / "latest" / "metadata.json"
+    try:
+        metadati = json.loads(percorso.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return metadati if isinstance(metadati, dict) else None
+
+
+def _epoche_chieste(esecuzione: Esecuzione) -> int | None:
+    """Epoche della configurazione salvata, default compresi; senza, quelle dei parametri."""
+    percorso = esecuzione.cartella / CONFIGURAZIONE
+    try:
+        salvata = yaml.safe_load(percorso.read_text(encoding="utf-8"))
+        return int(salvata["training"]["epochs"])
+    except (OSError, ValueError, TypeError, KeyError, yaml.YAMLError):
+        chieste = esecuzione.parametri.get("epochs")
+        return int(chieste) if chieste else None
+
+
 def ferma(config: Config, nome: str) -> bool:
     """Chiede al processo di terminare. Restituisce vero se era in corso."""
     esecuzione = leggi(config, nome)
@@ -360,11 +399,18 @@ def ferma(config: Config, nome: str) -> bool:
         return False
     try:
         if os.name == "nt":
-            subprocess.run(
+            esito = subprocess.run(
                 ["taskkill", "/PID", str(esecuzione.pid), "/T", "/F"],
                 capture_output=True,
                 check=False,
             )
+            if esito.returncode != 0 and processo_vivo(
+                esecuzione.pid, esecuzione.creazione_processo
+            ):
+                raise RunError(
+                    f"taskkill non ha fermato il processo {esecuzione.pid} "
+                    f"(codice {esito.returncode})"
+                )
         else:
             os.kill(esecuzione.pid, signal.SIGTERM)
     except OSError as errore:
@@ -414,6 +460,7 @@ def confronto(config: Config) -> list[dict[str, Any]]:
 
 
 __all__ = [
+    "CONFIGURAZIONE",
     "DIARIO",
     "REGISTRO",
     "Esecuzione",

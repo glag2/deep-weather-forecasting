@@ -1,0 +1,678 @@
+{
+  "url": "https://surfobs.climate.copernicus.eu/dataaccess/access_apgd.php",
+  "retrieved_utc": "2026-10-11T13:11:26.988373+00:00",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 11 Oct 2026 13:11:49 GMT",
+    "Content-Type": "text/html; charset=UTF-8"
+  },
+  "response_bytes_read": 100753,
+  "relevant_visible_text": [
+    "APGD data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2",
+    "APGD data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2",
+    "APGD data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed te",
+    "APGD data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature ext",
+    "APGD data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes ",
+    "APGD data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How t",
+    "APGD data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ",
+    "APGD data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences d",
+    "APGD data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS ",
+    "D data access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS updates Indi",
+    " access Skip to main content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS updates Indices dic",
+    "ain content C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS updates Indices dictionary Uncertai",
+    "a E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS updates Indices dictionary Uncertainty on the indices User m",
+    "ata access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known iss",
+    "ss LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data",
+    "ry 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average",
+    " All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Differences daily, monthly and full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpin",
+    "o use ensemble datasets Differences daily, monthly and full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the datase",
+    " ensemble datasets Differences daily, monthly and full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is ",
+    "aily, monthly and full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ obser",
+    " monthly and full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observatio",
+    " full E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks o",
+    "E-OBS updates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a hi",
+    "pdates Indices dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topo",
+    " dictionary Uncertainty on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topograph",
+    "ionary Uncertainty on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography wor",
+    "on the indices User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a pro",
+    "ces User manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a probabil",
+    "ser manuals Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a probabilistic",
+    " Known issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a probabilistic precipitati",
+    " issues in E-OBS MENU APGD data access You are here Home » APGD data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a probabilistic precipitation analysis fo",
+    "D data access APGD (Alpine precipitation grid dataset) is a high-resolution grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a probabilistic precipitation analysis for the Alpine region has been calculated (APGDEns) as pa",
+    "ion grid dataset of daily precipitation developed at MeteoSwiss and covering the entire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a probabilistic precipitation analysis for the Alpine region has been calculated (APGDEns) as part of the EU FP7 UERRA project. The method derives an ensemble that re",
+    "ire Alpine region. It was established as part of the EU FP7 EURO4M project. APGD incorporates more than 5500 rain-gauge measurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a probabilistic precipitation analysis for the Alpine region has been calculated (APGDEns) as part of the EU FP7 UERRA project. The method derives an ensemble that represents the Bayesian predictive distribution of the available information from rain-g",
+    "asurements on average per day for the Alpine sections of Austria, Croatia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a probabilistic precipitation analysis for the Alpine region has been calculated (APGDEns) as part of the EU FP7 UERRA project. The method derives an ensemble that represents the Bayesian predictive distribution of the available information from rain-gauge data. The data is provided as ensembles of area-average precipitation over more than 500 hydrological catchments in",
+    "ia, France, Germany, Italy, Slovenia and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a probabilistic precipitation analysis for the Alpine region has been calculated (APGDEns) as part of the EU FP7 UERRA project. The method derives an ensemble that represents the Bayesian predictive distribution of the available information from rain-gauge data. The data is provided as ensembles of area-average precipitation over more than 500 hydrological catchments in the Alps. More information can be found on the APGD webpage . For questi",
+    "a and Switzerland. With 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a probabilistic precipitation analysis for the Alpine region has been calculated (APGDEns) as part of the EU FP7 UERRA project. The method derives an ensemble that represents the Bayesian predictive distribution of the available information from rain-gauge data. The data is provided as ensembles of area-average precipitation over more than 500 hydrological catchments in the Alps. More information can be found on the APGD webpage . For questions regarding the datasets, pleas",
+    "h 10-15 km station spacing, the dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a probabilistic precipitation analysis for the Alpine region has been calculated (APGDEns) as part of the EU FP7 UERRA project. The method derives an ensemble that represents the Bayesian predictive distribution of the available information from rain-gauge data. The data is provided as ensembles of area-average precipitation over more than 500 hydrological catchments in the Alps. More information can be found on the APGD webpage . For questions regarding the datasets, please contact MeteoSwiss . Actual v",
+    " dataset is one of the densest in-situ observation networks over a high-alpine topography worldwide. Using APGD, a probabilistic precipitation analysis for the Alpine region has been calculated (APGDEns) as part of the EU FP7 UERRA project. The method derives an ensemble that represents the Bayesian predictive distribution of the available information from rain-gauge data. The data is provided as ensembles of area-average precipitation over more than 500 hydrological catchments in the Alps. More information can be found on the APGD webpage . For questions regarding the datasets, please contact MeteoSwiss . Actual version, user guide and u",
+    "itu observation networks over a high-alpine topography worldwide. Using APGD, a probabilistic precipitation analysis for the Alpine region has been calculated (APGDEns) as part of the EU FP7 UERRA project. The method derives an ensemble that represents the Bayesian predictive distribution of the available information from rain-gauge data. The data is provided as ensembles of area-average precipitation over more than 500 hydrological catchments in the Alps. More information can be found on the APGD webpage . For questions regarding the datasets, please contact MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are",
+    "t of the EU FP7 UERRA project. The method derives an ensemble that represents the Bayesian predictive distribution of the available information from rain-gauge data. The data is provided as ensembles of area-average precipitation over more than 500 hydrological catchments in the Alps. More information can be found on the APGD webpage . For questions regarding the datasets, please contact MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Pro",
+    "U FP7 UERRA project. The method derives an ensemble that represents the Bayesian predictive distribution of the available information from rain-gauge data. The data is provided as ensembles of area-average precipitation over more than 500 hydrological catchments in the Alps. More information can be found on the APGD webpage . For questions regarding the datasets, please contact MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product docum",
+    "emble that represents the Bayesian predictive distribution of the available information from rain-gauge data. The data is provided as ensembles of area-average precipitation over more than 500 hydrological catchments in the Alps. More information can be found on the APGD webpage . For questions regarding the datasets, please contact MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The fi",
+    "a. The data is provided as ensembles of area-average precipitation over more than 500 hydrological catchments in the Alps. More information can be found on the APGD webpage . For questions regarding the datasets, please contact MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices",
+    "a-average precipitation over more than 500 hydrological catchments in the Alps. More information can be found on the APGD webpage . For questions regarding the datasets, please contact MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files",
+    "drological catchments in the Alps. More information can be found on the APGD webpage . For questions regarding the datasets, please contact MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGD",
+    "e information can be found on the APGD webpage . For questions regarding the datasets, please contact MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95",
+    "tion can be found on the APGD webpage . For questions regarding the datasets, please contact MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interqu",
+    "n the APGD webpage . For questions regarding the datasets, please contact MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Ind",
+    " questions regarding the datasets, please contact MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual prec",
+    "the datasets, please contact MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Fre",
+    "ct MeteoSwiss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 m",
+    "iss . Actual version, user guide and update policy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fracti",
+    "licy APGD and APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation",
+    " APGDEns are static datasets (not updated). Dataset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDE",
+    "taset Release date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | re",
+    "ease date Period covered User guide APGD 2013 1971-01-01 - 2008-12-31 Product documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative en",
+    "duct documentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | rel",
+    "mentation APGDEns 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ens",
+    "s 2019 1971-01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ensemble spread [-] C",
+    "01-01 - 2008-12-31 Product documentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ensemble spread [-] Citation an",
+    "umentation APGD and APGDEns example visualizations The files below contain visualizations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ensemble spread [-] Citation and acknowledgement Whenever you publish ",
+    "zations of APGD and APGDEns for the period from 1971-2008 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ensemble spread [-] Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should",
+    "8 of some indices for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ensemble spread [-] Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. AP",
+    "ces for precipitation over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ensemble spread [-] Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DO",
+    "tion over the Alps. The files are in JPEG format. The ensemble spread in APGDEns is expressed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ensemble spread [-] Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Gridda",
+    "essed as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ensemble spread [-] Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Griddata/APGD/1.0 \"Isotta, Francesco A.; Frei, Christoph; Weilguni, Viktor; Tadic, Mel",
+    "as the relative 95% interquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ensemble spread [-] Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Griddata/APGD/1.0 \"Isotta, Francesco A.; Frei, Christoph; Weilguni, Viktor; Tadic, Melita Percec; La",
+    "nterquantile. Dataset Index APGD Mean annual precipitation [mm/year] Frequency of wet days (≥1 mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ensemble spread [-] Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Griddata/APGD/1.0 \"Isotta, Francesco A.; Frei, Christoph; Weilguni, Viktor; Tadic, Melita Percec; Lassegues, Pie",
+    " mm) [fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ensemble spread [-] Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Griddata/APGD/1.0 \"Isotta, Francesco A.; Frei, Christoph; Weilguni, Viktor; Tadic, Melita Percec; Lassegues, Pierre; Rudolf, Bruno; Pavan, Valentina; Cacciamani, Carlo; Antolini, Gabriele; Ratto, Sara M.; Mu",
+    "fraction] Mean of annual maximum daily precipitation [mm/d] APGDEns Wet day (≥1 mm) intensity (median [mm] | relative ensemble spread [-] 95% quantile of daily precipitation (median) [mm] | relative ensemble spread [-] Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Griddata/APGD/1.0 \"Isotta, Francesco A.; Frei, Christoph; Weilguni, Viktor; Tadic, Melita Percec; Lassegues, Pierre; Rudolf, Bruno; Pavan, Valentina; Cacciamani, Carlo; Antolini, Gabriele; Ratto, Sara M.; Munari, Michela;",
+    "e of daily precipitation (median) [mm] | relative ensemble spread [-] Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Griddata/APGD/1.0 \"Isotta, Francesco A.; Frei, Christoph; Weilguni, Viktor; Tadic, Melita Percec; Lassegues, Pierre; Rudolf, Bruno; Pavan, Valentina; Cacciamani, Carlo; Antolini, Gabriele; Ratto, Sara M.; Munari, Michela; Micheletti, Stefano; Bonati, Veronica; Lussana, Cristian; Ronchi, Christian; Panettieri, Elvio; Marigo, Gianni and Vertacnik, Gregor, 2014:",
+    "ly precipitation (median) [mm] | relative ensemble spread [-] Citation and acknowledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Griddata/APGD/1.0 \"Isotta, Francesco A.; Frei, Christoph; Weilguni, Viktor; Tadic, Melita Percec; Lassegues, Pierre; Rudolf, Bruno; Pavan, Valentina; Cacciamani, Carlo; Antolini, Gabriele; Ratto, Sara M.; Munari, Michela; Micheletti, Stefano; Bonati, Veronica; Lussana, Cristian; Ronchi, Christian; Panettieri, Elvio; Marigo, Gianni and Vertacnik, Gregor, 2014: The cli",
+    "owledgement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Griddata/APGD/1.0 \"Isotta, Francesco A.; Frei, Christoph; Weilguni, Viktor; Tadic, Melita Percec; Lassegues, Pierre; Rudolf, Bruno; Pavan, Valentina; Cacciamani, Carlo; Antolini, Gabriele; Ratto, Sara M.; Munari, Michela; Micheletti, Stefano; Bonati, Veronica; Lussana, Cristian; Ronchi, Christian; Panettieri, Elvio; Marigo, Gianni and Vertacnik, Gregor, 2014: The climate of daily precipitation in the Alps: development and analysis of a high-res",
+    "ement Whenever you publish research or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Griddata/APGD/1.0 \"Isotta, Francesco A.; Frei, Christoph; Weilguni, Viktor; Tadic, Melita Percec; Lassegues, Pierre; Rudolf, Bruno; Pavan, Valentina; Cacciamani, Carlo; Antolini, Gabriele; Ratto, Sara M.; Munari, Michela; Micheletti, Stefano; Bonati, Veronica; Lussana, Cristian; Ronchi, Christian; Panettieri, Elvio; Marigo, Gianni and Vertacnik, Gregor, 2014: The climate of daily precipitation in the Alps: development and analysis of a high-resolutio",
+    "earch or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Griddata/APGD/1.0 \"Isotta, Francesco A.; Frei, Christoph; Weilguni, Viktor; Tadic, Melita Percec; Lassegues, Pierre; Rudolf, Bruno; Pavan, Valentina; Cacciamani, Carlo; Antolini, Gabriele; Ratto, Sara M.; Munari, Michela; Micheletti, Stefano; Bonati, Veronica; Lussana, Cristian; Ronchi, Christian; Panettieri, Elvio; Marigo, Gianni and Vertacnik, Gregor, 2014: The climate of daily precipitation in the Alps: development and analysis of a high-resolution grid dataset from pan-Alpine",
+    "h or applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Griddata/APGD/1.0 \"Isotta, Francesco A.; Frei, Christoph; Weilguni, Viktor; Tadic, Melita Percec; Lassegues, Pierre; Rudolf, Bruno; Pavan, Valentina; Cacciamani, Carlo; Antolini, Gabriele; Ratto, Sara M.; Munari, Michela; Micheletti, Stefano; Bonati, Veronica; Lussana, Cristian; Ronchi, Christian; Panettieri, Elvio; Marigo, Gianni and Vertacnik, Gregor, 2014: The climate of daily precipitation in the Alps: development and analysis of a high-resolution grid dataset from pan-Alpine rai",
+    "applications based on these gridded data products, you should include the following acknowledgement and citations. APGD: Dataset DOI: 10.18751/Climate/Griddata/APGD/1.0 \"Isotta, Francesco A.; Frei, Christoph; Weilguni, Viktor; Tadic, Melita Percec; Lassegues, Pierre; Rudolf, Bruno; Pavan, Valentina; Cacciamani, Carlo; Antolini, Gabriele; Ratto, Sara M.; Munari, Michela; Micheletti, Stefano; Bonati, Veronica; Lussana, Cristian; Ronchi, Christian; Panettieri, Elvio; Marigo, Gianni and Vertacnik, Gregor, 2014: The climate of daily precipitation in the Alps: development and analysis of a high-resolution grid dataset from pan-Alpine rain-gau",
+    "ela; Micheletti, Stefano; Bonati, Veronica; Lussana, Cristian; Ronchi, Christian; Panettieri, Elvio; Marigo, Gianni and Vertacnik, Gregor, 2014: The climate of daily precipitation in the Alps: development and analysis of a high-resolution grid dataset from pan-Alpine rain-gauge data, INTERNATIONAL JOURNAL OF CLIMATOLOGY, 34, 1657-1675, doi: 10.1002/joc.3794\" Website APGDEns: \"Frei, Christoph and Isotta, Francesco A., 2019: Ensemble Spatial Precipitation Analysis from Rain-Gauge Data Methodology and Application in the European Alps, JOURNAL OF GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available f",
+    "icheletti, Stefano; Bonati, Veronica; Lussana, Cristian; Ronchi, Christian; Panettieri, Elvio; Marigo, Gianni and Vertacnik, Gregor, 2014: The climate of daily precipitation in the Alps: development and analysis of a high-resolution grid dataset from pan-Alpine rain-gauge data, INTERNATIONAL JOURNAL OF CLIMATOLOGY, 34, 1657-1675, doi: 10.1002/joc.3794\" Website APGDEns: \"Frei, Christoph and Isotta, Francesco A., 2019: Ensemble Spatial Precipitation Analysis from Rain-Gauge Data Methodology and Application in the European Alps, JOURNAL OF GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available for non-commerc",
+    "i, Christian; Panettieri, Elvio; Marigo, Gianni and Vertacnik, Gregor, 2014: The climate of daily precipitation in the Alps: development and analysis of a high-resolution grid dataset from pan-Alpine rain-gauge data, INTERNATIONAL JOURNAL OF CLIMATOLOGY, 34, 1657-1675, doi: 10.1002/joc.3794\" Website APGDEns: \"Frei, Christoph and Isotta, Francesco A., 2019: Ensemble Spatial Precipitation Analysis from Rain-Gauge Data Methodology and Application in the European Alps, JOURNAL OF GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available for non-commercial use upon registration on the APGD webpage . APGDEns is ",
+    "n; Panettieri, Elvio; Marigo, Gianni and Vertacnik, Gregor, 2014: The climate of daily precipitation in the Alps: development and analysis of a high-resolution grid dataset from pan-Alpine rain-gauge data, INTERNATIONAL JOURNAL OF CLIMATOLOGY, 34, 1657-1675, doi: 10.1002/joc.3794\" Website APGDEns: \"Frei, Christoph and Isotta, Francesco A., 2019: Ensemble Spatial Precipitation Analysis from Rain-Gauge Data Methodology and Application in the European Alps, JOURNAL OF GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available for non-commercial use upon registration on the APGD webpage . APGDEns is free ",
+    "nettieri, Elvio; Marigo, Gianni and Vertacnik, Gregor, 2014: The climate of daily precipitation in the Alps: development and analysis of a high-resolution grid dataset from pan-Alpine rain-gauge data, INTERNATIONAL JOURNAL OF CLIMATOLOGY, 34, 1657-1675, doi: 10.1002/joc.3794\" Website APGDEns: \"Frei, Christoph and Isotta, Francesco A., 2019: Ensemble Spatial Precipitation Analysis from Rain-Gauge Data Methodology and Application in the European Alps, JOURNAL OF GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available for non-commercial use upon registration on the APGD webpage . APGDEns is free for n",
+    "Marigo, Gianni and Vertacnik, Gregor, 2014: The climate of daily precipitation in the Alps: development and analysis of a high-resolution grid dataset from pan-Alpine rain-gauge data, INTERNATIONAL JOURNAL OF CLIMATOLOGY, 34, 1657-1675, doi: 10.1002/joc.3794\" Website APGDEns: \"Frei, Christoph and Isotta, Francesco A., 2019: Ensemble Spatial Precipitation Analysis from Rain-Gauge Data Methodology and Application in the European Alps, JOURNAL OF GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available for non-commercial use upon registration on the APGD webpage . APGDEns is free for non-commercial resea",
+    " Vertacnik, Gregor, 2014: The climate of daily precipitation in the Alps: development and analysis of a high-resolution grid dataset from pan-Alpine rain-gauge data, INTERNATIONAL JOURNAL OF CLIMATOLOGY, 34, 1657-1675, doi: 10.1002/joc.3794\" Website APGDEns: \"Frei, Christoph and Isotta, Francesco A., 2019: Ensemble Spatial Precipitation Analysis from Rain-Gauge Data Methodology and Application in the European Alps, JOURNAL OF GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available for non-commercial use upon registration on the APGD webpage . APGDEns is free for non-commercial research and non-comm",
+    "analysis of a high-resolution grid dataset from pan-Alpine rain-gauge data, INTERNATIONAL JOURNAL OF CLIMATOLOGY, 34, 1657-1675, doi: 10.1002/joc.3794\" Website APGDEns: \"Frei, Christoph and Isotta, Francesco A., 2019: Ensemble Spatial Precipitation Analysis from Rain-Gauge Data Methodology and Application in the European Alps, JOURNAL OF GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available for non-commercial use upon registration on the APGD webpage . APGDEns is free for non-commercial research and non-commercial education projects upon request from MeteoSwiss . News 11 September 2026 Monthly E-",
+    " INTERNATIONAL JOURNAL OF CLIMATOLOGY, 34, 1657-1675, doi: 10.1002/joc.3794\" Website APGDEns: \"Frei, Christoph and Isotta, Francesco A., 2019: Ensemble Spatial Precipitation Analysis from Rain-Gauge Data Methodology and Application in the European Alps, JOURNAL OF GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available for non-commercial use upon registration on the APGD webpage . APGDEns is free for non-commercial research and non-commercial education projects upon request from MeteoSwiss . News 11 September 2026 Monthly E-OBS updates released 13 August 2026 Monthly E-OBS updates released 15 July 2026 Mont",
+    "34, 1657-1675, doi: 10.1002/joc.3794\" Website APGDEns: \"Frei, Christoph and Isotta, Francesco A., 2019: Ensemble Spatial Precipitation Analysis from Rain-Gauge Data Methodology and Application in the European Alps, JOURNAL OF GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available for non-commercial use upon registration on the APGD webpage . APGDEns is free for non-commercial research and non-commercial education projects upon request from MeteoSwiss . News 11 September 2026 Monthly E-OBS updates released 13 August 2026 Monthly E-OBS updates released 15 July 2026 Monthly E-OBS updates released 12 ",
+    "nalysis from Rain-Gauge Data Methodology and Application in the European Alps, JOURNAL OF GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available for non-commercial use upon registration on the APGD webpage . APGDEns is free for non-commercial research and non-commercial education projects upon request from MeteoSwiss . News 11 September 2026 Monthly E-OBS updates released 13 August 2026 Monthly E-OBS updates released 15 July 2026 Monthly E-OBS updates released 12 June 2026 Monthly E-OBS updates released 29 May 2026 E-OBSv33.0e has been released 15 May 2026 Monthly E-OBS updates released 29 April 2",
+    "Alps, JOURNAL OF GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available for non-commercial use upon registration on the APGD webpage . APGDEns is free for non-commercial research and non-commercial education projects upon request from MeteoSwiss . News 11 September 2026 Monthly E-OBS updates released 13 August 2026 Monthly E-OBS updates released 15 July 2026 Monthly E-OBS updates released 12 June 2026 Monthly E-OBS updates released 29 May 2026 E-OBSv33.0e has been released 15 May 2026 Monthly E-OBS updates released 29 April 2026 Monthly E-OBS updates released 12 February 2026 Monthly E-OBS updates",
+    "F GEOPHYSICAL RESEARCH ATMOSPHERES, in review.\" Terms of use and access APGD is freely available for non-commercial use upon registration on the APGD webpage . APGDEns is free for non-commercial research and non-commercial education projects upon request from MeteoSwiss . News 11 September 2026 Monthly E-OBS updates released 13 August 2026 Monthly E-OBS updates released 15 July 2026 Monthly E-OBS updates released 12 June 2026 Monthly E-OBS updates released 29 May 2026 E-OBSv33.0e has been released 15 May 2026 Monthly E-OBS updates released 29 April 2026 Monthly E-OBS updates released 12 February 2026 Monthly E-OBS updates (except global",
+    "tes and monthly E-OBS indices updates released 20 May 2023 Monthly E-OBS updates and monthly E-OBS indices updates released 8 May 2023 Mean temperature for the period 1960-1969 has been replaced in E-OBSv27.0e as only the northern part of Europe was included. Other periods and elements remained unchanged. 20 April 2023 Annual State-of-the-climate 2022 released 13 April 2023 Monthly E-OBS updates and monthly E-OBS indices updates released 11 April 2023 E-OBSv27.0e has been released More news Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec ",
+    " updates released 8 May 2023 Mean temperature for the period 1960-1969 has been replaced in E-OBSv27.0e as only the northern part of Europe was included. Other periods and elements remained unchanged. 20 April 2023 Annual State-of-the-climate 2022 released 13 April 2023 Monthly E-OBS updates and monthly E-OBS indices updates released 11 April 2023 E-OBSv27.0e has been released More news Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicato",
+    "pdates and monthly E-OBS indices updates released 11 April 2023 E-OBSv27.0e has been released More news Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed te",
+    "onthly E-OBS indices updates released 11 April 2023 E-OBSv27.0e has been released More news Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature ext",
+    "E-OBS indices updates released 11 April 2023 E-OBSv27.0e has been released More news Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes ",
+    "tes released 11 April 2023 E-OBSv27.0e has been released More news Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How t",
+    "eased 11 April 2023 E-OBSv27.0e has been released More news Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ",
+    " has been released More news Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dicti",
+    "Cookies Privacy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, mont",
+    "acy Contact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, monthly and full",
+    "ntact us About C3S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, monthly and full E-OBS ",
+    "S Main menu C3S Home Data E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, monthly and full E-OBS updates Uncertai",
+    "a E-OBS (Daily) Data access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, monthly and full E-OBS updates Uncertainty on the indices User m",
+    "ata access NGCD (Daily) Data access NGCD_Rec (Monthly) Data access LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, monthly and full E-OBS updates Uncertainty on the indices User manuals Known iss",
+    "ss LAPrec (Monthly) Data access APGD (Daily, external) Data access CarpatClim (Daily, external) Data access Indicators E-OBS Indices access NGCD Indices access APGD Indices access CarpatClim Indices access State-of-the-climate Monthly reports May 2021 April 2021 March 2021 February 2021 January 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, monthly and full E-OBS updates Uncertainty on the indices User manuals Known issues in E-OBS",
+    "ry 2021 December 2020 All reports Annual reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, monthly and full E-OBS updates Uncertainty on the indices User manuals Known issues in E-OBS",
+    " reports 2023 2022 2021 2020 2019 2018 2017 All reports Observed temperature extremes User guidance How to use ensemble datasets Indices dictionary Differences daily, monthly and full E-OBS updates Uncertainty on the indices User manuals Known issues in E-OBS"
+  ],
+  "relevant_links": [
+    {
+      "text": "Data",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "E-OBS (Daily)",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "NGCD (Daily)",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_ngcd.php"
+    },
+    {
+      "text": "NGCD_Rec (Monthly)",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_ngcd_rec.php"
+    },
+    {
+      "text": "LAPrec (Monthly)",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_laprec.php"
+    },
+    {
+      "text": "APGD (Daily, external)",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "CarpatClim (Daily, external)",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_carpatclim.php"
+    },
+    {
+      "text": "Indicators",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices.php"
+    },
+    {
+      "text": "NGCD",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_ngcd_indices.php"
+    },
+    {
+      "text": "APGD",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_apgd_indices.php"
+    },
+    {
+      "text": "CarpatClim",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_carpatclim_indices.php"
+    },
+    {
+      "text": "State-of-the-climate",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Monthly reports",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Annual reports",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "User guidance",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "How to use ensemble datasets",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/use_ensembles.php"
+    },
+    {
+      "text": "APGD data access",
+      "href": "access_apgd.php"
+    },
+    {
+      "text": "APGD webpage",
+      "href": "https://www.meteoswiss.admin.ch/home/search.subpage.html/en/data/products/2015/alpine-precipitation.html"
+    },
+    {
+      "text": "Product documentation",
+      "href": "../documents/ProdDoc_APGD.pdf"
+    },
+    {
+      "text": "Product documentation",
+      "href": "../documents/ProdDoc_APGDEns.pdf"
+    },
+    {
+      "text": "Mean annual precipitation [mm/year]",
+      "href": "../images/mean_annual_precip_APGD.jpg"
+    },
+    {
+      "text": "Frequency of wet days (≥1 mm) [fraction]",
+      "href": "../images/Frequency_wet_days_APGD.jpg"
+    },
+    {
+      "text": "Mean of annual maximum daily precipitation [mm/d]",
+      "href": "../images/mean_annual_maximum_1-day_precipitation_APGD.jpg"
+    },
+    {
+      "text": "Wet day (≥1 mm) intensity (median [mm]",
+      "href": "../images/Wet_day_intensity_median_APGDEns.jpg"
+    },
+    {
+      "text": "relative ensemble spread [-]",
+      "href": "../images/Wet_day_intensity_spread_APGDEns.jpg"
+    },
+    {
+      "text": "95% quantile of daily precipitation (median) [mm]",
+      "href": "../images/Q95_median_APGDEns.jpg"
+    },
+    {
+      "text": "relative ensemble spread [-]",
+      "href": "../images/Q95_spread_APGDEns.jpg"
+    },
+    {
+      "text": "APGD webpage",
+      "href": "https://www.meteoswiss.admin.ch/home/search.subpage.html/en/data/products/2015/alpine-precipitation.html"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBSv33.0e",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBSv32.0e",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBSv32.0e",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices.php"
+    },
+    {
+      "text": "E-OBSv31.0e",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBSv31.0e",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBSv30.0e",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBSv30.0e",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBSv29.0e",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBSv28.0e",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBSv27.0e",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_months.php"
+    },
+    {
+      "text": "E-OBS indices",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices_months.php"
+    },
+    {
+      "text": "E-OBSv27.0e",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "Privacy",
+      "href": "https://climate.copernicus.eu/index.php/data-protection-and-privacy-statement"
+    },
+    {
+      "text": "Data",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "E-OBS (Daily)",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs.php"
+    },
+    {
+      "text": "NGCD (Daily)",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_ngcd.php"
+    },
+    {
+      "text": "NGCD_Rec (Monthly)",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_ngcd_rec.php"
+    },
+    {
+      "text": "LAPrec (Monthly)",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_laprec.php"
+    },
+    {
+      "text": "APGD (Daily, external)",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "CarpatClim (Daily, external)",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Data access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_carpatclim.php"
+    },
+    {
+      "text": "Indicators",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "E-OBS",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_eobs_indices.php"
+    },
+    {
+      "text": "NGCD",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_ngcd_indices.php"
+    },
+    {
+      "text": "APGD",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_apgd_indices.php"
+    },
+    {
+      "text": "CarpatClim",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Indices access",
+      "href": "https://surfobs.climate.copernicus.eu/dataaccess/access_carpatclim_indices.php"
+    },
+    {
+      "text": "State-of-the-climate",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Monthly reports",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "Annual reports",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "User guidance",
+      "href": "/dataaccess/access_apgd.php"
+    },
+    {
+      "text": "How to use ensemble datasets",
+      "href": "https://surfobs.climate.copernicus.eu/userguidance/use_ensembles.php"
+    }
+  ]
+}

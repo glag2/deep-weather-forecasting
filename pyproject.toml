@@ -23,6 +23,9 @@ dependencies = [
     "pyyaml>=6.0",
     "pydantic>=2.9",
     "tqdm>=4.67",
+    "h5py>=3.12",
+    # Serve all'addestramento (scripts/train_model.py), non solo alla dashboard.
+    "psutil>=7.2",
 ]
 
 [project.optional-dependencies]
@@ -35,11 +38,10 @@ notebooks = [
 # ne' per prevedere, e non deve appesantire l'immagine di esecuzione.
 dashboard = [
     "streamlit>=1.40",
-    "psutil>=6.0",
 ]
-
-[project.scripts]
-dwf = "dwf.cli:main"
+satellite = [
+    "pyhdf>=0.11",
+]
 
 [dependency-groups]
 dev = [

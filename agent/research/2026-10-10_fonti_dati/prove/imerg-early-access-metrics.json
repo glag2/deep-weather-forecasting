@@ -1,0 +1,30 @@
+{
+  "recorded_at_utc": "2026-10-10T21:36:02.337Z",
+  "granule_id": "3B-HHR-E.MS.MRG.3IMERG.20261010-S133000-E135959.0810.V07C.HDF5",
+  "data_host": "data.gesdisc.earthdata.nasa.gov",
+  "anonymous_head": {
+    "source_status": 303,
+    "redirect_host": "d2b3c3wh8s6en5.cloudfront.net",
+    "asset_status": 200,
+    "content_type": "application/x-troff-ms",
+    "content_length_bytes": 7173944,
+    "payload_bytes_read": 0
+  },
+  "anonymous_range_get": {
+    "range_requested": "bytes=0-7",
+    "source_status": 303,
+    "redirect_host": "d2b3c3wh8s6en5.cloudfront.net",
+    "asset_status": 302,
+    "authentication_host": "urs.earthdata.nasa.gov",
+    "authentication_path": "/oauth/authorize",
+    "payload_bytes_received": 0,
+    "sample_retained": false,
+    "redirect_followed": false
+  },
+  "policy": {
+    "source_url": "https://gpm.nasa.gov/data/policy",
+    "statement": "Processed GPM and TRMM data are freely available; users are asked to acknowledge and cite the dataset.",
+    "license_identifier_stated": false,
+    "citation_instructions_available": true
+  }
+}

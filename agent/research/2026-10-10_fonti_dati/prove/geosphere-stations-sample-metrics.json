@@ -1,0 +1,43 @@
+{
+  "dataset": "klima-v1-1h",
+  "station_id": "19505",
+  "station_name": "SILLIAN",
+  "request_url": "https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v1-1h",
+  "request_parameters": {
+    "parameters": "RSX",
+    "station_ids": "19505",
+    "start": "2024-08-31T00:00",
+    "end": "2024-09-01T23:00",
+    "output_format": "csv"
+  },
+  "sample_deleted": true,
+  "observation_values_retained": false,
+  "http_status": 200,
+  "response_headers": {
+    "Content-Type": "text/csv; charset=utf-8",
+    "Content-Length": "1601",
+    "Date": "Sat, 10 Oct 2026 20:53:05 GMT"
+  },
+  "request_url_final": "https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v1-1h?parameters=RSX&station_ids=19505&start=2024-08-31T00%3A00&end=2024-09-01T23%3A00&output_format=csv",
+  "response_bytes": 1601,
+  "sha256": "ad29154dff58203ed8a1418d9e5dee1a535b21b0c1e742812fd3d7c257bcfb95",
+  "request_started_utc": "2026-10-10T20:53:00.354152+00:00",
+  "rilevato_utc": "2026-10-10T20:53:00.354152+00:00",
+  "request_elapsed_seconds": 2.22,
+  "csv_columns": [
+    "time",
+    "station",
+    "RSX"
+  ],
+  "row_count": 48,
+  "timestamp_column": "time",
+  "first_timestamp": "2024-08-31T00:00+00:00",
+  "last_timestamp": "2024-09-01T23:00+00:00",
+  "precipitation_column": "RSX",
+  "precipitation_unit": "mm",
+  "non_missing_value_count": 48,
+  "missing_value_count": 0,
+  "minimum_value": 0.0,
+  "maximum_value": 3.9,
+  "latency_note": "Request duration and historical valid times do not measure publication latency."
+}

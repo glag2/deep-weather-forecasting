@@ -1,0 +1,116 @@
+# Mese pilota della fase 2: pioggia e neve sulle 6 ore che terminano sullo slot.
+# Solo verifica di download, peso, tempi e ingestione; non si addestra. Gennaio 2021
+# attraversa il cambio d'anno ed e' fuori dal periodo riservato del contratto.
+region:
+  name: euro_atlantic
+  north: 75.0
+  west: -40.0
+  south: 10.0
+  east: 60.0
+  grid: 0.25
+
+time:
+  start: "2021-01-01"
+  end: "2021-01-31"
+  slot_hours: [0, 6, 12, 18]
+  accum_window_hours: 6
+  accum_alignment: precedente
+
+variables:
+  instantaneous:
+    - 2m_temperature
+  accumulated:
+    - total_precipitation
+    - snowfall
+  pressure: []
+  static: []
+
+targets:
+  - name: tp
+    head: hurdle
+    threshold: 0.0001
+  - name: sf
+    head: fraction_of
+    reference: tp
+
+features:
+  tendency_lags: [1, 3, 9]
+  include_wind_speed: false
+  include_time_encoding: true
+  include_static: false
+  include_latitude_encoding: true
+  include_longitude_encoding: true
+  topographic_radii: []
+
+windows:
+  # Finestre corte: con 124 slot quelle di H (30) non entrano nei blocchi val e test.
+  input_slots: 10
+  output_slots: 4
+
+split:
+  # Un solo mese: blocchi cronologici piccoli, servono solo a chiudere il catalogo.
+  mode: chronological
+  initial_train_days: 330
+  val_days: 60
+  test_days: 90
+  step_days: 90
+  expanding: true
+  n_folds: null
+  gap_slots: 1
+  train_fraction: 0.7
+  val_fraction: 0.15
+
+model:
+  architecture: window_gist
+  base_channels: 48
+  dropout: 0.0
+  variant: conv
+  anchor_diurnal: true
+  occurrence_anchor_logit: 0.0
+  patch: 4
+  embed_channels: 256
+  global_blocks: 4
+  heads: 8
+  temporal_mixer: true
+  post_refinement: false
+
+training:
+  seed: 1234
+  epochs: 40
+  batch_size: 1
+  crop_size: null
+  samples_per_epoch: 1024
+  windows_per_batch: 1
+  learning_rate: 0.0003
+  lr_schedule: cosine
+  warmup_fraction: 0.05
+  weight_decay: 0.00001
+  grad_clip_norm: 1.0
+  early_stopping_patience: 4
+  ema_decay: 0.999
+  input_noise_std: 0.0
+  channels_last: true
+  num_workers: 0
+  loss_weights:
+    gaussian: 1.0
+    precip_occurrence: 0.5
+    precip_amount: 1.0
+    snow_fraction: 0.5
+    spectral: 0.0
+    gradient: 0.0
+    tendency: 0.0
+    water_budget: 0.0
+    elevation_bias: 0.0
+
+paths:
+  data_root: datasets
+  raw_subdir: raw_pilota_6h
+  zarr_name: era5_pilota_6h.zarr
+  static_name: era5_static.zarr
+  tables_subdir: tables_pilota_6h
+  artifacts_subdir: artifacts_pilota_6h
+  models_subdir: pilota_6h
+
+download:
+  max_retries: 3
+  retry_backoff_seconds: 30

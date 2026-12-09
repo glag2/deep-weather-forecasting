@@ -23,10 +23,17 @@ from pathlib import Path
 from dwf.config import Config
 from dwf.data.dataset import sample_starts, target_specs
 from dwf.data.features import InputLayout
+from dwf.data.ingressi_ifs import LettoreDifferenzeIfs
 from dwf.models.heads import OutputLayout
 from dwf.models.losses import CompositeLoss
 from dwf.provenienza import impronta_configurazione
-from dwf.train import TrainingError, build_network, check_destination_free, fold_dir
+from dwf.train import (
+    TrainingError,
+    build_network,
+    check_destination_free,
+    fold_dir,
+    frequenze_soglie,
+)
 
 RADICE = Path(__file__).resolve().parents[1]
 
@@ -58,7 +65,7 @@ def verifica(nome: str, percorso: Path, fold: int) -> list[str]:
         return [f"layout non costruibile: {type(errore).__name__}: {errore}"]
 
     try:
-        rete = build_network(config, uscita, ingresso.n_channels)
+        rete = build_network(config, uscita, ingresso.n_channels, input_layout=ingresso)
         parametri = sum(p.numel() for p in rete.parameters())
     except Exception as errore:
         problemi.append(f"rete non costruibile: {type(errore).__name__}: {errore}")
@@ -72,6 +79,8 @@ def verifica(nome: str, percorso: Path, fold: int) -> list[str]:
             config.training.loss_weights,
             slot_hours=config.time.slot_hours,
             input_slots=config.windows.input_slots,
+            frequenze_soglie=frequenze_soglie(config),
+            soglie_solo_terra=config.training.soglie_neve_solo_terra,
         )
     except Exception as errore:
         problemi.append(f"perdita non costruibile: {type(errore).__name__}: {errore}")
@@ -99,10 +108,30 @@ def verifica(nome: str, percorso: Path, fold: int) -> list[str]:
     if mancanti:
         problemi.append(f"bersagli assenti fra le variabili ingerite: {mancanti}")
 
+    # Lo store delle differenze si apre solo all'avvio: assente o su un altro reticolo, la
+    # corsa si fermerebbe quando tocca a lei nella coda.
+    aumento = ""
+    if config.training.aumento_differenze_ifs:
+        try:
+            differenze = LettoreDifferenzeIfs(
+                config.differenze_ifs_path,
+                lunghezza=config.windows.input_slots,
+                forma=(config.region.n_lat, config.region.n_lon),
+                ore=config.time.slot_hours,
+                variabili=config.training.differenze_ifs_variabili,
+            )
+            aumento = f"differenze IFS-ERA5, sequenze per ora UTC {differenze.sequenze_per_ora}"
+        except Exception as errore:
+            problemi.append(
+                f"differenze IFS-ERA5 non utilizzabili: {type(errore).__name__}: {errore}"
+            )
+
     print(f"  canali {ingresso.n_channels} -> uscita {uscita.total_channels}, "
           f"parametri {parametri:,}, finestre {finestre}")
-    print(f"  destinazione {destinazione.relative_to(RADICE)}")
+    print(f"  destinazione {destinazione}")
     print(f"  impronta {impronta_configurazione(config)[:12]}")
+    if aumento:
+        print(f"  aumento con {aumento}")
     return problemi
 
 

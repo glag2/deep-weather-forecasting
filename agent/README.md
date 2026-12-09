@@ -16,10 +16,21 @@ before, read in this sequence:
 
 | order | file | answers |
 |---|---|---|
-| 1 | [`STATE.md`](STATE.md) | where we are now, what is running, what is broken |
-| 2 | [`PLAN.md`](PLAN.md) | what has to be done, in what order, with which completion criterion |
-| 3 | [`CONVENTIONS.md`](CONVENTIONS.md) | how work is done here, and which traps have already cost time |
-| 4 | [`DECISIONS.md`](DECISIONS.md) | why things are the way they are, with the measurements that prove it |
+| 1 | [`HANDOFF.md`](HANDOFF.md) | where we are now (21/10/2026), what to do next, restart commands |
+| 2 | [`WORKING_WITH_THE_AUTHOR.md`](WORKING_WITH_THE_AUTHOR.md) | the author's rules and preferences |
+| 3 | [`ENVIRONMENT.md`](ENVIRONMENT.md) | machine, paths, interpreters, XPU, OneDrive, memory, PowerShell traps |
+| 4 | [`todo.md`](todo.md) | the live plan (Italian), binding decisions D1-D7 |
+| 5 | [`RUNS.md`](RUNS.md) | every training run and its result |
+| 6 | [`CHAT_HISTORY.md`](CHAT_HISTORY.md) | chronology of the chats 19/08 -> 21/10 |
+| 7 | [`DECISIONS.md`](DECISIONS.md) | why things are the way they are, with the measurements that prove it |
+| 8 | [`CONVENTIONS.md`](CONVENTIONS.md) | how work is done here, and which traps have already cost time |
+
+`STATE.md` and `PLAN.md` describe August-September and are kept for history.
+
+Dated reports on finished work live in [`research/`](research/). Start from
+`research/2026-09-25_confronto_g_h_g2.md` for the current architecture result and
+`research/2026-09-22_letteratura_e_tempo_reale.md` for literature and realtime data.
+[`todo.md`](todo.md) holds only future work.
 
 `STATE.md` must be rewritten every time something really changes. `PLAN.md` must be
 updated by marking the finished steps and adding the ones that come up. `DECISIONS.md`

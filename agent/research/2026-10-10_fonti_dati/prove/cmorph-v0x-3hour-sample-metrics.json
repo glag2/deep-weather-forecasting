@@ -1,0 +1,32 @@
+{
+  "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2026/202610/CMORPH_V0.x_RAW_0.25deg-3HLY_20261009.bz2",
+  "retrieved_utc": "2026-10-11T12:58:48.615529+00:00",
+  "valid_file_date": "2026-10-09",
+  "valid_steps_utc": [
+    "00:00",
+    "03:00",
+    "06:00",
+    "09:00",
+    "12:00",
+    "15:00",
+    "18:00",
+    "21:00"
+  ],
+  "expected_uncompressed_bytes": 22118400,
+  "observation_values_retained": false,
+  "sample_deleted": true,
+  "http_status": 200,
+  "headers": {
+    "Content-Length": "1948433",
+    "Last-Modified": "Sat, 10 Oct 2026 19:56:39 GMT",
+    "Date": "Sun, 11 Oct 2026 12:59:11 GMT",
+    "Content-Type": "application/x-bzip2"
+  },
+  "response_bytes": 1948433,
+  "sha256_compressed": "e65307630cef6546e3a650ad3f2f69607ecca302c5a5273b172e27a59cd1b045",
+  "request_elapsed_seconds": 1.849,
+  "compression_signature_hex": "425a68",
+  "decompressed_bytes": 22118400,
+  "dimensions_match_control_file": true,
+  "last_step_to_last_modified_hours": 22.944166666666668
+}

@@ -14,13 +14,15 @@ Mediare sui punti esclusi spingerebbe il modello verso lo zero ovunque.
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 import torch
 import torch.nn.functional as F
 
+from dwf.data.inca import chiave_inca
 from dwf.models.heads import OutputLayout
+from dwf.models.window_gist.innesto import blocco_innesto
 from dwf.slots import expected_steps
 
 # Limiti della log-varianza prevista. Senza di essi la rete puo' minimizzare la NLL
@@ -48,6 +50,10 @@ KEY_ELEVATION = "elevation"
 # distano fra loro le scadenze.
 KEY_START_SLOT = "start_slot"
 
+# Chiave con cui il campione trasporta la terra del ritaglio, (B, H, W) in {0, 1}: con
+# `soglie_solo_terra` le teste per soglia si mediano solo li'.
+KEY_TERRA = "terra"
+
 # Numero di fasce di quota su cui si misura il bias sistematico. Poche fasce larghe: con
 # molte fasce ognuna contiene pochi punti e la media diventa rumore, che e' esattamente
 # cio' che il termine deve distinguere dal bias.
@@ -71,10 +77,12 @@ def masked_mean(values: torch.Tensor, mask: torch.Tensor | None) -> torch.Tensor
     """Media sui soli punti ammessi; zero se non ce ne sono abbastanza."""
     if mask is None:
         return values.mean()
-    peso = mask.sum()
-    if float(peso) < MIN_VALID_POINTS:
-        return values.sum() * 0.0
-    return (values * mask).sum() / peso
+    # Il peso si espande come i valori: un peso (B,1,H,W) su 9 scadenze conta 9 volte.
+    peso = mask.expand(torch.broadcast_shapes(values.shape, mask.shape)).sum().to(values.dtype)
+    # Scelta sul device e non con `float(peso)`: la lettura sull'host fermava la XPU a ogni
+    # termine della perdita. Con almeno MIN_VALID_POINTS punti il valore e' lo stesso.
+    media = (values * mask).sum() / peso.clamp_min(MIN_VALID_POINTS)
+    return torch.where(peso < MIN_VALID_POINTS, values.sum() * 0.0, media)
 
 
 def soft_clamp(
@@ -294,7 +302,7 @@ def temporal_tendency_loss(
     variazione_prevista = prediction.diff(dim=1)
     variazione_vera = target.diff(dim=1)
     if interval_hours is not None:
-        durata = interval_hours.to(prediction.dtype).reshape(
+        durata = interval_hours.to(device=prediction.device, dtype=prediction.dtype).reshape(
             -1, variazione_prevista.shape[1], 1, 1
         )
         if (durata <= 0).any():
@@ -417,7 +425,7 @@ def elevation_bias_loss(
     )
     residuo = prediction - target
 
-    livelli = torch.linspace(0.0, 1.0, bands + 1, dtype=torch.float32)[1:-1]
+    livelli = torch.linspace(0.0, 1.0, bands + 1, dtype=torch.float32, device=quota.device)[1:-1]
     bordi = (
         torch.quantile(quota.reshape(-1).to(torch.float32), livelli)
         if bands > 1
@@ -462,6 +470,17 @@ def slot_interval_hours(
     return [float(passi[(phase + indice) % len(passi)]) for indice in range(output_slots - 1)]
 
 
+def pesi_soglie(frequenze: Sequence[float]) -> tuple[float, ...]:
+    """Pesi H(p_0) / H(p_k) delle teste per soglia, con H l'entropia binaria in nat.
+
+    `frequenze` sono le frequenze climatologiche p_k degli eventi, dalla soglia piu' bassa.
+    L'entropia incrociata di una testa rara e' piccola anche quando la testa non ha imparato
+    nulla: il rapporto porta ogni soglia alla scala della prima, che resta a peso 1.
+    """
+    entropie = [-p * math.log(p) - (1.0 - p) * math.log1p(-p) for p in frequenze]
+    return tuple(entropie[0] / entropia for entropia in entropie)
+
+
 class CompositeLoss:
     """Somma pesata delle perdite di tutte le teste dichiarate nel layout."""
 
@@ -474,6 +493,7 @@ class CompositeLoss:
         ("weight_occurrence", "precip_occurrence"),
         ("weight_amount", "precip_amount"),
         ("weight_fraction", "snow_fraction"),
+        ("weight_thresholds", "snow_thresholds"),
         ("weight_spectral", "spectral"),
         ("weight_gradient", "gradient"),
         ("weight_tendency", "tendency"),
@@ -492,6 +512,8 @@ class CompositeLoss:
         weights: object,
         slot_hours: Sequence[int] | None = None,
         input_slots: int | None = None,
+        frequenze_soglie: Mapping[str, Sequence[float]] | None = None,
+        soglie_solo_terra: bool = False,
     ) -> None:
         self.layout = layout
         self.slot_hours = None if slot_hours is None else tuple(slot_hours)
@@ -528,6 +550,24 @@ class CompositeLoss:
                 f"gaussiane del layout: {sconosciute}. Teste disponibili: "
                 f"{sorted(teste_gaussiane)}"
             )
+        # Fail-closed: teste per soglia dichiarate ma con peso nullo resterebbero casuali.
+        if self.weight_thresholds <= 0.0 and any(
+            layout.threshold_components(variabile) for variabile in layout.variables
+        ):
+            raise ValueError(
+                "Teste per soglia (soglie_24h_mm) presenti ma loss_weights.snow_thresholds e' 0"
+            )
+        # Pesi per rarita' delle teste per soglia; un bersaglio assente ha tutti i pesi a 1.
+        self.pesi_soglie: dict[str, tuple[float, ...]] = {}
+        for variabile, frequenze in (frequenze_soglie or {}).items():
+            teste = layout.threshold_components(variabile)
+            if len(frequenze) != len(teste):
+                raise ValueError(
+                    f"Frequenze delle soglie di {variabile!r}: {len(frequenze)} valori per "
+                    f"{len(teste)} teste per soglia"
+                )
+            self.pesi_soglie[variabile] = pesi_soglie(frequenze)
+        self.soglie_solo_terra = soglie_solo_terra
         # Fail-closed: le scadenze non sono equidistanti, quindi una tendenza calcolata
         # senza sapere quanto distano fra loro mescola intervalli di 6 e di 12 ore. Se il
         # termine e' acceso, gli orari degli slot vanno dichiarati.
@@ -691,6 +731,23 @@ class CompositeLoss:
                 componenti[f"{variabile}_fraction"] = perdita_fr
                 totale = totale + self.weight_fraction * perdita_fr
 
+                soglie = self.layout.threshold_components(variabile)
+                if soglie:
+                    maschera_soglie = self._combina(
+                        _require(batch, f"mask_{variabile}_soglie"), peso_spaziale
+                    )
+                    if self.soglie_solo_terra:
+                        maschera_soglie = maschera_soglie * _require(batch, KEY_TERRA).unsqueeze(1)
+                    pesi = self.pesi_soglie.get(variabile, (1.0,) * len(soglie))
+                    for componente, peso in zip(soglie, pesi, strict=True):
+                        perdita_soglia = hurdle_occurrence_loss(
+                            self.layout.select(prediction, variabile, componente),
+                            _require(batch, f"target_{variabile}_{componente}"),
+                            maschera_soglie,
+                        )
+                        componenti[f"{variabile}_{componente}"] = perdita_soglia
+                        totale = totale + self.weight_thresholds * peso * perdita_soglia
+
             else:  # pragma: no cover - le teste ammesse sono validate a monte
                 raise ValueError(f"Testa non supportata nella perdita: {testa!r}")
 
@@ -705,21 +762,57 @@ def _require(batch: dict[str, torch.Tensor], key: str) -> torch.Tensor:
     return batch[key]
 
 
+@dataclass(frozen=True)
+class PerditaInnesto:
+    """Log-verosimiglianza gaussiana delle uscite a 1 km dell'innesto INCA, media sulle variabili.
+
+    Come le teste gaussiane grosse, la media prevista si somma all'ancora diurna del campione; le
+    maschere tolgono pixel e scadenze senza INCA. Restituisce il termine pesato e le componenti.
+    """
+
+    variabili: tuple[str, ...]
+    output_slots: int
+    peso: float
+
+    def __call__(
+        self, uscita_fine: torch.Tensor, batch: Mapping[str, torch.Tensor]
+    ) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
+        componenti = {}
+        for nome in self.variabili:
+            media = blocco_innesto(
+                uscita_fine, self.variabili, self.output_slots, nome, "mean"
+            ) + batch[chiave_inca("ancora", nome)]
+            log_var = blocco_innesto(
+                uscita_fine, self.variabili, self.output_slots, nome, "log_var"
+            )
+            componenti[f"innesto_{nome}"] = gaussian_nll(
+                media,
+                log_var,
+                batch[chiave_inca("bersaglio", nome)],
+                batch[chiave_inca("maschera", nome)],
+            )
+        totale = torch.stack(list(componenti.values())).mean()
+        return self.peso * totale, componenti
+
+
 __all__ = [
     "ELEVATION_BANDS",
     "KEY_ELEVATION",
     "KEY_SPATIAL_WEIGHT",
     "KEY_START_SLOT",
+    "KEY_TERRA",
     "MAX_LOG_VAR",
     "MIN_LOG_VAR",
     "CompositeLoss",
     "LossBreakdown",
+    "PerditaInnesto",
     "elevation_bias_loss",
     "fraction_loss",
     "gaussian_nll",
     "hurdle_amount_loss",
     "hurdle_occurrence_loss",
     "masked_mean",
+    "pesi_soglie",
     "slot_interval_hours",
     "soft_clamp",
     "spatial_gradient_loss",

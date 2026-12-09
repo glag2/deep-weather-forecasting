@@ -1,0 +1,5 @@
+# Prova delle stazioni in tempo reale come ingressi (todo A22): ricetta in quota + temperatura e
+# pioggia a 6 ore di GeoSphere, Bolzano, MeteoSvizzera e DWD. Parte con scripts\avvia_dopo.ps1 a
+# replica chiusa, con -Worker 2 -ValutaIfs -Riferimento h_6h_5g_sat_quota40: la valutazione e' il
+# confronto appaiato con la ricetta in quota (stesso seme).
+h_6h_5g_stazioni40

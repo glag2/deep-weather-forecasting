@@ -42,7 +42,13 @@ import xarray as xr
 
 from dwf.config import Config
 from dwf.data.download import pressure_kind
-from dwf.slots import GAP_LABEL, accumulation_hours, build_split_layout, split_labels
+from dwf.slots import (
+    GAP_LABEL,
+    accumulation_hours,
+    build_split_layout,
+    split_labels,
+    trailing_accumulation_times,
+)
 from dwf.tables import (
     FOLDS,
     SLOT_STATS,
@@ -97,22 +103,48 @@ def open_grib(path: Path, **kwargs: Any) -> xr.Dataset:
         raise IngestError(f"Impossibile aprire {path}: {type(exc).__name__}: {exc}") from exc
 
 
+# Scarto ammesso fra coordinate del file e reticolo configurato: l'arrotondamento al millesimo
+# di grado dei GRIB edizione 1, 250 volte sotto il passo nativo.
+TOLLERANZA_GRIGLIA_GRADI = 1e-3
+
+
 def check_grid(dataset: xr.Dataset, config: Config) -> None:
     """Verifica che la griglia del file coincida con quella configurata.
 
     Un disallineamento silenzioso produrrebbe tensori mescolati fra risoluzioni
-    diverse, difficilissimi da diagnosticare a valle.
+    diverse, difficilissimi da diagnosticare a valle. La forma non basta: i campi si
+    scrivono per posizione sotto gli assi dello store, quindi un dominio traslato, un passo
+    diverso o un asse invertito con le stesse dimensioni finirebbero sotto coordinate
+    sbagliate. Gli assi si confrontano per intero col reticolo configurato, prima di
+    scrivere qualunque cosa.
     """
     attesa = (config.region.n_lat, config.region.n_lon)
     trovata = (dataset.sizes.get("latitude"), dataset.sizes.get("longitude"))
     if trovata != attesa:
         raise IngestError(f"Griglia inattesa: attesa {attesa}, trovata {trovata}")
 
-    if float(dataset.latitude.values[0]) < float(dataset.latitude.values[-1]):
+    latitudini = np.asarray(dataset.latitude.values, dtype=np.float64)
+    longitudini = np.asarray(dataset.longitude.values, dtype=np.float64)
+    if float(latitudini[0]) < float(latitudini[-1]):
         raise IngestError(
             "Latitudine crescente: ERA5 la fornisce decrescente (da nord a sud) e il "
             "resto della pipeline assume quell'ordine"
         )
+    if not np.all(np.diff(latitudini) < 0):
+        raise IngestError("Latitudini ripetute o fuori ordine: devono scendere da nord a sud")
+    if not np.all(np.diff(longitudini) > 0):
+        raise IngestError("Longitudini ripetute o fuori ordine: devono salire da ovest a est")
+    for nome, trovati, attesi in (
+        ("latitudini", latitudini, config.region.latitudes),
+        ("longitudini", longitudini, config.region.longitudes),
+    ):
+        if not np.allclose(trovati, attesi, rtol=0.0, atol=TOLLERANZA_GRIGLIA_GRADI):
+            scarto = float(np.max(np.abs(trovati - attesi)))
+            raise IngestError(
+                f"Le {nome} del file ({trovati[0]:g} .. {trovati[-1]:g}) non sono quelle del "
+                f"reticolo configurato ({attesi[0]:g} .. {attesi[-1]:g}): scarto massimo "
+                f"{scarto:g} gradi, ammesso {TOLLERANZA_GRIGLIA_GRADI:g}"
+            )
 
 
 ACCUMULATED_DIMS = ("valid_time", "latitude", "longitude")
@@ -196,12 +228,13 @@ def initialize_store(config: Config, *, overwrite: bool = False) -> Path:
             "periodo_fine": config.time.end,
             "slot_hours": str(config.time.slot_hours),
             "accum_window_hours": config.time.accum_window_hours,
+            "accum_alignment": config.time.accum_alignment,
             "nota": "unita' native ERA5; le trasformazioni sono applicate a valle",
         },
     )
 
     destinazione.parent.mkdir(parents=True, exist_ok=True)
-    dataset.to_zarr(destinazione, mode="w", consolidated=True)
+    dataset.to_zarr(destinazione, mode="w", consolidated=True, zarr_format=2, write_empty_chunks=False, compute=False)
     return destinazione
 
 
@@ -321,58 +354,117 @@ def read_pressure(
     return risultato
 
 
-def read_accumulated(
-    config: Config, year: int, month: int, tempi: list[datetime]
-) -> dict[str, np.ndarray]:
-    """Aggrega i campi cumulati sulla finestra centrata su ogni slot.
+def accumulation_instants(
+    slot_time: datetime, window_hours: int, alignment: str = "centrata"
+) -> list[pd.Timestamp]:
+    """Istanti orari ERA5 della finestra di uno slot, senza fuso orario come nei GRIB.
 
-    Il totale della finestra e' la somma dei valori orari, perche' ogni valore ERA5
-    copre l'ora precedente al proprio istante valido.
+    ``centrata`` e' la definizione usata finora; ``precedente`` copre le ore che
+    terminano sullo slot, compatibile con i cumulati ECMWF ai passi 3 e 6.
     """
-    percorso = config.raw_dir / f"accumulated_{year:04d}-{month:02d}.grib"
-    finestra = config.time.accum_window_hours
+    if alignment == "centrata":
+        return [
+            pd.Timestamp(slot_time.replace(hour=ora, minute=0, tzinfo=None))
+            for ora in accumulation_hours(slot_time.hour, window_hours)
+        ]
+    if alignment == "precedente":
+        return [
+            pd.Timestamp(istante.replace(tzinfo=None))
+            for istante in trailing_accumulation_times(slot_time, window_hours)
+        ]
+    raise ValueError(f"Allineamento della finestra sconosciuto: {alignment!r}")
 
+
+def sum_accumulation_windows(
+    series: list[tuple[dict[pd.Timestamp, int], dict[str, np.ndarray]]],
+    windows: list[list[pd.Timestamp]],
+    source_name: str,
+) -> dict[str, np.ndarray]:
+    """Somma i valori orari di ogni finestra, cercandoli nelle serie nell'ordine dato.
+
+    Ogni serie e' la coppia (istante -> posizione, variabile -> array orario) di un file
+    mensile; piu' serie servono quando una finestra attraversa l'inizio del mese.
+    """
+    posizioni: list[list[tuple[int, int]]] = []
+    for finestra in windows:
+        trovati: list[tuple[int, int]] = []
+        for istante in finestra:
+            # Il GRIB mensile contiene anche ore del mese adiacente, tutte NaN.
+            sorgente = next(
+                (
+                    numero
+                    for numero, (indice, orari) in enumerate(series)
+                    if istante in indice
+                    and any(np.isfinite(valori[indice[istante]]).any() for valori in orari.values())
+                ),
+                None,
+            )
+            if sorgente is None:
+                raise IngestError(
+                    f"{source_name}: manca l'ora {istante} necessaria alla finestra "
+                    f"che termina a {finestra[-1]}"
+                )
+            trovati.append((sorgente, series[sorgente][0][istante]))
+        posizioni.append(trovati)
+
+    risultato: dict[str, np.ndarray] = {}
+    for nome in series[0][1]:
+        esempio = series[0][1][nome]
+        accumulato = np.empty((len(windows), *esempio.shape[-2:]), dtype=np.float32)
+        for posizione, trovati in enumerate(posizioni):
+            accumulato[posizione] = np.stack(
+                [series[sorgente][1][nome][indice] for sorgente, indice in trovati]
+            ).sum(axis=0)
+        spec = spec_by_cds_name_safe(nome)
+        if spec is not None and spec.non_negative:
+            # Le cumulate ERA5 hanno rumore numerico che puo' dare valori
+            # negativi minuscoli, privi di senso fisico.
+            np.clip(accumulato, 0.0, None, out=accumulato)
+        risultato[nome] = accumulato
+    return risultato
+
+
+def _hourly_accumulated(
+    config: Config, year: int, month: int
+) -> tuple[dict[pd.Timestamp, int], dict[str, np.ndarray]]:
+    percorso = config.raw_dir / f"accumulated_{year:04d}-{month:02d}.grib"
     with open_grib(percorso) as grezzo:
         check_grid(grezzo, config)
         dataset = flatten_accumulated(grezzo)
         disponibili = pd.to_datetime(dataset.valid_time.values)
         posizione_di = {momento: indice for indice, momento in enumerate(disponibili)}
+        orari = {
+            nome: np.asarray(dataset[nome].transpose(*ACCUMULATED_DIMS).values, dtype=np.float32)
+            for nome in dataset.data_vars
+        }
+    return posizione_di, orari
 
-        # Per ogni slot, gli istanti orari che compongono la sua finestra.
-        finestre: list[list[int]] = []
-        for momento in tempi:
-            ore = accumulation_hours(momento.hour, finestra)
-            indici: list[int] = []
-            for ora in ore:
-                istante = pd.Timestamp(momento.replace(hour=ora, minute=0, tzinfo=None))
-                indice = posizione_di.get(istante)
-                if indice is None:
-                    raise IngestError(
-                        f"{percorso.name}: manca l'ora {istante} necessaria alla "
-                        f"finestra dello slot {momento}"
-                    )
-                indici.append(indice)
-            finestre.append(indici)
 
-        risultato: dict[str, np.ndarray] = {}
-        for nome in dataset.data_vars:
-            # Si carica una volta la serie oraria completa e si somma per finestra:
-            # sommare direttamente su xarray creerebbe un array intermedio enorme.
-            orario = np.asarray(
-                dataset[nome].transpose(*ACCUMULATED_DIMS).values, dtype=np.float32
-            )
-            accumulato = np.empty(
-                (len(tempi), orario.shape[-2], orario.shape[-1]), dtype=np.float32
-            )
-            for posizione, indici in enumerate(finestre):
-                accumulato[posizione] = orario[indici].sum(axis=0)
-            spec = spec_by_cds_name_safe(nome)
-            if spec is not None and spec.non_negative:
-                # Le cumulate ERA5 hanno rumore numerico che puo' dare valori
-                # negativi minuscoli, privi di senso fisico.
-                np.clip(accumulato, 0.0, None, out=accumulato)
-            risultato[nome] = accumulato
-        return risultato
+def read_accumulated(
+    config: Config,
+    year: int,
+    month: int,
+    tempi: list[datetime],
+    alignment: str = "centrata",
+) -> dict[str, np.ndarray]:
+    """Aggrega i campi cumulati sulla finestra di ogni slot.
+
+    Il totale della finestra e' la somma dei valori orari, perche' ogni valore ERA5
+    copre l'ora precedente al proprio istante valido. Con ``alignment="precedente"`` la
+    finestra dello slot delle 00 del primo giorno legge anche il file del mese prima.
+    """
+    finestre = [
+        accumulation_instants(momento, config.time.accum_window_hours, alignment)
+        for momento in tempi
+    ]
+    serie = [_hourly_accumulated(config, year, month)]
+    inizio_mese = pd.Timestamp(year=year, month=month, day=1)
+    if any(istante < inizio_mese for finestra in finestre for istante in finestra):
+        precedente = inizio_mese - pd.DateOffset(months=1)
+        serie.append(_hourly_accumulated(config, precedente.year, precedente.month))
+    return sum_accumulation_windows(
+        serie, finestre, f"accumulated_{year:04d}-{month:02d}.grib"
+    )
 
 
 def spec_by_cds_name_safe(short_name: str) -> Any:
@@ -414,7 +506,9 @@ def ingest_month(config: Config, year: int, month: int) -> MonthResult:
     if config.variables.instantaneous:
         campi.update(read_instantaneous(config, year, month, tempi))
     if config.variables.accumulated:
-        campi.update(read_accumulated(config, year, month, tempi))
+        campi.update(
+            read_accumulated(config, year, month, tempi, config.time.accum_alignment)
+        )
     if config.variables.pressure:
         campi.update(read_pressure(config, year, month, tempi))
 
@@ -460,7 +554,7 @@ def ingest_static(config: Config) -> Path:
         for nome in pulito.data_vars:
             pulito[nome] = pulito[nome].astype(np.float32)
         config.static_path.parent.mkdir(parents=True, exist_ok=True)
-        pulito.to_zarr(config.static_path, mode="w", consolidated=True)
+        pulito.to_zarr(config.static_path, mode="w", consolidated=True, zarr_format=2)
     return config.static_path
 
 
@@ -628,6 +722,7 @@ __all__ = [
     "GAP_LABEL",
     "IngestError",
     "MonthResult",
+    "accumulation_instants",
     "available_months",
     "build_catalogue",
     "build_folds_table",
@@ -638,6 +733,7 @@ __all__ = [
     "initialize_store",
     "read_pressure",
     "slot_positions",
+    "sum_accumulation_windows",
     "write_catalogue",
     "write_folds_table",
     "write_variables_table",

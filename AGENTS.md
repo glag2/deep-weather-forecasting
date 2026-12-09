@@ -91,6 +91,7 @@ Before concluding:
 - Before a commit, check the state, the diff and the summary of the modifications; run the relevant tests.
 - For every task that requires commits, automatically create and use a dedicated Git branch, with a name descriptive of the task.
 - The agent may create commits autonomously only on the dedicated branch and only for an atomic, complete and validated task.
+- Commits are mandatory: every completed and validated piece of work must be committed before the session ends, following the rules in this section wherever possible. Uncommitted work is treated as at risk of being lost.
 - Never make commits directly on `main`, `master` or other default/protected branches without explicit manual approval by the user immediately before the operation.
 - Add explicit files to the staging area one by one. Do not use commands that indiscriminately include the whole worktree.
 - Include in the commit only files relevant to the task and never files that could contain secrets.
@@ -135,3 +136,9 @@ In case of conflict, apply first the instructions with higher priority and then 
 - [ ] I have run focused tests or checks after the edits.
 - [ ] I have distinguished new problems from pre-existing errors.
 - [ ] I have summarized modifications, motivations, validations and limits.
+
+## Postilla: piano del progetto
+
+Prima di pianificare attivita' o modificare il progetto, leggere [agent/todo.md](agent/todo.md).
+Seguire le decisioni, le priorita', le dipendenze e i vincoli degli esperimenti li' documentati;
+verificare sul disco lo stato delle corse prima di agire, senza dedurlo dal solo piano.

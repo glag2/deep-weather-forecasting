@@ -1,0 +1,19 @@
+{
+    "url_richiesto":  "https://www.meteotrentino.it/wp-content/plugins/maps-layer/build/view.js?ver=46489b09583c8d6e7f39",
+    "url_finale":  "https://www.meteotrentino.it/wp-content/plugins/maps-layer/build/view.js?ver=46489b09583c8d6e7f39",
+    "host_finale":  "www.meteotrentino.it",
+    "codice_http":  200,
+    "intestazioni":  {
+                         "Content-Type":  "text/javascript",
+                         "Last-Modified":  "Wed, 09 Sep 2026 15:04:15 GMT",
+                         "Date":  "Sat, 10 Oct 2026 20:11:38 GMT"
+                     },
+    "byte_testo_salvati":  657075,
+    "testo_troncato_a_1mb":  false,
+    "limite_estratto_caratteri":  1000000,
+    "tempo_totale_s":  0.922,
+    "estratto":  "Client body redacted after identifying daily-aggregate, snow-map, and station-location feed URLs; response metadata retained.",
+    "json_completo_salvato":  false,
+    "rilevato_utc":  "2026-10-10T20:11:33.900801+00:00",
+    "body_redacted":  true
+}

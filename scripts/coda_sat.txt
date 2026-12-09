@@ -1,0 +1,4 @@
+# Prova A e prova B in fila (todo A13); B si salta se la sua config non esiste ancora quando
+# tocca a lei. La finale e' stata fermata a mano il 27/10 dopo l'epoca 51 (migliore la 33).
+h_6h_prova_sat40
+h_6h_prova_sat_aum40

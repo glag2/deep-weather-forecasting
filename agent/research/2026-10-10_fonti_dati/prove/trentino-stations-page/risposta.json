@@ -1,0 +1,19 @@
+{
+    "url_richiesto":  "https://www.meteotrentino.it/dati/meteo/mappa-delle-stazioni/",
+    "url_finale":  "https://www.meteotrentino.it/dati/meteo/mappa-delle-stazioni/",
+    "host_finale":  "www.meteotrentino.it",
+    "codice_http":  200,
+    "intestazioni":  {
+                         "Content-Type":  "text/html; charset=UTF-8",
+                         "Content-Length":  "21803",
+                         "Date":  "Sat, 10 Oct 2026 20:11:36 GMT"
+                     },
+    "byte_testo_salvati":  153929,
+    "testo_troncato_a_1mb":  false,
+    "limite_estratto_caratteri":  100000,
+    "tempo_totale_s":  1.047,
+    "estratto":  "Station-map page body redacted after inspection; response metadata retained.",
+    "json_completo_salvato":  false,
+    "rilevato_utc":  "2026-10-10T20:11:32.975436+00:00",
+    "body_redacted":  true
+}

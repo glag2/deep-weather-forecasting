@@ -1,0 +1,67 @@
+{
+  "source_type": "curated_official_metadata_extract",
+  "source_url": "https://daten.buergernetz.bz.it/api/3/action/package_show?id=misure-meteo-e-idrografiche",
+  "dataset_page_url": "https://daten.buergernetz.bz.it/dataset/misure-meteo-e-idrografiche",
+  "retrieved_date_utc": "2026-10-10",
+  "raw_response_saved": false,
+  "dataset": {
+    "name": "misure-meteo-e-idrografiche",
+    "title": "Webservice der meteorologischen und hydrographischen Messungen",
+    "publisher": "Agenzia per la protezione civile della Provincia autonoma di Bolzano",
+    "license_id": "cc-zero",
+    "license_title": "Creative Commons CCZero",
+    "is_open": true,
+    "metadata_modified": "2026-09-03T07:25:47.962751",
+    "notes_state": "The dataset notes identify geoservices.buergernetz.bz.it as the current API domain and say the former dati.retecivica.bz.it domain is no longer supported."
+  },
+  "ckan_resources": [
+    {
+      "name": "Dati Stazioni",
+      "url": "https://geoservices.buergernetz.bz.it/services/meteo/v1/stations",
+      "license_type": "https://w3id.org/italia/controlled-vocabulary/licences/A11_CCO10"
+    },
+    {
+      "name": "Time series Misure Meteo",
+      "url": "https://geoservices.buergernetz.bz.it/services/meteo/v1/timeseries",
+      "license_type": "https://w3id.org/italia/controlled-vocabulary/licences/A11_CCO10"
+    },
+    {
+      "name": "Dati Sensori",
+      "url": "https://geoservices.buergernetz.bz.it/services/meteo/v1/sensors",
+      "license_type": "https://w3id.org/italia/controlled-vocabulary/licences/A11_CCO10"
+    }
+  ],
+  "frontend_snapshot": {
+    "url": "https://static-meteo.provincia.bz.it/stations-data/website/valley.json",
+    "listed_as_ckan_resource": false,
+    "license_scope": "No explicit link between this static frontend endpoint and the CC0-licensed CKAN resources was found; its license remains undetermined."
+  },
+  "bounded_historical_api_samples": [
+    {
+      "url": "https://geoservices.buergernetz.bz.it/services/meteo/v1/timeseries?station_code=91510MS&output_format=JSON&sensor_code=N&date_from=202610100000&date_to=202610102359",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "response_bytes": 14333,
+      "record_count": 281,
+      "observation_values_retained": false,
+      "raw_response_saved": false
+    },
+    {
+      "url": "https://geoservices.buergernetz.bz.it/services/meteo/v1/timeseries?station_code=91510MS&output_format=JSON&sensor_code=N&date_from=202610100000&date_to=202610102359",
+      "retrieved_at_utc": "2026-10-10T21:47:10Z",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "response_bytes": 14435,
+      "record_count": 283,
+      "time_field": "DATE",
+      "distinct_timestamps": 283,
+      "first_timestamp_local": "2026-10-10T00:00:00CEST",
+      "last_timestamp_local": "2026-10-10T23:30:00CEST",
+      "minimum_timestamp_gap_minutes": 5,
+      "maximum_timestamp_gap_minutes": 5,
+      "observation_values_retained": false,
+      "raw_response_saved": false
+    }
+  ],
+  "interpretation": "The 5-minute timestamp spacing is observed in one bounded day response, not a publication-latency measurement or sustained service guarantee. The two requests returned different record counts."
+}

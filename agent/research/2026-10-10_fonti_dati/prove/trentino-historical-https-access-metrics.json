@@ -1,0 +1,14 @@
+{
+  "source": "Meteotrentino historical web service referenced by official map client",
+  "client_url_template": "http://storico.meteotrentino.it/web.htm?ppbm={station_code}&rs&1&df",
+  "https_test_url": "https://storico.meteotrentino.it/web.htm?ppbm=T0404&rs&1&df",
+  "robots_url": "https://storico.meteotrentino.it/robots.txt",
+  "checked_at_utc": "2026-10-11T12:14:56.339888+00:00",
+  "robots_check_error": "SSLError: TLS unexpected EOF while reading",
+  "request_elapsed_seconds": 14.656,
+  "http_status": null,
+  "data_page_requested": false,
+  "http_fallback_attempted": false,
+  "body_saved": false,
+  "scope_note": "HTTPS access could not be validated because the robots.txt TLS connection failed. This does not establish whether the service is available over HTTP or from another network."
+}

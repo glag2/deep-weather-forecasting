@@ -54,6 +54,7 @@ __all__ = [
     "build_optimizer",
     "gruppi_di_decadimento",
     "ortogonalizza",
+    "ortogonalizza_pila",
     "split_parameters",
 ]
 
@@ -162,12 +163,32 @@ def ortogonalizza(matrice: Tensor, passi: int = PASSI_NEWTON_SCHULZ) -> Tensor:
     return corrente.T if trasposta else corrente
 
 
+def ortogonalizza_pila(matrici: Tensor, passi: int = PASSI_NEWTON_SCHULZ) -> Tensor:
+    """Come `ortogonalizza`, su una pila (n, righe, colonne) di matrici della stessa forma."""
+    if matrici.ndim != 3:
+        raise OptimError(f"serve una pila di matrici, ricevute {matrici.ndim} dimensioni")
+
+    a, b, c = COEFFICIENTI_NEWTON_SCHULZ
+    trasposta = matrici.shape[1] > matrici.shape[2]
+    corrente = matrici.mT if trasposta else matrici
+    norme = corrente.square().sum(dim=(1, 2), keepdim=True).sqrt()
+    corrente = corrente / (norme + 1e-7)
+
+    for _ in range(passi):
+        prodotto = corrente @ corrente.mT
+        corrente = a * corrente + (b * prodotto + c * prodotto @ prodotto) @ corrente
+
+    return corrente.mT if trasposta else corrente
+
+
 class CMuon(torch.optim.Optimizer):
     """Muon con momento di Nesterov, weight decay disaccoppiato e matrici spezzate.
 
     Ogni gruppo di parametri accetta `chunks`: il numero di blocchi funzionali in cui la
     matrice va divisa lungo la prima dimensione prima di ortogonalizzare. Con 1 il
-    comportamento e' quello di Muon.
+    comportamento e' quello di Muon. In alternativa `righe` da' le altezze dei blocchi,
+    anche disuguali: serve a Muon per testa, dove query e chiavi si spezzano per testa e il
+    valore resta intero.
     """
 
     def __init__(
@@ -193,6 +214,7 @@ class CMuon(torch.optim.Optimizer):
                 "nesterov": nesterov,
                 "ns_steps": ns_steps,
                 "chunks": 1,
+                "righe": None,
             },
         )
         for gruppo in self.param_groups:
@@ -202,7 +224,13 @@ class CMuon(torch.optim.Optimizer):
                         "CMuon accetta solo tensori con almeno due dimensioni: norme, bias "
                         "ed embedding vanno affidati ad AdamW"
                     )
-                if parametro.shape[0] % gruppo["chunks"]:
+                if gruppo["righe"] is not None:
+                    if sum(gruppo["righe"]) != parametro.shape[0]:
+                        raise OptimError(
+                            f"i blocchi {gruppo['righe']} non coprono le "
+                            f"{parametro.shape[0]} righe della matrice"
+                        )
+                elif parametro.shape[0] % gruppo["chunks"]:
                     raise OptimError(
                         f"la prima dimensione {parametro.shape[0]} non e' divisibile per "
                         f"chunks {gruppo['chunks']}: i blocchi funzionali sarebbero disuguali"
@@ -215,6 +243,7 @@ class CMuon(torch.optim.Optimizer):
             with torch.enable_grad():
                 perdita = closure()
 
+        lavori: list[tuple[dict[str, Any], Tensor, Tensor, tuple[Tensor, ...]]] = []
         for gruppo in self.param_groups:
             for parametro in gruppo["params"]:
                 if parametro.grad is None:
@@ -230,18 +259,41 @@ class CMuon(torch.optim.Optimizer):
                     if gruppo["nesterov"]
                     else momento.clone()
                 )
-
-                aggiornamento = self._direzione_ortogonale(
-                    direzione, gruppo["chunks"], gruppo["ns_steps"]
+                piatta = direzione.reshape(direzione.shape[0], -1)
+                lavori.append(
+                    (gruppo, parametro, piatta, _blocchi(piatta, gruppo["chunks"], gruppo["righe"]))
                 )
-                if gruppo["weight_decay"]:
-                    parametro.mul_(1.0 - gruppo["lr"] * gruppo["weight_decay"])
-                parametro.add_(aggiornamento.view_as(parametro), alpha=-gruppo["lr"])
+
+        # Un Newton-Schulz per forma di blocco e non uno per blocco: con Muon per testa i
+        # blocchi sono ~160 per passo, e lanciarli uno a uno occupava ~1 s di CPU (18/10).
+        per_forma: dict[tuple[int, int, int], list[tuple[int, int]]] = {}
+        for indice, (gruppo, _, _, blocchi) in enumerate(lavori):
+            for posizione, blocco in enumerate(blocchi):
+                chiave = (blocco.shape[0], blocco.shape[1], gruppo["ns_steps"])
+                per_forma.setdefault(chiave, []).append((indice, posizione))
+        ortogonali = [list(blocchi) for *_, blocchi in lavori]
+        for (_, _, passi), posti in per_forma.items():
+            pila = torch.stack([lavori[indice][3][posizione] for indice, posizione in posti])
+            for (indice, posizione), risultato in zip(
+                posti, ortogonalizza_pila(pila, passi).unbind(0), strict=True
+            ):
+                ortogonali[indice][posizione] = risultato
+
+        for (gruppo, parametro, piatta, _), blocchi in zip(lavori, ortogonali, strict=True):
+            righe, colonne = piatta.shape
+            aggiornamento = torch.cat(blocchi, dim=0) * (
+                FATTORE_RISCALATURA * math.sqrt(max(righe, colonne))
+            )
+            if gruppo["weight_decay"]:
+                parametro.mul_(1.0 - gruppo["lr"] * gruppo["weight_decay"])
+            parametro.add_(aggiornamento.view_as(parametro), alpha=-gruppo["lr"])
 
         return perdita
 
     @staticmethod
-    def _direzione_ortogonale(direzione: Tensor, chunks: int, passi: int) -> Tensor:
+    def _direzione_ortogonale(
+        direzione: Tensor, chunks: int, passi: int, righe: tuple[int, ...] | None = None
+    ) -> Tensor:
         """Ortogonalizza ogni blocco funzionale separatamente e riscala.
 
         Le convoluzioni vengono viste come matrici (uscite, ingressi x nucleo): e' la
@@ -249,10 +301,20 @@ class CMuon(torch.optim.Optimizer):
         tutte le direzioni dello spazio dei filtri.
         """
         piatta = direzione.reshape(direzione.shape[0], -1)
-        blocchi = piatta.chunk(chunks, dim=0) if chunks > 1 else (piatta,)
-        risultato = torch.cat([ortogonalizza(blocco, passi) for blocco in blocchi], dim=0)
+        risultato = torch.cat(
+            [ortogonalizza(blocco, passi) for blocco in _blocchi(piatta, chunks, righe)], dim=0
+        )
         righe, colonne = piatta.shape
         return risultato * (FATTORE_RISCALATURA * math.sqrt(max(righe, colonne)))
+
+
+def _blocchi(
+    piatta: Tensor, chunks: int, righe: tuple[int, ...] | None
+) -> tuple[Tensor, ...]:
+    """Blocchi funzionali di una matrice, lungo le righe."""
+    if righe is not None:
+        return piatta.split(list(righe), dim=0)
+    return piatta.chunk(chunks, dim=0) if chunks > 1 else (piatta,)
 
 
 # --------------------------------------------------------------------------- #
@@ -267,20 +329,48 @@ class CMuon(torch.optim.Optimizer):
 # della rete (192x3072) e da sola costava 26 dei 219 ms di ortogonalizzazione misurati.
 # `position` e' la convoluzione posizionale depthwise: i suoi "filtri" hanno una sola
 # coordinata d'ingresso, quindi non c'e' alcun sottospazio da equalizzare.
-MODULI_ADAMW = ("stem", "to_tokens", "output_conv", "position")
-# Matrici fuse: quante funzioni distinte contengono. `in_proj_weight` di
-# nn.MultiheadAttention impila query, chiave e valore.
+# Gli stessi estremi in `window_gist`: `temporal_mixer` e `patch_embed` leggono i canali
+# grezzi, `variable_embedding` e' l'embedding per variabile, `head` e `post_refinement`
+# emettono le uscite. `stazioni_puntuali` e `innesto` (la griglia INCA a 1 km, con teste
+# proprie) sono rami aggiunti che si innestano sulla rete: restano ad AdamW, come l'ingresso
+# della griglia ERA5 globale (`griglia_globale`).
+MODULI_ADAMW = (
+    "stem", "to_tokens", "output_conv", "position",
+    "temporal_mixer", "patch_embed", "variable_embedding", "head", "post_refinement",
+    "dense_mixing", "stazioni_puntuali", "innesto", "griglia_globale",
+)
+# Matrici fuse: quante funzioni distinte contengono, nell'ordine delle righe.
+# `in_proj_weight` di nn.MultiheadAttention e `qkv` di window_gist impilano query, chiave e
+# valore; `key_value` impila chiave e valore.
 MATRICI_FUSE = {"in_proj_weight": 3}
+MODULI_FUSI = {"qkv": ("q", "k", "v"), "key_value": ("k", "v"), "query": ("q",)}
 
 
-def split_parameters(network: nn.Module) -> tuple[list[dict[str, Any]], list[Tensor]]:
+def _righe_per_testa(funzioni: tuple[str, ...], righe: int, heads: int) -> tuple[int, ...]:
+    """Altezze dei blocchi per Muon per testa (DeepSeek-V4.1, sezione 2.5).
+
+    Query e chiavi si spezzano per testa, perche' ogni testa ha statistiche di gradiente
+    proprie; il valore resta un blocco unico, come nel paper.
+    """
+    altezza = righe // len(funzioni)
+    if altezza * len(funzioni) != righe or altezza % heads:
+        raise OptimError(f"{righe} righe non si dividono in {funzioni} con {heads} teste")
+    blocchi: list[int] = []
+    for funzione in funzioni:
+        blocchi.extend([altezza // heads] * heads if funzione in ("q", "k") else [altezza])
+    return tuple(blocchi)
+
+
+def split_parameters(
+    network: nn.Module, heads: int | None = None
+) -> tuple[list[dict[str, Any]], list[Tensor]]:
     """Divide i parametri fra i gruppi di CMuon e la lista per AdamW.
 
     Restituisce i gruppi ortogonalizzabili, ciascuno con il proprio numero di blocchi, e i
     parametri che restano ad AdamW: tensori a una dimensione (norme, bias) e i due estremi
-    della rete.
+    della rete. Con `heads` le proiezioni di query e chiavi si spezzano anche per testa.
     """
-    per_chunks: dict[int, list[Tensor]] = {}
+    per_blocchi: dict[tuple[int, tuple[int, ...] | None], list[Tensor]] = {}
     adamw: list[Tensor] = []
 
     for nome, parametro in network.named_parameters():
@@ -291,12 +381,20 @@ def split_parameters(network: nn.Module) -> tuple[list[dict[str, Any]], list[Ten
         if parametro.ndim < 2 or escluso:
             adamw.append(parametro)
             continue
-        chunks = MATRICI_FUSE.get(pezzi[-1], 1)
-        per_chunks.setdefault(chunks, []).append(parametro)
+        chiave: tuple[int, tuple[int, ...] | None] = (MATRICI_FUSE.get(pezzi[-1], 1), None)
+        funzioni = MODULI_FUSI.get(pezzi[-2]) if len(pezzi) > 1 else None
+        if funzioni is not None and pezzi[-1] == "weight":
+            if heads is not None:
+                chiave = (1, _righe_per_testa(funzioni, parametro.shape[0], heads))
+            else:
+                chiave = (len(funzioni), None)
+        per_blocchi.setdefault(chiave, []).append(parametro)
 
     gruppi = [
-        {"params": parametri, "chunks": chunks}
-        for chunks, parametri in sorted(per_chunks.items())
+        {"params": parametri, "chunks": chunks, "righe": righe}
+        for (chunks, righe), parametri in sorted(
+            per_blocchi.items(), key=lambda voce: (voce[0][0], voce[0][1] or ())
+        )
     ]
     return gruppi, adamw
 
@@ -339,6 +437,8 @@ class HybridOptimizer(torch.optim.Optimizer):
     def load_state_dict(self, state_dict: dict[str, Any]) -> None:
         self.muon.load_state_dict(state_dict["muon"])
         self.adamw.load_state_dict(state_dict["adamw"])
+        # torch rimpiazza i gruppi dei rami con copie: senza ricollegarli, `lr` non arriva.
+        self.param_groups = self.muon.param_groups + self.adamw.param_groups
 
 
 def gruppi_di_decadimento(
@@ -372,9 +472,17 @@ def gruppi_di_decadimento(
 
 
 def build_optimizer(
-    network: nn.Module, *, kind: str, lr: float, weight_decay: float
+    network: nn.Module,
+    *,
+    kind: str,
+    lr: float,
+    weight_decay: float,
+    heads: int | None = None,
 ) -> torch.optim.Optimizer:
-    """Costruisce l'ottimizzatore richiesto dalla configurazione."""
+    """Costruisce l'ottimizzatore richiesto dalla configurazione.
+
+    `heads` attiva Muon per testa ed e' ignorato con AdamW.
+    """
     if kind == "adamw":
         return torch.optim.AdamW(
             gruppi_di_decadimento(network.parameters(), weight_decay),
@@ -384,7 +492,7 @@ def build_optimizer(
     if kind != "cmuon":
         raise OptimError(f"Ottimizzatore sconosciuto: {kind}")
 
-    gruppi, resto = split_parameters(network)
+    gruppi, resto = split_parameters(network, heads)
     if not gruppi:
         raise OptimError(
             "Nessuna matrice ortogonalizzabile: con questa rete CMuon coinciderebbe con AdamW"

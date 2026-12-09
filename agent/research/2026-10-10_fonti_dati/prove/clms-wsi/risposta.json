@@ -1,0 +1,6 @@
+{
+  "url_richiesto": "https://land.copernicus.eu/en/products/snow-and-ice",
+  "codice_http": null,
+  "errore": "HTTPError: 404 Client Error: Not Found for url: https://land.copernicus.eu/en/products/snow-and-ice",
+  "rilevato_utc": "2026-10-10T17:00:48.027665+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/2023/202301/CMORPH_V0.x_RAW_0.25deg-3HLY_20230101.gz",
+  "retrieved_utc": "2026-10-11T12:59:01.948510+00:00",
+  "purpose": "verify first listed date is an actual file; HEAD only",
+  "http_status": 200,
+  "headers": {
+    "Content-Length": "2887168",
+    "Last-Modified": "Mon, 02 Jan 2023 19:55:29 GMT",
+    "Date": "Sun, 11 Oct 2026 12:59:30 GMT",
+    "Content-Type": "application/x-gzip"
+  }
+}

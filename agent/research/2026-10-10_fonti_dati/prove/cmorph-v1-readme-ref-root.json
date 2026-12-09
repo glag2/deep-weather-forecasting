@@ -1,0 +1,41 @@
+{
+  "retrieved_utc": "2026-10-11T12:56:47.514749+00:00",
+  "requests": [
+    {
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/CMORPH_V1.0_README.txt",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Content-Length": "923",
+        "Last-Modified": "Mon, 24 Dec 2012 15:40:05 GMT",
+        "Date": "Sun, 11 Oct 2026 12:57:32 GMT"
+      },
+      "response_bytes": 2141,
+      "text": "1) What is CMORPH Version 1.0? \n   Here in CPC, we have been performing a reprocessing of the CMORPH with a\n   fixed algorithm and using inputs of the same versions. The reprocessed  \n   CMORPH is called Version 1.0. \n\n   At the meantime, to avoid potential confusions, we call the CMORPH that has\n   been generated since 2002 the Version 0.x CMORPH. It has been generated\n   using an evolving algorithm and with inputs of changing versions over the \n   entire data period. \n\n2) Where can we get the Version 1.0 reprocessed CMORPH? \n   We are starting to release the Version 1.0 CMORPH, pending availability of disk space \n   on our ftp server. The Version 1.0 CMORPH is available at the same ftp server at: \n   \n   ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0\n  \n3) When will we terminate the production of Version 0.x? \n   Once we finish releasing the reprocessed CMORPH to cover the entire data period from \n   Jan.1998 to Dec.2012, we will terminate the production of the Version 0.x.  However, \n   since the fixed algorithm used to generate the Version 1.0 is very close to the currently\n   operational algorithm being used to produce the CMORPH Version 0.x for recent years, \n   the differences between the Version 0.x and Version 1.0 will be minor.\n\n4) What are the major differences between Version 0.x and Version 1.0? \n   We will publish a paper describing the differences. The major differences include: \n   a) The Version 1.0 covers the entire TRMM/GPM era from Jan.1998 to the present, while \n      the Version 0.x started from Dec.2002;\n   b) The Version 1.0 is generated using a fixed algorithm and inputs of fixed versions to \n      ensure best possible homogeneity, while the Version 0.x has been produced using an envolving \n      algorithm and inputs of changing versions and therefore presents substantial inhomogeneities\n      especially over the earier years of its operations (2003-2006);\n   c) The Version 1.0 include the raw, satellite only precipitation estimates as well as bias\n      corrected and gauge-satellite blended precipitation products; while the Version 0.x only \n      has the satellite-only products. \n  \n"
+    },
+    {
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/REF/",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "text/html;charset=UTF-8",
+        "Content-Length": "386",
+        "Date": "Sun, 11 Oct 2026 12:57:33 GMT"
+      },
+      "response_bytes": 858,
+      "entries": [
+        {
+          "name": "Parent Directory",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/"
+        },
+        {
+          "name": "EGU_1104_Xie_bias-CMORPH.pdf",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/REF/EGU_1104_Xie_bias-CMORPH.pdf"
+        },
+        {
+          "name": "Joyce_et_al_2004_JHM_CMORPHP.pdf",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V1.0/REF/Joyce_et_al_2004_JHM_CMORPHP.pdf"
+        }
+      ]
+    }
+  ]
+}

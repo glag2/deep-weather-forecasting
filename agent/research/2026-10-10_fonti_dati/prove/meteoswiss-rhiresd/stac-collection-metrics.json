@@ -1,0 +1,20 @@
+{
+  "url_richiesto": "https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-surface-derived-grid",
+  "url_finale": "https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-surface-derived-grid",
+  "host_finale": "data.geo.admin.ch",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "application/json",
+    "Content-Length": "2337",
+    "ETag": "\"122730c2-f66b-4749-9209-732eba272a65\"",
+    "Date": "Sun, 11 Oct 2026 12:36:34 GMT"
+  },
+  "byte_testo_salvati": 2337,
+  "testo_troncato_a_1mb": false,
+  "limite_estratto_caratteri": 100000,
+  "tempo_totale_s": 0.625,
+  "estratto": "{\"stac_version\":\"1.0.0\",\"id\":\"ch.meteoschweiz.ogd-surface-derived-grid\",\"title\":\"Spatial climate analyses - Precipitation, temperature, sunshine\",\"description\":\"Spatial climate analyses depict the geographic distribution and temporal evolution of temperature, precipitation and other climate variables over the past decades. They are derived from measurements at weather stations, satellites and radar. The data is represented comprehensively on a grid, covering all of Switzerland or the entire Alps, and this enables complex applications in hydrology, agronomy, the energy sector and other disciplines.\",\"summaries\":{},\"extent\":{\"spatial\":{\"bbox\":[[5.96,45.82,10.49,47.81]]},\"temporal\":{\"interval\":[[\"2026-09-30T04:00:15.339595Z\",\"2026-10-11T04:00:14.599830Z\"]]}},\"providers\":[{\"name\":\"Federal Office of Meteorology and Climatology MeteoSwiss\",\"roles\":[\"producer\",\"licensor\"],\"url\":\"https://www.meteoswiss.admin.ch\"}],\"license\":\"CC-BY\",\"created\":\"2025-03-10T07:09:25.714356Z\",\"updated\":\"2026-10-11T12:18:03.308830Z\",\"links\":[{\"rel\":\"self\",\"href\":\"https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-surface-derived-grid\"},{\"rel\":\"root\",\"href\":\"https://data.geo.admin.ch/api/stac/v1/\"},{\"rel\":\"parent\",\"href\":\"https://data.geo.admin.ch/api/stac/v1/\"},{\"rel\":\"items\",\"href\":\"https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-surface-derived-grid/items\"},{\"rel\":\"assets\",\"href\":\"https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-surface-derived-grid/assets\"},{\"rel\":\"http://www.opengis.net/def/rel/ogc/1.0/sortables\",\"href\":\"https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-surface-derived-grid/sortables\",\"type\":\"application/schema+json\",\"title\":\"Sortable fields for the sortby parameter\"},{\"rel\":\"alternate\",\"title\":\"STAC Browser\",\"type\":\"text/html\",\"href\":\"https://data.geo.admin.ch/browser/index.html#/collections/ch.meteoschweiz.ogd-surface-derived-grid\"},{\"href\":\"https://www.geocat.ch/geonetwork/srv/eng/catalog.search#/metadata/6c80054f-5d1f-4eef-b10b-e9cc3b433783\",\"rel\":\"describedby\",\"title\":\"Metadata\"},{\"href\":\"https://www.meteoswiss.admin.ch/services-and-publications/service/open-data.html\",\"rel\":\"about\",\"title\":\"Further information\"}],\"crs\":[\"http://www.opengis.net/def/crs/OGC/1.3/CRS84\"],\"itemType\":\"Feature\",\"assets\":{},\"type\":\"Collection\"}",
+  "json_completo_salvato": true,
+  "rilevato_utc": "2026-10-11T12:36:11.951279+00:00",
+  "file_corpo_json": "stac-collection.json"
+}

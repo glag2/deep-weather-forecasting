@@ -1,0 +1,53 @@
+{
+  "url": "https://chrs.web.uci.edu",
+  "retrieved_utc": "2026-10-11T13:16:35.677507+00:00",
+  "http_status": 200,
+  "headers": {
+    "Date": "Sun, 11 Oct 2026 13:16:58 GMT",
+    "Content-Type": "text/html; charset=UTF-8"
+  },
+  "response_bytes_read": 29356,
+  "visible_text": "CHRS - The Center for Hydrometeorology and Remote Sensing at UCI ☰ Home About CHRS Directory Maps & Directions Research Areas Hydrologic Prediction Satellite Precipitation Water Resources Hydrologic Education Research Projects NOAA NASA NSF DoD-ARO CA-DWR CERC-Wet DOE Resources About CHRS Directory Maps & Directions Research Areas Hydrologic Prediction Satellite Precipitation Water Resources Hydrologic Education Research Projects NOAA NASA NSF DoD-ARO CA-DWR CERC-Wet DOE Resources iRain Products / Tools CHRS Mission Statement Building Global Capacity for Forecast and Mitigation of Hydrologic Disasters through the development of means to extend the benefits of space and weather agencies' vast technological resources, which are untapped, into applications that can assist hydrologists and water resource managers worldwide and through equitable access to relevant information Objectives Improve hydrologic prediction through development and refinement of hydrologic models and use of advanced observations, particularly from remote sensing sources Develop mathematical algorithms capable of estimating precipitation both from space-based and in-situ observations at spatial and temporal resolutions relevant to hydrologic applications, particularly in the semi arid environments Develop decision support tools for generating and evaluating a variety of hydro-meteorologic and hydro-climatologic information required by the water resources management community Contribute to the education of well trained hydrologists and water resources engineers responsive to the growing needs of public and private sectors at the state, national and international levels. Objectives Improve hydrologic prediction through development and refinement of hydrologic models and use of advanced observations, particularly from remote sensing sources Develop mathematical algorithms capable of estimating precipitation both from space-based and in-situ observations at spatial and temporal resolutions relevant to hydrologic applications, particularly in the semi arid environments Develop decision support tools for generating and evaluating a variety of hydro-meteorologic and hydro-climatologic information required by the water resources management community Contribute to the education of well trained hydrologists and water resources engineers responsive to the growing needs of public and private sectors at the state, national and international levels. CHRS will pursue its mission through interdisciplinary research and education involving faculty and students from Engineering, Physical Sciences, and Social Ecology as well as cooperation with a number of other universities and national laboratories. The animation shows the PERSIANN-CCS hourly accumulations of Patricia from October 21, 2015 20:00Z through October 25, 2015 15:59Z The picture above is an overview of Engineering Hall, at UCI, home of CHRS CHRS on Social Media The Center for Hydrometeorology and Remote Sensing (CHRS) is now on Social Media! Like us on Facebook and follow us on Twitter to keep up to date with the latest hydrologic news and new products from our team. Sponsors Home | About | Research Areas | Research Projects | Resources | iRain UC Irvine | Engineering | Civil & Environmental Engineering | Physical Sciences | Earth System Sciences | OIT © 2017 Center for Hydrometeorology and Remote Sensing UCI Engineering Hall Suite 5300 (Building #308) Irvine, CA 92617 Back to Top",
+  "relevant_links": [
+    {
+      "text": "Research Areas",
+      "href": "research_areas.php"
+    },
+    {
+      "text": "Research Projects",
+      "href": "../research_projects.php"
+    },
+    {
+      "text": "Research Areas",
+      "href": "javascript:void(0)"
+    },
+    {
+      "text": "Research Projects",
+      "href": "javascript:void(0)"
+    },
+    {
+      "text": "",
+      "href": "https://chrsdata.eng.uci.edu/"
+    },
+    {
+      "text": "",
+      "href": "https://chrsdata.eng.uci.edu/statistics"
+    },
+    {
+      "text": "",
+      "href": "https://chrsdata.eng.uci.edu/statistics"
+    },
+    {
+      "text": "",
+      "href": "https://chrsdata.eng.uci.edu/"
+    },
+    {
+      "text": "Research Areas",
+      "href": "../research_areas.php"
+    },
+    {
+      "text": "Research Projects",
+      "href": "../research_projects.php"
+    }
+  ]
+}

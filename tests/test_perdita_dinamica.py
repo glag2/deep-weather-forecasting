@@ -49,6 +49,7 @@ class Pesi:
     precip_occurrence = 0.0
     precip_amount = 0.0
     snow_fraction = 0.0
+    snow_thresholds = 0.0
     spectral = 0.0
     gradient = 0.0
     tendency = 0.0
@@ -107,6 +108,7 @@ def test_con_i_pesi_nuovi_a_zero_la_perdita_non_cambia(
         precip_occurrence = 0.5
         precip_amount = 1.0
         snow_fraction = 0.5
+        snow_thresholds = 0.0
         spectral = 0.0
         gradient = 0.0
         tendency = 0.0

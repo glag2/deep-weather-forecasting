@@ -1,0 +1,6 @@
+{
+  "url_richiesto": "https://opendata.aemet.es/centrodedescargas/productosAEMETopendata",
+  "codice_http": null,
+  "errore": "HTTPError: 404 Client Error: Not Found for url: https://opendata.aemet.es/centrodedescargas/productosAEMETopendata",
+  "rilevato_utc": "2026-10-10T16:58:58.185652+00:00"
+}

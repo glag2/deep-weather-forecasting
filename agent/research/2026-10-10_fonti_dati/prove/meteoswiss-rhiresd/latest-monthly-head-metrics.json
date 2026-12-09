@@ -1,0 +1,35 @@
+{
+  "retrieved_at_utc": "2026-10-11T12:43:44.269307+00:00",
+  "method": "HEAD; no file body downloaded",
+  "results": [
+    {
+      "item_id": "202608-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260801000000_20260831000000.nc",
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202608-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260801000000_20260831000000.nc",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/x-netcdf",
+        "Content-Length": "12978287",
+        "Last-Modified": "Sat, 26 Sep 2026 16:10:30 GMT",
+        "ETag": "\"d150a8c29148d4499e1fbdfa372da8d8-1\"",
+        "Date": "Sun, 11 Oct 2026 12:44:06 GMT"
+      },
+      "request_elapsed_seconds": 0.248
+    },
+    {
+      "item_id": "202609-ch",
+      "asset_key": "ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260901000000_20260930000000.nc",
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-surface-derived-grid/202609-ch/ogd-surface-derived-grid-last.rhiresd_ch01h.swiss.lv95_20260901000000_20260930000000.nc",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/x-netcdf",
+        "Content-Length": "12586087",
+        "Last-Modified": "Sat, 10 Oct 2026 16:01:17 GMT",
+        "ETag": "\"48e3a9cd6bf82834649d4742ec396428-1\"",
+        "Date": "Sun, 11 Oct 2026 12:44:07 GMT"
+      },
+      "request_elapsed_seconds": 0.133
+    }
+  ],
+  "observation_values_retained": false
+}

@@ -1,0 +1,61 @@
+{
+  "retrieved_utc": "2026-10-11T12:55:34.686376+00:00",
+  "listings": [
+    {
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "text/html;charset=UTF-8",
+        "Content-Length": "387",
+        "Date": "Sun, 11 Oct 2026 12:56:12 GMT"
+      },
+      "response_bytes": 881,
+      "entries": [
+        {
+          "name": "Parent Directory",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/"
+        },
+        {
+          "name": "CMORPH_V0.x_README.txt",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/CMORPH_V0.x_README.txt"
+        },
+        {
+          "name": "CTL/",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/CTL/"
+        },
+        {
+          "name": "RAW/",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/"
+        }
+      ]
+    },
+    {
+      "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "text/html;charset=UTF-8",
+        "Content-Length": "375",
+        "Date": "Sun, 11 Oct 2026 12:56:12 GMT"
+      },
+      "response_bytes": 919,
+      "entries": [
+        {
+          "name": "Parent Directory",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/"
+        },
+        {
+          "name": "0.25deg-3HLY/",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/"
+        },
+        {
+          "name": "0.25deg-DLY_00Z/",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/0.25deg-DLY_00Z/"
+        },
+        {
+          "name": "8km-30min/",
+          "url": "https://ftp.cpc.ncep.noaa.gov/precip/CMORPH_V0.x/RAW/8km-30min/"
+        }
+      ]
+    }
+  ]
+}

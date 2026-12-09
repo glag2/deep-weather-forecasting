@@ -15,6 +15,7 @@ from dwf.config import Config
 from dwf.runs import (
     Esecuzione,
     RunError,
+    avvia,
     cartella_esecuzione,
     config_con_parametri,
     elenca,
@@ -22,6 +23,7 @@ from dwf.runs import (
     leggi,
     nome_proposto,
     processo_vivo,
+    radice_esecuzioni,
     salva_configurazione,
     scrivi_registro,
 )
@@ -131,6 +133,32 @@ def test_i_pesi_della_perdita_si_aggiornano_senza_azzerare_gli_altri(config: Con
         )
 
 
+def test_i_vincoli_fra_sezioni_fermano_l_avvio_prima_di_ogni_effetto(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """La configurazione intera passa dallo schema, come da riga di comando.
+
+    INCA vuole il dominio intero: rivalidare le sole sezioni toccate lasciava passare un
+    ritaglio, scoperto solo dopo la cartella, la configurazione salvata e il processo.
+    """
+    from pydantic import ValidationError
+
+    base = Config.load(CONFIG_PATH.with_name("h_6h_5g_innesto.yaml"), project_root=tmp_path)
+    assert base.features.include_inca and base.training.crop_size is None
+
+    def nessun_processo(*argomenti: object, **opzioni: object) -> None:
+        raise AssertionError("processo lanciato con una configurazione non valida")
+
+    monkeypatch.setattr("dwf.runs.subprocess.Popen", nessun_processo)
+    with pytest.raises(ValidationError, match="dominio intero"):
+        avvia(base, nome="inca_ritaglio", parametri={"crop_size": 64})
+    assert not radice_esecuzioni(base).exists()
+    # Le modifiche lecite passano, con la radice del progetto conservata.
+    modificata = config_con_parametri(base, "inca", {"epochs": 3})
+    assert modificata.training.epochs == 3
+    assert modificata.project_root == base.project_root
+
+
 # --------------------------------------------------------------------------- #
 # Registro
 # --------------------------------------------------------------------------- #
@@ -224,6 +252,66 @@ def test_una_corsa_arrivata_in_fondo_non_risulta_interrotta(config: Config) -> N
     parziale = leggi(config, "completata")
     assert parziale is not None
     assert parziale.stato == "interrotta a 1/2 epoche"
+
+
+def test_una_corsa_fermata_dall_arresto_anticipato_risulta_conclusa(config: Config) -> None:
+    """train.py segna completato lo snapshot latest anche quando a fermarsi e' l'arresto
+    anticipato: 2 epoche su 40 sono una corsa finita, non interrotta. Le epoche chieste
+    vengono dalla configurazione salvata, perche' i parametri contengono solo quelle
+    sovrascritte."""
+    import json
+    from datetime import UTC, datetime
+
+    cartella = cartella_esecuzione(config, "anticipata")
+    salva_configurazione(config_con_parametri(config, "anticipata", {"epochs": 40}), cartella)
+    esecuzione = Esecuzione(
+        nome="anticipata",
+        cartella=cartella,
+        avviata=datetime.now(UTC),
+        pid=999_999,
+        parametri={"fold": 0},
+    )
+    scrivi_registro(esecuzione)
+    latest = cartella / "fold_00" / "latest"
+    latest.mkdir(parents=True)
+    storia = [{"epoch": 0, "val_loss": 3.0}, {"epoch": 1, "val_loss": 3.1}]
+    (cartella / "fold_00" / "history.json").write_text(json.dumps(storia), encoding="utf-8")
+
+    def stato(metadati: str) -> str:
+        (latest / "metadata.json").write_text(metadati, encoding="utf-8")
+        riletta = leggi(config, "anticipata")
+        assert riletta is not None
+        return riletta.stato
+
+    anticipata = json.dumps({"epoch": 1, "completed": True})
+    assert stato(anticipata) == "conclusa (arresto anticipato a 2/40 epoche)"
+    assert stato(json.dumps({"epoch": 39, "completed": True})) == "conclusa"
+    assert stato(json.dumps({"epoch": 1, "completed": False})) == "interrotta a 2/40 epoche"
+    # Metadati illeggibili (riscritti proprio allora): restano le epoche della cronologia.
+    assert stato("{") == "interrotta a 2/40 epoche"
+
+
+def test_senza_epoche_note_lo_stato_dice_solo_quelle_fatte(config: Config) -> None:
+    """Senza configurazione salvata ne' epoche fra i parametri il totale non c'e': non "3/None"."""
+    import json
+    from datetime import UTC, datetime
+
+    cartella = cartella_esecuzione(config, "senza_totale")
+    esecuzione = Esecuzione(
+        nome="senza_totale",
+        cartella=cartella,
+        avviata=datetime.now(UTC),
+        pid=999_999,
+        parametri={"fold": 0},
+    )
+    scrivi_registro(esecuzione)
+    fold = cartella / "fold_00"
+    fold.mkdir(parents=True, exist_ok=True)
+    storia = [{"epoch": epoca, "val_loss": 3.0} for epoca in range(3)]
+    (fold / "history.json").write_text(json.dumps(storia), encoding="utf-8")
+    riletta = leggi(config, "senza_totale")
+    assert riletta is not None
+    assert riletta.stato == "interrotta a 3 epoche"
 
 
 def test_il_processo_corrente_risulta_vivo() -> None:

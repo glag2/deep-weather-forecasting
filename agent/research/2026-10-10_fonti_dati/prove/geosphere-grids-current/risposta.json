@@ -1,0 +1,40 @@
+{
+  "url_richiesto": "https://dataset.api.hub.geosphere.at/v1/datasets?type=grid&mode=current",
+  "url_finale": "https://dataset.api.hub.geosphere.at/v1/datasets?type=grid&mode=current",
+  "host_finale": "dataset.api.hub.geosphere.at",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "application/json",
+    "Content-Length": "2"
+  },
+  "byte_testo_salvati": 2,
+  "testo_troncato_a_1mb": false,
+  "limite_estratto_caratteri": 20000,
+  "tempo_totale_s": 0.563,
+  "estratto": "{}",
+  "rilevato_utc": "2026-10-10T18:10:43.726188+00:00",
+  "tentativi": [
+    {
+      "url_richiesto": "https://dataset.api.hub.geosphere.at/v1/datasets?type=grid&mode=current",
+      "url_finale": "https://dataset.api.hub.geosphere.at/v1/datasets?type=grid&mode=current",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "application/json",
+        "Content-Length": "2"
+      },
+      "byte_testo_salvati": 2,
+      "rilevato_utc": "2026-10-10T17:03:50.540202+00:00"
+    },
+    {
+      "url_richiesto": "https://dataset.api.hub.geosphere.at/v1/datasets?type=grid&mode=current",
+      "url_finale": "https://dataset.api.hub.geosphere.at/v1/datasets?type=grid&mode=current",
+      "codice_http": 200,
+      "intestazioni": {
+        "Content-Type": "application/json",
+        "Content-Length": "2"
+      },
+      "byte_testo_salvati": 2,
+      "rilevato_utc": "2026-10-10T18:10:43.726188+00:00"
+    }
+  ]
+}

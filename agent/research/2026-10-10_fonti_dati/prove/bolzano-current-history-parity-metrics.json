@@ -1,0 +1,54 @@
+{
+  "station_code": "91510MS",
+  "sensor_code": "N",
+  "retrieved_at_utc": "2026-10-11T12:09:57.031182+00:00",
+  "observation_values_retained": false,
+  "query_date": "20261011",
+  "current_snapshot_utc": "2026-10-11T11:50:00Z",
+  "target_valid_time_utc": "2026-10-11T11:55:00+00:00",
+  "current_valid_time_age_seconds": 919,
+  "current_value_field_names": [
+    "sensorValue"
+  ],
+  "historical_value_field_names": [
+    "VALUE"
+  ],
+  "current_request": {
+    "url_richiesto": "https://static-meteo.provincia.bz.it/stations-data/website/valley.json",
+    "url_finale": "https://static-meteo.provincia.bz.it/stations-data/website/valley.json",
+    "host_finale": "static-meteo.provincia.bz.it",
+    "codice_http": 200,
+    "intestazioni": {
+      "Content-Type": "application/json",
+      "Last-Modified": "Sun, 11 Oct 2026 12:01:08 GMT",
+      "Date": "Sun, 11 Oct 2026 12:10:19 GMT",
+      "ETag": "W/\"0x8DF278F55AEAD5E\""
+    },
+    "byte_testo_salvati": 106622,
+    "testo_troncato_a_1mb": false,
+    "limite_estratto_caratteri": 0,
+    "tempo_totale_s": 0.26,
+    "rilevato_utc": "2026-10-11T12:09:57.569468+00:00",
+    "estratto": "Response body omitted; see sanitized aggregate metrics.",
+    "json_completo_salvato": false,
+    "body_redacted": true
+  },
+  "historical_request": {
+    "http_status": 200,
+    "headers": {
+      "Content-Type": "application/json;charset=utf-8",
+      "Date": "Sun, 11 Oct 2026 12:10:20 GMT"
+    },
+    "response_bytes": 8621,
+    "request_elapsed_seconds": 0.201
+  },
+  "historical_timestamp_count": 169,
+  "historical_latest_valid_time_utc": "2026-10-11T12:00:00+00:00",
+  "historical_valid_time_age_seconds": 620,
+  "current_minus_historical_latest_seconds": -300,
+  "target_valid_time_found_in_history": true,
+  "both_values_non_missing": true,
+  "values_equal": true,
+  "interpretation": "One station and valid-time comparison is not proof of complete archive/live parity.",
+  "sample_files_deleted": true
+}

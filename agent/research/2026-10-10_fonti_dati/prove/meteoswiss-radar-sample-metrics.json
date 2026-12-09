@@ -1,0 +1,533 @@
+{
+  "collection_id": "ch.meteoschweiz.ogd-radar-precip",
+  "collection_bbox_wgs84": [
+    5.96,
+    45.82,
+    10.49,
+    47.81
+  ],
+  "items_listing": "prove/meteoswiss-radar-stac-items/risposta_body.json",
+  "stac_page_count": 6,
+  "stac_item_count": 16,
+  "first_stac_item_id": "20260926-ch",
+  "last_stac_item_id": "20261011-ch",
+  "stac_pages": [
+    {
+      "request_url": "https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-radar-precip/items?limit=3",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "850109",
+        "Date": "Sat, 10 Oct 2026 19:24:39 GMT"
+      },
+      "body_bytes": 850109,
+      "body_sha256": "b00405e46a17ccab6c13a7076bd344af03f6198e67f7258beb6ca12d0d8013e3",
+      "items": [
+        {
+          "id": "20260926-ch",
+          "item_datetime": "2026-10-10T04:00:14.642383Z",
+          "asset_count_total": 864,
+          "cpc_60min_asset_count": 288,
+          "first_cpc_asset": {
+            "name": "cpc2626900000_00060.001.h5",
+            "valid_time_utc": "2026-09-26T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20260926-ch/cpc2626900000_00060.001.h5",
+            "created": "2026-09-26T00:04:07.368063Z",
+            "updated": "2026-10-04T04:58:54.950689Z",
+            "file:checksum": "12202ca67fb61feee4d8ed138967b83a8ceb1677c5082b13779efaa4fb6e38d50850"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2626923550_00060.001.h5",
+            "valid_time_utc": "2026-09-26T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20260926-ch/cpc2626923550_00060.001.h5",
+            "created": "2026-09-26T23:59:37.586382Z",
+            "updated": "2026-09-26T23:59:38.157664Z",
+            "file:checksum": "12203f79427baab29f9879186ca810e4a5e2fb21110c1bafe23b356d6f77c8eb4806"
+          }
+        },
+        {
+          "id": "20260927-ch",
+          "item_datetime": "2026-10-10T04:00:14.642567Z",
+          "asset_count_total": 864,
+          "cpc_60min_asset_count": 288,
+          "first_cpc_asset": {
+            "name": "cpc2627000000_00060.001.h5",
+            "valid_time_utc": "2026-09-27T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20260927-ch/cpc2627000000_00060.001.h5",
+            "created": "2026-09-27T00:04:53.332337Z",
+            "updated": "2026-10-05T05:03:24.940395Z",
+            "file:checksum": "1220dfbf2fa014e009dccf3b96ad466da3d41cfa573f10ba2dc57f87fe4c2e9c139e"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2627023550_00060.001.h5",
+            "valid_time_utc": "2026-09-27T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20260927-ch/cpc2627023550_00060.001.h5",
+            "created": "2026-09-27T23:59:38.028026Z",
+            "updated": "2026-09-27T23:59:38.620185Z",
+            "file:checksum": "122005a614ff43b1f0edc2a10b0ed1ecdbb8356e38f1d97a7fc48053db610f5f12cb"
+          }
+        },
+        {
+          "id": "20260928-ch",
+          "item_datetime": "2026-10-10T04:00:14.642683Z",
+          "asset_count_total": 864,
+          "cpc_60min_asset_count": 288,
+          "first_cpc_asset": {
+            "name": "cpc2627100000_00060.001.h5",
+            "valid_time_utc": "2026-09-28T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20260928-ch/cpc2627100000_00060.001.h5",
+            "created": "2026-09-28T00:04:07.821517Z",
+            "updated": "2026-10-06T05:01:10.335014Z",
+            "file:checksum": "122031f80cc1d0d314444be09bdcc9668fe4b2bc46443dd3cff0457c78875252f421"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2627123550_00060.001.h5",
+            "valid_time_utc": "2026-09-28T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20260928-ch/cpc2627123550_00060.001.h5",
+            "created": "2026-09-28T23:59:38.323373Z",
+            "updated": "2026-09-28T23:59:39.911336Z",
+            "file:checksum": "12205f4aa77ad1b0ade1103f57d1d1522985d7607995da1b76508c517cbb5e242ef7"
+          }
+        }
+      ]
+    },
+    {
+      "request_url": "https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-radar-precip/items?cursor=cD0yMDI2MDkyOC1jaA%3D%3D&limit=3",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "850934",
+        "Date": "Sat, 10 Oct 2026 23:08:08 GMT"
+      },
+      "body_bytes": 850934,
+      "body_sha256": "7c43b8404d2a10b956fba45c38f09e8ac3d4faf7f71ec45340ee6a0b8e44542d",
+      "items": [
+        {
+          "id": "20260929-ch",
+          "item_datetime": "2026-10-10T04:00:14.642778Z",
+          "asset_count_total": 864,
+          "cpc_60min_asset_count": 288,
+          "first_cpc_asset": {
+            "name": "cpc2627200000_00060.001.h5",
+            "valid_time_utc": "2026-09-29T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20260929-ch/cpc2627200000_00060.001.h5",
+            "created": "2026-09-29T00:04:53.242403Z",
+            "updated": "2026-10-07T05:01:09.646196Z",
+            "file:checksum": "12207e9bc426bb16113540e84dfa9cd1d6e4584ae069b8bfae828c4c07638f7db19c"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2627223550_00060.001.h5",
+            "valid_time_utc": "2026-09-29T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20260929-ch/cpc2627223550_00060.001.h5",
+            "created": "2026-09-29T23:59:37.566927Z",
+            "updated": "2026-09-29T23:59:38.146554Z",
+            "file:checksum": "1220335af671735cd32c3559d8bfdec634ac32041fe1d7a2547a8e55bae9869b4ad9"
+          }
+        },
+        {
+          "id": "20260930-ch",
+          "item_datetime": "2026-10-10T04:00:14.642894Z",
+          "asset_count_total": 864,
+          "cpc_60min_asset_count": 288,
+          "first_cpc_asset": {
+            "name": "cpc2627300000_00060.001.h5",
+            "valid_time_utc": "2026-09-30T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20260930-ch/cpc2627300000_00060.001.h5",
+            "created": "2026-09-30T00:04:52.341956Z",
+            "updated": "2026-10-08T05:03:24.053203Z",
+            "file:checksum": "1220d1097eb0a322d0c7c6e66d66c16df4dbadc1925aed7a1e9392b64b98e0b0df85"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2627323550_00060.001.h5",
+            "valid_time_utc": "2026-09-30T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20260930-ch/cpc2627323550_00060.001.h5",
+            "created": "2026-09-30T23:59:38.030977Z",
+            "updated": "2026-09-30T23:59:38.719430Z",
+            "file:checksum": "1220789aa7d4c88fc3ccd02baf135692bf0430b3c78d17911de0ce2cd0f85712e8b4"
+          }
+        },
+        {
+          "id": "20261001-ch",
+          "item_datetime": "2026-10-10T04:00:14.642994Z",
+          "asset_count_total": 866,
+          "cpc_60min_asset_count": 290,
+          "first_cpc_asset": {
+            "name": "cpc2627400000_00060.001.h5",
+            "valid_time_utc": "2026-10-01T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261001-ch/cpc2627400000_00060.001.h5",
+            "created": "2026-10-01T00:04:53.273090Z",
+            "updated": "2026-10-09T06:01:10.992297Z",
+            "file:checksum": "1220e77f205bb59251684566be4612b4b1d4924240947204809d3ecebe1f7853a9a3"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2627423559_00060.001.h5",
+            "valid_time_utc": "2026-10-01T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261001-ch/cpc2627423559_00060.001.h5",
+            "created": "2026-10-01T23:59:37.645153Z",
+            "updated": "2026-10-01T23:59:38.384627Z",
+            "file:checksum": "1220e50843af080c9f139d0e35413d6a75d1dccf6c1388ecd01ddd2f9e88cac6cd0a"
+          }
+        }
+      ]
+    },
+    {
+      "request_url": "https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-radar-precip/items?cursor=cD0yMDI2MTAwMS1jaA%3D%3D&limit=3",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "851267",
+        "Date": "Sat, 10 Oct 2026 23:08:09 GMT"
+      },
+      "body_bytes": 851267,
+      "body_sha256": "b67cb39a7ac9563be763b4f838142897a373aa9e30a16bbe5e22f0c006de0664",
+      "items": [
+        {
+          "id": "20261002-ch",
+          "item_datetime": "2026-10-10T04:00:14.643089Z",
+          "asset_count_total": 867,
+          "cpc_60min_asset_count": 291,
+          "first_cpc_asset": {
+            "name": "cpc2627500009_00060.001.h5",
+            "valid_time_utc": "2026-10-02T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261002-ch/cpc2627500009_00060.001.h5",
+            "created": "2026-10-02T00:04:53.560450Z",
+            "updated": "2026-10-10T05:27:26.375591Z",
+            "file:checksum": "122095782fe8de5112b730d63f10bc259cb6ff61202b0c8e68e278cbab6105194e16"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2627523550_00060.001.h5",
+            "valid_time_utc": "2026-10-02T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261002-ch/cpc2627523550_00060.001.h5",
+            "created": "2026-10-02T23:59:38.137035Z",
+            "updated": "2026-10-02T23:59:38.765226Z",
+            "file:checksum": "1220b26496c7c32434f45f2215f32ef19d87fcabad4561badfc364478d42f7cbefa8"
+          }
+        },
+        {
+          "id": "20261003-ch",
+          "item_datetime": "2026-10-10T04:00:14.643183Z",
+          "asset_count_total": 864,
+          "cpc_60min_asset_count": 288,
+          "first_cpc_asset": {
+            "name": "cpc2627600000_00060.001.h5",
+            "valid_time_utc": "2026-10-03T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261003-ch/cpc2627600000_00060.001.h5",
+            "created": "2026-10-03T00:04:53.190355Z",
+            "updated": "2026-10-10T05:34:53.530645Z",
+            "file:checksum": "12200933de8ac6777f789e4e28accbec40bd607391103b5edd7292839d857a9199f2"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2627623550_00060.001.h5",
+            "valid_time_utc": "2026-10-03T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261003-ch/cpc2627623550_00060.001.h5",
+            "created": "2026-10-03T23:59:38.418997Z",
+            "updated": "2026-10-03T23:59:39.008161Z",
+            "file:checksum": "122076a3d0e8343d4e63186ee6e2f1fe6cfbe9448109318f9191c1724fbaafe6f6da"
+          }
+        },
+        {
+          "id": "20261004-ch",
+          "item_datetime": "2026-10-10T04:00:14.643336Z",
+          "asset_count_total": 864,
+          "cpc_60min_asset_count": 288,
+          "first_cpc_asset": {
+            "name": "cpc2627700000_00060.001.h5",
+            "valid_time_utc": "2026-10-04T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261004-ch/cpc2627700000_00060.001.h5",
+            "created": "2026-10-04T00:04:53.260719Z",
+            "updated": "2026-10-04T00:04:54.166206Z",
+            "file:checksum": "1220d8b6cfa29d294395eb6716375053872d236dab4031383c84b85a88b818acb90a"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2627723550_00060.001.h5",
+            "valid_time_utc": "2026-10-04T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261004-ch/cpc2627723550_00060.001.h5",
+            "created": "2026-10-04T23:59:37.489514Z",
+            "updated": "2026-10-04T23:59:38.094598Z",
+            "file:checksum": "12209fe9687903752fd660278c8f962a450b4e21dc1e754468a092c80c0f6ccc118f"
+          }
+        }
+      ]
+    },
+    {
+      "request_url": "https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-radar-precip/items?cursor=cD0yMDI2MTAwNC1jaA%3D%3D&limit=3",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "850268",
+        "Date": "Sat, 10 Oct 2026 23:08:10 GMT"
+      },
+      "body_bytes": 850268,
+      "body_sha256": "c475d50f6a5c45b2329957ea2e01c6eaad52b91425a2f777f6f1683bd41953cd",
+      "items": [
+        {
+          "id": "20261005-ch",
+          "item_datetime": "2026-10-10T04:00:14.643436Z",
+          "asset_count_total": 864,
+          "cpc_60min_asset_count": 288,
+          "first_cpc_asset": {
+            "name": "cpc2627800000_00060.001.h5",
+            "valid_time_utc": "2026-10-05T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261005-ch/cpc2627800000_00060.001.h5",
+            "created": "2026-10-05T00:04:53.039994Z",
+            "updated": "2026-10-05T00:04:53.747618Z",
+            "file:checksum": "122012b5827649835bac289010b4c08f7658b3f40fe180975a0dfcd48945ad39a9a4"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2627823550_00060.001.h5",
+            "valid_time_utc": "2026-10-05T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261005-ch/cpc2627823550_00060.001.h5",
+            "created": "2026-10-05T23:59:38.251756Z",
+            "updated": "2026-10-05T23:59:38.903109Z",
+            "file:checksum": "1220394915a774e0f19e81e93938cab46798c589987b69a689be14ee681dea20dd5e"
+          }
+        },
+        {
+          "id": "20261006-ch",
+          "item_datetime": "2026-10-10T04:00:14.643546Z",
+          "asset_count_total": 864,
+          "cpc_60min_asset_count": 288,
+          "first_cpc_asset": {
+            "name": "cpc2627900000_00060.001.h5",
+            "valid_time_utc": "2026-10-06T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261006-ch/cpc2627900000_00060.001.h5",
+            "created": "2026-10-06T00:04:52.975376Z",
+            "updated": "2026-10-06T00:04:53.607575Z",
+            "file:checksum": "1220e946ecd55cf70062eb0795b376f79484996dabef37c8a457eb76f0063b37d697"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2627923550_00060.001.h5",
+            "valid_time_utc": "2026-10-06T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261006-ch/cpc2627923550_00060.001.h5",
+            "created": "2026-10-06T23:59:37.597525Z",
+            "updated": "2026-10-06T23:59:43.280596Z",
+            "file:checksum": "1220913c3f35c0a89519bbed1a63bc46c75399946c5b7bc6f638e3bf07c4a9c812f9"
+          }
+        },
+        {
+          "id": "20261007-ch",
+          "item_datetime": "2026-10-10T04:00:14.643653Z",
+          "asset_count_total": 864,
+          "cpc_60min_asset_count": 288,
+          "first_cpc_asset": {
+            "name": "cpc2628000000_00060.001.h5",
+            "valid_time_utc": "2026-10-07T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261007-ch/cpc2628000000_00060.001.h5",
+            "created": "2026-10-07T00:04:53.072884Z",
+            "updated": "2026-10-07T00:04:53.648831Z",
+            "file:checksum": "1220e10703fe2b92964a6a4ceca451f03f8d89806e362d72df4d285d6e7023bf05e1"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2628023559_00060.001.h5",
+            "valid_time_utc": "2026-10-07T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261007-ch/cpc2628023559_00060.001.h5",
+            "created": "2026-10-08T00:00:58.428467Z",
+            "updated": "2026-10-08T00:00:59.603214Z",
+            "file:checksum": "1220e9f1a2f22324ea37c9e01e22701d15cbcb1b3ee1b95ec3469e35ed067867fcf8"
+          }
+        }
+      ]
+    },
+    {
+      "request_url": "https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-radar-precip/items?cursor=cD0yMDI2MTAwNy1jaA%3D%3D&limit=3",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "840145",
+        "Date": "Sat, 10 Oct 2026 23:08:11 GMT"
+      },
+      "body_bytes": 840145,
+      "body_sha256": "410e5622ed2c6eaf54481aec5191f57c0ae42786378502864eb40c77b5abf1e4",
+      "items": [
+        {
+          "id": "20261008-ch",
+          "item_datetime": "2026-10-10T04:00:14.643745Z",
+          "asset_count_total": 864,
+          "cpc_60min_asset_count": 288,
+          "first_cpc_asset": {
+            "name": "cpc2628100009_00060.001.h5",
+            "valid_time_utc": "2026-10-08T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261008-ch/cpc2628100009_00060.001.h5",
+            "created": "2026-10-08T00:05:39.097214Z",
+            "updated": "2026-10-08T00:05:39.806307Z",
+            "file:checksum": "1220ff724416f811bd171d21a0fc99f9cc1b20058ae4449e7c574ab0865315ef4611"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2628123553_00060.001.h5",
+            "valid_time_utc": "2026-10-08T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261008-ch/cpc2628123553_00060.001.h5",
+            "created": "2026-10-08T23:59:36.936640Z",
+            "updated": "2026-10-08T23:59:37.560602Z",
+            "file:checksum": "122002a6dcbc51282830ea3a56d346dcfde73c3b4d554b7fb7fe20a3767262e0aec7"
+          }
+        },
+        {
+          "id": "20261009-ch",
+          "item_datetime": "2026-10-10T04:00:14.643851Z",
+          "asset_count_total": 864,
+          "cpc_60min_asset_count": 288,
+          "first_cpc_asset": {
+            "name": "cpc2628200003_00060.001.h5",
+            "valid_time_utc": "2026-10-09T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261009-ch/cpc2628200003_00060.001.h5",
+            "created": "2026-10-09T00:04:53.320558Z",
+            "updated": "2026-10-09T00:04:54.168988Z",
+            "file:checksum": "122005255caa4f5f7a96a56f15b7845419ee1b720a5cacc94df64935498e9e122751"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2628223550_00060.001.h5",
+            "valid_time_utc": "2026-10-09T23:55:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261009-ch/cpc2628223550_00060.001.h5",
+            "created": "2026-10-09T23:59:37.563133Z",
+            "updated": "2026-10-09T23:59:38.206750Z",
+            "file:checksum": "1220c2f92c55b32d8153a91ee508554ab192e85b9eee70a320b13fbfad3d7e0a3caa"
+          }
+        },
+        {
+          "id": "20261010-ch",
+          "item_datetime": "2026-10-10T04:00:14.643947Z",
+          "asset_count_total": 833,
+          "cpc_60min_asset_count": 277,
+          "first_cpc_asset": {
+            "name": "cpc2628300000_00060.001.h5",
+            "valid_time_utc": "2026-10-10T00:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261010-ch/cpc2628300000_00060.001.h5",
+            "created": "2026-10-10T00:04:53.424603Z",
+            "updated": "2026-10-10T00:04:54.043203Z",
+            "file:checksum": "12200fdd08e0c8876cfa0f0c1e59e33fcaefc156483380fe69565d935e8b4acbcf32"
+          },
+          "last_cpc_asset": {
+            "name": "cpc2628323000_00060.001.h5",
+            "valid_time_utc": "2026-10-10T23:00:00+00:00",
+            "type": "application/x-hdf5",
+            "href": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261010-ch/cpc2628323000_00060.001.h5",
+            "created": "2026-10-10T23:04:52.691860Z",
+            "updated": "2026-10-10T23:04:53.569038Z",
+            "file:checksum": "12200d690319886e3e15c9bfebc182fe4d1f36dfd3e7191c43efade69341d16e3d05"
+          }
+        }
+      ]
+    },
+    {
+      "request_url": "https://data.geo.admin.ch/api/stac/v1/collections/ch.meteoschweiz.ogd-radar-precip/items?cursor=cD0yMDI2MTAxMC1jaA%3D%3D&limit=3",
+      "http_status": 200,
+      "headers": {
+        "Content-Type": "application/json",
+        "Content-Length": "1962",
+        "Date": "Sat, 10 Oct 2026 23:08:12 GMT"
+      },
+      "body_bytes": 1962,
+      "body_sha256": "4c7ea1c0062469a5fdb09f07ee3f8d544865b0e9c1a2095c06eeb56e08c8d0e7",
+      "items": [
+        {
+          "id": "20261011-ch",
+          "item_datetime": "2026-10-10T04:00:14.644036Z",
+          "asset_count_total": 0,
+          "cpc_60min_asset_count": 0,
+          "first_cpc_asset": null,
+          "last_cpc_asset": null
+        }
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "item_id": "20261008-ch",
+      "asset_name": "cpc2628100009_00060.001.h5",
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261008-ch/cpc2628100009_00060.001.h5",
+      "valid_time_utc": "2026-10-08T00:00:00+00:00",
+      "stac_created": "2026-10-08T00:05:39.097214Z",
+      "stac_updated": "2026-10-08T00:05:39.806307Z",
+      "product_files_per_day": 288,
+      "http_status": 200,
+      "headers": {
+        "Content-Length": "654417",
+        "Last-Modified": "Thu, 08 Oct 2026 00:05:40 GMT",
+        "Date": "Sat, 10 Oct 2026 23:08:14 GMT",
+        "ETag": "\"6ef901bf3c36b472752bb058baf49181-1\"",
+        "Content-Type": "application/x-hdf5"
+      },
+      "head_elapsed_seconds": 0.519
+    },
+    {
+      "item_id": "20261009-ch",
+      "asset_name": "cpc2628200003_00060.001.h5",
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261009-ch/cpc2628200003_00060.001.h5",
+      "valid_time_utc": "2026-10-09T00:00:00+00:00",
+      "stac_created": "2026-10-09T00:04:53.320558Z",
+      "stac_updated": "2026-10-09T00:04:54.168988Z",
+      "product_files_per_day": 288,
+      "http_status": 200,
+      "headers": {
+        "Content-Length": "190749",
+        "Last-Modified": "Fri, 09 Oct 2026 00:04:54 GMT",
+        "Date": "Sat, 10 Oct 2026 23:08:15 GMT",
+        "ETag": "\"43448eeeef21958ac1a77081b1911e8e-1\"",
+        "Content-Type": "application/x-hdf5"
+      },
+      "head_elapsed_seconds": 0.145
+    },
+    {
+      "item_id": "20261010-ch",
+      "asset_name": "cpc2628300000_00060.001.h5",
+      "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-radar-precip/20261010-ch/cpc2628300000_00060.001.h5",
+      "valid_time_utc": "2026-10-10T00:00:00+00:00",
+      "stac_created": "2026-10-10T00:04:53.424603Z",
+      "stac_updated": "2026-10-10T00:04:54.043203Z",
+      "product_files_per_day": 277,
+      "http_status": 200,
+      "headers": {
+        "Content-Length": "354812",
+        "Last-Modified": "Sat, 10 Oct 2026 00:04:54 GMT",
+        "Date": "Sat, 10 Oct 2026 23:08:16 GMT",
+        "ETag": "\"86f670d6c75084d4c748369c9410bcb5-1\"",
+        "Content-Type": "application/x-hdf5"
+      },
+      "head_elapsed_seconds": 0.154
+    }
+  ],
+  "sample_deleted": true,
+  "sample": {
+    "item_id": "20261010-ch",
+    "asset_name": "cpc2628300000_00060.001.h5",
+    "valid_time_utc": "2026-10-10T00:00:00+00:00",
+    "http_status": 200,
+    "response_bytes": 354812,
+    "download_elapsed_seconds": 0.245,
+    "sha256": "0fdd08e0c8876cfa0f0c1e59e33fcaefc156483380fe69565d935e8b4acbcf32",
+    "hdf5_magic_offset": 0,
+    "opened_with_hdf5_parser": false,
+    "parser_note": "h5py/netCDF4 non verificati come disponibili nell'ambiente; nessuna dipendenza installata."
+  },
+  "measured_at_utc": "2026-10-10T23:08:12.096702+00:00",
+  "total_elapsed_seconds": 3.896
+}

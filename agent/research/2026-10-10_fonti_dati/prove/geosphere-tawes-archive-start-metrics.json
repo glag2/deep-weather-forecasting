@@ -1,0 +1,74 @@
+{
+  "dataset": "tawes-v1-10min",
+  "station_id": "11201",
+  "parameters": [
+    "RR",
+    "TL",
+    "SCHNEE"
+  ],
+  "metadata_declared_start_time_utc": "2026-07-11T00:10:00+00:00",
+  "metadata_declared_end_time_utc": "2026-10-11T11:00+00:00",
+  "station_valid_from": "1997-03-04T00:00:00",
+  "retrieved_at_utc": "2026-10-11T11:11:50.522620+00:00",
+  "observation_values_retained": false,
+  "request": {
+    "http_status": 200,
+    "headers": {
+      "Content-Length": "522",
+      "Date": "Sun, 11 Oct 2026 11:11:55 GMT",
+      "Content-Type": "application/json"
+    },
+    "response_bytes": 522,
+    "sha256": "7cf9780c2407727154c7c8112f85b66881ceb139fb5fb608605d8d526e5d45a5",
+    "request_elapsed_seconds": 0.428
+  },
+  "requested_window_utc": [
+    "2026-07-11T00:10:00+00:00",
+    "2026-07-11T00:20:00+00:00"
+  ],
+  "sample_summary": {
+    "feature_count": 1,
+    "station_ids": [
+      "11201"
+    ],
+    "parameters": {
+      "RR": {
+        "timestamp_count": 2,
+        "first_valid_time_utc": "2026-07-11T00:10:00+00:00",
+        "last_valid_time_utc": "2026-07-11T00:20:00+00:00",
+        "value_count": 2,
+        "non_missing_count": 2
+      },
+      "TL": {
+        "timestamp_count": 2,
+        "first_valid_time_utc": "2026-07-11T00:10:00+00:00",
+        "last_valid_time_utc": "2026-07-11T00:20:00+00:00",
+        "value_count": 2,
+        "non_missing_count": 2
+      },
+      "SCHNEE": {
+        "timestamp_count": 2,
+        "first_valid_time_utc": "2026-07-11T00:10:00+00:00",
+        "last_valid_time_utc": "2026-07-11T00:20:00+00:00",
+        "value_count": 2,
+        "non_missing_count": 0
+      }
+    }
+  },
+  "exact_start_checks": {
+    "RR": {
+      "timestamp_present": true,
+      "non_missing_at_start": true
+    },
+    "TL": {
+      "timestamp_present": true,
+      "non_missing_at_start": true
+    },
+    "SCHNEE": {
+      "timestamp_present": true,
+      "non_missing_at_start": false
+    }
+  },
+  "interpretation": "A returned value at the declared lower bound does not establish continuous coverage or archive retention.",
+  "sample_deleted": true
+}

@@ -1,0 +1,15 @@
+{
+  "url_richiesto": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=current",
+  "url_finale": "https://dataset.api.hub.geosphere.at/v1/datasets?type=station&mode=current",
+  "host_finale": "dataset.api.hub.geosphere.at",
+  "codice_http": 200,
+  "intestazioni": {
+    "Content-Type": "application/json",
+    "Content-Length": "187"
+  },
+  "byte_testo_salvati": 187,
+  "testo_troncato_a_1mb": false,
+  "tempo_totale_s": 0.5,
+  "estratto": "{\"/station/current/tawes-v1-10min\":{\"type\":\"station\",\"mode\":\"current\",\"response_formats\":[\"geojson\",\"csv\"],\"url\":\"https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min\"}}",
+  "rilevato_utc": "2026-10-10T17:07:23.435291+00:00"
+}

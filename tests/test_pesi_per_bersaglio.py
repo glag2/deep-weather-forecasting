@@ -23,6 +23,7 @@ class Pesi:
     precip_occurrence: float = 0.0
     precip_amount: float = 0.0
     snow_fraction: float = 0.0
+    snow_thresholds: float = 0.0
     spectral: float = 0.0
     gradient: float = 0.0
     tendency: float = 0.0
@@ -139,6 +140,7 @@ class TestFailClosed:
             precip_occurrence: float = 0.0
             precip_amount: float = 0.0
             snow_fraction: float = 0.0
+            snow_thresholds: float = 0.0
             spectral: float = 0.0
             gradient: float = 0.0
             tendency: float = 0.0

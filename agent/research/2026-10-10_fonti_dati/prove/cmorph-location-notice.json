@@ -1,0 +1,12 @@
+{
+  "url": "https://ftp.cpc.ncep.noaa.gov/precip/global_CMORPH/30min_8km/NOTICE-OF-TEMINATION-OF-THESE-CMORPH-DATA-LOCATIONS",
+  "retrieved_utc": "2026-10-11T12:53:37.957823+00:00",
+  "http_status": 200,
+  "headers": {
+    "Content-Length": "1316",
+    "Last-Modified": "Thu, 06 Apr 2017 17:49:34 GMT",
+    "Date": "Sun, 11 Oct 2026 12:54:00 GMT"
+  },
+  "response_bytes": 1316,
+  "text": "This is a notice to instruct CMORPH data users that both data\ndistribution locations and data format will transition and old\nformats/locations terminated.  Here are some important dates.\n\nCurrently: Data flow into the new locations\n            (.i.e. /precip/CMORPH_V0.x/RAW) began.\nApril 13 2017: Data flow into the old locations\n            (.i.e. /precip/global_CMORPH) cease.\n\nDATA LOCATION CHANGES\n\nOLD\n/precip/global_CMORPH/3-hourly_025deg\nNEW\n/precip/CMORPH_V0.x/RAW/0.25deg-3HLY/YYYY/YYYYMM\n\nOLD\n/precip/global_CMORPH/daily_025deg\nNEW\n/precip/CMORPH_V0.x/RAW/0.25deg-DLY_00Z/YYYY/YYYYMM\n\nOLD\n/precip/global_CMORPH/30min_8km\nNEW\n/precip/CMORPH_V0.x/RAW/8km-30min/YYYY/YYYYMM\n\nOLD\n/precip/global_CMORPH/30min_025deg\nNEW\n/precip/CMORPH_V0.x/RAW/30min_025deg/YYYY/YYYYMM\n\nDATA FORMAT CHANGES\nFor all data sets:\n1.  Data will now be oriented from south to north, not\n    north to south (as in the /precip/global_CMORPH version)\nFor the 8km 30 minute data set:\n1.  Data will now be in real*4 little endian binary, not\n    char*1 and no longer scaled (previously by 0.2)\n2.  Data will no longer contain timestamp and satellite ID,\n    just the CMORPH in mm/hr (not scaled)\nFor all other data sets:\n1.  Data will be in real*4 little endian binary, not\n    big endian binary (as in the /precip/global_CMORPH version)\n"
+}

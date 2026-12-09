@@ -1,0 +1,97 @@
+{
+  "url": "https://www.chc.ucsb.edu/data/chirps3",
+  "retrieved_utc": "2026-10-11T13:03:51.914901+00:00",
+  "http_status": 200,
+  "headers": {
+    "Content-Length": "12049",
+    "Last-Modified": "Sun, 11 Oct 2026 11:41:23 GMT",
+    "Date": "Sun, 11 Oct 2026 13:04:14 GMT",
+    "ETag": "W/\"1791718883-0\"",
+    "Content-Type": "text/html; charset=utf-8"
+  },
+  "response_bytes": 38968,
+  "relevant_visible_text": [
+    "s Center - UC Santa Barbara Main menu About People Publications Tools Data Sets Monitoring and Forecasting News Activities CHC Blog Search CHIRPS: Rainfall Estimates from Rain Gauge and Satellite Observations CHIRPS v3 The Climate Hazards Center Infrared Precipitation with Stations (CHIRPS v3) is a 40+ year, high-resolution quasi-global rainfall dataset. It spans 60°N to 60°S and covers all longitudes, providing data from 1981 to near-present. CHIRPS v3 combines satellite-based thermal infrared rainfall estimates (CHIRP) with in-situ station observations to produce a 0.05° gridded rainfall time series over land. Two CHIRPS v3 products are available – a rapidly updated preliminary product and a final product. CHIRPS v3 Preliminary incorporates rapidly updated station observations and is available 2 days after the end of a pentad (on the 2nd, 7th, 12th, 17th, 22nd and 27th day of each month) – see the full list of CHIRPS v3 preliminary station sources here ( https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt ). The CHIRPS v3 final product blends in best available station inputs and is produced once a month, typically on the third week of the following month. The dataset covers the global domain, with additional sub-domain products available for Africa and Latin America. CHIRPS v3 is available in several formats (GeoTIFF, NetCDF, BIL, and COG) and multiple timesteps (daily, pentad, dekad, monthly and annual). CHIRPS is fundamentally a pentad and monthly product, and al",
+    " Blog Search CHIRPS: Rainfall Estimates from Rain Gauge and Satellite Observations CHIRPS v3 The Climate Hazards Center Infrared Precipitation with Stations (CHIRPS v3) is a 40+ year, high-resolution quasi-global rainfall dataset. It spans 60°N to 60°S and covers all longitudes, providing data from 1981 to near-present. CHIRPS v3 combines satellite-based thermal infrared rainfall estimates (CHIRP) with in-situ station observations to produce a 0.05° gridded rainfall time series over land. Two CHIRPS v3 products are available – a rapidly updated preliminary product and a final product. CHIRPS v3 Preliminary incorporates rapidly updated station observations and is available 2 days after the end of a pentad (on the 2nd, 7th, 12th, 17th, 22nd and 27th day of each month) – see the full list of CHIRPS v3 preliminary station sources here ( https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt ). The CHIRPS v3 final product blends in best available station inputs and is produced once a month, typically on the third week of the following month. The dataset covers the global domain, with additional sub-domain products available for Africa and Latin America. CHIRPS v3 is available in several formats (GeoTIFF, NetCDF, BIL, and COG) and multiple timesteps (daily, pentad, dekad, monthly and annual). CHIRPS is fundamentally a pentad and monthly product, and all other time-steps are derived from those. Based on two different ways of downscaling CHIRPS v3, we provide two different daily products: ",
+    "S and covers all longitudes, providing data from 1981 to near-present. CHIRPS v3 combines satellite-based thermal infrared rainfall estimates (CHIRP) with in-situ station observations to produce a 0.05° gridded rainfall time series over land. Two CHIRPS v3 products are available – a rapidly updated preliminary product and a final product. CHIRPS v3 Preliminary incorporates rapidly updated station observations and is available 2 days after the end of a pentad (on the 2nd, 7th, 12th, 17th, 22nd and 27th day of each month) – see the full list of CHIRPS v3 preliminary station sources here ( https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt ). The CHIRPS v3 final product blends in best available station inputs and is produced once a month, typically on the third week of the following month. The dataset covers the global domain, with additional sub-domain products available for Africa and Latin America. CHIRPS v3 is available in several formats (GeoTIFF, NetCDF, BIL, and COG) and multiple timesteps (daily, pentad, dekad, monthly and annual). CHIRPS is fundamentally a pentad and monthly product, and all other time-steps are derived from those. Based on two different ways of downscaling CHIRPS v3, we provide two different daily products: A reanalysis 'rnl' and a satellite 'sat' product. The 'rnl' uses daily precipitation from the ECMWF ERA Reanalysis v5 (ERA5) data product to partition pentadal CHIRPS v3 precipitation totals into daily amounts. The 'sat' uses daily precipitation from",
+    "l estimates (CHIRP) with in-situ station observations to produce a 0.05° gridded rainfall time series over land. Two CHIRPS v3 products are available – a rapidly updated preliminary product and a final product. CHIRPS v3 Preliminary incorporates rapidly updated station observations and is available 2 days after the end of a pentad (on the 2nd, 7th, 12th, 17th, 22nd and 27th day of each month) – see the full list of CHIRPS v3 preliminary station sources here ( https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt ). The CHIRPS v3 final product blends in best available station inputs and is produced once a month, typically on the third week of the following month. The dataset covers the global domain, with additional sub-domain products available for Africa and Latin America. CHIRPS v3 is available in several formats (GeoTIFF, NetCDF, BIL, and COG) and multiple timesteps (daily, pentad, dekad, monthly and annual). CHIRPS is fundamentally a pentad and monthly product, and all other time-steps are derived from those. Based on two different ways of downscaling CHIRPS v3, we provide two different daily products: A reanalysis 'rnl' and a satellite 'sat' product. The 'rnl' uses daily precipitation from the ECMWF ERA Reanalysis v5 (ERA5) data product to partition pentadal CHIRPS v3 precipitation totals into daily amounts. The 'sat' uses daily precipitation from the NASA IMERG Late V07 data product (IMERG) to partition pentadal CHIRPS v3 precipitation totals into daily amounts. Station observations inc",
+    "s, providing data from 1981 to near-present. CHIRPS v3 combines satellite-based thermal infrared rainfall estimates (CHIRP) with in-situ station observations to produce a 0.05° gridded rainfall time series over land. Two CHIRPS v3 products are available – a rapidly updated preliminary product and a final product. CHIRPS v3 Preliminary incorporates rapidly updated station observations and is available 2 days after the end of a pentad (on the 2nd, 7th, 12th, 17th, 22nd and 27th day of each month) – see the full list of CHIRPS v3 preliminary station sources here ( https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt ). The CHIRPS v3 final product blends in best available station inputs and is produced once a month, typically on the third week of the following month. The dataset covers the global domain, with additional sub-domain products available for Africa and Latin America. CHIRPS v3 is available in several formats (GeoTIFF, NetCDF, BIL, and COG) and multiple timesteps (daily, pentad, dekad, monthly and annual). CHIRPS is fundamentally a pentad and monthly product, and all other time-steps are derived from those. Based on two different ways of downscaling CHIRPS v3, we provide two different daily products: A reanalysis 'rnl' and a satellite 'sat' product. The 'rnl' uses daily precipitation from the ECMWF ERA Reanalysis v5 (ERA5) data product to partition pentadal CHIRPS v3 precipitation totals into daily amounts. The 'sat' uses daily precipitation from the NASA IMERG Late",
+    " of a pentad (on the 2nd, 7th, 12th, 17th, 22nd and 27th day of each month) – see the full list of CHIRPS v3 preliminary station sources here ( https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt ). The CHIRPS v3 final product blends in best available station inputs and is produced once a month, typically on the third week of the following month. The dataset covers the global domain, with additional sub-domain products available for Africa and Latin America. CHIRPS v3 is available in several formats (GeoTIFF, NetCDF, BIL, and COG) and multiple timesteps (daily, pentad, dekad, monthly and annual). CHIRPS is fundamentally a pentad and monthly product, and all other time-steps are derived from those. Based on two different ways of downscaling CHIRPS v3, we provide two different daily products: A reanalysis 'rnl' and a satellite 'sat' product. The 'rnl' uses daily precipitation from the ECMWF ERA Reanalysis v5 (ERA5) data product to partition pentadal CHIRPS v3 precipitation totals into daily amounts. The 'sat' uses daily precipitation from the NASA IMERG Late V07 data product (IMERG) to partition pentadal CHIRPS v3 precipitation totals into daily amounts. Station observations incorporated into CHIRPS are obtained from many sources, and for most stations, we do not have sufficient information to determine the corresponding local-day observation window. Therefore, the date associated with a daily CHIRPS value should be interpreted as a consistent date label assigned during th",
+    "RPS v3 final product blends in best available station inputs and is produced once a month, typically on the third week of the following month. The dataset covers the global domain, with additional sub-domain products available for Africa and Latin America. CHIRPS v3 is available in several formats (GeoTIFF, NetCDF, BIL, and COG) and multiple timesteps (daily, pentad, dekad, monthly and annual). CHIRPS is fundamentally a pentad and monthly product, and all other time-steps are derived from those. Based on two different ways of downscaling CHIRPS v3, we provide two different daily products: A reanalysis 'rnl' and a satellite 'sat' product. The 'rnl' uses daily precipitation from the ECMWF ERA Reanalysis v5 (ERA5) data product to partition pentadal CHIRPS v3 precipitation totals into daily amounts. The 'sat' uses daily precipitation from the NASA IMERG Late V07 data product (IMERG) to partition pentadal CHIRPS v3 precipitation totals into daily amounts. Station observations incorporated into CHIRPS are obtained from many sources, and for most stations, we do not have sufficient information to determine the corresponding local-day observation window. Therefore, the date associated with a daily CHIRPS value should be interpreted as a consistent date label assigned during the disaggregation process, rather than as representing a uniform observation window across all contributing station datasets. This convention is applied consistently throughout the daily record from 1981 to present. Here is a G",
+    "t, F., Peterson, S., Turner, W., Sonnier, A., Budde, M., Tabor, K., Verdin, J., Hauzaree, N. D., Naim, M., Alaso, D., & Husak, G. (2026). The Climate Hazards Center Infrared Precipitation with Stations, Version 3. Sci Data 13, 718 (2026). https://doi.org/10.1038/s41597-026-07096-4 CHIRPS3 is in the public domain, as registered with Creative Commons, and is licensed under a Creative Commons Attribution 4.0 International License . To the extent possible under the law, the Climate Hazards Center has waived all copyright and related or neighboring rights to CHIRPS3. This work is published from the United States. Climate Hazards Center UC Santa Barbara Santa Barbara, CA 93106 Contact Us: chc-help@geog.ucsb.edu College of Letters and Science UC Santa Barbara Accessibility Appropriate Use Privacy Webmaster Campus Map ©2026 The Regents of the University of California. All Rights Reserved. UC Santa Barbara, Santa Barbara, CA 93106"
+  ],
+  "official_links": [
+    {
+      "text": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/README-CHIRPSv3.0.txt"
+    },
+    {
+      "text": "https://code.earthengine.google.com/5a671f5001a319cc4307cc6c9cb1b45a",
+      "href": "https://code.earthengine.google.com/5a671f5001a319cc4307cc6c9cb1b45a"
+    },
+    {
+      "text": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/readme.txt",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/readme.txt"
+    },
+    {
+      "text": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/"
+    },
+    {
+      "text": "Pentad",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/pentads/"
+    },
+    {
+      "text": "Dekad",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/dekads/"
+    },
+    {
+      "text": "Daily",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/"
+    },
+    {
+      "text": "Monthly",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/"
+    },
+    {
+      "text": "2-Monthly",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/2-monthly/"
+    },
+    {
+      "text": "3-Monthly",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/3-monthly/"
+    },
+    {
+      "text": "4-Monthly",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/4-monthly/"
+    },
+    {
+      "text": "5-Monthly",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/5-monthly/"
+    },
+    {
+      "text": "6-Monthly",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/6-monthly/"
+    },
+    {
+      "text": "Pentad",
+      "href": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_PENTAD"
+    },
+    {
+      "text": "Reanalysis-based",
+      "href": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_RNL"
+    },
+    {
+      "text": "Satellite-based",
+      "href": "https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_DAILY_SAT"
+    },
+    {
+      "text": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/diagnostics/legates-willm...",
+      "href": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/diagnostics/legates-willmott_corrections/"
+    },
+    {
+      "text": "https://climatedataguide.ucar.edu/climate-data/chirps-climate-hazards-in...",
+      "href": "https://climatedataguide.ucar.edu/climate-data/chirps-climate-hazards-infrared-precipitation-station-data-version-3"
+    }
+  ]
+}

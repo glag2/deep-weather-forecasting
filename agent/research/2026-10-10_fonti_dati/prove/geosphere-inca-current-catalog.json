@@ -1,0 +1,14 @@
+{
+  "url": "https://dataset.api.hub.geosphere.at/v1/datasets?type=grid&mode=current",
+  "retrieved_utc": "2026-10-11T12:51:36.202300+00:00",
+  "method": "public dataset metadata only",
+  "http_status": 200,
+  "matches": [],
+  "headers": {
+    "Content-Type": "application/json",
+    "Content-Length": "2",
+    "Date": "Sun, 11 Oct 2026 12:51:58 GMT"
+  },
+  "response_bytes": 2,
+  "catalog_entries": 0
+}

@@ -1,0 +1,13 @@
+{
+  "retrieved_utc": "2026-10-11T13:05:08.101309+00:00",
+  "requests": [
+    {
+      "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+      "error": "ValueError: robots.txt vieta la richiesta: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/"
+    },
+    {
+      "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/",
+      "error": "ValueError: robots.txt vieta la richiesta: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/"
+    }
+  ]
+}

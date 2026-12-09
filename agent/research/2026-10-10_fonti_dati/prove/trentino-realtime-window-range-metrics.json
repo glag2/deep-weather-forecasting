@@ -1,0 +1,39 @@
+{
+  "source": "Meteotrentino official map-client realtime station API",
+  "endpoint": "https://dati.meteotrentino.it/service.asmx/datiRealtimeUnaStazione",
+  "station_code": "T0404",
+  "comparison_date_utc": "2026-10-11",
+  "observations": [
+    {
+      "requested_hours": 168,
+      "http_status": 200,
+      "response_bytes": 681215,
+      "feature_count": 1546,
+      "first_timestamp": "2026-10-04T13:25:00+01:00",
+      "latest_timestamp": "2026-10-11T13:20:00+01:00",
+      "exact_retrieval_time_saved": false
+    },
+    {
+      "requested_hours": 336,
+      "http_status": 200,
+      "response_bytes": 681215,
+      "feature_count": 1546,
+      "first_timestamp": "2026-10-04T13:25:00+01:00",
+      "latest_timestamp": "2026-10-11T13:20:00+01:00",
+      "retrieved_at_utc": "2026-10-11T12:23:50.497432+00:00",
+      "exact_retrieval_time_saved": true
+    },
+    {
+      "requested_hours": 8760,
+      "http_status": 200,
+      "response_bytes": 681215,
+      "feature_count": 1546,
+      "first_timestamp": "2026-10-04T13:25:00+01:00",
+      "latest_timestamp": "2026-10-11T13:20:00+01:00",
+      "exact_retrieval_time_saved": false
+    }
+  ],
+  "sample_payloads_saved": false,
+  "observation_values_retained": false,
+  "interpretation": "Requested windows of 168, 336, and 8760 hours returned the same seven-day timestamp span and response size in these samples. This does not distinguish a server-side window cap from the available retention of this endpoint, and does not establish an archive boundary."
+}

@@ -1,0 +1,5 @@
+# Prova delle stazioni come punti (todo A23, decisione dell'autore 14/11): la quota piu' un token per
+# stazione (posizione, quota, scarto dalla quota ERA5, rete, valori dei 21 slot). Si lancia a mano
+# con la guardia di questo elenco e -Worker 2 -AttendiXpu -ValutaIfs -Riferimento
+# h_6h_5g_sat_quota40: la valutazione e' il confronto appaiato con la quota (stesso seme).
+h_6h_5g_stazioni_punti40

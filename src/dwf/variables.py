@@ -230,6 +230,8 @@ _PRESSURE_VARIABLES: tuple[PressureVariable, ...] = (
     PressureVariable(
         "specific_humidity", "q", "kg kg-1", "Umidita' specifica", non_negative=True
     ),
+    PressureVariable("u_component_of_wind", "u", "m s-1", "Vento zonale"),
+    PressureVariable("v_component_of_wind", "v", "m s-1", "Vento meridionale"),
 )
 
 PRESSURE_BY_CDS_NAME: dict[str, PressureVariable] = {
@@ -262,6 +264,8 @@ PRESSURE_SPECS: dict[tuple[str, int], VariableSpec] = {
     (variable.cds_name, level): _build_pressure_spec(variable, level)
     for variable in _PRESSURE_VARIABLES
     for level in ERA5_PRESSURE_LEVELS
+    # `u10`/`v10` e `u100`/`v100` sono gia' i venti a 10 e 100 m: quei livelli non si offrono.
+    if pressure_short_name(variable.short_name, level) not in BY_SHORT_NAME
 }
 
 PRESSURE_BY_SHORT_NAME: dict[str, VariableSpec] = {
@@ -314,10 +318,16 @@ def pressure_spec(cds_name: str, level: int) -> VariableSpec:
     """Spec di una variabile a un livello di pressione, con nome interno univoco."""
     # Il nome viene validato per primo: segnalare il livello di una variabile che non
     # esiste manderebbe a cercare il problema nella parte sbagliata della richiesta.
-    pressure_variable(cds_name)
+    variabile = pressure_variable(cds_name)
     try:
         return PRESSURE_SPECS[(cds_name, level)]
     except KeyError:
+        if level in ERA5_PRESSURE_LEVELS:
+            raise KeyError(
+                f"{cds_name!r} a {level} hPa non e' ammessa: il nome interno "
+                f"{pressure_short_name(variabile.short_name, level)!r} e' gia' di un campo "
+                f"di superficie"
+            ) from None
         raise KeyError(
             f"Livello di pressione non pubblicato da ERA5: {level!r}. "
             f"Ammessi: {list(ERA5_PRESSURE_LEVELS)}"

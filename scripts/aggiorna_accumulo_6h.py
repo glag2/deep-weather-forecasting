@@ -64,11 +64,14 @@ def build_config(base: Config, raw_subdir: str) -> Config:
 
 
 def clone_store_with_shared_chunks(source: Path, target: Path) -> None:
-    if target.exists():
-        return
+    """Completa la copia con hardlink: i file gia' presenti restano, i mancanti si aggiungono.
+
+    Una copia interrotta lasciava cartelle vuote che zarr legge come NaN senza errori; per questo
+    non basta che la destinazione esista.
+    """
     if not source.exists():
         raise FileNotFoundError(f"Store sorgente assente: {source}")
-    target.mkdir(parents=True)
+    target.mkdir(parents=True, exist_ok=True)
     replaced = {"tp", "sf"}
     for path in source.rglob("*"):
         relative = path.relative_to(source)
@@ -76,12 +79,18 @@ def clone_store_with_shared_chunks(source: Path, target: Path) -> None:
         if path.is_dir():
             destination.mkdir(parents=True, exist_ok=True)
             continue
+        metadati = path.name in {".zarray", ".zattrs"}
+        if relative.parts and relative.parts[0] in replaced and not metadati:
+            continue
+        if destination.exists():
+            continue
         destination.parent.mkdir(parents=True, exist_ok=True)
         if relative.parts and relative.parts[0] in replaced:
-            if path.name in {".zarray", ".zattrs"}:
-                shutil.copy2(path, destination)
+            shutil.copy2(path, destination)
         else:
             os.link(path, destination)
+
+
 def task_for(
     config: Config, year: int, month: int, days: tuple[int, ...]
 ) -> DownloadTask:

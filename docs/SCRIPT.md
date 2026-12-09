@@ -72,6 +72,7 @@ misure di passo (`.venv-xpu`). "Supervisore" = lanciato da `scripts/supervisore.
 | Script | Cosa fa |
 |---|---|
 | `stima_correzione_ifs.py` | scarto medio IFS - ERA5 per variabile, ora UTC e cella (`correzione_ifs_era5.npz`) |
+| `sonda_mirror_ifs.py` | copertura storica delle analisi IFS Open Data sulla copia Planetary Computer e sul mirror AWS (giorni presenti, buchi, indici di date campione), senza scaricare GRIB; `python -m scripts.sonda_mirror_ifs` |
 | `confronta_ingressi_ifs_era5.py`, `valuta_ingressi_ifs.py` | quanto costa prevedere da IFS invece che da ERA5 |
 | `confronta_neve_meteotrentino.py` | neve fresca 24 h: ERA5 contro i campi neve Meteotrentino |
 | `controlla_stazioni.py`, `verifica_stazioni.py` | qualita' delle serie di stazione; checkpoint contro stazioni |

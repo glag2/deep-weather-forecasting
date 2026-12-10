@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 from scripts.aggiorna_accumulo_6h import (
+    block_to_prefetch,
     clone_store_with_shared_chunks,
     months_to_prefetch,
     split_by_valid_month,
@@ -76,6 +77,25 @@ def test_richiesta_annuale_solo_mesi_mancanti_e_mese_di_confine(tmp_path):
     assert months_to_prefetch(config, 2003, mesi, {}) == [1]
     fatti = {f"2002-{mese:02d}": {} for mese in range(1, 13)}
     assert months_to_prefetch(config, 2002, mesi, fatti) == []
+
+
+def test_blocco_di_anni_con_gli_stessi_mesi_mancanti(tmp_path):
+    config = SimpleNamespace(raw_dir=tmp_path)
+    # Periodo 2002-01 -> 2007-08: l'ultimo anno e' parziale.
+    mesi = [(anno, mese) for anno in range(2002, 2008) for mese in range(1, 13)]
+    mesi = [(anno, mese) for anno, mese in mesi if (anno, mese) <= (2007, 8)]
+    manifest = {"2002-01": {}, "2002-02": {}}
+    (tmp_path / "accumulated_2002-02.grib").write_bytes(b"x")
+
+    # Il 2002 parziale va da solo; poi blocchi di tre anni interi; il 2007 parziale da solo.
+    assert block_to_prefetch(config, 2002, mesi, manifest, 3) == ([2002], list(range(3, 13)))
+    tutti = list(range(1, 13))
+    assert block_to_prefetch(config, 2003, mesi, manifest, 3) == ([2003, 2004, 2005], tutti)
+    assert block_to_prefetch(config, 2006, mesi, manifest, 3) == ([2006], tutti)
+    assert block_to_prefetch(config, 2007, mesi, manifest, 3) == ([2007], list(range(1, 9)))
+    # Un anno gia' scaricato in parte spezza il blocco.
+    (tmp_path / "accumulated_2004-06.grib").write_bytes(b"x")
+    assert block_to_prefetch(config, 2003, mesi, manifest, 3) == ([2003], tutti)
 
 
 def test_divisione_per_istante_valido(tmp_path):

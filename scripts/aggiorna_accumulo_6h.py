@@ -2,9 +2,9 @@
 
 Il nuovo store parte da una copia con hardlink dello store ERA5 esistente: i dati diversi
 restano condivisi sul disco, mentre i chunk tp/sf vengono riscritti. Il CDS riceve una
-richiesta per anno (l'attesa in coda e' per richiesta, di ore), divisa poi in GRIB mensili per
-istante valido. Il GRIB di un mese resta finche' non e' stato scritto il mese dopo, che ne
-legge l'ultima ora; poi si cancella.
+richiesta per blocco di `YEARS_PER_REQUEST` anni (l'attesa in coda e' per richiesta, di ore),
+divisa poi in GRIB mensili per istante valido. Il GRIB di un mese resta finche' non e' stato
+scritto il mese dopo, che ne legge l'ultima ora; poi si cancella.
 """
 
 from __future__ import annotations
@@ -31,6 +31,9 @@ SOURCE_STORE_NAME = "era5_slots_g_4slot.zarr"
 TARGET_STORE_NAME = "era5_slots_g_6h.zarr"
 RAW_SUBDIR = "raw_accum_6h"
 MANIFEST_NAME = "accumulated_6h_manifest.json"
+# Un anno costa 17.520 sul limite CDS di 121.000 (10/12/2026). Tre anni sono ~10 GB di GRIB:
+# un errore che rimanda la richiesta in coda costa ancora poco.
+YEARS_PER_REQUEST = 3
 
 
 def month_range(start: date, end: date) -> list[tuple[int, int]]:
@@ -129,6 +132,30 @@ def months_to_prefetch(
     return sorted(month for month in candidati if not month_file(config, year, month).exists())
 
 
+def block_to_prefetch(
+    config: Config,
+    year: int,
+    months: list[tuple[int, int]],
+    manifest: dict[str, dict[str, object]],
+    years_per_request: int = YEARS_PER_REQUEST,
+) -> tuple[list[int], list[int]]:
+    """Anni e mesi della prossima richiesta, a partire da `year`.
+
+    Il CDS chiede il prodotto cartesiano di anni e mesi: un anno entra nel blocco solo se gli
+    mancano gli stessi mesi del primo, cosi' non si scarica nulla che non serva.
+    """
+    da_chiedere = months_to_prefetch(config, year, months, manifest)
+    if not da_chiedere:
+        return [], []
+    anni = [year]
+    while len(anni) < years_per_request:
+        successivo = anni[-1] + 1
+        if months_to_prefetch(config, successivo, months, manifest) != da_chiedere:
+            break
+        anni.append(successivo)
+    return anni, da_chiedere
+
+
 def split_by_valid_month(source: Path, config: Config) -> list[Path]:
     """Divide un GRIB in un file per mese dell'istante valido, senza ricodificare i messaggi.
 
@@ -162,14 +189,22 @@ def split_by_valid_month(source: Path, config: Config) -> list[Path]:
     return finali
 
 
-def prefetch_year(
-    config: Config, client: object, year: int, months: list[int], retries: int, backoff: float
+def prefetch_block(
+    config: Config,
+    client: object,
+    years: list[int],
+    months: list[int],
+    retries: int,
+    backoff: float,
 ) -> None:
-    """Una sola richiesta CDS per i mesi dati dell'anno, poi divisa in GRIB mensili."""
-    payload = build_payload(task_for(config, year, months[0], tuple(range(1, 32))), config)
+    """Una sola richiesta CDS per i mesi dati degli anni dati, poi divisa in GRIB mensili."""
+    primo = task_for(config, years[0], months[0], tuple(range(1, 32)))
+    payload = build_payload(primo, config)
+    payload["year"] = [f"{year:04d}" for year in years]
     payload["month"] = [f"{month:02d}" for month in months]
-    dataset = dataset_for(task_for(config, year, months[0], (1,)))
-    target = config.raw_dir / f"accumulated_{year:04d}.grib"
+    dataset = dataset_for(primo)
+    nome = f"{years[0]:04d}" if len(years) == 1 else f"{years[0]:04d}_{years[-1]:04d}"
+    target = config.raw_dir / f"accumulated_{nome}.grib"
     staging = target.with_suffix(target.suffix + ".partial")
     target.parent.mkdir(parents=True, exist_ok=True)
     for attempt in range(1, retries + 1):
@@ -181,15 +216,15 @@ def prefetch_year(
         except Exception as errore:  # il client CDS solleva Exception generiche
             staging.unlink(missing_ok=True)
             if attempt == retries:
-                raise RuntimeError(f"accumulated {year:04d}: {errore}") from errore
+                raise RuntimeError(f"accumulated {nome}: {errore}") from errore
             time.sleep(backoff * attempt)
     scritti = split_by_valid_month(target, config)
-    attesi = {month_file(config, year, month) for month in months}
+    attesi = {month_file(config, year, month) for year in years for month in months}
     mancanti = sorted(str(percorso.name) for percorso in attesi - set(scritti))
     if mancanti:
-        raise RuntimeError(f"accumulated {year:04d}: mesi assenti dal GRIB annuale: {mancanti}")
+        raise RuntimeError(f"accumulated {nome}: mesi assenti dal GRIB del blocco: {mancanti}")
     target.unlink()
-    print(f"accumulated {year:04d}: {len(months)} mesi in una richiesta", flush=True)
+    print(f"accumulated {nome}: {len(years) * len(months)} mesi in una richiesta", flush=True)
 
 
 def delete_grib(path: Path) -> None:
@@ -295,12 +330,12 @@ def main() -> None:
         if key in manifest:
             print(f"{key}: gia' verificato", flush=True)
             continue
-        da_chiedere = months_to_prefetch(config, year, months, manifest)
+        anni, da_chiedere = block_to_prefetch(config, year, months, manifest)
         if da_chiedere:
-            prefetch_year(
+            prefetch_block(
                 config,
                 client,
-                year,
+                anni,
                 da_chiedere,
                 config.download.max_retries,
                 config.download.retry_backoff_seconds,

@@ -22,7 +22,6 @@ Uso:
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 import tempfile
 import time
@@ -34,7 +33,6 @@ from http.client import HTTPException
 from itertools import repeat
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.request import Request
 
 import numpy as np
 
@@ -43,7 +41,12 @@ from dwf.data.archivio_ifs import ConversioneIFSException
 from dwf.data.features import ritenta_se_bloccato
 from dwf.data.operational import OperationalRun, analysis_entry, read_index
 from dwf.registro import registra_esecuzione
-from scripts.archivio_operativo import download_atomic, download_selected_atomic, open_with_retry
+from scripts.archivio_operativo import (
+    COPIA_PC,
+    FirmaPC,
+    download_atomic,
+    download_selected_atomic,
+)
 from scripts.verifica_p import (
     ARCHIVIO_STEP,
     CAMPI_STEP,
@@ -61,31 +64,6 @@ TENTATIVI_GIORNO = 5
 ATTESA_RIPROVA_S = 60
 # Fino a novembre 2025 gli step pubblicati non hanno tcc e sf: nel file restano NaN.
 CAMPI_OBBLIGATORI = ("t2m", "u10", "v10", "tp")
-COPIA_PC = "https://ai4edataeuwest.blob.core.windows.net/ecmwf"
-TOKEN_PC = "https://planetarycomputer.microsoft.com/api/sas/v1/token/ai4edataeuwest/ecmwf"
-ANTICIPO_TOKEN = timedelta(minutes=10)
-
-
-class FirmaPC:
-    """Token SAS anonimo della copia del Planetary Computer, chiesto di nuovo poco prima che
-    scada."""
-
-    def __init__(self) -> None:
-        self._token = ""
-        self._scadenza = datetime.min.replace(tzinfo=UTC)
-
-    def __call__(self) -> str:
-        if datetime.now(UTC) + ANTICIPO_TOKEN >= self._scadenza:
-            richiesta = Request(
-                TOKEN_PC, headers={"User-Agent": "deep-weather-forecasting/operational"}
-            )
-            with open_with_retry(richiesta) as risposta:
-                dati = json.load(risposta)
-            self._token = str(dati["token"])
-            self._scadenza = datetime.fromisoformat(dati["msft:expiry"])
-        return self._token
-
-
 def indirizzi(corsa: OperationalRun, firma: FirmaPC | None) -> tuple[str, str]:
     """Indice e GRIB dello step: dal mirror AWS senza firma, altrimenti dalla copia del Planetary
     Computer, che ha gli stessi percorsi."""

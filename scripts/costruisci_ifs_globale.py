@@ -53,6 +53,7 @@ from archivio_operativo import load_manifest, sha256_file, write_manifest
 
 from dwf.data.features import ritenta_se_bloccato
 from dwf.data.operational import (
+    ARCHIVED_SOURCE,
     GRAVITY_M_S2,
     IndexEntry,
     OperationalRun,
@@ -176,7 +177,7 @@ def corsa_dello_slot(dati: Path, slot: int, adesso: datetime) -> Corsa:
     """I file locali dell'analisi dello slot; `adesso` (UTC senza fuso) sceglie la sorgente come
     la raccolta: data.ecmwf.int sotto i 2 giorni, poi il mirror AWS."""
     istante = istante_di(slot)
-    sorgente = "ecmwf" if adesso - istante < quota.ETA_MASSIMA_ECMWF else "aws"
+    sorgente = "ecmwf" if adesso - istante < quota.ETA_MASSIMA_ECMWF else ARCHIVED_SOURCE
     stream = stream_for_run(istante.date(), istante.hour)
     corsa = OperationalRun(istante.date(), istante.hour, 0, stream, sorgente)
     cartella = Path(corsa.date_token) / f"{istante.hour:02d}z"

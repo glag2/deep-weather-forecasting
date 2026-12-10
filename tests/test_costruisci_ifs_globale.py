@@ -25,6 +25,7 @@ from archivio_operativo import load_manifest
 
 from dwf.data.era5_globale import LettoreEra5Globale
 from dwf.data.operational import (
+    ARCHIVED_SOURCE,
     GRAVITY_M_S2,
     IndexEntry,
     OperationalRun,
@@ -131,7 +132,7 @@ def _archivi_finti(dati: Path, slot: int, scarto: float) -> tuple[OperationalRun
     remoto della corsa; ogni campo vale la costante di `CORSA` piu' `scarto`."""
     istante = ifs.istante_di(slot)
     stream = stream_for_run(istante.date(), istante.hour)
-    corsa = OperationalRun(istante.date(), istante.hour, 0, stream, "aws")
+    corsa = OperationalRun(istante.date(), istante.hour, 0, stream, ARCHIVED_SOURCE)
     messaggi = {
         chiave: _messaggio_grib(*chiave, np.full((NJ, NI), valore + scarto))
         for chiave, valore in CORSA.items()
@@ -407,7 +408,7 @@ def test_il_giro_scrive_lo_store_e_riparte(tmp_path) -> None:
     manifest = load_manifest(dati / ifs.ARCHIVIO_GLOBALE / "manifest.json")
     assert sorted(manifest) == ["20020102/00z/0h", "20020102/06z/0h"]
     voce = manifest["20020102/06z/0h"]
-    assert voce["stream"] == "scda" and voce["source"] == "aws"
+    assert voce["stream"] == "scda" and voce["source"] == ARCHIVED_SOURCE
     assert voce["selected_fields"] == list(ifs.DA_SCARICARE)
     assert voce["alternative_fields"] == ["z250", "z850"]
     assert Path(voce["index"]).is_file() and Path(voce["grib"]).stat().st_size == voce["grib_bytes"]

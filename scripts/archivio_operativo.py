@@ -117,6 +117,12 @@ def open_with_retry(request: Request):
                 delay = float(2**attempt)
             error.close()
             time.sleep(delay)
+        except (URLError, ConnectionError, TimeoutError):
+            # Connessione chiusa o scaduta senza risposta: con la linea satura capita anche
+            # al servizio del token, e un giorno intero non va perso per questo.
+            if attempt == 3:
+                raise
+            time.sleep(5.0 * 2**attempt)
     raise RuntimeError("Risposta HTTP assente dopo i tentativi consentiti")
 
 
@@ -335,7 +341,7 @@ def main() -> None:
         current = args.date + timedelta(days=offset)
         try:
             archive_date(args, current, hours, steps)
-        except (HTTPError, URLError, RuntimeError) as error:
+        except (HTTPError, URLError, ConnectionError, TimeoutError, RuntimeError) as error:
             skipped += 1
             print(f"  saltata {current.isoformat()}: {error}", flush=True)
     print(f"intervallo completato, date con almeno una corsa saltata: {skipped}")

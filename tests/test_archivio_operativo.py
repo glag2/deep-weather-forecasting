@@ -240,3 +240,30 @@ def test_un_403_della_copia_pc_rinnova_il_token_una_volta(monkeypatch) -> None:
     with pytest.raises(HTTPError):
         archivio.open_with_retry(Request(url))
     assert aperti == [f"{url}?sig=3", f"{url}?sig=4"]
+
+
+def test_una_connessione_chiusa_senza_risposta_si_riprova(monkeypatch) -> None:
+    from http.client import RemoteDisconnected
+    from urllib.error import URLError
+
+    pause: list[float] = []
+    tentativi: list[int] = []
+
+    def apri(richiesta, timeout):
+        tentativi.append(1)
+        if len(tentativi) == 1:
+            raise RemoteDisconnected("chiusa")
+        if len(tentativi) == 2:
+            raise URLError("timed out")
+        return io.BytesIO(b"ok")
+
+    monkeypatch.setattr(archivio, "urlopen", apri)
+    monkeypatch.setattr(archivio.time, "sleep", pause.append)
+    assert archivio.open_with_retry(Request("https://esempio.invalid/x")).read() == b"ok"
+    assert pause == [5.0, 10.0]
+    # Oltre i tentativi consentiti l'errore si propaga.
+    tentativi.clear()
+    monkeypatch.setattr(archivio, "urlopen", lambda richiesta, timeout: (_ for _ in ()).throw(
+        RemoteDisconnected("chiusa")))
+    with pytest.raises(RemoteDisconnected):
+        archivio.open_with_retry(Request("https://esempio.invalid/x"))

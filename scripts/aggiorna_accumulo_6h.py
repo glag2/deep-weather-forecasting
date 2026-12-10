@@ -1,8 +1,10 @@
 """Scarica e sostituisce tp/sf ERA5 con finestre di 6 ore, un mese alla volta.
 
 Il nuovo store parte da una copia con hardlink dello store ERA5 esistente: i dati diversi
-restano condivisi sul disco, mentre i chunk tp/sf vengono riscritti. I GRIB temporanei
-vengono cancellati dopo la verifica di lettura e scrittura.
+restano condivisi sul disco, mentre i chunk tp/sf vengono riscritti. Il CDS riceve una
+richiesta per anno (l'attesa in coda e' per richiesta, di ore), divisa poi in GRIB mensili per
+istante valido. Il GRIB di un mese resta finche' non e' stato scritto il mese dopo, che ne
+legge l'ultima ora; poi si cancella.
 """
 
 from __future__ import annotations
@@ -20,7 +22,7 @@ import numpy as np
 import zarr
 
 from dwf.config import Config
-from dwf.data.download import DownloadTask, make_client, run_task
+from dwf.data.download import DownloadTask, build_payload, dataset_for, make_client, run_task
 from dwf.data.ingest import read_accumulated, slot_positions
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -105,6 +107,98 @@ def task_for(
     )
 
 
+def month_file(config: Config, year: int, month: int) -> Path:
+    return config.raw_dir / f"accumulated_{year:04d}-{month:02d}.grib"
+
+
+def months_to_prefetch(
+    config: Config, year: int, months: list[tuple[int, int]], manifest: dict[str, dict[str, object]]
+) -> list[int]:
+    """Mesi dell'anno da chiedere: quelli da scrivere senza GRIB, piu' il mese prima del primo
+    se nello stesso anno e senza GRIB (ne serve l'ultima ora)."""
+    da_scrivere = [
+        month
+        for anno, month in months
+        if anno == year and f"{anno:04d}-{month:02d}" not in manifest
+    ]
+    if not da_scrivere:
+        return []
+    candidati = set(da_scrivere)
+    if da_scrivere[0] > 1:
+        candidati.add(da_scrivere[0] - 1)
+    return sorted(month for month in candidati if not month_file(config, year, month).exists())
+
+
+def split_by_valid_month(source: Path, config: Config) -> list[Path]:
+    """Divide un GRIB in un file per mese dell'istante valido, senza ricodificare i messaggi.
+
+    Si divide per istante valido e non per data di riferimento: le cumulate ERA5 dell'ora 00 del
+    primo giorno sono codificate come previsione partita il giorno prima.
+    """
+    import eccodes
+
+    destinazioni: dict[str, Path] = {}
+    aperti: dict[str, object] = {}
+    try:
+        with source.open("rb") as grezzo:
+            while (messaggio := eccodes.codes_grib_new_from_file(grezzo)) is not None:
+                try:
+                    data = f"{eccodes.codes_get(messaggio, 'validityDate'):08d}"
+                    chiave = f"{data[:4]}-{data[4:6]}"
+                    if chiave not in aperti:
+                        destinazioni[chiave] = config.raw_dir / f"accumulated_{chiave}.grib.partial"
+                        aperti[chiave] = destinazioni[chiave].open("wb")
+                    aperti[chiave].write(eccodes.codes_get_message(messaggio))
+                finally:
+                    eccodes.codes_release(messaggio)
+    finally:
+        for file in aperti.values():
+            file.close()
+    finali = []
+    for _, parziale in sorted(destinazioni.items()):
+        finale = parziale.with_suffix("")
+        parziale.replace(finale)
+        finali.append(finale)
+    return finali
+
+
+def prefetch_year(
+    config: Config, client: object, year: int, months: list[int], retries: int, backoff: float
+) -> None:
+    """Una sola richiesta CDS per i mesi dati dell'anno, poi divisa in GRIB mensili."""
+    payload = build_payload(task_for(config, year, months[0], tuple(range(1, 32))), config)
+    payload["month"] = [f"{month:02d}" for month in months]
+    dataset = dataset_for(task_for(config, year, months[0], (1,)))
+    target = config.raw_dir / f"accumulated_{year:04d}.grib"
+    staging = target.with_suffix(target.suffix + ".partial")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    for attempt in range(1, retries + 1):
+        try:
+            if not target.exists():
+                client.retrieve(dataset, payload, str(staging))
+                staging.replace(target)
+            break
+        except Exception as errore:  # il client CDS solleva Exception generiche
+            staging.unlink(missing_ok=True)
+            if attempt == retries:
+                raise RuntimeError(f"accumulated {year:04d}: {errore}") from errore
+            time.sleep(backoff * attempt)
+    scritti = split_by_valid_month(target, config)
+    attesi = {month_file(config, year, month) for month in months}
+    mancanti = sorted(str(percorso.name) for percorso in attesi - set(scritti))
+    if mancanti:
+        raise RuntimeError(f"accumulated {year:04d}: mesi assenti dal GRIB annuale: {mancanti}")
+    target.unlink()
+    print(f"accumulated {year:04d}: {len(months)} mesi in una richiesta", flush=True)
+
+
+def delete_grib(path: Path) -> None:
+    """Cancella un GRIB con i suoi indici di cfgrib."""
+    for generated_file in path.parent.glob(f"{path.name}*"):
+        if generated_file.is_file():
+            generated_file.unlink()
+
+
 def load_manifest(path: Path) -> dict[str, dict[str, object]]:
     if not path.exists():
         return {}
@@ -161,10 +255,8 @@ def process_month(
     }
     save_manifest(config.tables_dir / MANIFEST_NAME, manifest)
     if not keep_grib:
-        for task in tasks:
-            for generated_file in task.target.parent.glob(f"{task.target.name}*"):
-                if generated_file.is_file():
-                    generated_file.unlink()
+        # Il GRIB del mese resta: il mese dopo ne legge l'ultima ora senza un'altra richiesta.
+        delete_grib(tasks[0].target)
     print(f"{year:04d}-{month:02d}: verificato e scritto", flush=True)
 
 
@@ -203,7 +295,20 @@ def main() -> None:
         if key in manifest:
             print(f"{key}: gia' verificato", flush=True)
             continue
+        da_chiedere = months_to_prefetch(config, year, months, manifest)
+        if da_chiedere:
+            prefetch_year(
+                config,
+                client,
+                year,
+                da_chiedere,
+                config.download.max_retries,
+                config.download.retry_backoff_seconds,
+            )
         process_month(config, client, target, manifest, year, month, start, end, args.keep_grib)
+    if not args.keep_grib:
+        for year, month in months[-1:]:
+            delete_grib(month_file(config, year, month))
 
 
 if __name__ == "__main__":

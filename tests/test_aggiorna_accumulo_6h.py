@@ -4,8 +4,15 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from types import SimpleNamespace
 
-from scripts.aggiorna_accumulo_6h import clone_store_with_shared_chunks
+import pytest
+
+from scripts.aggiorna_accumulo_6h import (
+    clone_store_with_shared_chunks,
+    months_to_prefetch,
+    split_by_valid_month,
+)
 
 
 def crea_sorgente(radice: Path) -> Path:
@@ -53,3 +60,49 @@ def test_seconda_chiamata_non_cambia_nulla(tmp_path):
     clone_store_with_shared_chunks(sorgente, destinazione)
     dopo = sorted(str(percorso.relative_to(destinazione)) for percorso in destinazione.rglob("*"))
     assert prima == dopo
+
+
+def test_richiesta_annuale_solo_mesi_mancanti_e_mese_di_confine(tmp_path):
+    config = SimpleNamespace(raw_dir=tmp_path)
+    mesi = [(2002, mese) for mese in range(1, 13)] + [(2003, 1)]
+    manifest = {"2002-01": {}, "2002-02": {}}
+    # Il GRIB di febbraio resta (marzo ne legge l'ultima ora), maggio e' gia' scaricato.
+    (tmp_path / "accumulated_2002-02.grib").write_bytes(b"x")
+    (tmp_path / "accumulated_2002-05.grib").write_bytes(b"x")
+
+    assert months_to_prefetch(config, 2002, mesi, manifest) == [3, 4, 6, 7, 8, 9, 10, 11, 12]
+    (tmp_path / "accumulated_2002-02.grib").unlink()
+    assert months_to_prefetch(config, 2002, mesi, manifest)[0] == 2
+    assert months_to_prefetch(config, 2003, mesi, {}) == [1]
+    fatti = {f"2002-{mese:02d}": {} for mese in range(1, 13)}
+    assert months_to_prefetch(config, 2002, mesi, fatti) == []
+
+
+def test_divisione_per_istante_valido(tmp_path):
+    eccodes = pytest.importorskip("eccodes")
+    annuale = tmp_path / "accumulated_2002.grib"
+    # (data di riferimento, ora, passo finale): l'istante valido decide il mese.
+    messaggi = [(20011231, 1800, 6), (20020131, 1800, 5), (20020131, 1800, 6), (20020201, 600, 1)]
+    with annuale.open("wb") as file:
+        for data, ora, passo in messaggi:
+            messaggio = eccodes.codes_grib_new_from_samples("GRIB2")
+            eccodes.codes_set(messaggio, "dataDate", data)
+            eccodes.codes_set(messaggio, "dataTime", ora)
+            eccodes.codes_set(messaggio, "productDefinitionTemplateNumber", 8)
+            eccodes.codes_set(messaggio, "endStep", passo)
+            file.write(eccodes.codes_get_message(messaggio))
+            eccodes.codes_release(messaggio)
+
+    scritti = split_by_valid_month(annuale, SimpleNamespace(raw_dir=tmp_path))
+
+    assert [percorso.name for percorso in scritti] == [
+        "accumulated_2002-01.grib",
+        "accumulated_2002-02.grib",
+    ]
+    conteggi = []
+    for percorso in scritti:
+        with percorso.open("rb") as file:
+            conteggi.append(eccodes.codes_count_in_file(file))
+    # Il messaggio partito il 31/12/2001 alle 18 vale il 01/01/2002 alle 00: va in gennaio.
+    assert conteggi == [2, 2]
+    assert not list(tmp_path.glob("*.partial"))

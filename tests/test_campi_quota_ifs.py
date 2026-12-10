@@ -35,6 +35,7 @@ from dwf.data.archivio_ifs import (
 )
 from dwf.data.operational import (
     ANALYSIS_FIELDS,
+    ARCHIVED_SOURCE,
     EXTENSION_FIELDS,
     IndexEntry,
     OperationalRun,
@@ -210,7 +211,7 @@ def test_backfill_chiede_solo_i_cinque_intervalli_e_li_archivia(tmp_path, monkey
     voce = archivio_operativo.load_manifest(quota / "manifest.json")[chiave]
     assert voce["selected_fields"] == list(CAMPI_QUOTA)
     assert voce["grib_bytes"] == len(scaricato)
-    assert voce["stream"] == "oper" and voce["source"] == "aws"
+    assert voce["stream"] == "oper" and voce["source"] == ARCHIVED_SOURCE
     assert backfill.corse_da_scaricare(analisi, quota) == []
     # L'archivio dei 15 canali non cambia.
     assert set(archivio_operativo.load_manifest(base / "manifest.json")) == {chiave}
@@ -570,15 +571,20 @@ def test_conversione_si_ferma_col_file_di_stop(tmp_path) -> None:
 # --------------------------------------------------------------------------- esercizio
 
 
-def test_corse_recenti_da_data_ecmwf_int_le_altre_dal_mirror_aws() -> None:
+def test_corse_recenti_da_data_ecmwf_int_le_altre_dalla_copia_pc() -> None:
     voce = {"date": "2026-11-02", "hour": 18, "stream": "oper"}
     recente = backfill.corsa_di(voce, datetime(2026, 11, 3, 12))
     vecchia = backfill.corsa_di(voce, datetime(2026, 11, 5, 12))
-    assert (recente.source, vecchia.source) == ("ecmwf", "aws")
+    assert (recente.source, vecchia.source) == ("ecmwf", "pc")
     assert backfill.controlla_url(recente.grib_url).startswith(
         "https://data.ecmwf.int/forecasts/20261102/18z/ifs/0p25/oper/"
     )
     assert backfill.controlla_url(vecchia.index_url).startswith(
+        "https://ai4edataeuwest.blob.core.windows.net/ecmwf/20261102/18z/"
+    )
+    # Il mirror AWS resta ammesso per chi lo chiede esplicitamente.
+    aws = OperationalRun(date(2026, 11, 2), 18, 0, "oper", "aws")
+    assert backfill.controlla_url(aws.index_url).startswith(
         "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com/20261102/18z/"
     )
     assert recente.stem == vecchia.stem == "20261102180000-0h-oper-fc"

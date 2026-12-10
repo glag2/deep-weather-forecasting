@@ -39,6 +39,7 @@ import archivio_operativo
 from archivio_operativo import archive_date, load_manifest, write_manifest
 
 from dwf.data.operational import (
+    ARCHIVED_SOURCE,
     EXTENSION_FIELDS,
     OperationalRun,
     read_index,
@@ -53,7 +54,11 @@ ARCHIVI_ANALISI = (
 )
 ARCHIVIO_QUOTA = PROJECT_ROOT / "datasets" / "operational_archive_quota"
 CAMPI_QUOTA = tuple(EXTENSION_FIELDS)
-HOST_AMMESSI = ("ecmwf-forecasts.s3.eu-central-1.amazonaws.com", "data.ecmwf.int")
+HOST_AMMESSI = (
+    "ecmwf-forecasts.s3.eu-central-1.amazonaws.com",
+    "data.ecmwf.int",
+    archivio_operativo.HOST_PC,
+)
 CODICI_RALLENTAMENTO = (429, 500, 502, 503, 504)
 # Il 503 SlowDown del bucket arriva a caso e a tratti (03/11 sera: 4-5 richieste su 6, anche a una
 # ogni 3 s): si riprova a passo costante e si allungano le attese solo se dura.
@@ -105,10 +110,22 @@ def apri_con_pazienza(
     con attese che raddoppiano."""
     apri = apri or _APRI_ORIGINALE
     controlla_url(request.full_url)
+    # Anche qui, non solo in open_with_retry: la griglia globale apre con urlopen diretto.
+    request.full_url = archivio_operativo.firma_pc(request.full_url)
+    token_rinnovato = False
     for tentativo in range(tentativi):
         try:
             risposta = apri(request)
         except HTTPError as errore:
+            if errore.code == 403 and urlsplit(request.full_url).hostname == (
+                archivio_operativo.HOST_PC
+            ):
+                if token_rinnovato:
+                    raise
+                errore.close()
+                request.full_url = archivio_operativo.firma_pc(request.full_url, rinnova=True)
+                token_rinnovato = True
+                continue
             if errore.code not in CODICI_RALLENTAMENTO or tentativo == tentativi - 1:
                 raise
             errore.close()
@@ -145,7 +162,7 @@ def corsa_di(voce: dict[str, Any], adesso: datetime | None = None) -> Operationa
     (`adesso` UTC senza fuso, default ora), altrimenti dal mirror AWS."""
     istante = datetime.fromisoformat(str(voce["date"])) + timedelta(hours=int(voce["hour"]))
     adesso = adesso or datetime.now(UTC).replace(tzinfo=None)
-    sorgente = "ecmwf" if adesso - istante < ETA_MASSIMA_ECMWF else "aws"
+    sorgente = "ecmwf" if adesso - istante < ETA_MASSIMA_ECMWF else ARCHIVED_SOURCE
     return OperationalRun(istante.date(), istante.hour, 0, str(voce["stream"]), sorgente)
 
 

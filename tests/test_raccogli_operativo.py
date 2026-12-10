@@ -11,6 +11,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from dwf.data.operational import ARCHIVED_SOURCE
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from raccogli_operativo import (
@@ -57,7 +59,7 @@ def test_non_chiede_corse_future_e_distingue_mirror_storico() -> None:
         date(2026, 9, 25), 12, "ecmwf"
     )
     assert not any(run.run_date == now.date() and run.run_hour == 18 for run in runs)
-    assert runs[-1].source == "aws"
+    assert runs[-1].source == ARCHIVED_SOURCE
     with pytest.raises(ValueError, match="fuso"):
         pending_runs(date(2026, 9, 22), datetime(2026, 9, 25, 15))
 
@@ -106,7 +108,7 @@ def test_corsa_non_pubblicata_non_e_un_errore_del_giro(tmp_path: Path) -> None:
     assert (attempts, failures) == (1, 0)
 
 
-@pytest.mark.parametrize(("code", "source"), [(429, "ecmwf"), (503, "aws")])
+@pytest.mark.parametrize(("code", "source"), [(429, "ecmwf"), (503, ARCHIVED_SOURCE)])
 def test_rate_limit_rimane_distinto_da_un_errore_generico(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, code: int, source: str
 ) -> None:
@@ -135,13 +137,13 @@ def test_rate_limit_sospende_una_sorgente_e_riprende_dopo_il_riavvio(tmp_path: P
 
     attempts, failures = collect_cycle(tmp_path, date(2026, 9, 22), now, 2, set(), download)
     assert (attempts, failures) == (2, 1)
-    assert calls == ["ecmwf", "aws"]
+    assert calls == ["ecmwf", ARCHIVED_SOURCE]
     rate_limits = load_rate_limits(tmp_path)
     assert rate_limits["ecmwf"]["failures"] == 1
     assert datetime.fromisoformat(rate_limits["ecmwf"]["until"]) == now + timedelta(hours=2)
     calls.clear()
     collect_cycle(tmp_path, date(2026, 9, 22), now + timedelta(hours=1), 1, set(), download)
-    assert calls == ["aws"]
+    assert calls == [ARCHIVED_SOURCE]
     calls.clear()
     collect_cycle(tmp_path, date(2026, 9, 22), now + timedelta(hours=2), 1, set(), download)
     assert calls == ["ecmwf"]

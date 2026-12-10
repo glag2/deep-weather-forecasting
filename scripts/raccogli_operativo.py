@@ -20,7 +20,7 @@ from pathlib import Path
 
 from archivio_operativo import DEFAULT_ROOT, load_manifest, sha256_file
 
-from dwf.data.operational import OperationalRun, stream_for_run
+from dwf.data.operational import ARCHIVED_SOURCE, SOURCE_ROOTS, OperationalRun, stream_for_run
 from dwf.registro import registra_esecuzione
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -49,7 +49,7 @@ def load_rate_limits(root: Path) -> dict[str, dict[str, str | int]]:
         return {}
     state = json.loads(path.read_text(encoding="utf-8"))
     for source, entry in state.items():
-        if source not in ("aws", "ecmwf") or not isinstance(entry, dict):
+        if source not in SOURCE_ROOTS or not isinstance(entry, dict):
             raise ValueError(f"Sorgente di rate limiting non valida: {source!r}")
         until = datetime.fromisoformat(entry["until"])
         if until.tzinfo is None or until.utcoffset() is None:
@@ -112,7 +112,7 @@ def pending_runs(
             if run_time + timedelta(hours=3) > now.astimezone(UTC):
                 continue
             age = now.astimezone(UTC) - run_time
-            source = "ecmwf" if age < timedelta(days=2) else "aws"
+            source = "ecmwf" if age < timedelta(days=2) else ARCHIVED_SOURCE
             candidates.extend(
                 OperationalRun(run_date, hour, step, stream_for_run(run_date, hour), source)
                 for step in steps

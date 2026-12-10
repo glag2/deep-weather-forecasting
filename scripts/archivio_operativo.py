@@ -20,16 +20,20 @@ import hashlib
 import json
 import os
 import tempfile
+import threading
 import time
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 from dwf.data.operational import (
     ANALYSIS_FIELDS,
     EXTENSION_FIELDS,
     GLOBAL_FIELDS,
+    OPERATIONAL_PC_ROOT,
+    SOURCE_ROOTS,
     OperationalRun,
     alternative_fields_used,
     byte_range,
@@ -45,14 +49,65 @@ from dwf.registro import registra_esecuzione
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ROOT = PROJECT_ROOT / "datasets" / "operational_archive"
+COPIA_PC = OPERATIONAL_PC_ROOT
+HOST_PC = urlsplit(OPERATIONAL_PC_ROOT).hostname
+TOKEN_PC = "https://planetarycomputer.microsoft.com/api/sas/v1/token/ai4edataeuwest/ecmwf"
+ANTICIPO_TOKEN = timedelta(minutes=10)
+
+
+class FirmaPC:
+    """Token SAS anonimo della copia del Planetary Computer, chiesto di nuovo poco prima che
+    scada (o subito, con `rinnova`)."""
+
+    def __init__(self) -> None:
+        self._token = ""
+        self._scadenza = datetime.min.replace(tzinfo=UTC)
+        self._lucchetto = threading.Lock()
+
+    def __call__(self, rinnova: bool = False) -> str:
+        with self._lucchetto:
+            if rinnova or datetime.now(UTC) + ANTICIPO_TOKEN >= self._scadenza:
+                richiesta = Request(
+                    TOKEN_PC, headers={"User-Agent": "deep-weather-forecasting/operational"}
+                )
+                with open_with_retry(richiesta) as risposta:
+                    dati = json.load(risposta)
+                self._token = str(dati["token"])
+                self._scadenza = datetime.fromisoformat(dati["msft:expiry"])
+            return self._token
+
+
+_FIRMA_PC = FirmaPC()
+
+
+def firma_pc(url: str, rinnova: bool = False) -> str:
+    """L'URL con il token SAS in coda se punta alla copia del Planetary Computer, altrimenti
+    invariato; un token gia' presente si sostituisce."""
+    parti = urlsplit(url)
+    if parti.hostname != HOST_PC:
+        return url
+    return urlunsplit(parti._replace(query=_FIRMA_PC(rinnova)))
 
 
 def open_with_retry(request: Request):
-    """Apre una URL riprovando gli errori transitori del mirror S3."""
+    """Apre una URL riprovando gli errori transitori del mirror S3.
+
+    Verso la copia del Planetary Computer firma l'URL; un 403 li' e' un token scaduto e si
+    riprova una volta con un token nuovo.
+    """
+    request.full_url = firma_pc(request.full_url)
+    token_rinnovato = False
     for attempt in range(4):
         try:
             return urlopen(request, timeout=180)
         except HTTPError as error:
+            if error.code == 403 and urlsplit(request.full_url).hostname == HOST_PC:
+                if token_rinnovato:
+                    raise
+                error.close()
+                request.full_url = firma_pc(request.full_url, rinnova=True)
+                token_rinnovato = True
+                continue
             if error.code not in (429, 500, 502, 503, 504) or attempt == 3:
                 raise
             retry_after = error.headers.get("Retry-After")
@@ -251,7 +306,7 @@ def parse_args() -> argparse.Namespace:
         "griglia globale solo se chiesti)",
     )
     parser.add_argument("--stream", choices=("oper", "scda"))
-    parser.add_argument("--source", choices=("aws", "ecmwf"), default="aws")
+    parser.add_argument("--source", choices=tuple(SOURCE_ROOTS), default="aws")
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     parser.add_argument("--dry-run", action="store_true")
     return parser.parse_args()

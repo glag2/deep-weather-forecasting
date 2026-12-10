@@ -200,3 +200,43 @@ def test_i_campi_della_griglia_globale_si_archiviano_a_parte_solo_se_chiesti(
     assert voce["selected_fields"] == list(ANALYSIS_FIELDS) and voce["alternative_fields"] == []
     cartella = tmp_path / "quindici" / CORSA.date_token / "18z"
     assert (cartella / f"{CORSA.stem}.selected.grib2").read_bytes() == blob[:primo_globale]
+
+
+def test_la_copia_pc_si_firma_e_gli_altri_host_no(monkeypatch) -> None:
+    monkeypatch.setattr(archivio, "_FIRMA_PC", lambda rinnova=False: "sv=1&sig=x")
+    copia = OperationalRun(date(2025, 12, 1), 0, 0, "oper", "pc")
+    assert archivio.firma_pc(copia.index_url) == f"{copia.index_url}?sv=1&sig=x"
+    # Un token gia' in coda si sostituisce, non si accoda.
+    assert archivio.firma_pc(f"{copia.grib_url}?sv=0&sig=vecchia") == f"{copia.grib_url}?sv=1&sig=x"
+    assert archivio.firma_pc(CORSA.index_url) == CORSA.index_url
+
+
+def test_un_403_della_copia_pc_rinnova_il_token_una_volta(monkeypatch) -> None:
+    from urllib.error import HTTPError
+
+    chiesti: list[bool] = []
+
+    def firma(rinnova=False):
+        chiesti.append(rinnova)
+        return f"sig={len(chiesti)}"
+
+    aperti: list[str] = []
+    sempre_403 = False
+
+    def apri(richiesta, timeout):
+        aperti.append(richiesta.full_url)
+        if sempre_403 or len(aperti) == 1:
+            raise HTTPError(richiesta.full_url, 403, "scaduto", {}, io.BytesIO(b""))
+        return io.BytesIO(b"ok")
+
+    monkeypatch.setattr(archivio, "_FIRMA_PC", firma)
+    monkeypatch.setattr(archivio, "urlopen", apri)
+    url = OperationalRun(date(2025, 12, 1), 0, 0, "oper", "pc").index_url
+    assert archivio.open_with_retry(Request(url)).read() == b"ok"
+    assert chiesti == [False, True] and aperti == [f"{url}?sig=1", f"{url}?sig=2"]
+    # Un 403 anche col token nuovo non e' un token scaduto: si propaga senza altri giri.
+    aperti.clear()
+    sempre_403 = True
+    with pytest.raises(HTTPError):
+        archivio.open_with_retry(Request(url))
+    assert aperti == [f"{url}?sig=3", f"{url}?sig=4"]

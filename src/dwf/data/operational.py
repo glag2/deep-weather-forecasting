@@ -11,6 +11,17 @@ from typing import Any
 
 OPERATIONAL_AWS_ROOT = "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"
 OPERATIONAL_ECMWF_ROOT = "https://data.ecmwf.int/forecasts"
+# Copia di Open Data sul Microsoft Planetary Computer, stessi percorsi; vuole un token SAS
+# anonimo in coda all'URL (`scripts/archivio_operativo.firma_pc`).
+OPERATIONAL_PC_ROOT = "https://ai4edataeuwest.blob.core.windows.net/ecmwf"
+SOURCE_ROOTS = {
+    "aws": OPERATIONAL_AWS_ROOT,
+    "ecmwf": OPERATIONAL_ECMWF_ROOT,
+    "pc": OPERATIONAL_PC_ROOT,
+}
+# Sorgente delle corse oltre la finestra di data.ecmwf.int: dal 09/12/2026 il mirror AWS
+# risponde 503 SlowDown a ogni GET, la copia del Planetary Computer no.
+ARCHIVED_SOURCE = "pc"
 SCDA_TO_OPER_DATE = date(2026, 5, 12)
 
 ANALYSIS_FIELDS: dict[str, tuple[str, str, int | None]] = {
@@ -81,7 +92,7 @@ class OperationalRun:
             raise ValueError(f"Step negativo: {self.step_hours}")
         if self.stream not in ("oper", "scda"):
             raise ValueError(f"Stream non supportato: {self.stream}")
-        if self.source not in ("aws", "ecmwf"):
+        if self.source not in SOURCE_ROOTS:
             raise ValueError(f"Sorgente non supportata: {self.source}")
 
     @property
@@ -102,13 +113,11 @@ class OperationalRun:
 
     @property
     def index_url(self) -> str:
-        root = OPERATIONAL_ECMWF_ROOT if self.source == "ecmwf" else OPERATIONAL_AWS_ROOT
-        return f"{root}/{self.directory_token}/{self.stem}.index"
+        return f"{SOURCE_ROOTS[self.source]}/{self.directory_token}/{self.stem}.index"
 
     @property
     def grib_url(self) -> str:
-        root = OPERATIONAL_ECMWF_ROOT if self.source == "ecmwf" else OPERATIONAL_AWS_ROOT
-        return f"{root}/{self.directory_token}/{self.stem}.grib2"
+        return f"{SOURCE_ROOTS[self.source]}/{self.directory_token}/{self.stem}.grib2"
 
 
 @dataclass(frozen=True, slots=True)

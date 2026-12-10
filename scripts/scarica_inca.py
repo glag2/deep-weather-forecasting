@@ -161,8 +161,36 @@ def aggrega(ore: np.ndarray, valori: np.ndarray, slot: range | list[int], modo: 
     return uscita
 
 
-def scarica_file(url: str, destinazione: Path) -> bool:
+class LimiteBanda:
+    """Tetto di byte al secondo condiviso fra i thread.
+
+    Leggere piu' piano svuota la finestra TCP e rallenta il server: su un collegamento saturo
+    la coda del router si accorcia e la latenza degli altri download torna bassa.
+    """
+
+    def __init__(self, byte_al_secondo: float, orologio=time.monotonic, dormi=time.sleep) -> None:
+        if byte_al_secondo <= 0:
+            raise ValueError("il tetto di banda deve essere positivo")
+        self._byte_al_secondo = byte_al_secondo
+        self._orologio = orologio
+        self._dormi = dormi
+        self._lucchetto = threading.Lock()
+        self._prossimo = orologio()
+
+    def consuma(self, byte: int) -> None:
+        """Attende quanto serve perche' `byte` stiano sotto il tetto."""
+        with self._lucchetto:
+            adesso = self._orologio()
+            partenza = max(self._prossimo, adesso)
+            self._prossimo = partenza + byte / self._byte_al_secondo
+            attesa = partenza - adesso
+        if attesa > 0:
+            self._dormi(attesa)
+
+
+def scarica_file(url: str, destinazione: Path, limite: LimiteBanda | None = None) -> bool:
     """Scarica `url` in `destinazione`; False se il file non esiste (404)."""
+    pezzo_byte = 1 << 22 if limite is None else 1 << 18
     for tentativo in range(1, TENTATIVI + 1):
         try:
             with requests.get(url, stream=True, timeout=(30, 300)) as risposta:
@@ -170,7 +198,9 @@ def scarica_file(url: str, destinazione: Path) -> bool:
                     return False
                 risposta.raise_for_status()
                 with destinazione.open("wb") as file:
-                    for pezzo in risposta.iter_content(chunk_size=1 << 22):
+                    for pezzo in risposta.iter_content(chunk_size=pezzo_byte):
+                        if limite is not None:
+                            limite.consuma(len(pezzo))
                         file.write(pezzo)
             return True
         except (requests.RequestException, OSError) as errore:
@@ -391,6 +421,7 @@ def coda_del_mese_prima(
     coordinate: dict[str, np.ndarray],
     cartella_code: Path,
     temporanea: Path,
+    limite: LimiteBanda | None = None,
 ) -> tuple[np.ndarray, np.ndarray] | None:
     """Ultime 5 ore grezze del mese prima di `mese`: dalla sua coda o, se manca, dal suo file.
 
@@ -412,7 +443,7 @@ def coda_del_mese_prima(
                 return salvata["ore"], salvata["valori"]
     parametro = versione.parametri[nome]
     file = temporanea / f"{parametro}_{precedente:%Y%m}_coda.nc"
-    if not scarica_file(versione.url.format(parametro=parametro, mese=precedente), file):
+    if not scarica_file(versione.url.format(parametro=parametro, mese=precedente), file, limite):
         print(f"{nome} {precedente:%Y-%m}: file assente", flush=True)
         return None
     ore, valori, coordinate_file = leggi_riquadro(file, parametro, slice(-5, None))
@@ -434,6 +465,12 @@ def main() -> None:
         "--store", type=Path, default=None, help="predefinito: quello della versione"
     )
     parser.add_argument("--min-free-gb", type=float, default=15.0)
+    parser.add_argument(
+        "--max-mb-s",
+        type=float,
+        default=None,
+        help="tetto di banda di tutti i parametri insieme (MB/s); predefinito: nessuno",
+    )
     parser.add_argument("--ricrea", action="store_true", help="cancella e ricrea lo store")
     parser.add_argument(
         "--orografia", action="store_true", help="scrive solo la quota INCA nello store esistente"
@@ -460,6 +497,7 @@ def main() -> None:
             rimuovi_cartella(cartella_code)
         manifest_percorso.unlink(missing_ok=True)
     manifest = Manifest(manifest_percorso)
+    limite = None if args.max_mb_s is None else LimiteBanda(args.max_mb_s * 1e6)
     temporanea = Path(tempfile.mkdtemp(prefix="inca_"))
     scrittura = threading.Lock()
     store_pronto = threading.Event()
@@ -483,7 +521,7 @@ def main() -> None:
                 return
             file = temporanea / f"{parametro}_{mese:%Y%m}.nc"
             partenza = time.monotonic()
-            if not scarica_file(versione.url.format(parametro=parametro, mese=mese), file):
+            if not scarica_file(versione.url.format(parametro=parametro, mese=mese), file, limite):
                 print(f"{nome} {mese:%Y-%m}: file assente", flush=True)
                 coda = None
                 continue
@@ -493,7 +531,7 @@ def main() -> None:
             if coda is None and modo != "istante":
                 # Mese prima saltato (manifest, --da): le sue ultime ore servono lo stesso.
                 coda = coda_del_mese_prima(
-                    versione, nome, mese, coordinate, cartella_code, temporanea
+                    versione, nome, mese, coordinate, cartella_code, temporanea, limite
                 )
             if coda is not None:
                 ore, valori = np.concatenate([coda[0], ore]), np.concatenate([coda[1], valori])

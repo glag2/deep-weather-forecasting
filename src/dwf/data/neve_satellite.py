@@ -28,6 +28,7 @@ from pathlib import Path
 
 import numpy as np
 import requests
+import urllib3
 
 CMR = "https://cmr.earthdata.nasa.gov/search/granules.json"
 # VJ110C1 (VIIRS NOAA-20) e VJ210C1 (NOAA-21) solo per il catalogo del lavoro giornaliero.
@@ -114,13 +115,22 @@ class ClienteNsidc:
 
     @staticmethod
     def _contenuto_entro(risposta: requests.Response) -> bytes:
+        # iter_content aspetta di riempire il blocco: una connessione che manda pochi byte alla
+        # volta non lo chiude mai ne' fa scattare il timeout di lettura (10/12: 20 min fermi su
+        # un granulo che da solo arriva in 20 s). read1 rende subito quello che e' arrivato,
+        # cosi' la scadenza si controlla a ogni lettura.
         scadenza = time.monotonic() + DURATA_MAX_S
         blocchi = []
-        for blocco in risposta.iter_content(chunk_size=1 << 20):
-            blocchi.append(blocco)
-            if time.monotonic() > scadenza:
-                risposta.close()
-                raise requests.Timeout(f"download oltre {DURATA_MAX_S} s")
+        try:
+            while blocco := risposta.raw.read1(1 << 16, decode_content=True):
+                blocchi.append(blocco)
+                if time.monotonic() > scadenza:
+                    risposta.close()
+                    raise requests.Timeout(f"download oltre {DURATA_MAX_S} s")
+        except urllib3.exceptions.ReadTimeoutError as errore:
+            raise requests.Timeout(str(errore)) from errore
+        except urllib3.exceptions.HTTPError as errore:
+            raise requests.ConnectionError(str(errore)) from errore
         return b"".join(blocchi)
 
     def _segui(self, url: str) -> requests.Response:

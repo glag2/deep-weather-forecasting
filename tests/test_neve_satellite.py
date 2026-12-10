@@ -89,12 +89,13 @@ def test_redirect_verso_host_non_ammesso_rifiutato(monkeypatch) -> None:
 
 
 def test_download_a_goccia_interrotto(monkeypatch) -> None:
+    class Grezza:
+        def read1(self, amt: int, decode_content: bool) -> bytes:
+            return b"x"
+
     class Risposta:
         chiusa = False
-
-        def iter_content(self, chunk_size: int):
-            while True:
-                yield b"x"
+        raw = Grezza()
 
         def close(self) -> None:
             self.chiusa = True
@@ -131,3 +132,37 @@ def test_ultimo_sereno_corregge_le_celle_di_costa() -> None:
     sereno = np.full((1, 1, 1), 0.5, dtype=np.float32)
     canali = ultimo_sereno(neve, sereno, np.full((1, 1), 0.5, dtype=np.float32), ritardo=1)
     assert canali[0, 0, 0] == pytest.approx(0.5)
+
+
+def test_un_download_che_arriva_a_goccia_si_interrompe_alla_scadenza(monkeypatch):
+    import http.server
+    import threading
+    import time
+
+    class Goccia(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.send_header("Content-Length", "1000000")
+            self.end_headers()
+            try:
+                for _ in range(100):
+                    self.wfile.write(b"x")
+                    self.wfile.flush()
+                    time.sleep(0.1)
+            except OSError:
+                pass
+
+        def log_message(self, *argomenti):
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Goccia)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    monkeypatch.setattr(neve_satellite, "DURATA_MAX_S", 1)
+    try:
+        risposta = requests.get(f"http://127.0.0.1:{server.server_port}/", stream=True, timeout=30)
+        partenza = time.monotonic()
+        with pytest.raises(requests.Timeout):
+            ClienteNsidc._contenuto_entro(risposta)
+        assert time.monotonic() - partenza < 5
+    finally:
+        server.shutdown()

@@ -128,7 +128,7 @@ class _DataHubFinto:
         self.ultima_ora = np.datetime64(ultima_ora, "h")
         self.richieste: list[tuple[str, str]] = []
 
-    def __call__(self, url: str, destinazione) -> bool:
+    def __call__(self, url: str, destinazione, limite=None) -> bool:
         _, parametro, mese = url.split("/")
         self.richieste.append((parametro, mese))
         inizio = np.datetime64(f"{mese}-01T00", "h")
@@ -215,3 +215,20 @@ def test_senza_coda_le_ultime_ore_vengono_dal_file_del_mese_prima(tmp_path, monk
     data_hub.richieste.clear()
     _scarica(monkeypatch, tmp_path / "ripreso.zarr", "2026-10", "2026-12")
     assert sorted(data_hub.richieste) == mese_in_corso
+
+
+def test_il_tetto_di_banda_distanzia_i_pezzi_anche_fra_thread():
+    adesso = [100.0]
+    attese: list[float] = []
+
+    def dormi(secondi: float) -> None:
+        attese.append(secondi)
+
+    limite = scarica_inca.LimiteBanda(1000, orologio=lambda: adesso[0], dormi=dormi)
+    limite.consuma(500)
+    limite.consuma(500)
+    limite.consuma(1000)
+    assert attese == [0.5, 1.0]
+    adesso[0] = 110.0
+    limite.consuma(100)
+    assert attese == [0.5, 1.0]

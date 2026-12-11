@@ -35,7 +35,7 @@ New-Item -ItemType Directory -Force -Path $cartellaLog | Out-Null
 Set-Location $radice
 $env:PYTHONUNBUFFERED = '1'
 $env:PYTHONPATH = Join-Path $radice 'src'
-# Le radici di certifi del venv: gli script cercherebbero altrimenti un bundle che qui non c'e'.
+# Radici TLS di certifi del venv, uguali per tutti gli script lanciati da qui.
 $env:REQUESTS_CA_BUNDLE = Join-Path $radice '.venv\Lib\site-packages\certifi\cacert.pem'
 $logGiro = Join-Path $cartellaLog 'giri.log'
 $statoTrentino = Join-Path $cartellaLog 'meteotrentino_ultimo_ok.txt'

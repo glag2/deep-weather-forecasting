@@ -752,10 +752,6 @@ class Lavoro:
         from dwf.credentials import require_credentials
 
         require_credentials(self.env_file)
-        radici = Path(os.environ.get("TEMP", "")) / "dwf_bench" / "radici.pem"
-        if radici.is_file():
-            # Certificati radice, come negli altri script di download.
-            os.environ.setdefault("REQUESTS_CA_BUNDLE", str(radici))
         import cdsapi
 
         # debug=False: a quel livello il client registrerebbe la chiave nei log.

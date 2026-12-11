@@ -37,6 +37,8 @@ $env:PYTHONUNBUFFERED = '1'
 $env:PYTHONPATH = Join-Path $radice 'src'
 # Radici TLS di certifi del venv, uguali per tutti gli script lanciati da qui.
 $env:REQUESTS_CA_BUNDLE = Join-Path $radice '.venv\Lib\site-packages\certifi\cacert.pem'
+# Cede la banda al browser quando serve, senza fermare i download.
+. (Join-Path $PSScriptRoot 'avvia_precedenza_rete.ps1')
 $logGiro = Join-Path $cartellaLog 'giri.log'
 $statoTrentino = Join-Path $cartellaLog 'meteotrentino_ultimo_ok.txt'
 

@@ -216,3 +216,27 @@ def test_contenuto_stato_libero_e_limitato():
 def test_opzioni_non_valide(capsys):
     with pytest.raises(SystemExit):
         precedenza_rete.principale(["--intervallo", "0"])
+
+
+def test_la_scrittura_dello_stato_regge_il_file_aperto_da_un_lettore(tmp_path, monkeypatch) -> None:
+    # Su Windows os.replace da' accesso negato mentre un altro processo legge il file: 11/12 il
+    # controllore si e' fermato cosi'. Si riprova; se dura si rinuncia senza eccezioni.
+    percorso = tmp_path / "stato.json"
+    vero_replace = ritmo_rete.os.replace
+    rifiuti = {"n": 2}
+
+    def replace_conteso(sorgente, destinazione):
+        if rifiuti["n"] > 0:
+            rifiuti["n"] -= 1
+            raise PermissionError(5, "Accesso negato")
+        vero_replace(sorgente, destinazione)
+
+    monkeypatch.setattr(ritmo_rete.os, "replace", replace_conteso)
+    assert ritmo_rete.scrivi_json_atomico(percorso, {"a": 1}, dormi=lambda _s: None)
+    assert json.loads(percorso.read_text(encoding="utf-8")) == {"a": 1}
+    rifiuti["n"] = 99
+    assert not ritmo_rete.scrivi_json_atomico(
+        percorso, {"a": 2}, tentativi=3, dormi=lambda _s: None
+    )
+    assert json.loads(percorso.read_text(encoding="utf-8")) == {"a": 1}
+    assert list(tmp_path.glob("*.tmp")) == []

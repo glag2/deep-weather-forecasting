@@ -31,11 +31,29 @@ def file_battito(stato: Path, pid: int) -> Path:
     return stato.parent / f"battito_{pid}.json"
 
 
-def scrivi_json_atomico(percorso: Path, contenuto: dict) -> None:
-    """Scrive `contenuto` in `percorso` senza che un lettore veda mai un file a meta'."""
+def scrivi_json_atomico(
+    percorso: Path, contenuto: dict, tentativi: int = 20, dormi=time.sleep
+) -> bool:
+    """Scrive `contenuto` in `percorso` senza che un lettore veda mai un file a meta'.
+
+    Su Windows la sostituzione fallisce con accesso negato mentre un altro processo ha il file
+    aperto in lettura: si riprova per poco, poi si rinuncia (vero se scritto). Lo stato si
+    riscrive al giro dopo, quindi saltarne uno non ferma ne' il controllore ne' il download.
+    """
     provvisorio = percorso.with_name(f"{percorso.name}.{os.getpid()}.tmp")
-    provvisorio.write_text(json.dumps(contenuto), encoding="utf-8")
-    os.replace(provvisorio, percorso)
+    try:
+        provvisorio.write_text(json.dumps(contenuto), encoding="utf-8")
+        for _ in range(tentativi):
+            try:
+                os.replace(provvisorio, percorso)
+                return True
+            except PermissionError:
+                dormi(0.01)
+    except OSError:
+        pass
+    with contextlib.suppress(OSError):
+        provvisorio.unlink()
+    return False
 
 
 def quota_da_stato(contenuto: dict, pid: int, adesso: float) -> float | None:

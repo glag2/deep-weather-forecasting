@@ -112,6 +112,28 @@ def scarica_anno(sessione: requests.Session, sensore: str, anno: int) -> bytes |
     return risposta.content
 
 
+def scarica_catalogo(
+    sessione: requests.Session, anno: int, tipo: str, dormi=time.sleep
+) -> bytes:
+    """XML del catalogo stazioni; una connessione chiusa dal server si ritenta come i CSV,
+    altrimenti un solo errore fermava l'intero giro prima di scrivere l'anagrafica."""
+    for tentativo in range(TENTATIVI):
+        try:
+            catalogo = sessione.get(
+                f"{BASE}getXmlStazioniOrari.php",
+                params={"anno": anno, "sensore": tipo},
+                timeout=TIMEOUT_S,
+            )
+            catalogo.raise_for_status()
+            return catalogo.content
+        except requests.RequestException as errore:
+            if tentativo == TENTATIVI - 1:
+                raise
+            print(f"catalogo {tipo} anno {anno}: {type(errore).__name__}", flush=True)
+            dormi(PAUSA_RITENTO_S * (tentativo + 1))
+    raise AssertionError("non raggiungibile")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--lat", type=float, default=PDI_CENTRO[0])
@@ -131,14 +153,9 @@ def main() -> None:
     for anno in range(date.today().year, PRIMO_ANNO - 1, -1):
         stazioni: dict[str, dict] = {}
         for tipo in SENSORI_CATALOGO:
-            catalogo = sessione.get(
-                f"{BASE}getXmlStazioniOrari.php",
-                params={"anno": anno, "sensore": tipo},
-                timeout=TIMEOUT_S,
-            )
-            catalogo.raise_for_status()
+            catalogo = scarica_catalogo(sessione, anno, tipo)
             for stazione in stazioni_del_catalogo(
-                catalogo.content, args.lat, args.lon, args.raggio_km
+                catalogo, args.lat, args.lon, args.raggio_km
             ):
                 stazioni.setdefault(stazione["id"], stazione)
         lavori = []

@@ -228,3 +228,24 @@ def test_aggiorna_scarica_i_recenti_e_tiene_gli_storici(tmp_path: Path, monkeypa
     assert scaricati == ["https://dati/ogd-smn_lug_h_recent.csv"]
     assert (cartella / "ogd-smn_lug_h_recent.csv").read_bytes() == b"nuovo"
     assert (cartella / "ogd-smn_lug_h_historical_2010-2019.csv").read_bytes() == b"vecchio"
+
+
+def test_il_catalogo_arpav_si_ritenta_se_il_server_chiude_la_connessione() -> None:
+    # 11-12/12/2026 un catalogo chiuso senza risposta fermava tutto il giro dello storico.
+    class Risposta:
+        content = b"<CATALOGO/>"
+
+        def raise_for_status(self) -> None:
+            pass
+
+    class Sessione:
+        chiamate = 0
+
+        def get(self, *_argomenti, **_opzioni):
+            Sessione.chiamate += 1
+            if Sessione.chiamate == 1:
+                raise arpav.requests.ConnectionError("Remote end closed connection")
+            return Risposta()
+
+    assert arpav.scarica_catalogo(Sessione(), 2023, "PREC", dormi=lambda _s: None) == b"<CATALOGO/>"
+    assert Sessione.chiamate == 2

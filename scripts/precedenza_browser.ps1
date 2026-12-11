@@ -1,22 +1,39 @@
-# Precedenza al browser sulla rete: quando Chrome scarica, i download Python del progetto si
-# sospendono; quando Chrome resta quieto per -QuieteSecondi, riprendono. Nessun tetto di velocita':
-# Python usa tutta la linea finche' Chrome non la chiede.
+# Precedenza al browser sulla rete: quando Chrome scarica, i download Python del progetto rallentano
+# (non si fermano); quando Chrome resta quieto per -QuieteSecondi, tornano a piena velocita'. Di notte
+# (da -NotteDa a -NotteA) vanno sempre a pieno carico. Nessun tetto fisso: fuori da quei momenti
+# Python usa tutta la linea.
 #
 # L'attivita' di Chrome si misura sui byte di I/O (lettura + altro, cioe' i socket) dei suoi processi
-# "network service", letti da Win32_Process ogni -IntervalloSecondi. Si sospendono solo i processi
-# Python con uno script di download del progetto nella riga di comando, e si riprendono solo quelli
-# sospesi da qui. I PID sospesi stanno in ztemp\log\precedenza_sospesi.txt: un avvio successivo li
-# riprende per primi (anche dopo una chiusura forzata).
+# "network service", letti da Win32_Process. Con Chrome attivo i download vanno a intermittenza: in
+# ogni ciclo di -CicloMs restano attivi per la frazione -QuotaPython e sospesi per il resto; a
+# finestra TCP chiusa il server rallenta, quindi la loro banda scende circa in proporzione, senza
+# far cadere le connessioni. Si toccano solo i processi Python con uno script di download del
+# progetto nella riga di comando. I PID controllati stanno in ztemp\log\precedenza_sospesi.txt: un
+# avvio successivo li riprende per primi (anche dopo una chiusura forzata).
 #
 # Uso: powershell -NoProfile -ExecutionPolicy Bypass -File scripts\precedenza_browser.ps1
-#      [-SogliaKBs 64] [-QuieteSecondi 15] [-IntervalloSecondi 2] [-SoloRiprendi]
+#      [-SogliaKBs 64] [-QuieteSecondi 15] [-QuotaPython 0.25] [-CicloMs 1000]
+#      [-NotteDa 23] [-NotteA 9] [-SoloRiprendi]
 
 param(
     [double]$SogliaKBs = 64,
     [int]$QuieteSecondi = 15,
     [double]$IntervalloSecondi = 2,
+    [double]$QuotaPython = 0.25,
+    [int]$CicloMs = 1000,
+    [int]$NotteDa = 23,
+    [int]$NotteA = 9,
     [switch]$SoloRiprendi
 )
+if ($QuotaPython -le 0 -or $QuotaPython -ge 1 -or $CicloMs -lt 200) {
+    throw '-QuotaPython fra 0 e 1 esclusi, -CicloMs almeno 200'
+}
+
+function Test-Notte([datetime]$istante) {
+    $ora = $istante.Hour
+    if ($NotteDa -gt $NotteA) { return $ora -ge $NotteDa -or $ora -lt $NotteA }
+    return $ora -ge $NotteDa -and $ora -lt $NotteA
+}
 
 $radice = Split-Path -Parent $PSScriptRoot
 $cartellaLog = Join-Path $radice 'ztemp\log'
@@ -89,9 +106,14 @@ if (-not $acquisito) { Write-Host "Gia' attivo: esco."; return }
 Write-Registro "avvio: soglia $SogliaKBs KB/s, quiete $QuieteSecondi s, intervallo $IntervalloSecondi s"
 $precedenti = @{}
 $ultimaAttivita = [datetime]::MinValue
+$ultimaMisura = Get-Date
+$limitato = $false
+$attivoMs = [int]($CicloMs * $QuotaPython)
 try {
     while ($true) {
         $ora = Get-Date
+        $secondi = [Math]::Max(0.1, ($ora - $ultimaMisura).TotalSeconds)
+        $ultimaMisura = $ora
         $byte = 0.0
         $correnti = @{}
         Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" |
@@ -104,26 +126,49 @@ try {
                 }
             }
         $precedenti = $correnti
-        $kbs = $byte / 1KB / $IntervalloSecondi
+        $kbs = $byte / 1KB / $secondi
+        if (Test-Notte $ora) {
+            if ($limitato) {
+                $limitato = $false
+                Resume-Tutti 'notte: pieno carico'
+            }
+            Start-Sleep -Milliseconds ([int]($IntervalloSecondi * 1000))
+            continue
+        }
         if ($kbs -ge $SogliaKBs) {
             $ultimaAttivita = $ora
-            $nuovi = 0
-            Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
-                Where-Object { $_.CommandLine -match $firmaDownload -and -not $sospesi.ContainsKey([int]$_.ProcessId) } |
-                ForEach-Object {
-                    if (Set-Sospensione $_.ProcessId $true) {
-                        $sospesi[[int]$_.ProcessId] = $_.CreationDate.ToString('o')
-                        $nuovi++
-                    }
-                }
-            if ($nuovi -gt 0) {
-                Save-Sospesi
-                Write-Registro ("Chrome a {0:N0} KB/s: sospesi {1} processi (in tutto {2})" -f $kbs, $nuovi, $sospesi.Count)
+            if (-not $limitato) {
+                $limitato = $true
+                Write-Registro ("Chrome a {0:N0} KB/s: download limitati al {1:P0} del tempo" -f $kbs, $QuotaPython)
             }
-        } elseif ($sospesi.Count -gt 0 -and ($ora - $ultimaAttivita).TotalSeconds -ge $QuieteSecondi) {
-            Resume-Tutti ("Chrome quieto da {0} s" -f $QuieteSecondi)
+        } elseif ($limitato -and ($ora - $ultimaAttivita).TotalSeconds -ge $QuieteSecondi) {
+            $limitato = $false
+            Resume-Tutti ("Chrome quieto da {0} s, piena velocita'" -f $QuieteSecondi)
         }
-        Start-Sleep -Milliseconds ([int]($IntervalloSecondi * 1000))
+        if (-not $limitato) {
+            Start-Sleep -Milliseconds ([int]($IntervalloSecondi * 1000))
+            continue
+        }
+        # Un ciclo: download attivi per $attivoMs, fermi per il resto. A finestra TCP chiusa il server
+        # rallenta, quindi la banda dei download scende circa in proporzione, senza interromperli.
+        # La misura di Chrome e l'elenco dei processi (centinaia di ms) cadono nella fase di pausa:
+        # i download restano sospesi dalla fine del ciclo prima e la pausa si accorcia di altrettanto.
+        $cambiati = $false
+        Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
+            Where-Object { $_.CommandLine -match $firmaDownload -and -not $sospesi.ContainsKey([int]$_.ProcessId) } |
+            ForEach-Object {
+                if (Set-Sospensione $_.ProcessId $true) {
+                    $sospesi[[int]$_.ProcessId] = $_.CreationDate.ToString('o'); $cambiati = $true
+                }
+            }
+        if ($cambiati) { Save-Sospesi }
+        $speso = ((Get-Date) - $ora).TotalMilliseconds
+        Start-Sleep -Milliseconds ([int][Math]::Max(0, $CicloMs - $attivoMs - $speso))
+        foreach ($id in @($sospesi.Keys)) { Set-Sospensione $id $false | Out-Null }
+        Start-Sleep -Milliseconds $attivoMs
+        foreach ($id in @($sospesi.Keys)) {
+            if (-not (Set-Sospensione $id $true)) { $sospesi.Remove($id); Save-Sospesi }
+        }
     }
 } finally {
     Resume-Tutti 'uscita'

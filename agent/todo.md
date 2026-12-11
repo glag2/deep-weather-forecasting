@@ -5,6 +5,52 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
+## Stato all'11/12/2026, 14:00 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
+
+Tutto gira su questo PC (`C:\Users\gabri\Documents\GitHub\deep-weather-forecasting`, `.venv`); log e
+script di lancio in `ztemp\log` e `ztemp\*.ps1`. Il PC si e' riavviato l'11/12 alle 04:51 (aggiornamento
+di Windows): i download si rilanciano a mano dai pid in `ztemp\log`. Linea Wi-Fi satura di giorno
+(ping al router 0,2-3 s), di notte 10-20 volte piu' veloce.
+
+**Download in corso** (riprendono dai manifest):
+
+| Lavoro | Avanzamento all'11/12 13:40 | Note |
+|---|---|---|
+| IFS passo 1, 15 canali dalla copia Planetary Computer | fatto: 1.056 corse 21/11/2025-11/08/2026 | `c4c6582`, `7e3f7b9`; il mirror AWS da' 503 a ogni GET |
+| IFS passo 2, campi in quota | 202/~1.056 corse | `d580653` (host del token ammesso); poi passi 3-8 sotto |
+| Accumulazioni ERA5 (`aggiorna_accumulo_6h.py`) | 2002-2005 scritti; job CDS 2006-2008 pronto, download a vuoto | `ztemp\riprendi_job_cds.py` scarica un job gia' in coda invece di chiederne un altro |
+| INCA v1 (`--max-mb-s 0.8`) | 118 file mancanti (t2m 39, td2m 35, u10 43, v10 1) | poi `--orografia` e INCA v2 |
+| Neve da satellite | 4.235/9.110 giorni mancanti | `pyhdf` mancava nel `.venv` (extra `satellite`): installato 0.11.7 dal lock |
+| IMERG | arrivato a 2012-04 | |
+| Nuvole 2004-2008 | fatto: `msg_clm_griglia_2004.zarr` | |
+| Storico orario ARPAV | in corso | l'anagrafica arriva alla fine; serve al tempo reale |
+
+**Raccolta delle fonti che tengono pochi giorni**: attivita' pianificata `\dwf\raccolta_stazioni` ogni 6
+ore (`scripts\raccolta_stazioni.ps1`, `f959f8b`): ARPAV in tempo reale (~2,5 giorni) e Meteotrentino
+(168 h). Tutte le altre fonti hanno archivi permanenti; la copia Planetary Computer degli open data IFS
+parte dall'inizio del 2024.
+
+**Mancano per A27** (`configs/h_6h_5g_grezzi_globale.yaml`), in ordine:
+- [ ] `era5_globale_2p0.zarr` (`scarica_era5_globale.py`): fino al 10/01/2023 da WeatherBench2, senza coda
+  CDS, avviabile subito; dopo, dal CDS in coda alle accumulazioni.
+- [ ] archivi stazioni DWD, GeoSphere, MeteoSvizzera, Bolzano (storico online), poi con ARPAV
+  `costruisci_stazioni_ingresso.py --punti` -> `stazioni_punti_6h.zarr`.
+- [ ] `era5_slots_g_6h_quota.zarr`: `costruisci_store_quota.py` e `scarica_quota_era5.py` (CDS, dopo le
+  accumulazioni).
+- [ ] INCA v2 (`scarica_inca.py --versione 2`) e `stima_raccordo_inca.py` -> `raccordo_inca_v2_v1.npz`.
+- [ ] catena IFS dopo il passo 2: `costruisci_ifs_globale.py` (archivio), `converti_archivio_ifs.py`,
+  `converti_campi_quota_ifs.py`, `costruisci_differenze_complete.py`, `stima_correzione_mensile.py`,
+  `costruisci_ifs_globale.py` -> `ifs_globale_2p0.zarr`.
+- [ ] regola di giudizio di A27, pre-registrata dall'autore; misura della memoria; addestramento.
+
+**Esercizio P su questo PC**: non gira (niente `\dwf\giornata_p`, niente store recenti di IFS, nuvole,
+neve e stazioni). Le previsioni dal 07/12 si recuperano fino a 14 giorni indietro (entro il 21/12 circa).
+- [ ] adattare la giornata a questo PC (`.venv`, percorsi): tocca file congelati, quindi ricongelamento.
+
+**Git**: commit locali non pubblicati su `strumenti-igpu-e-piano-dati-a27` (`a47a0f1`, `746f78c`,
+`c4c6582`, `7e3f7b9`, `d580653`, `f959f8b`); ramo `rimuovi-dati-personali` (controllo privacy in corso;
+riscrittura della history e push solo col via dell'autore).
+
 ## Stato all'08/12/2026, mezzogiorno (rami `giudizio-d46` e `terza-griglia`)
 
 - **Worktree di lavoro dentro il progetto** (regola dell'autore, 08/12): `tmp/worktree/<ramo>`, ignorati

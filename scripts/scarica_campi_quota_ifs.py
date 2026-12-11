@@ -58,6 +58,9 @@ HOST_AMMESSI = (
     "ecmwf-forecasts.s3.eu-central-1.amazonaws.com",
     "data.ecmwf.int",
     archivio_operativo.HOST_PC,
+    # Il token SAS della copia PC passa da open_with_retry, che main sostituisce con
+    # apri_con_pazienza: senza questo host nessuna corsa vecchia si firma.
+    urlsplit(archivio_operativo.TOKEN_PC).hostname,
 )
 CODICI_RALLENTAMENTO = (429, 500, 502, 503, 504)
 # Il 503 SlowDown del bucket arriva a caso e a tratti (03/11 sera: 4-5 richieste su 6, anche a una
@@ -79,7 +82,7 @@ class SpazioInsufficiente(RuntimeError):
 
 
 def controlla_url(url: str) -> str:
-    """Solo https verso il mirror AWS di ECMWF o data.ecmwf.int, senza credenziali o porte."""
+    """Solo https verso gli host di HOST_AMMESSI, senza credenziali o porte."""
     parti = urlsplit(url)
     if (
         parti.scheme != "https"

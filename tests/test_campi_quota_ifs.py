@@ -590,6 +590,31 @@ def test_corse_recenti_da_data_ecmwf_int_le_altre_dalla_copia_pc() -> None:
     assert recente.stem == vecchia.stem == "20261102180000-0h-oper-fc"
 
 
+def test_il_token_pc_si_chiede_anche_con_apri_con_pazienza_al_posto_di_open_with_retry(
+    monkeypatch,
+) -> None:
+    # Come in main: open_with_retry sostituita. La richiesta del token passa di li' e deve
+    # superare il controllo degli host (11/12: ogni corsa vecchia falliva con URL non ammessa).
+    chiesti: list[str] = []
+
+    def apri(richiesta, timeout):
+        chiesti.append(richiesta.full_url)
+        if richiesta.full_url == archivio_operativo.TOKEN_PC:
+            corpo = {"token": "sig=nuovo", "msft:expiry": "2099-01-01T00:00:00+00:00"}
+            risposta = io.BytesIO(json.dumps(corpo).encode())
+        else:
+            risposta = io.BytesIO(b"ok")
+        risposta.geturl = lambda: richiesta.full_url
+        return risposta
+
+    monkeypatch.setattr(archivio_operativo, "_FIRMA_PC", archivio_operativo.FirmaPC())
+    monkeypatch.setattr(archivio_operativo, "urlopen", apri)
+    monkeypatch.setattr(archivio_operativo, "open_with_retry", backfill.apri_con_pazienza)
+    url = OperationalRun(date(2025, 12, 2), 18, 0, "oper", "pc").index_url
+    assert backfill.apri_con_pazienza(Request(url)).read() == b"ok"
+    assert chiesti == [archivio_operativo.TOKEN_PC, f"{url}?sig=nuovo"]
+
+
 def test_il_giro_si_ferma_col_file_di_stop_e_prima_di_superare_la_scadenza(tmp_path) -> None:
     chiamate: list[str] = []
     stop = tmp_path / "ferma.flag"

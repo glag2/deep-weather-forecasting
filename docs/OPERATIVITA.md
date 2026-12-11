@@ -317,8 +317,7 @@ sera, decisione dell'autore).
   previsione per ingressi incompleti, e la riga `fine` del log conta le emissioni con ingressi
   incompleti; il quadro mostra l'ultimo giro e le stazioni dell'ultimo giro che le ha aggiornate.
 - Verifica contro ERA5, a inizio mese per il mese finito (ERA5 esce con ~5 giorni di ritardo e un
-  mese si ingerisce solo intero; il CDS vuole `REQUESTS_CA_BUNDLE` con le radici di Windows dietro
-  il proxy, `%TEMP%\dwf_bench\windows_roots.pem`, e una richiesta per volta):
+  mese si ingerisce solo intero; il CDS vuole una richiesta per volta):
 
   ```powershell
   .\.venv-local\Scripts\python.exe scripts\download_era5.py --config configs\verifica_era5_p.yaml --from-month AAAA-MM --to-month AAAA-MM

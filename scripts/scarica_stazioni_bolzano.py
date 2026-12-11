@@ -15,7 +15,6 @@ Uso:
 from __future__ import annotations
 
 import argparse
-import os
 import time
 from datetime import date
 from pathlib import Path
@@ -91,9 +90,6 @@ def main() -> None:
     )
     parser.add_argument("--aggiorna", action="store_true", help="Riscarica i file presenti")
     args = parser.parse_args()
-    os.environ.setdefault(
-        "REQUESTS_CA_BUNDLE", str(Path(os.environ["TEMP"]) / "dwf_bench" / "windows_roots.pem")
-    )
     sessione = requests.Session()
     stazioni = stazioni_vicine(
         sessione.get(BASE + "stations", timeout=TIMEOUT_S).json(),

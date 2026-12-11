@@ -245,10 +245,7 @@ def _wms_fallback(
 
 def main() -> None:
     ca_bundle = os.environ.get("REQUESTS_CA_BUNDLE")
-    if not ca_bundle:
-        ca_bundle = str(Path(os.environ["TEMP"]) / "dwf_bench" / "windows_roots.pem")
-        os.environ["REQUESTS_CA_BUNDLE"] = ca_bundle
-    if not Path(ca_bundle).is_file():
+    if ca_bundle and not Path(ca_bundle).is_file():
         raise RuntimeError("Bundle CA non presente; richiesta HTTPS non avviata.")
     if shutil.disk_usage("C:/").free < MIN_FREE_BYTES:
         raise RuntimeError("Spazio libero sotto 80 GiB; campionamento non avviato.")

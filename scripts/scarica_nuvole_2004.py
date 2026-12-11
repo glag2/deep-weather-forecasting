@@ -173,10 +173,6 @@ def credenziali(env_file: Path) -> tuple[str, str]:
     chiave, segreto = os.environ.get(VARIABILE_CHIAVE), os.environ.get(VARIABILE_SEGRETO)
     if not chiave or not segreto:
         raise SystemExit(f"Mancano {VARIABILE_CHIAVE} e {VARIABILE_SEGRETO} (file .env)")
-    radici = Path(os.environ.get("TEMP", "")) / "dwf_bench" / "windows_roots.pem"
-    if radici.is_file():
-        # Proxy che ricifra il TLS, come negli altri script di download.
-        os.environ.setdefault("REQUESTS_CA_BUNDLE", str(radici))
     return chiave, segreto
 
 

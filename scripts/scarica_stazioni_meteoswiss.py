@@ -17,7 +17,6 @@ from __future__ import annotations
 import argparse
 import csv
 import io
-import os
 import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -127,9 +126,6 @@ def main() -> None:
         help="Riscarica i file presenti che possono essere cambiati (recent, storici aggiornati)",
     )
     args = parser.parse_args()
-    os.environ.setdefault(
-        "REQUESTS_CA_BUNDLE", str(Path(os.environ["TEMP"]) / "dwf_bench" / "windows_roots.pem")
-    )
     sessione = requests.Session()
     for rete in RETI:
         collezione = sessione.get(STAC.format(rete=rete), timeout=TIMEOUT_S).json()

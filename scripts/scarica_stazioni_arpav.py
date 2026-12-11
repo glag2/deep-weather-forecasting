@@ -14,7 +14,6 @@ Uso:
 from __future__ import annotations
 
 import argparse
-import os
 import threading
 import time
 import xml.etree.ElementTree as ET
@@ -126,9 +125,6 @@ def main() -> None:
         "--paralleli", type=int, default=4, help="esportazioni annuali contemporanee"
     )
     args = parser.parse_args()
-    os.environ.setdefault(
-        "REQUESTS_CA_BUNDLE", str(Path(os.environ["TEMP"]) / "dwf_bench" / "windows_roots.pem")
-    )
     sessione = requests.Session()
     anagrafica: dict[str, dict] = {}
     # Dal piu' recente: la validazione e il tempo reale servono prima dello storico lontano.

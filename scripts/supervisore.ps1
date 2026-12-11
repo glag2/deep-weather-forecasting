@@ -31,7 +31,6 @@ $radice = Split-Path -Parent $PSScriptRoot
 $banco = Join-Path $env:TEMP "dwf_bench"
 $stato = Join-Path $banco "supervisore"
 New-Item -ItemType Directory -Force -Path $stato | Out-Null
-$env:REQUESTS_CA_BUNDLE = Join-Path $banco "windows_roots.pem"
 $pythonCpu = Join-Path $radice ".venv-local\Scripts\python.exe"
 $nomeAttivita = "dwf_supervisore"
 

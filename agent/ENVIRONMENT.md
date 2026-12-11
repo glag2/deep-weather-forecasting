@@ -49,19 +49,10 @@ The path contains spaces: **always quote it**; in PowerShell prefer `Set-Locatio
 - Tests: `.\.venv-local\Scripts\python.exe -m pytest -q` (~1,340 tests in mid October). Not
   while a training runs (RAM).
 
-## Network (TLS-inspecting proxy)
+## Network
 
-- HTTPS goes through a MITM proxy. Every downloading process needs
-  `$env:REQUESTS_CA_BUNDLE = Join-Path $env:TEMP 'dwf_bench\windows_roots.pem'` (and
-  `SSL_CERT_FILE` for some tools). The PEM is an export of the Windows root store; the
-  supervisor and the station scripts read it from that fixed path, so if `%TEMP%` is cleaned
-  the collectors fail on TLS until it is regenerated (command used on 06/10):
-
-  ```powershell
-  New-Item -ItemType Directory -Force (Join-Path $env:TEMP 'dwf_bench') | Out-Null; $pem = Join-Path $env:TEMP 'dwf_bench\windows_roots.pem'; $certi = @(Get-ChildItem Cert:\LocalMachine\Root) + @(Get-ChildItem Cert:\CurrentUser\Root) + @(Get-ChildItem Cert:\LocalMachine\CA); $testo = foreach ($c in ($certi | Sort-Object Thumbprint -Unique)) { '-----BEGIN CERTIFICATE-----'; [Convert]::ToBase64String($c.RawData, 'InsertLineBreaks'); '-----END CERTIFICATE-----' }; [IO.File]::WriteAllLines($pem, [string[]]$testo)
-  ```
-- `uvx py-spy` additionally needs `$env:UV_NATIVE_TLS = 1`.
-- Hugging Face and some portals may be blocked; data portals used by the project work.
+- HTTPS uses the certifi roots of the venv; a `REQUESTS_CA_BUNDLE` set in the environment is
+  honoured.
 
 ## OneDrive
 

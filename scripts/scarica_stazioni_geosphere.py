@@ -17,7 +17,6 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
@@ -122,9 +121,6 @@ def main() -> None:
     parser.add_argument("--aggiorna", action="store_true", help="Riscarica i file esistenti")
     parser.add_argument("--paralleli", type=int, default=2, help="richieste contemporanee")
     args = parser.parse_args()
-    os.environ.setdefault(
-        "REQUESTS_CA_BUNDLE", str(Path(os.environ["TEMP"]) / "dwf_bench" / "windows_roots.pem")
-    )
     oggi = datetime.now(UTC).date().isoformat()
 
     anagrafica: dict[str, list[dict]] = {}

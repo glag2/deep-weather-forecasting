@@ -184,9 +184,6 @@ prove\), note (cambi di versione, buchi, reprocessing, problemi noti).
 
 6. REGOLE OPERATIVE E DI SICUREZZA
 - Ambiente: Windows, PowerShell, Python in <cartella del repo>\.venv-local.
-  Prima di ogni richiesta HTTPS imposta
-  $env:REQUESTS_CA_BUNDLE = Join-Path $env:TEMP 'dwf_bench\windows_roots.pem'
-  (rete con ispezione TLS).
 - Credenziali: nel file .env del repository ci sono quelle CDS e CDSE. Puoi caricarle in
   memoria con dwf.credentials.load_env_file. Non stamparle mai, non scriverle in alcun file,
   non inviarle a host diversi da quelli del loro servizio.

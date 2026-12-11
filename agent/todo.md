@@ -431,8 +431,6 @@ IFS non puo' girare su questo PC (supercalcolatore ECMWF); H si', in pochi secon
   (errore 396 sugli hardlink); VS Code del workspace `Altro` esclude dal watcher datasets,
   models e ambienti. I `registro_esecuzione` nei metadata dei checkpoint restano col vecchio
   percorso (storico).
-- Rete con proxy: ogni processo che scarica deve avere
-  `$env:REQUESTS_CA_BUNDLE = Join-Path $env:TEMP 'dwf_bench\windows_roots.pem'`.
 - Processi lunghi: lanciarli con `Start-Process` staccati, output in `%TEMP%\dwf_bench\*.log`
   (i terminali dell'editor si sono chiusi da soli il 07/10). Prima di lanciare, controllare
   con `Get-CimInstance Win32_Process` che non giri gia' un'istanza: mai due copie sullo stesso

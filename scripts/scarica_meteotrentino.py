@@ -22,7 +22,6 @@ import argparse
 import csv
 import io
 import json
-import os
 import time
 from datetime import date, timedelta
 from pathlib import Path
@@ -121,9 +120,6 @@ def main() -> None:
         default=PROJECT_ROOT / "datasets" / "stazioni" / "meteotrentino",
     )
     args = parser.parse_args()
-    os.environ.setdefault(
-        "REQUESTS_CA_BUNDLE", str(Path(os.environ["TEMP"]) / "dwf_bench" / "windows_roots.pem")
-    )
     sessione = requests.Session()
 
     def chiama(operazione: str, **parametri: object) -> requests.Response:

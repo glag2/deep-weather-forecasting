@@ -611,8 +611,6 @@ un campo di previsione a breve, non un'osservazione.
       errore esplicito (test in `tests/test_ingest.py::TestFinestraPrecedente`).
       Proiezione storico: ~295 mesi, ~86 GB di GRIB tp/sf (130 GB liberi il 06/10),
       ~25 h di CDS in sequenza, ~3,6 h di ingestione: cancellare i GRIB dopo verifica.
-      Rete con proxy: il CDS richiede `REQUESTS_CA_BUNDLE` con le radici di Windows
-      esportate in PEM (solo nel processo), altrimenti `CERTIFICATE_VERIFY_FAILED`.
 - [ ] Riscaricare `tp` e `sf` ERA5 per tutte le 24 ore dal 2002 in poi, **piu' dicembre 2001**
       per lo slot delle 00 del 1 gennaio 2002. **In corso dal 06/10**: gennaio 2002 verificato
       (124 slot finiti), poi prosegue dal manifest (07/10 ore 21:15: 96/296, fino a 2009-12,

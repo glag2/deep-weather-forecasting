@@ -16,8 +16,8 @@ di Windows): i download si rilanciano a mano dai pid in `ztemp\log`. Linea Wi-Fi
 
 | Lavoro | Avanzamento all'11/12 13:40 | Note |
 |---|---|---|
-| IFS passo 1, 15 canali dalla copia Planetary Computer | fatto: 1.056 corse 21/11/2025-11/08/2026 | `c4c6582`, `7e3f7b9`; il mirror AWS da' 503 a ogni GET |
-| IFS passo 2, campi in quota | 202/~1.056 corse | `d580653` (host del token ammesso); poi passi 3-8 sotto |
+| IFS passo 1, 15 canali dalla copia Planetary Computer | fatto: 1.056 corse 21/11/2025-11/08/2026 | `f113f95`, `7a6f566`; il mirror AWS da' 503 a ogni GET |
+| IFS passo 2, campi in quota | 202/~1.056 corse | `2434114` (host del token ammesso); poi passi 3-8 sotto |
 | Accumulazioni ERA5 (`aggiorna_accumulo_6h.py`) | 2002-2005 scritti; job CDS 2006-2008 pronto, download a vuoto | `ztemp\riprendi_job_cds.py` scarica un job gia' in coda invece di chiederne un altro |
 | INCA v1 (`--max-mb-s 0.8`) | 118 file mancanti (t2m 39, td2m 35, u10 43, v10 1) | poi `--orografia` e INCA v2 |
 | Neve da satellite | 4.235/9.110 giorni mancanti | `pyhdf` mancava nel `.venv` (extra `satellite`): installato 0.11.7 dal lock |
@@ -26,7 +26,7 @@ di Windows): i download si rilanciano a mano dai pid in `ztemp\log`. Linea Wi-Fi
 | Storico orario ARPAV | in corso | l'anagrafica arriva alla fine; serve al tempo reale |
 
 **Raccolta delle fonti che tengono pochi giorni**: attivita' pianificata `\dwf\raccolta_stazioni` ogni 6
-ore (`scripts\raccolta_stazioni.ps1`, `f959f8b`): ARPAV in tempo reale (~2,5 giorni) e Meteotrentino
+ore (`scripts\raccolta_stazioni.ps1`, `caae85a`): ARPAV in tempo reale (~2,5 giorni) e Meteotrentino
 (168 h). Tutte le altre fonti hanno archivi permanenti; la copia Planetary Computer degli open data IFS
 parte dall'inizio del 2024.
 
@@ -47,9 +47,7 @@ parte dall'inizio del 2024.
 neve e stazioni). Le previsioni dal 07/12 si recuperano fino a 14 giorni indietro (entro il 21/12 circa).
 - [ ] adattare la giornata a questo PC (`.venv`, percorsi): tocca file congelati, quindi ricongelamento.
 
-**Git**: commit locali non pubblicati su `strumenti-igpu-e-piano-dati-a27` (`a47a0f1`, `746f78c`,
-`c4c6582`, `7e3f7b9`, `d580653`, `f959f8b`); ramo `rimuovi-dati-personali` (controllo privacy in corso;
-riscrittura della history e push solo col via dell'autore).
+**Git**: solo `main` e `strumenti-igpu-e-piano-dati-a27`, entrambi pubblicati (11/12, `8fe2b55`).
 
 ## Stato all'08/12/2026, mezzogiorno (rami `giudizio-d46` e `terza-griglia`)
 

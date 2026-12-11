@@ -43,9 +43,10 @@ parte dall'inizio del 2024.
   `costruisci_ifs_globale.py` -> `ifs_globale_2p0.zarr`.
 - [ ] regola di giudizio di A27, pre-registrata dall'autore; misura della memoria; addestramento.
 
-**Esercizio P su questo PC**: non gira (niente `\dwf\giornata_p`, niente store recenti di IFS, nuvole,
-neve e stazioni). Le previsioni dal 07/12 si recuperano fino a 14 giorni indietro (entro il 21/12 circa).
-- [ ] adattare la giornata a questo PC (`.venv`, percorsi): tocca file congelati, quindi ricongelamento.
+**Esercizio P**: il P del 06/12 e' chiuso senza emissioni verificate (D48, 11/12): i pesi dei modelli
+congelati non ci sono. Il prossimo P parte con A27, dopo il suo giudizio.
+- [ ] al via di A27: adattare `giornata_p.ps1` (`.venv`, log nel progetto), store recenti di IFS, nuvole,
+  neve e stazioni, congelamento nuovo con `congela_p.py --scrivi`, attivita' `\dwf\giornata_p`.
 
 **Git**: solo `main` e `strumenti-igpu-e-piano-dati-a27`, entrambi pubblicati (11/12, `8fe2b55`).
 

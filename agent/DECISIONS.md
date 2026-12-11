@@ -734,3 +734,18 @@ data. Rule (2) of D45, which D46 reuses, is read as follows:
   collapses onto it): a day is then worse if its estimate is above zero, and the 1% condition
   applies to the estimate. Without any pair there is no estimate either, and the rule does not pass.
 Rule (1) and the rest of D46 are unchanged.
+## D48 - P closed without verified emissions; the next prospective check starts with A27 (11/12)
+
+Author's decision (11/12, evening). The weights, metadata and statistics of the frozen P models
+(h_6h_5g_finale, h_6h_5g_base40, and the INCA version h_6h_5g_innesto) are not available on
+the machine that now runs the project, and congela_p.py reports 62 of 129 fingerprints changed
+(missing weights, code changed since 07/12, a different Python environment). Any refreeze moves the
+start of P past 07/12 anyway, and retraining the D43 recipe would need the same missing stores as
+A27 at about the same cost. Therefore:
+- P as frozen on 06/12 is closed: no emission from 07/12 onwards is part of it, and no result of it
+  will be reported;
+- the next prospective verification starts with A27, after its pre-registered judgement, with its
+  own freeze written by congela_p.py --scrivi on this machine;
+- configs/congelamento_p.json stays as the record of the closed P until that freeze replaces it;
+- the collection of short-lived station data (scripts/raccolta_stazioni.ps1) continues, since
+  the next P needs the same inputs.

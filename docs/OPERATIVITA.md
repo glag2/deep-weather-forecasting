@@ -261,6 +261,10 @@ sera, decisione dell'autore).
 
 ## 5. Regole dell'esercizio P
 
+> **11/12/2026 (D48): il P congelato il 06/12 e' chiuso senza emissioni verificate.** I pesi dei
+> modelli congelati non sono disponibili; la prossima verifica prospettica parte con A27, dopo il
+> suo giudizio, con un congelamento nuovo. Le regole sotto restano il riferimento per quel P.
+
 - Verifica prospettica P dalla prima emissione delle 00 UTC non prima del congelamento al
   **30/04/2027**: col ricongelamento del 06/12/2026 alle 19:35 UTC (D43, dopo le correzioni della
   revisione del 03/12 e della revisione avversaria) P conta dall'emissione del **07/12/2026**; le

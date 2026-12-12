@@ -295,6 +295,18 @@ def process_month(
     print(f"{year:04d}-{month:02d}: verificato e scritto", flush=True)
 
 
+def mark_store_6h(target: Path) -> None:
+    """Dichiara nello store la finestra di 6 ore, poi riconsolida i metadati.
+
+    La radice dello store nasce come hardlink di quella dello store a 1 ora: zarr la riscrive con
+    un file nuovo (scrittura atomica), quindi lo store sorgente resta com'era. La consolidazione
+    serve perche' chi apre con `consolidated=True` legge gli attributi da `.zmetadata`.
+    """
+    gruppo = zarr.open_group(str(target), mode="r+")
+    gruppo.attrs.update({"accum_window_hours": 6, "accum_alignment": "precedente"})
+    zarr.consolidate_metadata(str(target))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", type=Path, default=PROJECT_ROOT / "configs" / "h_feat_1_sole.yaml")
@@ -344,6 +356,10 @@ def main() -> None:
     if not args.keep_grib:
         for year, month in months[-1:]:
             delete_grib(month_file(config, year, month))
+    periodo = month_range(base.time.start_date, base.time.end_date)
+    if all(f"{year:04d}-{month:02d}" in manifest for year, month in periodo):
+        mark_store_6h(target)
+        print(f"{target.name}: finestra di 6 ore dichiarata nei metadati", flush=True)
 
 
 if __name__ == "__main__":

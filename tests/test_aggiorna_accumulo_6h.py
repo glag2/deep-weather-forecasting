@@ -11,6 +11,7 @@ import pytest
 from scripts.aggiorna_accumulo_6h import (
     block_to_prefetch,
     clone_store_with_shared_chunks,
+    mark_store_6h,
     months_to_prefetch,
     split_by_valid_month,
 )
@@ -126,3 +127,27 @@ def test_divisione_per_istante_valido(tmp_path):
     # Il messaggio partito il 31/12/2001 alle 18 vale il 01/01/2002 alle 00: va in gennaio.
     assert conteggi == [2, 2]
     assert not list(tmp_path.glob("*.partial"))
+
+
+def test_la_finestra_di_6_ore_si_dichiara_senza_toccare_lo_store_a_1_ora(tmp_path) -> None:
+    import numpy as np
+    import xarray as xr
+    import zarr
+
+    sorgente = tmp_path / "uno.zarr"
+    xr.Dataset(
+        {"tp": (("slot",), np.zeros(4, np.float32))}, attrs={"accum_window_hours": 1}
+    ).to_zarr(sorgente, zarr_format=2, consolidated=True)
+    destinazione = tmp_path / "sei.zarr"
+    clone_store_with_shared_chunks(sorgente, destinazione)
+    # Come nello store vero: la radice e' lo stesso file nei due store.
+    assert os.path.samefile(sorgente / ".zattrs", destinazione / ".zattrs")
+
+    mark_store_6h(destinazione)
+
+    assert zarr.open_group(str(sorgente), mode="r").attrs["accum_window_hours"] == 1
+    with xr.open_zarr(sorgente, consolidated=True) as uno:
+        assert uno.attrs["accum_window_hours"] == 1
+    with xr.open_zarr(destinazione, consolidated=True) as sei:
+        assert sei.attrs["accum_window_hours"] == 6
+        assert sei.attrs["accum_alignment"] == "precedente"

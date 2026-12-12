@@ -50,7 +50,14 @@ def leggi_campi(cartella: Path) -> dict[str, CampoNeve]:
 
 def _numero(testo: object) -> float:
     pulito = str(testo or "").strip()
-    return float(pulito) if pulito.lstrip("-").isdigit() else np.nan
+    if not pulito.lstrip("-").isdigit():
+        return np.nan
+    # `isdigit` accetta anche "--5" e cifre come "²", che `float` rifiuta: un solo campo cosi'
+    # fermava la lettura di tutto l'archivio.
+    try:
+        return float(pulito)
+    except ValueError:
+        return np.nan
 
 
 def riga_da_osservazione(voce: dict) -> dict[str, object]:

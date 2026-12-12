@@ -516,8 +516,14 @@ def test_la_guardia_aspetta_fuori_da_p_e_si_ferma(tmp_path) -> None:
         + [datetime(2026, 12, 9, 10, 50, tzinfo=UTC)]
     )
     dormite: list[float] = []
-    _guardia(destinazione, dormite, adesso=lambda: next(orari)).fuori_da_p()
+    _guardia(destinazione, dormite, adesso=lambda: next(orari), pause_p=True).fuori_da_p()
     assert dormite == [60.0]
+    # P e' chiuso (D48): senza --pause-p la guardia non aspetta nemmeno alle 09:30.
+    senza_pause: list[float] = []
+    _guardia(
+        destinazione, senza_pause, adesso=lambda: datetime(2026, 12, 9, 9, 30, tzinfo=UTC)
+    ).fuori_da_p()
+    assert senza_pause == []
 
     with pytest.raises(ifs.Fermata, match="disco"):
         _guardia(destinazione, [], disco_libero_gb=lambda _cartella: 4.0).controlla()

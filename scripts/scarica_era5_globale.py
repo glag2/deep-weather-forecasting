@@ -13,7 +13,8 @@ hPa) restano interi, perche' la corrente a getto esce dall'Atlantico proprio li'
 Ripartibile: `scritto` vale 1 per gli slot scritti; il manifest tiene le richieste CDS e alla
 ripartenza riprende quella in corso invece di inviarne un'altra. Si ferma con `<store>.ferma`,
 sotto `--disco-minimo-gb` di disco libero o se lo store supera `--budget-gb`; si riparte
-rilanciando. Gli scarichi si fermano durante le giornate di P (09:20-10:40, 13:20-14:10 UTC).
+rilanciando. Con `--pause-p` gli scarichi si fermano durante le giornate di P (09:20-10:40,
+13:20-14:10 UTC); senza, P e' chiuso dall'11/12/2026 (D48), non si fermano.
 
 Uso (dalla radice del progetto):
     python scripts/scarica_era5_globale.py --env-file <file .env con le chiavi del CDS>
@@ -65,7 +66,7 @@ CDS_SUPERFICIE = "reanalysis-era5-single-levels"
 CDS_LIVELLI = (250, 500, 850)
 INTESTAZIONE = {"User-Agent": "deep-weather-forecasting/era5-globale"}
 TENTATIVI = 5
-# Ore UTC in cui gli scarichi lasciano la rete alla giornata di P.
+# Ore UTC in cui gli scarichi lasciano la rete alla giornata di P (solo con --pause-p).
 PAUSE_P = (("09:20", "10:40"), ("13:20", "14:10"))
 
 
@@ -286,8 +287,11 @@ class Store:
 class Guardia:
     """Arresto con il file `.ferma`, disco, budget dello store e pause per P."""
 
-    def __init__(self, store: Store, disco_minimo_gb: float, budget_gb: float) -> None:
+    def __init__(
+        self, store: Store, disco_minimo_gb: float, budget_gb: float, *, pause_p: bool = False
+    ) -> None:
         self.store = store
+        self.pause_p = pause_p
         self.file_ferma = store.destinazione.with_name(store.destinazione.name + ".ferma")
         self.disco_minimo_gb = disco_minimo_gb
         self.budget_gb = budget_gb
@@ -319,6 +323,8 @@ class Guardia:
     def attendi_fuori_da_p(self) -> None:
         while True:
             self.controlla()
+            if not self.pause_p:
+                return
             adesso = datetime.now(UTC).strftime("%H:%M")
             if not any(inizio <= adesso < fine for inizio, fine in PAUSE_P):
                 return
@@ -759,6 +765,9 @@ def main() -> int:
     parser.add_argument("--budget-gb", type=float, default=11.0)
     parser.add_argument("--disco-minimo-gb", type=float, default=5.0)
     parser.add_argument("--solo", choices=("wb2", "cds"))
+    parser.add_argument(
+        "--pause-p", action="store_true", help="lascia la rete alle giornate di P negli orari fissi"
+    )
     args = parser.parse_args()
 
     blocco_file = DESTINAZIONE.with_name(DESTINAZIONE.name + ".blocco")
@@ -780,7 +789,7 @@ def main() -> int:
             crea_store(DESTINAZIONE, tempi)
             stampa(f"creato {DESTINAZIONE} con {len(tempi)} slot")
         store = Store(DESTINAZIONE)
-        guardia = Guardia(store, args.disco_minimo_gb, args.budget_gb)
+        guardia = Guardia(store, args.disco_minimo_gb, args.budget_gb, pause_p=args.pause_p)
         fine_wb2 = np.datetime64("2023-01-10T18", "h")
         blocchi_wb2 = int((tempi <= fine_wb2).sum()) // SLOT_PER_BLOCCO
         cartella = DATI / "era5_globale_grib"

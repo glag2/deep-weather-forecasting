@@ -20,7 +20,8 @@ L'asse va dal 2002 a `--fine-asse` (default fine 2027): il periodo di P si aggiu
 altre date. Gli slot gia' scritti si saltano; quelli senza archivi locali completi restano non
 scritti.
 
-Aspetta fuori dalle giornate di P (09:20-10:45 e 13:15-14:15 UTC); si ferma con `<store>.ferma`,
+Con `--pause-p` aspetta fuori dalle giornate di P (09:20-10:45 e 13:15-14:15 UTC; P e' chiuso
+dall'11/12/2026, D48, quindi di default non aspetta); si ferma con `<store>.ferma`,
 sotto `--disco-minimo-gb` di disco libero o sopra `--memoria-massima-gb` di memoria del processo,
 e si riparte rilanciando. Gira a priorita' bassa, con un campo a 0,25 gradi alla volta in memoria.
 
@@ -487,7 +488,7 @@ def priorita_bassa() -> None:
 
 
 class Guardia:
-    """File di arresto, disco libero, memoria del processo e pause delle giornate di P."""
+    """File di arresto, disco libero, memoria del processo e, con `pause_p`, giornate di P."""
 
     def __init__(
         self,
@@ -495,6 +496,7 @@ class Guardia:
         disco_minimo_gb: float,
         memoria_massima_gb: float,
         *,
+        pause_p: bool = False,
         adesso: Callable[[], datetime] = lambda: datetime.now(UTC),
         disco_libero_gb: Callable[[Path], float] = quota.libero_gb,
         memoria_gb: Callable[[], float] = memoria_del_processo_gb,
@@ -504,6 +506,7 @@ class Guardia:
         self.cartella = destinazione.parent
         self.disco_minimo_gb = disco_minimo_gb
         self.memoria_massima_gb = memoria_massima_gb
+        self.pause_p = pause_p
         self.adesso = adesso
         self.disco_libero_gb = disco_libero_gb
         self.memoria_gb = memoria_gb
@@ -522,7 +525,7 @@ class Guardia:
             raise Fermata(f"memoria del processo {memoria:.2f} GB oltre {self.memoria_massima_gb}")
 
     def fuori_da_p(self) -> None:
-        if in_pausa_p(self.adesso()):
+        if self.pause_p and in_pausa_p(self.adesso()):
             stampa("giornata di P: in pausa")
             while in_pausa_p(self.adesso()):
                 self.controlla()
@@ -531,7 +534,7 @@ class Guardia:
         self.controlla()
 
     def attendi(self, secondi: float) -> None:
-        """Attesa fra due tentativi di rete, che non sconfina nelle giornate di P."""
+        """Attesa fra due tentativi di rete, che con `pause_p` non sconfina nelle giornate di P."""
         self.dormi(secondi)
         self.fuori_da_p()
 
@@ -657,6 +660,9 @@ def main() -> int:
     parser.add_argument("--memoria-massima-gb", type=float, default=0.5)
     parser.add_argument("--pausa", type=float, default=0.5, help="secondi fra due slot")
     parser.add_argument("--prova", action="store_true", help="conta senza rete ne' scritture")
+    parser.add_argument(
+        "--pause-p", action="store_true", help="non scarica ne' scrive nelle giornate di P"
+    )
     args = parser.parse_args()
     try:
         slot = slot_richiesti(args.da, args.fino, args.slot_file)
@@ -668,7 +674,9 @@ def main() -> int:
         return 0
     priorita_bassa()
     install_opener(build_opener(quota.RedirectControllato()))
-    guardia = Guardia(dati / NOME_STORE, args.disco_minimo_gb, args.memoria_massima_gb)
+    guardia = Guardia(
+        dati / NOME_STORE, args.disco_minimo_gb, args.memoria_massima_gb, pause_p=args.pause_p
+    )
     try:
         esito = costruisci(dati, slot, guardia, fine_asse=args.fine_asse, pausa_s=args.pausa)
     except Fermata as fermata:

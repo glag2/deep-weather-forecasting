@@ -21,7 +21,14 @@ from pathlib import Path
 
 import requests
 
-from dwf.data.stazioni import distanza_km, salva_atomico, scrivi_anagrafica
+from dwf.data.stazioni import (
+    USCITA_CON_RIFIUTI,
+    con_pazienza,
+    distanza_km,
+    elabora_coda,
+    salva_atomico,
+    scrivi_anagrafica,
+)
 from dwf.punto import PDI_CENTRO
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -79,7 +86,13 @@ def serie_csv(valori: list[dict]) -> bytes:
     return ("DATE;VALUE\n" + "".join(f"{data};{valore}\n" for data, valore in righe)).encode()
 
 
-def main() -> None:
+def scarica_json(sessione: requests.Session, url: str, **parametri: str) -> list | dict:
+    risposta = sessione.get(url, params=parametri or None, timeout=TIMEOUT_S)
+    risposta.raise_for_status()
+    return risposta.json()
+
+
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--lat", type=float, default=PDI_CENTRO[0])
     parser.add_argument("--lon", type=float, default=PDI_CENTRO[1])
@@ -92,35 +105,42 @@ def main() -> None:
     args = parser.parse_args()
     sessione = requests.Session()
     stazioni = stazioni_vicine(
-        sessione.get(BASE + "stations", timeout=TIMEOUT_S).json(),
-        sessione.get(BASE + "sensors", timeout=TIMEOUT_S).json(),
+        con_pazienza(lambda: scarica_json(sessione, BASE + "stations"), "stations"),
+        con_pazienza(lambda: scarica_json(sessione, BASE + "sensors"), "sensors"),
         args.lat,
         args.lon,
         args.raggio_km,
     )
-    for stazione in stazioni:
-        for tipo in sensori_da_scaricare(stazione, args.raggio_completo_km):
-            percorso = args.destinazione / "10min" / f"{stazione['id']}_{tipo}.csv"
-            if percorso.exists() and not args.aggiorna:
-                continue
-            valori: list[dict] = []
-            for inizio, fine in mesi(PRIMO_MESE, date.today()):
-                risposta = sessione.get(
+    lavori = [
+        (stazione, tipo)
+        for stazione in stazioni
+        for tipo in sensori_da_scaricare(stazione, args.raggio_completo_km)
+        if args.aggiorna
+        or not (args.destinazione / "10min" / f"{stazione['id']}_{tipo}.csv").exists()
+    ]
+
+    def salva(lavoro: tuple[dict, str]) -> None:
+        """La serie intera del sensore, salvata solo se tutti i mesi sono arrivati."""
+        stazione, tipo = lavoro
+        valori: list[dict] = []
+        for inizio, fine in mesi(PRIMO_MESE, date.today()):
+            valori.extend(
+                scarica_json(
+                    sessione,
                     BASE + "timeseries",
-                    params={
-                        "station_code": stazione["id"],
-                        "sensor_code": tipo,
-                        "output_format": "JSON",
-                        "date_from": f"{inizio:%Y%m%d}0000",
-                        "date_to": f"{fine:%Y%m%d}2359",
-                    },
-                    timeout=TIMEOUT_S,
+                    station_code=stazione["id"],
+                    sensor_code=tipo,
+                    output_format="JSON",
+                    date_from=f"{inizio:%Y%m%d}0000",
+                    date_to=f"{fine:%Y%m%d}2359",
                 )
-                risposta.raise_for_status()
-                valori.extend(risposta.json())
-                time.sleep(0.2)
-            salva_atomico(percorso, serie_csv(valori))
-            print(f"{stazione['id']} {stazione['nome']} {tipo}: {len(valori)} valori", flush=True)
+            )
+            time.sleep(0.2)
+        percorso = args.destinazione / "10min" / f"{stazione['id']}_{tipo}.csv"
+        salva_atomico(percorso, serie_csv(valori))
+        print(f"{stazione['id']} {stazione['nome']} {tipo}: {len(valori)} valori", flush=True)
+
+    respinti = elabora_coda(lavori, salva, descrivi=lambda lavoro: f"{lavoro[0]['id']} {lavoro[1]}")
     scrivi_anagrafica(
         args.destinazione,
         fonte="Provincia autonoma di Bolzano, Ufficio meteorologia (API meteo v1)",
@@ -130,7 +150,12 @@ def main() -> None:
         stazioni=stazioni,
         note="Valori a 10 minuti dal 30/06/2021; orari con fuso CET/CEST esplicito.",
     )
+    if respinti:
+        nomi = [f"{stazione['id']} {tipo}" for stazione, tipo in respinti]
+        print(f"rifiutati per sempre dal server: {nomi}", flush=True)
+        return USCITA_CON_RIFIUTI
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

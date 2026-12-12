@@ -18,12 +18,12 @@ import argparse
 import json
 import math
 import time
-from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime
 from pathlib import Path
 
 import requests
 
+from dwf.data.stazioni import USCITA_CON_RIFIUTI, con_pazienza, elabora_coda
 from dwf.punto import PDI_CENTRO
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -109,7 +109,13 @@ def scarica(risorsa: str, stazione: dict, parametri: list[str], fine: str, perco
     return righe - 1
 
 
-def main() -> None:
+def leggi_metadati(risorsa: str) -> dict:
+    risposta = requests.get(f"{BASE}{risorsa}/metadata", timeout=TIMEOUT_S)
+    risposta.raise_for_status()
+    return risposta.json()
+
+
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--lat", type=float, default=PDI_CENTRO[0])
     parser.add_argument("--lon", type=float, default=PDI_CENTRO[1])
@@ -124,8 +130,11 @@ def main() -> None:
     oggi = datetime.now(UTC).date().isoformat()
 
     anagrafica: dict[str, list[dict]] = {}
+    rifiutati: list[str] = []
     for risorsa in RISORSE:
-        metadati = requests.get(f"{BASE}{risorsa}/metadata", timeout=TIMEOUT_S).json()
+        metadati = con_pazienza(
+            lambda risorsa=risorsa: leggi_metadati(risorsa), f"{risorsa} metadati"
+        )
         stazioni = [
             stazione
             for stazione in stazioni_vicine(metadati, args.lat, args.lon, args.raggio_km)
@@ -147,11 +156,13 @@ def main() -> None:
                 metadati,
                 parametri_da_scaricare(risorsa, stazione["distanza_km"], args.raggio_completo_km),
             )
+            # Gli errori di rete risalgono alla coda, che riprova la stazione; una risposta vuota
+            # e' un dato (nessuna misura nel periodo) e non si riprova.
             try:
                 righe = scarica(risorsa, stazione, parametri, fine, percorso)
-            except (requests.RequestException, ValueError) as errore:
-                print(f"{risorsa} {stazione['id']} {stazione['name']}: {str(errore)[:120]}; "
-                      "riprovata al prossimo giro", flush=True)
+            except ValueError as errore:
+                print(f"{risorsa} {stazione['id']} {stazione['name']}: {str(errore)[:120]}",
+                      flush=True)
                 return
             # `altitude` null (11808, 02/12/2026) faceva cadere il giro dopo aver salvato il CSV.
             quota = stazione.get("altitude")
@@ -168,8 +179,13 @@ def main() -> None:
             for stazione in stazioni
             if risorsa != RISORSA_INGRESSI or stazione.get("group_id") is None
         ]
-        with ThreadPoolExecutor(max_workers=max(1, args.paralleli)) as esecutore:
-            list(esecutore.map(una, da_scaricare))
+        respinti = elabora_coda(
+            da_scaricare,
+            una,
+            descrivi=lambda stazione, risorsa=risorsa: f"{risorsa} {stazione['id']}",
+            paralleli=max(1, args.paralleli),
+        )
+        rifiutati += [f"{risorsa} {stazione['id']}" for stazione in respinti]
 
     (args.destinazione / "anagrafica.json").write_text(
         json.dumps(
@@ -179,7 +195,11 @@ def main() -> None:
         ) + "\n",
         encoding="utf-8",
     )
+    if rifiutati:
+        print(f"rifiutati per sempre dal server: {rifiutati}", flush=True)
+        return USCITA_CON_RIFIUTI
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

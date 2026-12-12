@@ -249,3 +249,31 @@ def test_il_catalogo_arpav_si_ritenta_se_il_server_chiude_la_connessione() -> No
 
     assert arpav.scarica_catalogo(Sessione(), 2023, "PREC", dormi=lambda _s: None) == b"<CATALOGO/>"
     assert Sessione.chiamate == 2
+
+
+def test_la_coda_riprova_i_falliti_finche_si_svuota_e_tiene_da_parte_i_rifiuti() -> None:
+    import requests
+
+    from dwf.data.stazioni import elabora_coda
+
+    def rifiuto(codice: int) -> requests.HTTPError:
+        risposta = requests.Response()
+        risposta.status_code = codice
+        return requests.HTTPError(response=risposta)
+
+    fallimenti = {"a": 2, "b": 0}
+    fatti: list[str] = []
+
+    def esegui(lavoro: str) -> None:
+        if lavoro == "c":
+            raise rifiuto(404)
+        if fallimenti[lavoro]:
+            fallimenti[lavoro] -= 1
+            raise requests.ConnectionError("rete giu'")
+        fatti.append(lavoro)
+
+    pause: list[float] = []
+    rifiutati = elabora_coda(["a", "b", "c"], esegui, pausa_s=10.0, dormi=pause.append)
+    assert sorted(fatti) == ["a", "b"] and rifiutati == ["c"]
+    # Primo giro: "b" riesce, quindi pausa base; secondo giro: nessuno riesce, pausa doppia.
+    assert pause == [10.0, 20.0]

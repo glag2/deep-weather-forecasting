@@ -23,7 +23,14 @@ from pathlib import Path
 
 import requests
 
-from dwf.data.stazioni import distanza_km, salva_atomico, scrivi_anagrafica
+from dwf.data.stazioni import (
+    USCITA_CON_RIFIUTI,
+    con_pazienza,
+    distanza_km,
+    elabora_coda,
+    salva_atomico,
+    scrivi_anagrafica,
+)
 from dwf.punto import PDI_CENTRO
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -111,7 +118,13 @@ def stazioni_vicine(
     return sorted(scelte, key=lambda stazione: stazione["distanza_km"])
 
 
-def main() -> None:
+def scarica(sessione: requests.Session, url: str) -> requests.Response:
+    risposta = sessione.get(url, timeout=TIMEOUT_S)
+    risposta.raise_for_status()
+    return risposta
+
+
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--lat", type=float, default=PDI_CENTRO[0])
     parser.add_argument("--lon", type=float, default=PDI_CENTRO[1])
@@ -127,14 +140,16 @@ def main() -> None:
     )
     args = parser.parse_args()
     sessione = requests.Session()
+    rifiutati: list[str] = []
     for rete in RETI:
-        collezione = sessione.get(STAC.format(rete=rete), timeout=TIMEOUT_S).json()
+        url_rete = STAC.format(rete=rete)
+        collezione = con_pazienza(lambda url=url_rete: scarica(sessione, url).json(), rete)
         cartella = args.destinazione / rete
         metadati = {}
         for nome in ("stations", "parameters", "datainventory"):
             file = f"{rete}_meta_{nome}.csv"
-            metadati[nome] = sessione.get(DATI.format(rete=rete) + file, timeout=TIMEOUT_S)
-            metadati[nome].raise_for_status()
+            url_file = DATI.format(rete=rete) + file
+            metadati[nome] = con_pazienza(lambda url=url_file: scarica(sessione, url), file)
             salva_atomico(cartella / file, metadati[nome].content)
         righe = leggi_csv_meteoswiss(metadati["stations"].content)
         stazioni = [
@@ -142,28 +157,46 @@ def main() -> None:
             for stazione in stazioni_vicine(righe, args.lat, args.lon, args.raggio_km)
             if suffissi_da_scaricare(rete, stazione["distanza_km"], args.raggio_completo_km)
         ]
-        for stazione in stazioni:
+
+        da_fare: list[tuple[Path, str]] = []
+
+        def elenca(
+            stazione: dict,
+            rete: str = rete,
+            url_rete: str = url_rete,
+            cartella: Path = cartella,
+            da_fare: list[tuple[Path, str]] = da_fare,
+        ) -> None:
+            """Gli asset STAC della stazione da tenere; i file da scaricare vanno in `da_fare`
+            solo a elenco riuscito, cosi' un elenco ripetuto non li duplica."""
             suffissi = suffissi_da_scaricare(rete, stazione["distanza_km"], args.raggio_completo_km)
-            elemento = sessione.get(
-                f"{STAC.format(rete=rete)}/items/{stazione['id']}", timeout=TIMEOUT_S
-            )
-            elemento.raise_for_status()
-            risorse = elemento.json().get("assets", {})
-            stazione["file"] = []
-            for nome, risorsa in sorted(risorse.items()):
+            risorse = scarica(sessione, f"{url_rete}/items/{stazione['id']}").json()
+            tenuti, nuovi = [], []
+            for nome, risorsa in sorted(risorse.get("assets", {}).items()):
                 if not nome.endswith(suffissi):
                     continue
                 percorso = cartella / stazione["id"] / nome
-                stazione["file"].append(nome)
-                if not da_scaricare(nome, risorsa, percorso, args.aggiorna):
-                    continue
-                risposta = sessione.get(risorsa["href"], timeout=TIMEOUT_S)
-                risposta.raise_for_status()
-                salva_atomico(percorso, risposta.content)
-                time.sleep(0.2)
+                tenuti.append(nome)
+                if da_scaricare(nome, risorsa, percorso, args.aggiorna):
+                    nuovi.append((percorso, risorsa["href"]))
+            stazione["file"] = tenuti
+            da_fare.extend(nuovi)
+
+        def salva(lavoro: tuple[Path, str]) -> None:
+            percorso, url = lavoro
+            salva_atomico(percorso, scarica(sessione, url).content)
+            time.sleep(0.2)
+
+        senza_elenco = elabora_coda(
+            stazioni, elenca, descrivi=lambda stazione, rete=rete: f"{rete} {stazione['id']}"
+        )
+        respinti = elabora_coda(da_fare, salva, descrivi=lambda lavoro: lavoro[1])
+        rifiutati += [f"{rete} {stazione['id']}" for stazione in senza_elenco]
+        rifiutati += [url for _, url in respinti]
+        for stazione in stazioni:
             print(
                 f"{rete} {stazione['id']} {stazione['nome']} {stazione['quota_m']:.0f} m, "
-                f"{stazione['distanza_km']} km: {len(stazione['file'])} file",
+                f"{stazione['distanza_km']} km: {len(stazione.get('file', []))} file",
                 flush=True,
             )
         scrivi_anagrafica(
@@ -175,7 +208,11 @@ def main() -> None:
             stazioni=stazioni,
             note="Tempi in UTC; significato dei parametri in *_meta_parameters.csv.",
         )
+    if rifiutati:
+        print(f"rifiutati per sempre dal server: {rifiutati}", flush=True)
+        return USCITA_CON_RIFIUTI
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

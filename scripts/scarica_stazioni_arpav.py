@@ -17,13 +17,19 @@ import argparse
 import threading
 import time
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
 import requests
 
-from dwf.data.stazioni import distanza_km, salva_atomico, scrivi_anagrafica
+from dwf.data.stazioni import (
+    USCITA_CON_RIFIUTI,
+    con_pazienza,
+    distanza_km,
+    elabora_coda,
+    salva_atomico,
+    scrivi_anagrafica,
+)
 from dwf.punto import PDI_CENTRO
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -47,18 +53,10 @@ def _sessione_del_thread() -> requests.Session:
 
 
 def _scarica_e_salva(lavoro: tuple[str, int, Path]) -> bool:
+    """Vero se il CSV e' stato salvato. Il server chiude ogni tanto la connessione a meta'
+    esportazione: l'errore risale alla coda (`elabora_coda`), che riprova il lavoro."""
     sensore, anno, percorso = lavoro
-    # Il server chiude ogni tanto la connessione a meta' esportazione: si ritenta, poi si salta
-    # (il file manca e il prossimo giro lo riscarica).
-    for tentativo in range(TENTATIVI):
-        try:
-            contenuto = scarica_anno(_sessione_del_thread(), sensore, anno)
-            break
-        except requests.RequestException as errore:
-            print(f"sensore {sensore} anno {anno}: {type(errore).__name__}", flush=True)
-            time.sleep(PAUSA_RITENTO_S * (tentativo + 1))
-    else:
-        return False
+    contenuto = scarica_anno(_sessione_del_thread(), sensore, anno)
     time.sleep(1.0)
     if contenuto is None:
         print(f"sensore {sensore} anno {anno}: vuoto, riprovato al prossimo giro", flush=True)
@@ -115,26 +113,23 @@ def scarica_anno(sessione: requests.Session, sensore: str, anno: int) -> bytes |
 def scarica_catalogo(
     sessione: requests.Session, anno: int, tipo: str, dormi=time.sleep
 ) -> bytes:
-    """XML del catalogo stazioni; una connessione chiusa dal server si ritenta come i CSV,
-    altrimenti un solo errore fermava l'intero giro prima di scrivere l'anagrafica."""
-    for tentativo in range(TENTATIVI):
-        try:
-            catalogo = sessione.get(
-                f"{BASE}getXmlStazioniOrari.php",
-                params={"anno": anno, "sensore": tipo},
-                timeout=TIMEOUT_S,
-            )
-            catalogo.raise_for_status()
-            return catalogo.content
-        except requests.RequestException as errore:
-            if tentativo == TENTATIVI - 1:
-                raise
-            print(f"catalogo {tipo} anno {anno}: {type(errore).__name__}", flush=True)
-            dormi(PAUSA_RITENTO_S * (tentativo + 1))
-    raise AssertionError("non raggiungibile")
+    """XML del catalogo stazioni, riprovato finche' arriva: senza, il giro si fermava prima di
+    scrivere l'anagrafica, che serve al tempo reale."""
+
+    def una_volta() -> bytes:
+        catalogo = sessione.get(
+            f"{BASE}getXmlStazioniOrari.php",
+            params={"anno": anno, "sensore": tipo},
+            timeout=TIMEOUT_S,
+        )
+        catalogo.raise_for_status()
+        return catalogo.content
+
+    return con_pazienza(una_volta, f"catalogo {tipo} anno {anno}", pausa_s=PAUSA_RITENTO_S,
+                        dormi=dormi)
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--lat", type=float, default=PDI_CENTRO[0])
     parser.add_argument("--lon", type=float, default=PDI_CENTRO[1])
@@ -149,6 +144,7 @@ def main() -> None:
     args = parser.parse_args()
     sessione = requests.Session()
     anagrafica: dict[str, dict] = {}
+    rifiutati: list[str] = []
     # Dal piu' recente: la validazione e il tempo reale servono prima dello storico lontano.
     for anno in range(date.today().year, PRIMO_ANNO - 1, -1):
         stazioni: dict[str, dict] = {}
@@ -167,9 +163,21 @@ def main() -> None:
             if percorso.exists() and not (args.aggiorna and corrente):
                 continue
             lavori.append((stazione["sensore"], anno, percorso))
-        with ThreadPoolExecutor(max_workers=max(1, args.paralleli)) as esecutore:
-            salvati = sum(esecutore.map(_scarica_e_salva, lavori))
-        print(f"{anno}: {len(stazioni)} stazioni, {salvati} file scaricati", flush=True)
+        salvati: list[Path] = []
+
+        def salva(lavoro: tuple[str, int, Path], salvati: list[Path] = salvati) -> None:
+            if _scarica_e_salva(lavoro):
+                salvati.append(lavoro[2])
+
+        respinti = elabora_coda(
+            lavori,
+            salva,
+            descrivi=lambda lavoro: f"sensore {lavoro[0]} anno {lavoro[1]}",
+            paralleli=max(1, args.paralleli),
+            pausa_s=PAUSA_RITENTO_S,
+        )
+        rifiutati += [lavoro[2].name for lavoro in respinti]
+        print(f"{anno}: {len(stazioni)} stazioni, {len(salvati)} file scaricati", flush=True)
     for voce in anagrafica.values():
         voce.pop("sensore")
     scrivi_anagrafica(
@@ -182,7 +190,11 @@ def main() -> None:
         note="Orari in ora solare (UTC+1); '>>' = dato mancante; dati non validati per l'anno "
         "in corso.",
     )
+    if rifiutati:
+        print(f"rifiutati per sempre dal server: {rifiutati}", flush=True)
+        return USCITA_CON_RIFIUTI
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

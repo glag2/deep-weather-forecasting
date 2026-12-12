@@ -42,6 +42,9 @@ import xarray as xr
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATI = PROJECT_ROOT / "datasets"
 STORE_REGIONALE = DATI / "era5_slots_g_6h_quota.zarr"
+# Lo store in quota nasce come copia di questo, con lo stesso asse degli slot: finche' non c'e'
+# l'asse si legge da qui (todo A27, 12/12/2026).
+STORE_REGIONALE_BASE = DATI / "era5_slots_g_6h.zarr"
 DESTINAZIONE = DATI / "era5_globale_2p0.zarr"
 LATITUDINI = np.linspace(90.0, -90.0, 91)
 LONGITUDINI = np.arange(-180.0, 180.0, 2.0)
@@ -741,6 +744,15 @@ def confronta_sovrapposizione(store: Store) -> None:
 # --------------------------------------------------------------------------- #
 
 
+def store_dell_asse(quota: Path = STORE_REGIONALE, base: Path = STORE_REGIONALE_BASE) -> Path:
+    """Lo store regionale da cui leggere l'asse degli slot: quello in quota, o la sua base."""
+    if quota.exists():
+        return quota
+    if base.exists():
+        return base
+    raise SystemExit(f"Ne' {quota.name} ne' {base.name}: manca l'asse degli slot regionali")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--env-file", type=Path, required=True)
@@ -762,7 +774,7 @@ def main() -> int:
             raise SystemExit(f"gia' in corso (PID {pid}, {blocco_file.name})")
     blocco_file.write_text(f"{os.getpid()}\n")
     try:
-        with xr.open_zarr(STORE_REGIONALE, consolidated=True, chunks=None) as regionale:
+        with xr.open_zarr(store_dell_asse(), consolidated=True, chunks=None) as regionale:
             tempi = np.asarray(regionale.valid_time.values).astype("datetime64[h]")
         if not DESTINAZIONE.exists():
             crea_store(DESTINAZIONE, tempi)

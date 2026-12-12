@@ -59,3 +59,18 @@ def test_la_longitudine_e_periodica_attorno_a_180() -> None:
 def test_il_riquadro_di_h_copre_33_per_51_celle() -> None:
     dentro = maschera_riquadro()
     assert dentro.shape == (91, 180) and int(dentro.sum()) == 33 * 51
+
+
+def test_l_asse_si_legge_dallo_store_base_finche_manca_quello_in_quota(tmp_path) -> None:
+    import pytest
+
+    from scripts.scarica_era5_globale import store_dell_asse
+
+    quota = tmp_path / "era5_slots_g_6h_quota.zarr"
+    base = tmp_path / "era5_slots_g_6h.zarr"
+    with pytest.raises(SystemExit):
+        store_dell_asse(quota, base)
+    base.mkdir()
+    assert store_dell_asse(quota, base) == base
+    quota.mkdir()
+    assert store_dell_asse(quota, base) == quota

@@ -266,6 +266,91 @@ def make_client(env_file: Path | None = None) -> RetrieveClient:
     return cdsapi.Client(quiet=False, debug=False, wait_until_complete=True)
 
 
+BLOCCO_SCRITTURA = 1 << 20
+
+
+def scarica_con_ripresa(
+    url: str,
+    dimensione: int,
+    parziale: Path,
+    *,
+    sessione: Any = None,
+    pausa_s: float = 60.0,
+    pausa_massima_s: float = 1800.0,
+    timeout_s: float = 300.0,
+    dormi: Any = time.sleep,
+) -> None:
+    """Scarica `url` (`dimensione` byte) in `parziale`, riprendendo con Range dal punto in cui
+    una connessione caduta l'ha lasciato, finche' il file e' completo.
+
+    Il client CDS cancella il file e riparte da zero a ogni errore: su un risultato di 11 GB e una
+    linea che cade ogni ora non finisce mai. Accanto a `parziale` un `.json` lega i byte scritti
+    a quel risultato (impronta dell'URL e dimensione): se cambia, si ricomincia da zero.
+    """
+    import hashlib
+    import json
+
+    import requests
+
+    sessione = sessione or requests.Session()
+    descrittore = parziale.with_name(parziale.name + ".json")
+    impronta = {"url_sha256": hashlib.sha256(url.encode()).hexdigest(), "dimensione": dimensione}
+    try:
+        stesso = json.loads(descrittore.read_text(encoding="utf-8")) == impronta
+    except (OSError, ValueError):
+        stesso = False
+    if not stesso:
+        parziale.unlink(missing_ok=True)
+        parziale.parent.mkdir(parents=True, exist_ok=True)
+        descrittore.write_text(json.dumps(impronta), encoding="utf-8")
+    errori_di_fila = 0
+    while True:
+        scritti = parziale.stat().st_size if parziale.exists() else 0
+        if scritti == dimensione:
+            break
+        if scritti > dimensione:
+            parziale.unlink()
+            continue
+        try:
+            with sessione.get(
+                url, headers={"Range": f"bytes={scritti}-"}, stream=True, timeout=timeout_s
+            ) as risposta:
+                risposta.raise_for_status()
+                if risposta.status_code != 206:
+                    # Il server ignora Range: si riscrive dall'inizio.
+                    scritti = 0
+                with parziale.open("r+b" if scritti else "wb") as file:
+                    file.seek(scritti)
+                    file.truncate()
+                    for pezzo in risposta.iter_content(BLOCCO_SCRITTURA):
+                        file.write(pezzo)
+                        errori_di_fila = 0
+        except (requests.RequestException, OSError) as errore:
+            codice = getattr(getattr(errore, "response", None), "status_code", None)
+            if isinstance(codice, int) and 400 <= codice < 500 and codice not in (408, 416, 429):
+                raise
+            errori_di_fila += 1
+            attesa = min(pausa_s * 2 ** (errori_di_fila - 1), pausa_massima_s)
+            arrivati = parziale.stat().st_size if parziale.exists() else 0
+            print(
+                f"download interrotto a {arrivati / 1e9:.2f}/{dimensione / 1e9:.2f} GB "
+                f"({type(errore).__name__}), riprendo fra {attesa:.0f} s",
+                flush=True,
+            )
+            dormi(attesa)
+    descrittore.unlink(missing_ok=True)
+
+
+def recupera_con_ripresa(
+    client: Any, dataset: str, richiesta: dict[str, Any], parziale: Path
+) -> None:
+    """Come ``client.retrieve(dataset, richiesta, parziale)``, ma il download riprende dopo una
+    connessione caduta invece di ripartire da zero (`scarica_con_ripresa`). Una richiesta uguale
+    a una gia' eseguita il CDS la restituisce dalla cache, senza nuova coda."""
+    risultati = client.client.submit_and_wait_on_results(collection_id=dataset, request=richiesta)
+    scarica_con_ripresa(risultati.location, int(risultati.content_length), parziale)
+
+
 @dataclass(frozen=True, slots=True)
 class DownloadOutcome:
     """Esito di un singolo task, per il manifest e per il resoconto a schermo."""

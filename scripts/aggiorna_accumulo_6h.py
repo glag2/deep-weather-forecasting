@@ -22,7 +22,14 @@ import numpy as np
 import zarr
 
 from dwf.config import Config
-from dwf.data.download import DownloadTask, build_payload, dataset_for, make_client, run_task
+from dwf.data.download import (
+    DownloadTask,
+    build_payload,
+    dataset_for,
+    make_client,
+    recupera_con_ripresa,
+    run_task,
+)
 from dwf.data.ingest import read_accumulated, slot_positions
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -210,11 +217,11 @@ def prefetch_block(
     for attempt in range(1, retries + 1):
         try:
             if not target.exists():
-                client.retrieve(dataset, payload, str(staging))
+                recupera_con_ripresa(client, dataset, payload, staging)
                 staging.replace(target)
             break
         except Exception as errore:  # il client CDS solleva Exception generiche
-            staging.unlink(missing_ok=True)
+            # Il parziale resta: il prossimo tentativo lo riprende se il risultato e' lo stesso.
             if attempt == retries:
                 raise RuntimeError(f"accumulated {nome}: {errore}") from errore
             time.sleep(backoff * attempt)

@@ -5,50 +5,59 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato all'11/12/2026, 14:00 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
+## Stato al 12/12/2026, 18:00 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
 
-Tutto gira su questo PC, nella cartella del progetto (`.venv`); log e
-script di lancio in `ztemp\log` e `ztemp\*.ps1`. Il PC si e' riavviato l'11/12 alle 04:51 (aggiornamento
-di Windows): i download si rilanciano a mano dai pid in `ztemp\log`. Linea Wi-Fi satura di giorno
-(ping al router 0,2-3 s), di notte 10-20 volte piu' veloce.
+Tutto gira su questo PC, nella cartella del progetto (`.venv`); log, pid e
+script di lancio in `ztemp\log` e `ztemp\*.ps1`. I lanciatori decidono dal codice d'uscita (0 fatto; 3 per
+le stazioni = finito con file rifiutati per sempre dal server; altro = si rilancia). Ogni download Python
+cede la banda al browser (`scripts\precedenza_rete.py` + hook in `scripts\avvio_rete`, `db984eb`).
 
-**Download in corso** (riprendono dai manifest):
+**Revisione del codice prima della costruzione (12/12)**, correzioni approvate dall'autore:
+C1 `2dcc577` (store accumuli marcato a 6 ore a fine giro), C2 `b3586f4` (differenze IFS: niente buchi
+silenziosi, si ferma su errori temporanei e su corse non convertite), C3 `0918b9b` (ERA5 globale parte
+anche senza lo store in quota), C4 `c2213c1` (pause di P solo con `--pause-p`; da rivedere ad A27 finito),
+C5 orografia INCA v1 scritta (7-3513 m), C6 `7a8eced` (stazioni: coda dei falliti rielaborata fino a
+svuotarsi), C7 lanciatori sul codice d'uscita.
 
-| Lavoro | Avanzamento all'11/12 13:40 | Note |
+**Lavori in corso** (riprendono dai manifest):
+
+| Lavoro | Avanzamento al 12/12 17:45 | Note |
 |---|---|---|
-| IFS passo 1, 15 canali dalla copia Planetary Computer | fatto: 1.056 corse 21/11/2025-11/08/2026 | `f113f95`, `7a6f566`; il mirror AWS da' 503 a ogni GET |
-| IFS passo 2, campi in quota | 202/~1.056 corse | `2434114` (host del token ammesso); poi passi 3-8 sotto |
-| Accumulazioni ERA5 (`aggiorna_accumulo_6h.py`) | 2002-2005 scritti; job CDS 2006-2008 pronto, download a vuoto | `ztemp\riprendi_job_cds.py` scarica un job gia' in coda invece di chiederne un altro |
-| INCA v1 (`--max-mb-s 0.8`) | 118 file mancanti (t2m 39, td2m 35, u10 43, v10 1) | poi `--orografia` e INCA v2 |
-| Neve da satellite | 4.235/9.110 giorni mancanti | `pyhdf` mancava nel `.venv` (extra `satellite`): installato 0.11.7 dal lock |
-| IMERG | arrivato a 2012-04 | |
-| Nuvole 2004-2008 | fatto: `msg_clm_griglia_2004.zarr` | |
-| Storico orario ARPAV | in corso | l'anagrafica arriva alla fine; serve al tempo reale |
+| IFS 15 canali e campi in quota (copia Planetary Computer) | fatti: 1.056 corse 21/11/2025-11/08/2026 | |
+| Conversione IFS -> `era5_slots_ifs_oper(_quota).zarr` | 236 corse, a 18/01/2026 | `ztemp\catena_ifs_conversione.ps1` |
+| Analisi IFS globale, slot di validazione A27 | 6/220 slot | `ztemp\catena_ifs_globale.ps1`, 813 MB da scaricare |
+| ERA5 globale da WeatherBench2 (`--solo wb2`) | appena partito, 480 blocchi da 64 slot | `ztemp\era5_globale_wb2.ps1`; la parte CDS dopo gli accumuli |
+| Accumuli ERA5 a 6 ore | scritti 2002-2008; job CDS 2009-2011 a 6,2/11 GB | il CDS non riprende un download interrotto: a 10,9 GB e' ripartito da zero |
+| IMERG | a 2021-09 | 91 slot in errore da ripassare a fine giro |
+| Neve da satellite | fatto: mancano solo giorni senza granuli nel catalogo (uscite di MODIS 2002-2003, 2008, e i giorni recenti) | |
+| INCA v1 | fatto: 190 mesi 2011-03 -> 2026-12, con orografia | |
+| Stazioni: DWD fatto; GeoSphere 13 stazioni saltate (codice vecchio); MeteoSvizzera in corso, poi Bolzano | | `ztemp\stazioni_reti.ps1`, poi `ztemp\geosphere_ripresa.ps1` col codice nuovo |
+| Storico orario ARPAV | a 2010 (si scarica dal piu' recente) | poi tempo reale; poi `ztemp\arpav_ripresa.ps1` col codice nuovo |
 
 **Raccolta delle fonti che tengono pochi giorni**: attivita' pianificata `\dwf\raccolta_stazioni` ogni 6
-ore (`scripts\raccolta_stazioni.ps1`, `caae85a`): ARPAV in tempo reale (~2,5 giorni) e Meteotrentino
-(168 h). Tutte le altre fonti hanno archivi permanenti; la copia Planetary Computer degli open data IFS
-parte dall'inizio del 2024.
+ore (`scripts\raccolta_stazioni.ps1`): ARPAV in tempo reale (~2,5 giorni) e Meteotrentino (168 h, solo
+verifica indipendente, non ingresso). Il tempo reale ARPAV non serve all'addestramento (l'archivio orario
+arriva con ~8 giorni di ritardo): serve solo all'esercizio operativo.
 
 **Mancano per A27** (`configs/h_6h_5g_grezzi_globale.yaml`), in ordine:
-- [ ] `era5_globale_2p0.zarr` (`scarica_era5_globale.py`): fino al 10/01/2023 da WeatherBench2, senza coda
-  CDS, avviabile subito; dopo, dal CDS in coda alle accumulazioni.
-- [ ] archivi stazioni DWD, GeoSphere, MeteoSvizzera, Bolzano (storico online), poi con ARPAV
-  `costruisci_stazioni_ingresso.py --punti` -> `stazioni_punti_6h.zarr`.
-- [ ] `era5_slots_g_6h_quota.zarr`: `costruisci_store_quota.py` e `scarica_quota_era5.py` (CDS, dopo le
-  accumulazioni).
-- [ ] INCA v2 (`scarica_inca.py --versione 2`) e `stima_raccordo_inca.py` -> `raccordo_inca_v2_v1.npz`.
-- [ ] catena IFS dopo il passo 2: `costruisci_ifs_globale.py` (archivio), `converti_archivio_ifs.py`,
-  `converti_campi_quota_ifs.py`, `costruisci_differenze_complete.py`, `stima_correzione_mensile.py`,
-  `costruisci_ifs_globale.py` -> `ifs_globale_2p0.zarr`.
+- [ ] finiti gli accumuli: rilanciare una volta `aggiorna_accumulo_6h.py` (marca lo store a 6 ore, C1),
+  `verifica_accumulo_6h.py`; poi `costruisci_store_quota.py` e `scarica_quota_era5.py` (CDS) ->
+  `era5_slots_g_6h_quota.zarr`.
+- [ ] `costruisci_differenze_complete.py`, poi `stima_correzione_mensile.py` -> `correzione_ifs_era5_mensile.npz`.
+- [ ] stazioni: a archivi completi `costruisci_stazioni_ingresso.py --punti` -> `stazioni_punti_6h.zarr`.
+- [ ] ERA5 globale, parte CDS (dal 10/01/2023), dopo `scarica_quota_era5.py`: una richiesta CDS alla volta.
+- [ ] INCA v2 (`scarica_inca.py --versione 2`, dal 01/10/2026) e, chiusa la v1 a fine 2026,
+  `stima_raccordo_inca.py` -> `raccordo_inca_v2_v1.npz`: non servono al giudizio di A27 (tutto prima del
+  10/2026), servono all'esercizio dal 2027; decisione dell'autore aperta.
 - [ ] regola di giudizio di A27, pre-registrata dall'autore; misura della memoria; addestramento.
 
-**Esercizio P**: il P del 06/12 e' chiuso senza emissioni verificate (D48, 11/12): i pesi dei modelli
-congelati non ci sono. Il prossimo P parte con A27, dopo il suo giudizio.
+**Esercizio P**: il P del 06/12 e' chiuso senza emissioni verificate (D48, 11/12). Il prossimo P parte con
+A27, dopo il suo giudizio.
 - [ ] al via di A27: adattare `giornata_p.ps1` (`.venv`, log nel progetto), store recenti di IFS, nuvole,
   neve e stazioni, congelamento nuovo con `congela_p.py --scrivi`, attivita' `\dwf\giornata_p`.
 
-**Git**: solo `main` e `strumenti-igpu-e-piano-dati-a27`, entrambi pubblicati (11/12, `8fe2b55`).
+**Git**: `main` e `strumenti-igpu-e-piano-dati-a27`; sul ramo, i commit da `344f2e8` in poi sono solo
+locali (pubblicazione da approvare).
 
 ## Stato a inizio dicembre 2026 (rami `giudizio-d46` e `terza-griglia`)
 

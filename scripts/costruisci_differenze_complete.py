@@ -26,6 +26,7 @@ import tempfile
 import time
 import warnings
 from collections import Counter, deque
+from collections.abc import Sequence
 from concurrent.futures import Future, ThreadPoolExecutor
 from datetime import date, datetime
 from pathlib import Path
@@ -73,12 +74,41 @@ BIT_MANTISSA = 6
 ISTANTI_PER_CHUNK = 4
 DISCO_MINIMO_GB = 8.0
 TENTATIVI_CORSA = 3
-ERRORI_CONSECUTIVI_MASSIMI = 30
 INTESTAZIONE = {"User-Agent": "deep-weather-forecasting/operational"}
 
 
 class CorsaAssente(RuntimeError):
     """La copia non ha la corsa richiesta."""
+
+
+def corse_non_convertite(
+    archivi_15: Sequence[Path], archivio_quota: Path, manifest_quota: Path
+) -> list[str]:
+    """Corse archiviate con i 15 canali e i campi in quota ma assenti dallo store IFS `_quota`.
+
+    Dopo il suo primo istante le analisi vengono da quello store: una corsa non ancora convertita
+    vi risulta assente e diventerebbe un buco permanente, quindi prima si finisce la conversione
+    (`converti_archivio_ifs.py`, poi `converti_campi_quota_ifs.py`).
+    """
+
+    def chiavi(percorso: Path) -> set[str]:
+        return set(json.loads(percorso.read_text(encoding="utf-8"))) if percorso.exists() else set()
+
+    con_15 = set().union(*(chiavi(radice / "manifest.json") for radice in archivi_15))
+    archiviate = con_15 & chiavi(archivio_quota / "manifest.json")
+    return sorted(archiviate - chiavi(manifest_quota))
+
+
+def errore_temporaneo(errore: BaseException) -> bool:
+    """Vero se l'errore puo' sparire riprovando piu' tardi (rete, server, risposta troncata).
+
+    Una corsa saltata non si recupera: lo store cresce in ordine di tempo e la ripresa parte
+    dall'ultimo istante scritto. Su questi errori quindi ci si ferma e si riprende rilanciando;
+    si saltano solo le corse che il server rifiuta in modo definitivo (4xx diversi da 408 e 429).
+    """
+    if isinstance(errore, HTTPError):
+        return errore.code >= 500 or errore.code in (408, 429)
+    return isinstance(errore, (URLError, TimeoutError, ConnectionError, RuntimeError))
 
 
 def istanti_candidati(
@@ -263,7 +293,19 @@ def main() -> None:
     base = ZarrWindowReader(config.zarr_path, variabili)
     altezza, larghezza = base.shape
     candidati, escluso = istanti_candidati(config, args.fold, base, args.dal)
-    ifs = StoreIfs(store_ifs_per_variabili(config.ifs_store_path, variabili), variabili)
+    percorso_ifs = store_ifs_per_variabili(config.ifs_store_path, variabili)
+    archivi_15 = ("operational_archive_storico", "operational_archive")
+    mancanti = corse_non_convertite(
+        [config.data_root / nome for nome in archivi_15],
+        config.data_root / "operational_archive_quota",
+        percorso_ifs.with_name(f"{percorso_ifs.stem}_manifest.json"),
+    )
+    if mancanti:
+        raise SystemExit(
+            f"{len(mancanti)} corse archiviate non ancora in {percorso_ifs.name} (la prima "
+            f"{mancanti[0]}): finire converti_archivio_ifs.py e converti_campi_quota_ifs.py"
+        )
+    ifs = StoreIfs(percorso_ifs, variabili)
 
     if destinazione.exists() and args.ricrea:
         rimuovi_cartella(destinazione)
@@ -306,7 +348,6 @@ def main() -> None:
     buffer_slot: list[int] = []
     buffer_campi: dict[str, list[np.ndarray]] = {nome: [] for nome in variabili}
     scritti = 0
-    errori_di_fila = 0
     partenza = time.monotonic()
 
     def svuota() -> None:
@@ -356,7 +397,6 @@ def main() -> None:
                             campi = decodifica(grib, base.latitudes, base.longitudes, istante)
                         finally:
                             grib.unlink(missing_ok=True)
-                        errori_di_fila = 0
                     except CorsaAssente:
                         saltati["corsa assente"] += 1
                         continue
@@ -371,16 +411,18 @@ def main() -> None:
                         ConnectionError,
                         RuntimeError,
                     ) as errore:
-                        saltati["errore di rete"] += 1
-                        errori_di_fila += 1
                         print(
                             f"  {istante:%d/%m/%Y %H}: {type(errore).__name__}: {errore}",
                             flush=True,
                         )
-                        if errori_di_fila >= ERRORI_CONSECUTIVI_MASSIMI:
+                        if errore_temporaneo(errore):
+                            # Gli istanti ancora in memoria non si scrivono: si rifanno alla
+                            # ripresa, e i blocchi scritti restano allineati ai chunk.
                             raise SystemExit(
-                                "troppi errori di rete di fila: si riprende rilanciando"
+                                f"{istante:%d/%m/%Y %H} non scaricata dopo {TENTATIVI_CORSA} "
+                                "tentativi: si riprende rilanciando, senza buchi"
                             ) from errore
+                        saltati["corsa rifiutata dal server"] += 1
                         continue
                 else:
                     campi = ifs.campi(istante)

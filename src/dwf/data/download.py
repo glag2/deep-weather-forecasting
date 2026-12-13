@@ -345,10 +345,45 @@ def recupera_con_ripresa(
     client: Any, dataset: str, richiesta: dict[str, Any], parziale: Path
 ) -> None:
     """Come ``client.retrieve(dataset, richiesta, parziale)``, ma il download riprende dopo una
-    connessione caduta invece di ripartire da zero (`scarica_con_ripresa`). Una richiesta uguale
-    a una gia' eseguita il CDS la restituisce dalla cache, senza nuova coda."""
-    risultati = client.client.submit_and_wait_on_results(collection_id=dataset, request=richiesta)
+    connessione caduta invece di ripartire da zero (`scarica_con_ripresa`).
+
+    Anche l'attesa riprende: l'ID della richiesta resta accanto a `parziale`, e se l'attesa cade
+    il tentativo successivo aspetta la stessa richiesta invece di inviarne una nuova. Il CDS non
+    riconosce i duplicati: ogni invio rientra in coda e occupa l'account.
+    """
+    import hashlib
+    import json
+
+    import requests
+
+    cds = client.client
+    registro = parziale.with_name(parziale.name + ".richiesta.json")
+    impronta = hashlib.sha256(
+        json.dumps([dataset, richiesta], sort_keys=True).encode()
+    ).hexdigest()
+    remoto = None
+    try:
+        salvato = json.loads(registro.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        salvato = None
+    if isinstance(salvato, dict) and salvato.get("impronta") == impronta and salvato.get("id"):
+        try:
+            remoto = cds.get_remote(salvato["id"])
+        except requests.HTTPError as errore:
+            # Richiesta cancellata o scaduta sul CDS: se ne invia una nuova.
+            if getattr(errore.response, "status_code", None) != 404:
+                raise
+        if remoto is not None and remoto.status not in ("accepted", "running", "successful"):
+            remoto = None
+    if remoto is None:
+        remoto = cds.submit(dataset, richiesta)
+        parziale.parent.mkdir(parents=True, exist_ok=True)
+        registro.write_text(
+            json.dumps({"id": remoto.request_id, "impronta": impronta}), encoding="utf-8"
+        )
+    risultati = remoto.get_results()
     scarica_con_ripresa(risultati.location, int(risultati.content_length), parziale)
+    registro.unlink(missing_ok=True)
 
 
 @dataclass(frozen=True, slots=True)

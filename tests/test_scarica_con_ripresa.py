@@ -78,25 +78,98 @@ def test_un_server_che_ignora_range_si_riscrive_dall_inizio(tmp_path) -> None:
     assert parziale.read_bytes() == CONTENUTO
 
 
-def test_recupera_usa_il_risultato_del_cds(tmp_path, monkeypatch) -> None:
-    chiamate = {}
+class Risultati:
+    location, content_length = "https://x/r", 10
 
-    class Risultati:
-        location, content_length = "https://x/r", 10
 
-    class Cliente:
-        def submit_and_wait_on_results(self, collection_id, request):
-            chiamate["richiesta"] = (collection_id, request)
-            return Risultati()
+class Remoto:
+    def __init__(self, cds: Cds, request_id: str) -> None:
+        self.cds, self.request_id = cds, request_id
 
-    class Legacy:
-        client = Cliente()
+    @property
+    def status(self) -> str:
+        return self.cds.stati[self.request_id]
 
+    def get_results(self) -> Risultati:
+        if self.cds.attese_che_cadono:
+            self.cds.attese_che_cadono -= 1
+            raise requests.ConnectionError("attesa caduta")
+        return Risultati()
+
+
+class Cds:
+    """CDS finto: tiene gli invii, lo stato di ogni richiesta e le attese che cadono."""
+
+    def __init__(self, attese_che_cadono: int = 0) -> None:
+        self.invii: list[tuple[str, dict]] = []
+        self.stati: dict[str, str] = {}
+        self.attese_che_cadono = attese_che_cadono
+
+    def submit(self, collection_id, request) -> Remoto:
+        self.invii.append((collection_id, request))
+        request_id = f"id{len(self.invii)}"
+        self.stati[request_id] = "accepted"
+        return Remoto(self, request_id)
+
+    def get_remote(self, request_id) -> Remoto:
+        if request_id not in self.stati:
+            risposta = requests.Response()
+            risposta.status_code = 404
+            raise requests.HTTPError(response=risposta)
+        return Remoto(self, request_id)
+
+
+class Legacy:
+    def __init__(self, cds: Cds) -> None:
+        self.client = cds
+
+
+def _senza_download(monkeypatch) -> list[tuple]:
     import dwf.data.download as modulo
 
-    monkeypatch.setattr(
-        modulo, "scarica_con_ripresa", lambda *a, **k: chiamate.setdefault("scarica", a)
-    )
-    recupera_con_ripresa(Legacy(), "era5", {"year": ["2012"]}, tmp_path / "p")
-    assert chiamate["richiesta"] == ("era5", {"year": ["2012"]})
-    assert chiamate["scarica"] == ("https://x/r", 10, tmp_path / "p")
+    scaricati: list[tuple] = []
+    monkeypatch.setattr(modulo, "scarica_con_ripresa", lambda *a, **k: scaricati.append(a))
+    return scaricati
+
+
+def test_recupera_usa_il_risultato_del_cds(tmp_path, monkeypatch) -> None:
+    scaricati = _senza_download(monkeypatch)
+    cds = Cds()
+    recupera_con_ripresa(Legacy(cds), "era5", {"year": ["2012"]}, tmp_path / "p")
+    assert cds.invii == [("era5", {"year": ["2012"]})]
+    assert scaricati == [("https://x/r", 10, tmp_path / "p")]
+    assert not (tmp_path / "p.richiesta.json").exists()
+
+
+def test_un_attesa_caduta_riprende_la_stessa_richiesta(tmp_path, monkeypatch) -> None:
+    scaricati = _senza_download(monkeypatch)
+    cds = Cds(attese_che_cadono=2)
+    for _ in range(2):
+        with contextlib.suppress(requests.ConnectionError):
+            recupera_con_ripresa(Legacy(cds), "era5", {"year": ["2012"]}, tmp_path / "p")
+    recupera_con_ripresa(Legacy(cds), "era5", {"year": ["2012"]}, tmp_path / "p")
+    assert len(cds.invii) == 1
+    assert len(scaricati) == 1
+
+
+def test_una_richiesta_fallita_o_cancellata_si_rimanda(tmp_path, monkeypatch) -> None:
+    _senza_download(monkeypatch)
+    for guasto in ("failed", "cancellata"):
+        cds = Cds(attese_che_cadono=1)
+        with contextlib.suppress(requests.ConnectionError):
+            recupera_con_ripresa(Legacy(cds), "era5", {"year": ["2012"]}, tmp_path / guasto)
+        if guasto == "failed":
+            cds.stati["id1"] = "failed"
+        else:
+            del cds.stati["id1"]
+        recupera_con_ripresa(Legacy(cds), "era5", {"year": ["2012"]}, tmp_path / guasto)
+        assert len(cds.invii) == 2
+
+
+def test_una_richiesta_diversa_non_riusa_l_id_salvato(tmp_path, monkeypatch) -> None:
+    _senza_download(monkeypatch)
+    cds = Cds(attese_che_cadono=1)
+    with contextlib.suppress(requests.ConnectionError):
+        recupera_con_ripresa(Legacy(cds), "era5", {"year": ["2012"]}, tmp_path / "p")
+    recupera_con_ripresa(Legacy(cds), "era5", {"year": ["2013"]}, tmp_path / "p")
+    assert [richiesta for _, richiesta in cds.invii] == [{"year": ["2012"]}, {"year": ["2013"]}]

@@ -55,7 +55,7 @@ if not (RADICE / "src").exists():
     RADICE = RADICE.parent
 sys.path.insert(0, str(RADICE / "src"))
 
-from dwf.config import Config
+from dwf.config import Config  # noqa: E402
 
 config = Config.load(RADICE / "configs" / "default.yaml", project_root=RADICE)
 print(f"periodo   : {config.time.start} .. {config.time.end}")
@@ -169,7 +169,9 @@ figura, assi = plt.subplots(1, 2, figsize=(12, 4))
 
 assi[0].plot(epoche, [r.train_loss for r in esito.history], label="train")
 assi[0].plot(epoche, [r.val_loss for r in esito.history], label="validazione")
-assi[0].set_xlabel("epoca"); assi[0].set_ylabel("perdita"); assi[0].legend()
+assi[0].set_xlabel("epoca")
+assi[0].set_ylabel("perdita")
+assi[0].legend()
 assi[0].set_title("Perdita totale")
 
 # Le componenti separate dicono quale testa non sta imparando: senza, un miglioramento
@@ -177,8 +179,11 @@ assi[0].set_title("Perdita totale")
 for nome in esito.history[-1].components:
     assi[1].plot(epoche, [r.components.get(nome, float("nan")) for r in esito.history],
                  label=nome)
-assi[1].set_xlabel("epoca"); assi[1].legend(); assi[1].set_title("Componenti (train)")
-plt.tight_layout(); plt.show()
+assi[1].set_xlabel("epoca")
+assi[1].legend()
+assi[1].set_title("Componenti (train)")
+plt.tight_layout()
+plt.show()
 """),
         markdown("""
 ## 4. Il modello batte una previsione banale?
@@ -222,9 +227,12 @@ rmse = confronto.filter((pl.col("variable") == "t2m") & (pl.col("metric") == "rm
 plt.figure(figsize=(7, 4))
 plt.plot(rmse["lead_slot"], rmse["dwf"], marker="o", label="modello")
 plt.plot(rmse["lead_slot"], rmse["persistence"], marker="s", label="persistenza")
-plt.xlabel("scadenza (slot di 6 ore)"); plt.ylabel("RMSE [K]")
+plt.xlabel("scadenza (slot di 6 ore)")
+plt.ylabel("RMSE [K]")
 plt.title("Temperatura a 2 m: modello contro persistenza")
-plt.legend(); plt.grid(alpha=0.3); plt.show()
+plt.legend()
+plt.grid(alpha=0.3)
+plt.show()
 """),
         markdown("""
 ## 5. Affidabilita'
@@ -245,9 +253,12 @@ validi = affidabilita.filter(pl.col("count") > 20)
 plt.figure(figsize=(5.5, 5.5))
 plt.plot([0, 1], [0, 1], "k--", label="calibrazione perfetta")
 plt.plot(validi["forecast_mean"], validi["observed_frequency"], marker="o", label="modello")
-plt.xlabel("probabilita' prevista"); plt.ylabel("frequenza osservata")
+plt.xlabel("probabilita' prevista")
+plt.ylabel("frequenza osservata")
 plt.title("Affidabilita' della probabilita' di pioggia")
-plt.legend(); plt.grid(alpha=0.3); plt.show()
+plt.legend()
+plt.grid(alpha=0.3)
+plt.show()
 validi
 """),
         markdown("""
@@ -396,7 +407,8 @@ for riga, scadenza in enumerate(SCADENZE):
           f"Probabilita' di pioggia - {istante:%d/%m %H UTC}", "Blues", 0, 1)
     mappa(assi[riga, 2], previsione.snow_probability[scadenza],
           f"Probabilita' di neve - {istante:%d/%m %H UTC}", "PuBu", 0, 1)
-plt.tight_layout(); plt.show()
+plt.tight_layout()
+plt.show()
 """),
         code("""
 # L'incertezza dichiarata dal modello: dove e' alta, la previsione va presa con cautela.
@@ -404,7 +416,8 @@ figura, assi = plt.subplots(1, 3, figsize=(15, 4))
 for colonna, scadenza in enumerate(SCADENZE):
     mappa(assi[colonna], previsione.t2m_std[scadenza],
           f"Incertezza [K] - +{scadenza} slot", "magma")
-plt.tight_layout(); plt.show()
+plt.tight_layout()
+plt.show()
 """),
         markdown("""
 ## 5. Previsione in un punto
@@ -420,7 +433,7 @@ colonna = int(np.abs(previsione.longitudes - LONGITUDINE).argmin())
 print(f"punto di griglia: {previsione.latitudes[riga]:.2f} N, "
       f"{previsione.longitudes[colonna]:.2f} E")
 
-import polars as pl
+import polars as pl  # noqa: E402
 
 pl.DataFrame({
     "istante": list(previsione.valid_times),
@@ -494,6 +507,7 @@ dovrebbero avvicinarsi con l'addestramento.
         code("""
 from dwf.predict import forecast_to_table
 from dwf.tables import FORECAST, write_table
+from dwf.train import fold_dir
 
 tabella = forecast_to_table(previsione, stride=4)
 destinazione = fold_dir(config, FOLD)

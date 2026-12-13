@@ -22,7 +22,13 @@ svuotarsi), C7 lanciatori sul codice d'uscita.
 **Verifiche e lint (12/12)**: Hypothesis e CrossHair nel gruppo `dev`; test di proprieta' su
 ingestione, tempo reale, slot, feature e fisica (`10047e7`); bug di Meteotrentino corretto (`45baf1d`).
 Suite: 2231 test verdi. `ruff check` pulito su tutto il repo: 603 segnalazioni corrette senza
-cambiare il codice eseguibile (AST confrontato con HEAD). Modifiche ancora da committare.
+cambiare il codice eseguibile (AST confrontato con HEAD): `e4b514e`; notebook con `fold_dir`
+importato: `2c68fd0`; contratti CrossHair senza limiti arbitrari, tutti analizzati: `3b4b5d8`.
+
+**13/12 11:15**: accumuli CDS, l'attesa caduta reinviava la richiesta (tre sullo stesso account per
+il blocco 2015-2017). Corretto in `1a47614`: l'ID resta accanto al parziale e si riprende quella.
+Due duplicati cancellati sul CDS; il blocco 2015-2017 si scarica dalla richiesta gia' pronta
+(`b8d69dc3`). Stazioni Bolzano finite (uscita 0, 10:03).
 
 **Lavori in corso** (riprendono dai manifest):
 

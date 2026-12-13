@@ -87,7 +87,7 @@ class SatelliteFusionConfig(BaseModel):
         return self.dim * (2**level)
 
     @model_validator(mode="after")
-    def _check(self) -> "SatelliteFusionConfig":
+    def _check(self) -> SatelliteFusionConfig:
         if len(self.depths) != len(self.heads):
             raise ValueError("depths e heads devono avere la stessa lunghezza")
         if not self.variables:
@@ -99,7 +99,9 @@ class SatelliteFusionConfig(BaseModel):
             if dim % heads != 0:
                 raise ValueError(f"livello {level}: dim {dim} non divisibile per heads {heads}")
             if (dim // heads) % 4 != 0:
-                raise ValueError(f"livello {level}: head_dim {dim // heads} non multiplo di 4 (RoPE 2D)")
+                raise ValueError(
+                    f"livello {level}: head_dim {dim // heads} non multiplo di 4 (RoPE 2D)"
+                )
         min_side = min(self.grid_height, self.grid_width) // self.patch_size
         if min_side < 2 ** (self.n_levels - 1):
             raise ValueError("troppi livelli per la risoluzione dei token richiesta")

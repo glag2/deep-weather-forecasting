@@ -15,7 +15,6 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
-
 from raccogli_prove_pubbliche import _attendi_e_verifica_robots
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,14 +58,18 @@ def _summarize_parameters(
             for timestamp, raw_value in zip(timestamps, raw_values, strict=False):
                 if not isinstance(timestamp, str):
                     continue
-                parsed_time = datetime.fromisoformat(timestamp.replace("Z", "+00:00")).astimezone(UTC)
+                parsed_time = datetime.fromisoformat(timestamp.replace("Z", "+00:00")).astimezone(
+                    UTC
+                )
                 if raw_value is None:
                     values_by_parameter[parameter_name][parsed_time] = None
                 else:
                     try:
                         values_by_parameter[parameter_name][parsed_time] = Decimal(str(raw_value))
                     except InvalidOperation as error:
-                        raise ValueError(f"{parameter_name} contains a non-numeric value.") from error
+                        raise ValueError(
+                            f"{parameter_name} contains a non-numeric value."
+                        ) from error
 
     summary = {
         "feature_count": len(features),
@@ -195,7 +198,9 @@ def main() -> None:
                 historical_path,
                 ca_bundle,
             )
-            historical_summary, historical_values = _summarize_parameters(historical_payload, PARAMETERS)
+            historical_summary, historical_values = _summarize_parameters(
+                historical_payload, PARAMETERS
+            )
             historical_path.unlink(missing_ok=True)
 
         parameter_comparisons = {}
@@ -203,8 +208,10 @@ def main() -> None:
             current_value = current_values[parameter_name].get(target_time)
             historical_value = historical_values[parameter_name].get(target_time)
             parameter_comparisons[parameter_name] = {
-                "target_valid_time_found_in_history": target_time in historical_values[parameter_name],
-                "both_values_non_missing": current_value is not None and historical_value is not None,
+                "target_valid_time_found_in_history": target_time
+                in historical_values[parameter_name],
+                "both_values_non_missing": current_value is not None
+                and historical_value is not None,
                 "values_equal": (
                     current_value == historical_value
                     if current_value is not None and historical_value is not None
@@ -224,7 +231,8 @@ def main() -> None:
                 ],
                 "historical_summary": historical_summary,
                 "parameter_comparisons": parameter_comparisons,
-                "interpretation": "One matching time per parameter is a point comparison, not proof of full product parity.",
+                "interpretation": "One matching time per parameter is a point comparison, not "
+                    "proof of full product parity.",
             }
         )
     except Exception as error:
@@ -232,8 +240,12 @@ def main() -> None:
     finally:
         current_path.unlink(missing_ok=True)
         historical_path.unlink(missing_ok=True)
-        evidence["sample_files_deleted"] = not current_path.exists() and not historical_path.exists()
-        evidence_path.write_text(json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        evidence["sample_files_deleted"] = (
+            not current_path.exists() and not historical_path.exists()
+        )
+        evidence_path.write_text(
+            json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
+        )
         if created_sample_dir and not any(sample_dir.iterdir()):
             sample_dir.rmdir()
 

@@ -2,17 +2,17 @@
 
 from __future__ import annotations
 
+import argparse
+import csv
 import json
 import os
 import re
 import time
-import argparse
-import csv
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.robotparser import RobotFileParser
 from urllib.parse import urljoin, urlparse
+from urllib.robotparser import RobotFileParser
 
 import requests
 
@@ -97,9 +97,7 @@ URL = {
     "wmo-wis2": "https://wis2box.wis.wmo.int/",
 }
 
-with (CARTELLA / "script" / "candidati_sezione_3.json").open(
-    encoding="utf-8"
-) as file_candidati:
+with (CARTELLA / "script" / "candidati_sezione_3.json").open(encoding="utf-8") as file_candidati:
     for candidato in json.load(file_candidati):
         URL[candidato["id"]] = candidato["url"]
 
@@ -177,7 +175,9 @@ def _robots_policy(url: str, sessione: requests.Session) -> tuple[str, RobotFile
             destinazione = urlparse(urljoin(url_robots, risposta.headers.get("Location", "")))
             risposta.close()
             if destinazione.scheme != "https" or destinazione.hostname != parsed.hostname:
-                raise ValueError(f"Redirect robots.txt fuori host rifiutato: {destinazione.geturl()}")
+                raise ValueError(
+                    f"Redirect robots.txt fuori host rifiutato: {destinazione.geturl()}"
+                )
             url_robots = destinazione.geturl()
             continue
         if risposta.status_code == 404:
@@ -238,7 +238,9 @@ def recupera(url: str) -> dict[str, object]:
                         allow_redirects=False,
                     )
                     if risposta.is_redirect or risposta.is_permanent_redirect:
-                        url_destinazione = urljoin(url_corrente, risposta.headers.get("Location", ""))
+                        url_destinazione = urljoin(
+                            url_corrente, risposta.headers.get("Location", "")
+                        )
                         risposta.close()
                         destinazione = urlparse(url_destinazione)
                         if destinazione.scheme != "https" or destinazione.hostname != host:
@@ -256,7 +258,17 @@ def recupera(url: str) -> dict[str, object]:
                         except ValueError:
                             try:
                                 data_retry = parsedate_to_datetime(retry_after)
-                                attesa = min(600, max(0, int((data_retry - datetime.now(data_retry.tzinfo)).total_seconds())))
+                                attesa = min(
+                                    600,
+                                    max(
+                                        0,
+                                        int(
+                                            (
+                                                data_retry - datetime.now(data_retry.tzinfo)
+                                            ).total_seconds()
+                                        ),
+                                    ),
+                                )
                             except (TypeError, ValueError, OverflowError):
                                 attesa = 2 ** (tentativo + 1)
                         time.sleep(attesa)
@@ -350,7 +362,14 @@ def recupera(url: str) -> dict[str, object]:
                         "codice_http": risposta.status_code,
                         "intestazioni": {
                             chiave: intestazioni[chiave]
-                            for chiave in ("Content-Type", "Content-Length", "Last-Modified", "ETag", "Date", "Retry-After")
+                            for chiave in (
+                                "Content-Type",
+                                "Content-Length",
+                                "Last-Modified",
+                                "ETag",
+                                "Date",
+                                "Retry-After",
+                            )
                             if chiave in intestazioni
                         },
                         "byte_testo_salvati": len(corpo),
@@ -371,7 +390,7 @@ def recupera(url: str) -> dict[str, object]:
             if tentativo == 3:
                 break
             if ultimo_codice not in (429, 503):
-                time.sleep(min(600, 2**(tentativo + 1)))
+                time.sleep(min(600, 2 ** (tentativo + 1)))
         except ValueError as errore:
             ultimo_errore = f"{type(errore).__name__}: {errore}"
             break
@@ -392,7 +411,9 @@ def main() -> None:
         raise RuntimeError("Impostare REQUESTS_CA_BUNDLE prima di ogni richiesta HTTPS")
     PROVE.mkdir(parents=True, exist_ok=True)
     indice_path = PROVE / "indice_richieste.json"
-    indice: dict[str, object] = json.loads(indice_path.read_text(encoding="utf-8")) if indice_path.exists() else {}
+    indice: dict[str, object] = (
+        json.loads(indice_path.read_text(encoding="utf-8")) if indice_path.exists() else {}
+    )
     for percorso in PROVE.glob("*/risposta.json"):
         identificativo = percorso.parent.name
         if identificativo in URL:
@@ -464,9 +485,7 @@ def main() -> None:
             "file_prova": percorso.relative_to(CARTELLA).as_posix(),
         }
         print(f"{identificativo}: HTTP {dati.get('codice_http')} -> {percorso}")
-    indice_path.write_text(
-        json.dumps(indice, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
-    )
+    indice_path.write_text(json.dumps(indice, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

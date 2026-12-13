@@ -22,8 +22,8 @@ import xarray as xr
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from dwf.fusione_satellite.cloudmask import CLM_CLASSES, read_cloud_mask
-from dwf.fusione_satellite.geostationary import (
+from dwf.fusione_satellite.cloudmask import CLM_CLASSES, read_cloud_mask  # noqa: E402
+from dwf.fusione_satellite.geostationary import (  # noqa: E402
     RegularGrid,
     block_lonlat,
     geometry_from_grib,
@@ -50,11 +50,7 @@ def maschera_costiera(lsm: np.ndarray) -> np.ndarray:
     misurabile: nell'entroterra o in mare aperto uno spostamento non cambia nulla.
     """
     finestre = np.stack(
-        [
-            np.roll(np.roll(lsm, dy, axis=0), dx, axis=1)
-            for dy in (-1, 0, 1)
-            for dx in (-1, 0, 1)
-        ]
+        [np.roll(np.roll(lsm, dy, axis=0), dx, axis=1) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
     )
     return (finestre.max(axis=0) - finestre.min(axis=0)) > 0.5
 
@@ -82,13 +78,7 @@ def indice_celle(
 ) -> tuple[np.ndarray, np.ndarray]:
     righe = np.rint((GRID.north - (latitudine + spostamento_lat)) / GRID.step)
     colonne = np.rint(((longitudine + spostamento_lon) - GRID.west) / GRID.step)
-    dentro = (
-        valido
-        & (righe >= 0)
-        & (righe < GRID.height)
-        & (colonne >= 0)
-        & (colonne < GRID.width)
-    )
+    dentro = valido & (righe >= 0) & (righe < GRID.height) & (colonne >= 0) & (colonne < GRID.width)
     righe = np.where(dentro, righe, 0).astype(np.int32)
     colonne = np.where(dentro, colonne, 0).astype(np.int32)
     return righe * GRID.width + colonne, dentro
@@ -103,7 +93,9 @@ def conteggi(scene: list[np.ndarray], indice: np.ndarray, dentro: np.ndarray) ->
     return totale.reshape(GRID.n_cells, CLM_CLASSES)
 
 
-def punteggio(conta: np.ndarray, lsm_piatto: np.ndarray, costa_piatta: np.ndarray) -> tuple[float, int]:
+def punteggio(
+    conta: np.ndarray, lsm_piatto: np.ndarray, costa_piatta: np.ndarray
+) -> tuple[float, int]:
     sereno = conta[:, CLEAR_WATER] + conta[:, CLEAR_LAND]
     utilizzabili = costa_piatta & (sereno >= PIXEL_MINIMI)
     if utilizzabili.sum() < 200:
@@ -142,7 +134,7 @@ def main() -> int:
         print("Attenzione: dx/dy non sono costanti nell'archivio, vedi sopra.")
 
     geometria = geometry_from_grib(chiavi, step_source="nominal")
-    print('Segni di scansione:', geometria.x_sign, geometria.y_sign)
+    print("Segni di scansione:", geometria.x_sign, geometria.y_sign)
     print(f"Passo nominale: x {geometria.x_step:.6e} rad, y {geometria.y_step:.6e} rad")
     latitudine, longitudine, valido = lonlat_completi(geometria)
     print(f"Pixel sul disco: {int(valido.sum())}")
@@ -160,7 +152,9 @@ def main() -> int:
             conta = conteggi(scene, indice, dentro)
             valore, celle = punteggio(conta, lsm_piatto, costa_piatta)
             marcatore = " <- allineato" if spostamento == 0.0 else ""
-            print(f"  {spostamento:+.2f} gradi  correlazione {valore: .4f}  celle {celle}{marcatore}")
+            print(
+                f"  {spostamento:+.2f} gradi  correlazione {valore: .4f}  celle {celle}{marcatore}"
+            )
             if valore > migliore[0]:
                 migliore = (valore, spostamento)
         esito = "OK" if migliore[1] == 0.0 else "SOSPETTO"

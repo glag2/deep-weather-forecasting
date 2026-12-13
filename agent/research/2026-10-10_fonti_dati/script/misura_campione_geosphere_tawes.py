@@ -14,7 +14,6 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
-
 from raccogli_prove_pubbliche import _attendi_e_verifica_robots
 
 ROOT = Path(__file__).resolve().parents[1]

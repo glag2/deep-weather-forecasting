@@ -45,10 +45,15 @@ class Normalizzazione:
     deviazione: np.ndarray
 
     def salva(self, percorso: Path) -> None:
-        np.savez(percorso, variabili=np.array(self.variabili), media=self.media, deviazione=self.deviazione)
+        np.savez(
+            percorso,
+            variabili=np.array(self.variabili),
+            media=self.media,
+            deviazione=self.deviazione,
+        )
 
     @classmethod
-    def carica(cls, percorso: Path) -> "Normalizzazione":
+    def carica(cls, percorso: Path) -> Normalizzazione:
         dati = np.load(percorso, allow_pickle=False)
         return cls(
             variabili=tuple(str(v) for v in dati["variabili"]),
@@ -56,7 +61,7 @@ class Normalizzazione:
             deviazione=dati["deviazione"].astype(np.float32),
         )
 
-    def per(self, variabili: tuple[str, ...]) -> "Normalizzazione":
+    def per(self, variabili: tuple[str, ...]) -> Normalizzazione:
         posizione = {nome: i for i, nome in enumerate(self.variabili)}
         mancanti = [nome for nome in variabili if nome not in posizione]
         if mancanti:
@@ -105,7 +110,9 @@ def verifica_finestre(
             raise ValueError(f"finestra da {inizio} esce dallo split {split}: slot {fuori[:5]}")
         inutilizzabili = [s for s in finestra if s not in slot_utilizzabili]
         if inutilizzabili:
-            raise ValueError(f"finestra da {inizio} tocca slot non utilizzabili: {inutilizzabili[:5]}")
+            raise ValueError(
+                f"finestra da {inizio} tocca slot non utilizzabili: {inutilizzabili[:5]}"
+            )
 
 
 def slot_utilizzabili(tabella_slot: Path) -> set[int]:
@@ -131,7 +138,9 @@ def calcola_normalizzazione(
     )
     disponibili = tabella["slot_index"].to_numpy()
     generatore = np.random.default_rng(seme)
-    scelti = np.sort(generatore.choice(disponibili, size=min(campioni, disponibili.size), replace=False))
+    scelti = np.sort(
+        generatore.choice(disponibili, size=min(campioni, disponibili.size), replace=False)
+    )
 
     dataset = xr.open_zarr(era5, consolidated=True)
     medie = np.zeros(len(variabili), dtype=np.float64)
@@ -142,7 +151,9 @@ def calcola_normalizzazione(
         quadrati[indice] = (valori**2).mean()
 
     varianza = np.maximum(quadrati - medie**2, 1e-12)
-    return Normalizzazione(variabili, medie.astype(np.float32), np.sqrt(varianza).astype(np.float32))
+    return Normalizzazione(
+        variabili, medie.astype(np.float32), np.sqrt(varianza).astype(np.float32)
+    )
 
 
 class SatelliteFusionDataset(Dataset):

@@ -72,7 +72,9 @@ def main() -> int:
         era5, tabelle / "folds.parquet", argomenti.fold, VARIABILI, campioni=256
     )
     print(f"Statistiche di normalizzazione: {time.perf_counter() - avvio:.1f} s")
-    for nome, media, scarto in zip(VARIABILI, normalizzazione.media, normalizzazione.deviazione):
+    for nome, media, scarto in zip(
+        VARIABILI, normalizzazione.media, normalizzazione.deviazione, strict=False
+    ):
         print(f"  {nome:<6} media {media:>12.3f}  deviazione {scarto:>10.3f}")
 
     avvio = time.perf_counter()

@@ -19,6 +19,11 @@ anche senza lo store in quota), C4 `c2213c1` (pause di P solo con `--pause-p`; d
 C5 orografia INCA v1 scritta (7-3513 m), C6 `7a8eced` (stazioni: coda dei falliti rielaborata fino a
 svuotarsi), C7 lanciatori sul codice d'uscita.
 
+**Verifiche e lint (12/12)**: Hypothesis e CrossHair nel gruppo `dev`; test di proprieta' su
+ingestione, tempo reale, slot, feature e fisica (`10047e7`); bug di Meteotrentino corretto (`45baf1d`).
+Suite: 2231 test verdi. `ruff check` pulito su tutto il repo: 603 segnalazioni corrette senza
+cambiare il codice eseguibile (AST confrontato con HEAD). Modifiche ancora da committare.
+
 **Lavori in corso** (riprendono dai manifest):
 
 | Lavoro | Avanzamento al 12/12 17:45 | Note |

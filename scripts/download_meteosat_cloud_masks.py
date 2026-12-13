@@ -1,4 +1,5 @@
 """Scarica cloud mask MSG ritagliate sul dominio ERA5 tramite EUMETSAT Data Tailor."""
+
 from __future__ import annotations
 
 import argparse
@@ -35,7 +36,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--start", type=date.fromisoformat, default=DEFAULT_START)
     parser.add_argument("--end", type=date.fromisoformat, default=DEFAULT_END)
     parser.add_argument("--slot-hours", type=int, nargs="+", default=[0, 6, 12, 18])
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "datasets" / "raw_meteosat_clm_era5")
+    parser.add_argument(
+        "--output-dir", type=Path, default=ROOT / "datasets" / "raw_meteosat_clm_era5"
+    )
     parser.add_argument("--limit", type=int)
     parser.add_argument("--max-retries", type=int, default=3)
     parser.add_argument("--poll-seconds", type=float, default=5.0)
@@ -71,7 +74,11 @@ def completed_targets(path: Path) -> set[str]:
         try:
             record = json.loads(line)
             output = Path(record.get("path", ""))
-            if record.get("status") == "downloaded" and output.is_file() and output.stat().st_size == record.get("size_bytes"):
+            if (
+                record.get("status") == "downloaded"
+                and output.is_file()
+                and output.stat().st_size == record.get("size_bytes")
+            ):
                 completed.add(record["target_utc"])
         except (json.JSONDecodeError, OSError, KeyError):
             continue
@@ -92,7 +99,9 @@ def product_id(product: object) -> str:
 def select_product(collection: object, target: datetime) -> object:
     products = list(collection.search(dtstart=target - timedelta(minutes=1), dtend=target))
     if len(products) != 1:
-        raise RuntimeError(f"Atteso un solo prodotto per {target.isoformat()}, trovati {len(products)}.")
+        raise RuntimeError(
+            f"Atteso un solo prodotto per {target.isoformat()}, trovati {len(products)}."
+        )
     return products[0]
 
 
@@ -169,7 +178,11 @@ def main() -> None:
     args = parse_args()
     if args.start > args.end:
         raise SystemExit("--start deve precedere o coincidere con --end.")
-    if not args.slot_hours or any(hour not in range(24) for hour in args.slot_hours) or len(set(args.slot_hours)) != len(args.slot_hours):
+    if (
+        not args.slot_hours
+        or any(hour not in range(24) for hour in args.slot_hours)
+        or len(set(args.slot_hours)) != len(args.slot_hours)
+    ):
         raise SystemExit("--slot-hours deve contenere ore distinte comprese fra 0 e 23.")
     if args.limit is not None and args.limit < 1:
         raise SystemExit("--limit deve essere positivo.")
@@ -178,7 +191,7 @@ def main() -> None:
 
     targets = list(target_times(args.start, args.end, args.slot_hours))
     if args.limit:
-        targets = targets[:args.limit]
+        targets = targets[: args.limit]
     print(f"Target pianificati: {len(targets)}")
     print(f"Dominio ERA5 NSWE: {ROI_NSWE}")
     print(f"Stima conservativa file compressi: {len(targets) * 0.55 / 1000:.1f} GB")
@@ -225,9 +238,14 @@ def main() -> None:
                 print(f"[{index}/{len(targets)}] scaricato {key}: {record['size_bytes']} byte")
                 break
             except Exception as error:
-                print(f"[{index}/{len(targets)}] tentativo {attempt}/{args.max_retries} fallito per {key}: {error}")
+                print(
+                    f"[{index}/{len(targets)}] tentativo {attempt}/{args.max_retries} fallito per "
+                        f"{key}: {error}"
+                )
                 if attempt == args.max_retries:
-                    append_manifest(manifest, {"status": "failed", "target_utc": key, "error": str(error)})
+                    append_manifest(
+                        manifest, {"status": "failed", "target_utc": key, "error": str(error)}
+                    )
                 else:
                     time.sleep(min(60.0, 5.0 * attempt))
 

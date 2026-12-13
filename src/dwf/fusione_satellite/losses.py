@@ -1,4 +1,5 @@
-"""Funzioni obiettivo del prototipo satellite: CRPS quasi esatto su due membri, piu' componente su campi mediati."""
+"""Funzioni obiettivo del prototipo satellite: CRPS quasi esatto su due membri,
+piu' componente su campi mediati."""
 
 from __future__ import annotations
 
@@ -66,7 +67,9 @@ class SatelliteFusionLoss(nn.Module):
 
     def _reduce(self, per_point: torch.Tensor, variable_scale: torch.Tensor) -> torch.Tensor:
         weights = self.lead_weights.view(1, -1, 1, 1, 1) * variable_scale.view(1, 1, -1, 1, 1)
-        return (per_point * weights).sum() / (weights.sum() * per_point.shape[0] * per_point.shape[-1] * per_point.shape[-2])
+        return (per_point * weights).sum() / (
+            weights.sum() * per_point.shape[0] * per_point.shape[-1] * per_point.shape[-2]
+        )
 
     def forward(
         self,
@@ -88,7 +91,9 @@ class SatelliteFusionLoss(nn.Module):
             if second is None:
                 pooled_point = (pooled_first - pooled_target).abs()
             else:
-                pooled_point = fair_crps(pooled_first, _pool_fields(second, self.pool), pooled_target)
+                pooled_point = fair_crps(
+                    pooled_first, _pool_fields(second, self.pool), pooled_target
+                )
             losses["pooled"] = self._reduce(pooled_point, pooled_scale)
         else:
             losses["pooled"] = marginal.new_zeros(())

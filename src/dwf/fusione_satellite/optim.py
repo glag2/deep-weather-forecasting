@@ -1,4 +1,5 @@
-"""Ottimizzatori per il prototipo satellite: Muon con ortogonalizzazione Newton-Schulz, AdamW sul resto.
+"""Ottimizzatori per il prototipo satellite: Muon con ortogonalizzazione
+Newton-Schulz, AdamW sul resto.
 
 Muon aggiorna le matrici lungo una direzione ortogonalizzata: la scala dell'aggiornamento
 smette di dipendere dal condizionamento del gradiente. Sui pesi Q/K l'ortogonalizzazione
@@ -9,7 +10,7 @@ un'unica matrice mescolerebbe sottospazi che non interagiscono.
 from __future__ import annotations
 
 import math
-from typing import Iterable
+from collections.abc import Iterable
 
 import torch
 from torch.optim import AdamW, Optimizer
@@ -18,7 +19,9 @@ PRIMARY_COEFFS = (3.4445, -4.7750, 2.0315)
 REFINE_COEFFS = (2.0, -1.5, 0.5)
 
 
-def newton_schulz(matrix: torch.Tensor, primary_steps: int = 8, refine_steps: int = 2) -> torch.Tensor:
+def newton_schulz(
+    matrix: torch.Tensor, primary_steps: int = 8, refine_steps: int = 2
+) -> torch.Tensor:
     """Ortogonalizzazione approssimata di una matrice 2D.
 
     Iterazioni aggressive per avvicinarsi in fretta, poi iterazioni conservative per
@@ -81,14 +84,18 @@ class Muon(Optimizer):
                     state["momentum_buffer"] = torch.zeros_like(param)
                 buffer = state["momentum_buffer"]
                 buffer.mul_(group["momentum"]).add_(grad)
-                direction = grad.add(buffer, alpha=group["momentum"]) if group["nesterov"] else buffer
+                direction = (
+                    grad.add(buffer, alpha=group["momentum"]) if group["nesterov"] else buffer
+                )
 
                 rows, cols = param.shape
                 if heads > 1:
                     if rows % heads != 0:
                         raise ValueError(f"righe {rows} non divisibili per heads {heads}")
                     blocks = direction.view(heads, rows // heads, cols)
-                    update = torch.stack([newton_schulz(block) for block in blocks]).view(rows, cols)
+                    update = torch.stack([newton_schulz(block) for block in blocks]).view(
+                        rows, cols
+                    )
                     scale = group["rms_target"] * math.sqrt(max(rows // heads, cols))
                 else:
                     update = newton_schulz(direction)

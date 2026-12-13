@@ -17,7 +17,6 @@ from pathlib import Path
 from urllib.parse import urlencode, urlparse
 
 import requests
-
 from raccogli_prove_pubbliche import _attendi_e_verifica_robots
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,9 +69,12 @@ class _TitleParser(HTMLParser):
         if tag.lower() in {"td", "th"}:
             self.table_cells += 1
         for name, value in attrs:
-            if name.lower() in {"href", "src", "action"} and value:
-                if re.search(r"\.php(?:\?|$)|\.json(?:\?|$)|\.csv(?:\?|$)|/api/", value, re.I):
-                    self.data_routes.append(value)
+            if (
+                name.lower() in {"href", "src", "action"}
+                and value
+                and re.search(r"\.php(?:\?|$)|\.json(?:\?|$)|\.csv(?:\?|$)|/api/", value, re.I)
+            ):
+                self.data_routes.append(value)
 
     def handle_endtag(self, tag: str) -> None:
         if tag.lower() == "title":

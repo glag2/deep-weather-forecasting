@@ -1,4 +1,5 @@
-"""Fusione multi-modale del prototipo satellite: encoder separati a risoluzione nativa, somma nel latente condiviso."""
+"""Fusione multi-modale del prototipo satellite: encoder separati a risoluzione nativa,
+somma nel latente condiviso."""
 
 from __future__ import annotations
 
@@ -138,7 +139,9 @@ class MultiModalFusion(nn.Module):
     ) -> torch.Tensor:
         batch = state.shape[0]
         flat_state = state.reshape(batch, -1, state.shape[-2], state.shape[-1])
-        latent = self.state_scale * self.state_encoder(_pad_grid(flat_state, self.config.patch_size))
+        latent = self.state_scale * self.state_encoder(
+            _pad_grid(flat_state, self.config.patch_size)
+        )
 
         if self.static_encoder is not None and static is not None:
             latent = latent + self.static_scale * self.static_encoder(

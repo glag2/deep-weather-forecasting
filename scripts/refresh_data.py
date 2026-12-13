@@ -26,19 +26,24 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=PROJECT_ROOT / "configs" / "realtime_full.yaml")
+    parser.add_argument(
+        "--config", type=Path, default=PROJECT_ROOT / "configs" / "realtime_full.yaml"
+    )
     parser.add_argument(
         "--check", action="store_true", help="Mostra lo stato senza scaricare nulla."
     )
     parser.add_argument(
-        "--max-months", type=int, default=None,
+        "--max-months",
+        type=int,
+        default=None,
         help="Limita quanti mesi aggiornare in questa esecuzione.",
     )
     parser.add_argument(
         "--no-ingest", action="store_true", help="Scarica soltanto, senza ingerire."
     )
     parser.add_argument(
-        "--extend-end", action="store_true",
+        "--extend-end",
+        action="store_true",
         help=(
             "Porta time.end alla frontiera dichiarata dal catalogo CDS prima di "
             "aggiornare. Serve dopo una pausa lunga: senza questo il periodo resta "
@@ -63,9 +68,7 @@ def main() -> None:
             print(f"--extend-end non cambierebbe time.end ({config.time.end}).")
 
     if args.extend_end and not args.check:
-        scritta = extend_end_date(
-            args.config, disponibilita, inizio=config.time.start_date
-        )
+        scritta = extend_end_date(args.config, disponibilita, inizio=config.time.start_date)
         if scritta is None:
             print(f"time.end e' gia' allineato alla frontiera ({config.time.end}).")
         else:

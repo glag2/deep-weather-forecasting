@@ -99,9 +99,7 @@ def _head_file(filename: str, ca_bundle: str) -> dict[str, object]:
             response.raise_for_status()
             last_modified = headers.get("Last-Modified")
             published_at = (
-                parsedate_to_datetime(last_modified).astimezone(UTC)
-                if last_modified
-                else None
+                parsedate_to_datetime(last_modified).astimezone(UTC) if last_modified else None
             )
             return {
                 "filename": filename,
@@ -155,7 +153,10 @@ def _download_sample(
                     if not chunk:
                         continue
                     written += len(chunk)
-                    if written > MAX_SAMPLE_BYTES or downloaded_total + written > MAX_TOTAL_SAMPLE_BYTES:
+                    if (
+                        written > MAX_SAMPLE_BYTES
+                        or downloaded_total + written > MAX_TOTAL_SAMPLE_BYTES
+                    ):
                         raise ValueError("Campione oltre il limite durante il download.")
                     sample.write(chunk)
             return {
@@ -228,9 +229,7 @@ def _summarize_variant(
     if not first_files or not latest_files:
         raise RuntimeError(f"Listing iniziale/finale vuoto per {source_id}.")
     recent_files = latest_files[-3:]
-    selected_files = sorted(
-        set((first_files[0], *recent_files, latest_files[-1])), key=_valid_time
-    )
+    selected_files = sorted(set((first_files[0], *recent_files, latest_files[-1])), key=_valid_time)
     head_results = [_head_file(filename, ca_bundle) for filename in selected_files]
     recent_names = set(recent_files)
     recent_sizes = [
@@ -273,8 +272,7 @@ def _summarize_variant(
                 if sample_filename in recent_names and data_day and published_at:
                     latency_hours = round(
                         (
-                            datetime.fromisoformat(published_at)
-                            - datetime.fromisoformat(data_day)
+                            datetime.fromisoformat(published_at) - datetime.fromisoformat(data_day)
                         ).total_seconds()
                         / 3600,
                         3,
@@ -317,11 +315,16 @@ def _summarize_variant(
         "sample_download_mib_per_second": download_rates,
         "latency_hours": recent_latencies,
         "latency_min_median_max_hours": (
-            [round(min(recent_latencies), 3), round(median(recent_latencies), 3), round(max(recent_latencies), 3)]
+            [
+                round(min(recent_latencies), 3),
+                round(median(recent_latencies), 3),
+                round(max(recent_latencies), 3),
+            ]
             if len(recent_latencies) == 3
             else None
         ),
-        "latency_interpretation": "Last-Modified minus the data day read from each gzip ASCII header; archive transfer timing may differ from original publication",
+        "latency_interpretation": "Last-Modified minus the data day read from each gzip ASCII "
+            "header; archive transfer timing may differ from original publication",
         "sample": recent_samples[-1] if recent_samples else {"status": "not attempted"},
         "sample_ascii_metadata": sample_ascii_metadata,
     }
@@ -334,7 +337,9 @@ def _summarize_variant(
 def main() -> None:
     ca_bundle = os.environ.get("REQUESTS_CA_BUNDLE")
     if not ca_bundle or not Path(ca_bundle).is_file():
-        raise RuntimeError("Impostare REQUESTS_CA_BUNDLE su un CA bundle esistente prima dell'accesso HTTPS.")
+        raise RuntimeError(
+            "Impostare REQUESTS_CA_BUNDLE su un CA bundle esistente prima dell'accesso HTTPS."
+        )
     if shutil.disk_usage(Path("C:\\")).free < MIN_FREE_BYTES:
         raise RuntimeError("Spazio libero sotto 80 GiB.")
     temp_root = Path(tempfile.gettempdir()).resolve()

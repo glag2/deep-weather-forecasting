@@ -11,7 +11,6 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import requests
-
 from misura_parita_tawes import (
     HISTORICAL_URL,
     PARAMETERS,
@@ -94,7 +93,8 @@ def main() -> None:
                 "requested_window_utc": [start_time.isoformat(), end_time.isoformat()],
                 "sample_summary": summary,
                 "exact_start_checks": exact_start_checks,
-                "interpretation": "A returned value at the declared lower bound does not establish continuous coverage or archive retention.",
+                "interpretation": "A returned value at the declared lower bound does not establish "
+                    "continuous coverage or archive retention.",
             }
         )
     except Exception as error:
@@ -102,7 +102,9 @@ def main() -> None:
     finally:
         sample_path.unlink(missing_ok=True)
         evidence["sample_deleted"] = not sample_path.exists()
-        evidence_path.write_text(json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        evidence_path.write_text(
+            json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
+        )
         if created_sample_dir and not any(sample_dir.iterdir()):
             sample_dir.rmdir()
 

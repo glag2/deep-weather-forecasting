@@ -14,7 +14,6 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
-
 from raccogli_prove_pubbliche import _attendi_e_verifica_robots
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,16 +34,8 @@ def _summarize_payload(payload: object, target_time: datetime) -> dict[str, obje
     timestamps = payload.get("timestamps", [])
     if not isinstance(timestamps, list):
         raise ValueError("Historical response has no timestamp list.")
-    normalized_times = [
-        _utc_timestamp(value)
-        for value in timestamps
-        if isinstance(value, str)
-    ]
-    matching_times = [
-        value.isoformat()
-        for value in normalized_times
-        if value == target_time
-    ]
+    normalized_times = [_utc_timestamp(value) for value in timestamps if isinstance(value, str)]
+    matching_times = [value.isoformat() for value in normalized_times if value == target_time]
     features = payload.get("features", [])
     if not isinstance(features, list):
         raise ValueError("Historical response has no feature list.")
@@ -162,7 +153,8 @@ def main() -> None:
                 "request_elapsed_seconds": round(time.perf_counter() - started, 3),
                 "historical_summary": _summarize_payload(payload, target_time),
                 "sample_deleted": True,
-                "interpretation": "Timestamp overlap does not prove numeric equality or full historical/current product parity.",
+                "interpretation": "Timestamp overlap does not prove numeric equality or full "
+                    "historical/current product parity.",
             }
         )
     except Exception as error:
@@ -177,7 +169,9 @@ def main() -> None:
         )
     finally:
         sample_path.unlink(missing_ok=True)
-        evidence_path.write_text(json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        evidence_path.write_text(
+            json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
+        )
         if created_sample_dir and not any(sample_dir.iterdir()):
             sample_dir.rmdir()
 
@@ -185,7 +179,9 @@ def main() -> None:
         json.dumps(
             {
                 "http_status": evidence.get("http_status"),
-                "target_valid_time_found": evidence.get("historical_summary", {}).get("target_valid_time_found"),
+                "target_valid_time_found": evidence.get("historical_summary", {}).get(
+                    "target_valid_time_found"
+                ),
                 "response_bytes": evidence.get("response_bytes"),
                 "sample_deleted": evidence.get("sample_deleted"),
                 "evidence": str(evidence_path),

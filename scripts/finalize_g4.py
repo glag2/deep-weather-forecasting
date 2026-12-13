@@ -3,6 +3,7 @@
 Le statistiche sono ricalcolate leggendo lo Zarr, non i log di ingestione: lo store e'
 l'unica fonte autorevole di cosa e' stato davvero scritto.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -78,7 +79,10 @@ def slot_statistics(dataset: xr.Dataset, block_slots: int) -> pl.DataFrame:
         blocks.append(pl.DataFrame(rows))
         if (start // block_slots) % 40 == 0:
             elapsed = time.perf_counter() - started
-            print(f"  statistiche {stop}/{n_slots} ({stop / n_slots:.0%}) - {elapsed:.0f} s", flush=True)
+            print(
+                f"  statistiche {stop}/{n_slots} ({stop / n_slots:.0%}) - {elapsed:.0f} s",
+                flush=True,
+            )
 
     frame = pl.concat(blocks).sort("slot_index", "variable")
     return cast_to_schema(frame, SLOT_STATS)
@@ -86,9 +90,7 @@ def slot_statistics(dataset: xr.Dataset, block_slots: int) -> pl.DataFrame:
 
 def ingested_months(config: Config, stats: pl.DataFrame) -> set[tuple[int, int]]:
     """Mesi con almeno uno slot scritto, letti dallo store e non dai log."""
-    scritti = set(
-        stats.filter(pl.col("n_valid") > 0).get_column("slot_index").unique().to_list()
-    )
+    scritti = set(stats.filter(pl.col("n_valid") > 0).get_column("slot_index").unique().to_list())
     tempi = config.time.slot_times()
     return {(tempi[indice].year, tempi[indice].month) for indice in scritti}
 

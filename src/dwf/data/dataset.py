@@ -1,4 +1,4 @@
-﻿"""Dataset torch che serve finestre di input e target dallo store Zarr.
+"""Dataset torch che serve finestre di input e target dallo store Zarr.
 
 Il campionamento e' guidato da `folds.parquet`, che e' l'unica fonte autorevole di
 quali finestre siano ammesse in ciascun fold e split: una finestra e' ammessa solo se
@@ -120,9 +120,9 @@ def frazione_nuvolosa(quote: np.ndarray, osservato: np.ndarray) -> np.ndarray:
     quote /= 255.0
     osservate = quote.sum(axis=1)
     nota = (np.asarray(osservato)[:, None, None] > 0) & (osservate >= OSSERVATE_MINIME)
-    return np.where(
-        nota, quote[:, 2] / np.maximum(osservate, 1e-6), np.nan
-    ).astype(np.float32, copy=False)
+    return np.where(nota, quote[:, 2] / np.maximum(osservate, 1e-6), np.nan).astype(
+        np.float32, copy=False
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -242,8 +242,10 @@ class ZarrWindowReader:
             imerg = xr.open_zarr(self._imerg_path, consolidated=True, chunks=None)
             tempi = pd.to_datetime(imerg.time.values)
             # Stesso passo di 6 ore e stessa origine: l'indice di slot vale per entrambi.
-            if len(tempi) < 2 or tempi[0] != self._valid_time[0] or (
-                tempi[1] - tempi[0] != pd.Timedelta(hours=6)
+            if (
+                len(tempi) < 2
+                or tempi[0] != self._valid_time[0]
+                or (tempi[1] - tempi[0] != pd.Timedelta(hours=6))
             ):
                 raise DatasetError(
                     f"Lo store IMERG non e' allineato agli slot ERA5: inizia {tempi[0]}, "
@@ -255,8 +257,10 @@ class ZarrWindowReader:
         if self._nuvole_path is not None:
             nuvole = xr.open_zarr(self._nuvole_path, consolidated=True, chunks=None)
             tempi = pd.to_datetime(nuvole.valid_time.values)
-            if len(tempi) < 2 or tempi[0] != self._valid_time[0] or (
-                tempi[1] - tempi[0] != pd.Timedelta(hours=6)
+            if (
+                len(tempi) < 2
+                or tempi[0] != self._valid_time[0]
+                or (tempi[1] - tempi[0] != pd.Timedelta(hours=6))
             ):
                 raise DatasetError(
                     f"Lo store delle nuvole non e' allineato agli slot ERA5: inizia {tempi[0]}, "
@@ -269,7 +273,9 @@ class ZarrWindowReader:
         self._neve = None
         if self._neve_path is not None:
             if LAND_SEA_VARIABLE not in self.static:
-                raise DatasetError(f"La neve da satellite richiede il campo statico {LAND_SEA_VARIABLE!r}")
+                raise DatasetError(
+                    f"La neve da satellite richiede il campo statico {LAND_SEA_VARIABLE!r}"
+                )
             neve = xr.open_zarr(self._neve_path, consolidated=True, chunks=None)
             self._neve_primo = pd.Timestamp(neve.giorno.values[0]).date()
             self._neve_cache: dict[tuple[date, int], np.ndarray] = {}
@@ -279,8 +285,10 @@ class ZarrWindowReader:
         if self._stazioni_path is not None:
             with xr.open_zarr(self._stazioni_path, consolidated=True, chunks=None) as stazioni:
                 tempi = pd.to_datetime(stazioni.valid_time.values)
-                if len(tempi) < 2 or tempi[0] != self._valid_time[0] or (
-                    tempi[1] - tempi[0] != pd.Timedelta(hours=6)
+                if (
+                    len(tempi) < 2
+                    or tempi[0] != self._valid_time[0]
+                    or (tempi[1] - tempi[0] != pd.Timedelta(hours=6))
                 ):
                     raise DatasetError(
                         f"Lo store delle stazioni non e' allineato agli slot ERA5: inizia "
@@ -294,15 +302,18 @@ class ZarrWindowReader:
                     for nome, (variabile, fattore) in VARIABILI_STORE.items()
                 }
                 self._stazioni_celle = (
-                    np.asarray(stazioni["riga"].values), np.asarray(stazioni["colonna"].values)
+                    np.asarray(stazioni["riga"].values),
+                    np.asarray(stazioni["colonna"].values),
                 )
 
         self._stazioni_punti = None
         if self._stazioni_punti_path is not None:
             with xr.open_zarr(self._stazioni_punti_path, consolidated=True, chunks=None) as punti:
                 tempi = pd.to_datetime(punti.valid_time.values)
-                if len(tempi) < 2 or tempi[0] != self._valid_time[0] or (
-                    tempi[1] - tempi[0] != pd.Timedelta(hours=6)
+                if (
+                    len(tempi) < 2
+                    or tempi[0] != self._valid_time[0]
+                    or (tempi[1] - tempi[0] != pd.Timedelta(hours=6))
                 ):
                     raise DatasetError(
                         f"Lo store delle stazioni puntuali non e' allineato agli slot ERA5: "
@@ -323,9 +334,7 @@ class ZarrWindowReader:
         self._statici_inca: np.ndarray | None = None
         inca_path, inca_v2_path, inca_raccordo_path = self._inca_paths
         if inca_path is not None:
-            self._inca = LettoreInca(
-                inca_path, store_v2=inca_v2_path, raccordo=inca_raccordo_path
-            )
+            self._inca = LettoreInca(inca_path, store_v2=inca_v2_path, raccordo=inca_raccordo_path)
 
         self._era5_globale = None
         if self._era5_globale_path is not None:
@@ -343,9 +352,23 @@ class ZarrWindowReader:
         """
         stato = self.__dict__.copy()
         for campo in (
-            "_store", "_lock", "_cache", "_order", "_valid_time", "static", "_imerg",
-            "_nuvole", "_neve", "_neve_cache", "_stazioni", "_stazioni_celle",
-            "_stazioni_punti", "_metadati_punti", "_inca", "_statici_inca", "_era5_globale",
+            "_store",
+            "_lock",
+            "_cache",
+            "_order",
+            "_valid_time",
+            "static",
+            "_imerg",
+            "_nuvole",
+            "_neve",
+            "_neve_cache",
+            "_stazioni",
+            "_stazioni_celle",
+            "_stazioni_punti",
+            "_metadati_punti",
+            "_inca",
+            "_statici_inca",
+            "_era5_globale",
         ):
             stato.pop(campo, None)
         return stato
@@ -410,7 +433,10 @@ class ZarrWindowReader:
         lettore = self._lettore_inca()
         latitudini, longitudini = self.latitudes, self.longitudes
         geometria = geometria_innesto(
-            lettore.lat, lettore.lon, north=float(latitudini[0]), west=float(longitudini[0]),
+            lettore.lat,
+            lettore.lon,
+            north=float(latitudini[0]),
+            west=float(longitudini[0]),
             grid=float(latitudini[0] - latitudini[1]),
         )
         return geometria.righe, geometria.colonne, float(np.cos(np.radians(lettore.lat.mean())))
@@ -480,7 +506,9 @@ class ZarrWindowReader:
                 )
             fetta = slice(start, start + length)
             finestra[NUVOLE_VARIABLE] = frazione_nuvolosa(
-                np.asarray(self._nuvole["frazioni"].isel(slot=fetta).values)[:, self._classi_nuvole],
+                np.asarray(self._nuvole["frazioni"].isel(slot=fetta).values)[
+                    :, self._classi_nuvole
+                ],
                 self._nuvole["osservato"].isel(slot=fetta).values,
             )
         if self._stazioni is not None:
@@ -515,10 +543,14 @@ class ZarrWindowReader:
                 return self._neve_cache[chiave]
         fine = (giorno - self._neve_primo).days - ritardo + 1
         if fine > self._neve.sizes["giorno"]:
-            raise DatasetError(f"Lo store della neve finisce prima del {giorno} (ritardo {ritardo})")
+            raise DatasetError(
+                f"Lo store della neve finisce prima del {giorno} (ritardo {ritardo})"
+            )
         fetta = slice(max(0, fine - GIORNI_INDIETRO), fine)
         neve = np.asarray(self._neve["neve"].isel(giorno=fetta).values, dtype=np.float32) / 100.0
-        sereno = np.asarray(self._neve["sereno"].isel(giorno=fetta).values, dtype=np.float32) / 100.0
+        sereno = (
+            np.asarray(self._neve["sereno"].isel(giorno=fetta).values, dtype=np.float32) / 100.0
+        )
         composita = ultimo_sereno(neve, sereno, self.static[LAND_SEA_VARIABLE], ritardo)
         with self._lock:
             self._neve_cache[chiave] = composita
@@ -568,9 +600,7 @@ def build_targets(
             uscite[f"target_{spec.name}_amount"] = torch.from_numpy(
                 np.ascontiguousarray(stats.normalize(spec.name, grezzi))
             )
-            uscite[f"mask_{spec.name}_amount"] = torch.from_numpy(
-                np.ascontiguousarray(occorrenza)
-            )
+            uscite[f"mask_{spec.name}_amount"] = torch.from_numpy(np.ascontiguousarray(occorrenza))
 
         elif spec.head == "fraction_of":
             if spec.reference is None:
@@ -614,9 +644,7 @@ def _bersagli_soglie_24h(spec: TargetSpec, swe_m: np.ndarray) -> dict[str, torch
         somme_mm[scadenza] = 1000.0 * swe_m[scadenza - giorno + 1 : scadenza + 1].sum(axis=0)
     maschera = np.zeros_like(somme_mm)
     maschera[giorno - 1 :] = np.isfinite(somme_mm[giorno - 1 :])
-    uscite = {
-        f"mask_{spec.name}_soglie": torch.from_numpy(np.ascontiguousarray(maschera))
-    }
+    uscite = {f"mask_{spec.name}_soglie": torch.from_numpy(np.ascontiguousarray(maschera))}
     for indice, soglia in enumerate(spec.soglie_24h_mm):
         uscite[f"target_{spec.name}_{PREFISSO_SOGLIA}{indice}"] = torch.from_numpy(
             np.ascontiguousarray((somme_mm >= soglia).astype(np.float32))
@@ -874,9 +902,7 @@ def confronta_impronte(
         adesso = corrente.get(split) or {}
         if not isinstance(prima, dict) or not isinstance(adesso, dict):
             continue
-        if prima.get("primo") != adesso.get("primo") or prima.get("ultimo") != adesso.get(
-            "ultimo"
-        ):
+        if prima.get("primo") != adesso.get("primo") or prima.get("ultimo") != adesso.get("ultimo"):
             differenze.append(
                 f"confini di {split}: {prima.get('primo')}-{prima.get('ultimo')} "
                 f"all'addestramento, {adesso.get('primo')}-{adesso.get('ultimo')} adesso"
@@ -967,9 +993,7 @@ class WeatherWindowDataset(Dataset):
 
         altezza, larghezza = reader.shape
         if crop_size is not None and (crop_size > altezza or crop_size > larghezza):
-            raise DatasetError(
-                f"crop_size {crop_size} eccede il dominio {altezza} x {larghezza}"
-            )
+            raise DatasetError(f"crop_size {crop_size} eccede il dominio {altezza} x {larghezza}")
         if differenze_ifs is not None:
             assenti = [
                 nome for nome in differenze_ifs.variabili if nome not in layout.dynamic_variables
@@ -986,9 +1010,7 @@ class WeatherWindowDataset(Dataset):
     def window_of(self, index: int) -> int:
         return index // self.crops_per_window
 
-    def _leggi_finestra(
-        self, posizione: int, inizio: int, totale: int
-    ) -> dict[str, np.ndarray]:
+    def _leggi_finestra(self, posizione: int, inizio: int, totale: int) -> dict[str, np.ndarray]:
         """La finestra del campione, da sola o ritagliata da una campata condivisa.
 
         Due finestre consecutive condividono `totale - 1` slot su `totale`: leggerle in
@@ -1039,9 +1061,7 @@ class WeatherWindowDataset(Dataset):
         if self.differenze_ifs is not None and not self.deterministic_crops:
             ritagliata, da_ifs = self._con_differenze_ifs(ritagliata, inizio, riga, colonna)
 
-        ingresso = {
-            nome: valori[: self.input_slots] for nome, valori in ritagliata.items()
-        }
+        ingresso = {nome: valori[: self.input_slots] for nome, valori in ritagliata.items()}
         uscita = {nome: valori[self.input_slots :] for nome, valori in ritagliata.items()}
 
         statici = self._crop_static(riga, colonna)
@@ -1103,9 +1123,7 @@ class WeatherWindowDataset(Dataset):
             KEY_SLOT: torch.tensor(inizio, dtype=torch.int32),
         }
         if self.layout.include_stazioni_puntuali:
-            campione[KEY_STAZIONI] = torch.from_numpy(
-                self._token_stazioni(inizio, riga, colonna)
-            )
+            campione[KEY_STAZIONI] = torch.from_numpy(self._token_stazioni(inizio, riga, colonna))
         if self.layout.include_inca:
             campione.update(self._campione_inca(inizio))
         if self.layout.include_era5_globale:
@@ -1119,9 +1137,7 @@ class WeatherWindowDataset(Dataset):
             )
         campione.update(build_targets(self.specs, uscita, self.stats))
         campione.update(self._diurnal_baselines(ritagliata))
-        campione[KEY_SPATIAL_WEIGHT] = torch.from_numpy(
-            self._spatial_weight(latitudini, colonna)
-        )
+        campione[KEY_SPATIAL_WEIGHT] = torch.from_numpy(self._spatial_weight(latitudini, colonna))
         return campione
 
     def _generatore_dell_operaio(
@@ -1253,9 +1269,7 @@ class WeatherWindowDataset(Dataset):
         variabile senza differenze nella sequenza (campo che Open Data non pubblicava) resta ERA5.
         """
         assert self.differenze_ifs is not None
-        generatore = self._generatore_dell_operaio(
-            self._generatori_differenze, SEME_DIFFERENZE_IFS
-        )
+        generatore = self._generatore_dell_operaio(self._generatori_differenze, SEME_DIFFERENZE_IFS)
         probabilita = self.config.training.differenze_ifs_probabilita
         # Con probabilita' 1 nessuna estrazione in piu': le sequenze restano quelle di prima.
         if probabilita < 1.0 and generatore.random() >= probabilita:
@@ -1575,9 +1589,7 @@ def chiama_rete(
     def lotto(valore: torch.Tensor) -> torch.Tensor:
         return valore.unsqueeze(0) if aggiungi_lotto else valore
 
-    posizionali = [
-        lotto(campione[KEY_FEATURES]) if caratteristiche is None else caratteristiche
-    ]
+    posizionali = [lotto(campione[KEY_FEATURES]) if caratteristiche is None else caratteristiche]
     if KEY_STAZIONI in campione:
         posizionali.append(lotto(campione[KEY_STAZIONI]))
     nominali = {"inca": lotto(campione[KEY_INCA])} if KEY_INCA in campione else {}
@@ -1623,4 +1635,3 @@ __all__ = [
     "split_baselines",
     "target_specs",
 ]
-

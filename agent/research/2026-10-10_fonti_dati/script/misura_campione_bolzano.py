@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import math
 import os
-import shutil
 import tempfile
 import time
 from datetime import UTC, datetime
@@ -14,7 +13,6 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
-
 from raccogli_prove_pubbliche import _attendi_e_verifica_robots
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,9 +37,7 @@ def _distance_km(latitude: float, longitude: float) -> float:
     delta_longitude = math.radians(longitude - TARGET_LONGITUDE)
     haversine = (
         math.sin(delta_latitude / 2) ** 2
-        + math.cos(latitude_1)
-        * math.cos(latitude_2)
-        * math.sin(delta_longitude / 2) ** 2
+        + math.cos(latitude_1) * math.cos(latitude_2) * math.sin(delta_longitude / 2) ** 2
     )
     return 2 * earth_radius_km * math.asin(math.sqrt(haversine))
 
@@ -91,7 +87,10 @@ def _fetch_json(
                     if not chunk:
                         continue
                     downloaded_bytes += len(chunk)
-                    if downloaded_bytes > MAX_SAMPLE_BYTES or downloaded_bytes > MAX_TOTAL_SAMPLE_BYTES:
+                    if (
+                        downloaded_bytes > MAX_SAMPLE_BYTES
+                        or downloaded_bytes > MAX_TOTAL_SAMPLE_BYTES
+                    ):
                         raise ValueError("Station sample exceeded its transfer limit.")
                     sample_file.write(chunk)
 
@@ -139,11 +138,15 @@ def _summarize(
     sensor_payload: dict[str, object],
 ) -> dict[str, object]:
     sensor_types = sensor_payload.get("sensor_type", [])
-    sensor_labels = {
-        item.get("code"): {"name_it": item.get("name_it"), "unit": item.get("unit")}
-        for item in sensor_types
-        if isinstance(item, dict)
-    } if isinstance(sensor_types, list) else {}
+    sensor_labels = (
+        {
+            item.get("code"): {"name_it": item.get("name_it"), "unit": item.get("unit")}
+            for item in sensor_types
+            if isinstance(item, dict)
+        }
+        if isinstance(sensor_types, list)
+        else {}
+    )
 
     feed_summaries: dict[str, object] = {}
     nearby_precipitation_stations = []
@@ -174,7 +177,9 @@ def _summarize(
             if has_precipitation:
                 precip_count += 1
                 station_time = _latest_valid_time(station, "N")
-                if station_time and (latest_precipitation_time is None or station_time > latest_precipitation_time):
+                if station_time and (
+                    latest_precipitation_time is None or station_time > latest_precipitation_time
+                ):
                     latest_precipitation_time = station_time
                     latest_precipitation_feed = feed_name
                 station_summaries.append(
@@ -237,7 +242,9 @@ def _summarize(
             "stations_with_valid_timestamp": sum(
                 feed["stations_with_precipitation_sensor"] for feed in feed_summaries.values()
             ),
-            "latest_valid_time_utc": latest_precipitation_time.isoformat() if latest_precipitation_time else None,
+            "latest_valid_time_utc": latest_precipitation_time.isoformat()
+            if latest_precipitation_time
+            else None,
             "latest_valid_feed": latest_precipitation_feed,
             "age_at_retrieval_seconds": valid_age_seconds,
             "publication_latency_measured": False,
@@ -249,13 +256,20 @@ def _summarize(
         "observation_values_retained": False,
         "license_verified": False,
         "sample_files_deleted_after_parsing": True,
-        "scope_note": "Live snapshot JSON sizes are not archival file sizes; one sample does not establish publication latency or an update cadence.",
+        "scope_note": "Live snapshot JSON sizes are not archival file sizes; one sample does not "
+            "establish publication latency or an update cadence.",
     }
 
 
 def _sanitize_collector_proofs(feed_proofs: dict[str, dict[str, object]]) -> None:
     for feed_name in FEEDS:
-        proof_path = ROOT / "prove" / f"bolzano-{('station-sensor-types' if feed_name == 'sensor_types' else 'stations-' + feed_name)}" / "risposta.json"
+        proof_path = (
+            ROOT
+            / "prove"
+            / f"bolzano-"
+            f"{('station-sensor-types' if feed_name == 'sensor_types' else'stations-' + feed_name)}"
+            / "risposta.json"
+        )
         if not proof_path.is_file():
             continue
         existing = json.loads(proof_path.read_text(encoding="utf-8"))
@@ -278,9 +292,13 @@ def _sanitize_collector_proofs(feed_proofs: dict[str, dict[str, object]]) -> Non
             )
             if key in current_proof
         }
-        safe_proof["estratto"] = "Response body removed after parsing; see bolzano-live-sample-metrics.json."
+        safe_proof["estratto"] = (
+            "Response body removed after parsing; see bolzano-live-sample-metrics.json."
+        )
         safe_proof["body_redacted"] = True
-        proof_path.write_text(json.dumps(safe_proof, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        proof_path.write_text(
+            json.dumps(safe_proof, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
+        )
 
 
 def main() -> None:
@@ -311,21 +329,34 @@ def main() -> None:
             evidence = _summarize(feed_payloads, feed_proofs, sensor_payload)
             evidence["measurement_started_at_utc"] = started.isoformat()
             evidence["sample_deleted"] = not any(sample_dir.iterdir())
-            evidence_path.write_text(json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+            evidence_path.write_text(
+                json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
+            )
     finally:
         _sanitize_collector_proofs(feed_proofs)
         if created_sample_root and not any(sample_root.iterdir()):
             sample_root.rmdir()
 
-    print(json.dumps({
-        "feeds": len(feed_payloads),
-        "total_station_count": evidence["total_station_count"],
-        "stations_with_precipitation_within_30km": evidence["nearby_precipitation_station_count_30km"],
-        "latest_precipitation_valid_time_utc": evidence["precipitation_sensor"]["latest_valid_time_utc"],
-        "latest_precipitation_age_seconds": evidence["precipitation_sensor"]["age_at_retrieval_seconds"],
-        "sample_deleted": evidence["sample_deleted"],
-        "evidence": str(evidence_path),
-    }, ensure_ascii=True))
+    print(
+        json.dumps(
+            {
+                "feeds": len(feed_payloads),
+                "total_station_count": evidence["total_station_count"],
+                "stations_with_precipitation_within_30km": evidence[
+                    "nearby_precipitation_station_count_30km"
+                ],
+                "latest_precipitation_valid_time_utc": evidence["precipitation_sensor"][
+                    "latest_valid_time_utc"
+                ],
+                "latest_precipitation_age_seconds": evidence["precipitation_sensor"][
+                    "age_at_retrieval_seconds"
+                ],
+                "sample_deleted": evidence["sample_deleted"],
+                "evidence": str(evidence_path),
+            },
+            ensure_ascii=True,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 """Scarica le cloud mask MSG full-disc ai quattro orari ERA5."""
+
 from __future__ import annotations
 
 import argparse
@@ -76,9 +77,11 @@ def completed_targets(path: Path) -> set[str]:
         try:
             record = json.loads(line)
             output = Path(record.get("path", ""))
-            if record.get("status") == "unavailable":
-                completed.add(record["target_utc"])
-            elif record.get("status") == "downloaded" and output.is_file() and output.stat().st_size == record.get("size_bytes"):
+            if record.get("status") == "unavailable" or (
+                record.get("status") == "downloaded"
+                and output.is_file()
+                and output.stat().st_size == record.get("size_bytes")
+            ):
                 completed.add(record["target_utc"])
         except (json.JSONDecodeError, OSError, KeyError):
             continue
@@ -114,11 +117,16 @@ def select_product(
     target: datetime,
     max_source_offset: timedelta,
 ) -> tuple[object | None, datetime | None, str]:
-    products = list(collection.search(
-        dtstart=target - max_source_offset,
-        dtend=target + max_source_offset,
-    ))
-    candidates = [(abs(product_time(product) - target), product, product_time(product)) for product in products]
+    products = list(
+        collection.search(
+            dtstart=target - max_source_offset,
+            dtend=target + max_source_offset,
+        )
+    )
+    candidates = [
+        (abs(product_time(product) - target), product, product_time(product))
+        for product in products
+    ]
     if not candidates:
         return None, None, "unavailable"
     _, product, source_time = min(candidates, key=lambda candidate: candidate[0])
@@ -130,11 +138,15 @@ def select_past_product(
     target: datetime,
     max_imputation_offset: timedelta,
 ) -> tuple[object | None, datetime | None]:
-    products = list(collection.search(
-        dtstart=target - max_imputation_offset,
-        dtend=target,
-    ))
-    candidates = [(product_time(product), product) for product in products if product_time(product) <= target]
+    products = list(
+        collection.search(
+            dtstart=target - max_imputation_offset,
+            dtend=target,
+        )
+    )
+    candidates = [
+        (product_time(product), product) for product in products if product_time(product) <= target
+    ]
     if not candidates:
         return None, None
     source_time, product = max(candidates, key=lambda candidate: candidate[0])
@@ -157,9 +169,13 @@ def download_target(
 
     for attempt in range(1, max_retries + 1):
         try:
-            product, source_time, source_kind = select_product(collection, target, max_source_offset)
+            product, source_time, source_kind = select_product(
+                collection, target, max_source_offset
+            )
             if product is None or source_time is None:
-                product, source_time = select_past_product(collection, target, max_imputation_offset)
+                product, source_time = select_past_product(
+                    collection, target, max_imputation_offset
+                )
                 source_kind = "forward_fill"
             if product is None or source_time is None:
                 return {
@@ -167,7 +183,9 @@ def download_target(
                     "target_utc": target_key(target),
                     "collection": COLLECTION,
                     "max_source_offset_minutes": int(max_source_offset.total_seconds() / 60),
-                    "max_imputation_offset_minutes": int(max_imputation_offset.total_seconds() / 60),
+                    "max_imputation_offset_minutes": int(
+                        max_imputation_offset.total_seconds() / 60
+                    ),
                 }
             digest = hashlib.sha256()
             size_bytes = 0
@@ -212,7 +230,9 @@ def validate_args(args: argparse.Namespace) -> None:
     if not 1 <= args.max_source_offset_minutes <= 90:
         raise SystemExit("--max-source-offset-minutes deve essere compreso fra 1 e 90.")
     if not args.max_source_offset_minutes <= args.max_imputation_offset_minutes <= 360:
-        raise SystemExit("--max-imputation-offset-minutes deve essere compreso fra l'offset sorgente e 360.")
+        raise SystemExit(
+            "--max-imputation-offset-minutes deve essere compreso fra l'offset sorgente e 360."
+        )
     if args.limit is not None and args.limit < 1:
         raise SystemExit("--limit deve essere positivo.")
 
@@ -222,7 +242,7 @@ def main() -> None:
     validate_args(args)
     targets = target_times(args.start, args.end, args.slot_hours)
     if args.limit:
-        targets = targets[:args.limit]
+        targets = targets[: args.limit]
     print(f"Target pianificati: {len(targets)}", flush=True)
     print(f"Stima raw full-disc: circa {len(targets) * 0.55 / 1000:.1f} GB", flush=True)
     if args.dry_run:
@@ -270,16 +290,29 @@ def main() -> None:
                 record = future.result()
                 append_manifest(manifest, record, manifest_lock)
                 if record["status"] == "unavailable":
-                    print(f"[{current}/{len(pending)}] indisponibile {record['target_utc']}", flush=True)
+                    print(
+                        f"[{current}/{len(pending)}] indisponibile {record['target_utc']}",
+                        flush=True,
+                    )
                 else:
-                    print(f"[{current}/{len(pending)}] scaricato {record['target_utc']}: {record['size_bytes']} byte", flush=True)
+                    print(
+                        f"[{current}/{len(pending)}] scaricato {record['target_utc']}: "
+                            f"{record['size_bytes']} byte",
+                        flush=True,
+                    )
             except Exception as error:
-                append_manifest(manifest, {
-                    "status": "failed",
-                    "target_utc": target_key(target),
-                    "error": str(error),
-                }, manifest_lock)
-                print(f"[{current}/{len(pending)}] fallito {target_key(target)}: {error}", flush=True)
+                append_manifest(
+                    manifest,
+                    {
+                        "status": "failed",
+                        "target_utc": target_key(target),
+                        "error": str(error),
+                    },
+                    manifest_lock,
+                )
+                print(
+                    f"[{current}/{len(pending)}] fallito {target_key(target)}: {error}", flush=True
+                )
 
 
 if __name__ == "__main__":

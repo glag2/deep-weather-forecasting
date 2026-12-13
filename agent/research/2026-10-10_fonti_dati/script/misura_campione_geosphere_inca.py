@@ -48,9 +48,7 @@ def _distance_km(latitude: float, longitude: float) -> float:
     delta_longitude = math.radians(longitude - TARGET_LONGITUDE)
     haversine = (
         math.sin(delta_latitude / 2) ** 2
-        + math.cos(latitude_1)
-        * math.cos(latitude_2)
-        * math.sin(delta_longitude / 2) ** 2
+        + math.cos(latitude_1) * math.cos(latitude_2) * math.sin(delta_longitude / 2) ** 2
     )
     return round(2 * radius_km * math.asin(math.sqrt(haversine)), 3)
 
@@ -168,7 +166,8 @@ def main() -> None:
             "sample_deleted": True,
             "observation_values_retained": False,
             "latency_note": (
-                "The API response did not include Last-Modified; request duration is not publication latency."
+                "The API response did not include Last-Modified; request duration is not "
+                    "publication latency."
             ),
         }
     except Exception as error:
@@ -197,7 +196,9 @@ def main() -> None:
             {
                 "http_status": evidence.get("http_status"),
                 "response_bytes": evidence.get("response_bytes"),
-                "distance_km": evidence.get("sample_coordinate_wgs84", {}).get("distance_from_pdi_km"),
+                "distance_km": evidence.get("sample_coordinate_wgs84", {}).get(
+                    "distance_from_pdi_km"
+                ),
                 "values": evidence.get("parameter", {}).get("values"),
                 "sample_deleted": evidence.get("sample_deleted"),
                 "temp_directory_exists": sample_dir.exists(),

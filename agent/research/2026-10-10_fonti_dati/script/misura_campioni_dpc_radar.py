@@ -9,13 +9,12 @@ import shutil
 import tempfile
 import time
 import uuid
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
-
 from raccogli_prove_pubbliche import _attendi_e_verifica_robots, recupera
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +22,8 @@ API = "https://radar-api.protezionecivile.it"
 ORIGIN = "https://radar.protezionecivile.it"
 S3_HOST = "dpc-radar.s3.eu-south-1.amazonaws.com"
 DOCS = {
-    "pagina_ufficiale": "https://mappe.protezionecivile.gov.it/it/mappe-e-dashboard-rischi/piattaforma-radar/",
+    "pagina_ufficiale":
+        "https://mappe.protezionecivile.gov.it/it/mappe-e-dashboard-rischi/piattaforma-radar/",
     "api_rest": "https://dpc-radar.readthedocs.io/it/latest/api.html",
     "download": "https://dpc-radar.readthedocs.io/it/latest/clientwss.html",
     "servizi_ogc": "https://dpc-radar.readthedocs.io/it/latest/services.html",
@@ -62,7 +62,13 @@ def _robots_with_backoff(url: str, session: requests.Session) -> list[dict[str, 
             if status is None or attempt == 6:
                 raise
             wait_seconds = min(600, 2**attempt)
-            retries.append({"url_host": urlparse(url).hostname, "http_status": status, "backoff_seconds": wait_seconds})
+            retries.append(
+                {
+                    "url_host": urlparse(url).hostname,
+                    "http_status": status,
+                    "backoff_seconds": wait_seconds,
+                }
+            )
             time.sleep(wait_seconds)
     return retries
 
@@ -74,11 +80,28 @@ def _pixel_metadata(path: Path) -> dict[str, object]:
 
         with Image.open(path) as image:
             image.load()
-            result.update({"opened": True, "format": image.format, "mode": image.mode, "width": image.width, "height": image.height})
+            result.update(
+                {
+                    "opened": True,
+                    "format": image.format,
+                    "mode": image.mode,
+                    "width": image.width,
+                    "height": image.height,
+                }
+            )
             tags = getattr(image, "tag_v2", {})
-            for tag, name in ((33550, "model_pixel_scale"), (33922, "model_tiepoint"), (34735, "geo_key_directory"), (34737, "geo_ascii_params")):
+            for tag, name in (
+                (33550, "model_pixel_scale"),
+                (33922, "model_tiepoint"),
+                (34735, "geo_key_directory"),
+                (34737, "geo_ascii_params"),
+            ):
                 if tag in tags:
-                    result[name] = list(tags[tag]) if hasattr(tags[tag], "__iter__") and not isinstance(tags[tag], str) else tags[tag]
+                    result[name] = (
+                        list(tags[tag])
+                        if hasattr(tags[tag], "__iter__") and not isinstance(tags[tag], str)
+                        else tags[tag]
+                    )
     except (ImportError, OSError, ValueError) as error:
         result["open_error"] = type(error).__name__
     try:
@@ -98,7 +121,9 @@ def _pixel_metadata(path: Path) -> dict[str, object]:
             result["gdal_geotransform"] = list(transform)
             result["gdal_projection"] = dataset.GetProjection()
             result["pdi_pixel_index"] = {"column": column, "row": row}
-            result["pdi_covered"] = 0 <= column < dataset.RasterXSize and 0 <= row < dataset.RasterYSize
+            result["pdi_covered"] = (
+                0 <= column < dataset.RasterXSize and 0 <= row < dataset.RasterYSize
+            )
             if result["pdi_covered"]:
                 band = dataset.GetRasterBand(1)
                 result["pdi_value"] = float(band.ReadAsArray(column, row, 1, 1)[0, 0])
@@ -129,7 +154,11 @@ def _wms_fallback(
 
     xml_root = ET.fromstring(capabilities.content)
     srt_layer = next(
-        (layer for layer in xml_root.iter() if layer.tag.endswith("Layer") and layer.findtext("Name") == "radar:srt1"),
+        (
+            layer
+            for layer in xml_root.iter()
+            if layer.tag.endswith("Layer") and layer.findtext("Name") == "radar:srt1"
+        ),
         None,
     )
     if srt_layer is None:
@@ -191,11 +220,13 @@ def _wms_fallback(
             allow_redirects=False,
             stream=True,
         ) as response:
-            sample_metrics.update({
-                "http_status": response.status_code,
-                "headers": _headers(response),
-                "response_url_without_query": response.url.split("?", 1)[0],
-            })
+            sample_metrics.update(
+                {
+                    "http_status": response.status_code,
+                    "headers": _headers(response),
+                    "response_url_without_query": response.url.split("?", 1)[0],
+                }
+            )
             sample_metrics["get_elapsed_seconds"] = round(time.perf_counter() - start, 3)
             if response.status_code >= 400:
                 sample_metrics["error_body_excerpt"] = response.text[:2000]
@@ -214,17 +245,25 @@ def _wms_fallback(
                                     raise RuntimeError("Immagine WMS oltre il limite di 50 MiB.")
                                 digest.update(block)
                                 sample_file.write(block)
-                    sample_metrics.update({
-                        "bytes": downloaded,
-                        "sha256": digest.hexdigest(),
-                    })
+                    sample_metrics.update(
+                        {
+                            "bytes": downloaded,
+                            "sha256": digest.hexdigest(),
+                        }
+                    )
         if sample_path.exists():
             try:
                 from PIL import Image
 
                 with Image.open(sample_path) as image:
                     image.load()
-                    sample_metrics["image"] = {"opened": True, "format": image.format, "mode": image.mode, "width": image.width, "height": image.height}
+                    sample_metrics["image"] = {
+                        "opened": True,
+                        "format": image.format,
+                        "mode": image.mode,
+                        "width": image.width,
+                        "height": image.height,
+                    }
             except (ImportError, OSError, ValueError) as error:
                 sample_metrics["image"] = {"opened": False, "error": type(error).__name__}
     finally:
@@ -234,12 +273,19 @@ def _wms_fallback(
         if not any(sample_dir.iterdir()):
             sample_dir.rmdir()
 
-    api_evidence["measurement_limitation"] = "API robots.txt returned HTTP 503; raw product API was not queried. WMS image bytes are not raw product-file dimensions."
+    api_evidence["measurement_limitation"] = (
+        "API robots.txt returned HTTP 503; raw product API was not queried. WMS image bytes are "
+            "not raw product-file dimensions."
+    )
     sample_metrics["valid_time_utc"] = None
     sample_metrics["pdi_pixel_value"] = None
     sample_metrics["sample_deleted"] = not sample_path.exists()
-    (proof_dir / "api-probe.json").write_text(json.dumps(api_evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (proof_dir / "sample-metrics.json").write_text(json.dumps(sample_metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (proof_dir / "api-probe.json").write_text(
+        json.dumps(api_evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    (proof_dir / "sample-metrics.json").write_text(
+        json.dumps(sample_metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     return sample_metrics
 
 
@@ -257,7 +303,16 @@ def main() -> None:
         response = recupera(url)
         docs_summary[name] = {
             key: response.get(key)
-            for key in ("url_richiesto", "url_finale", "codice_http", "intestazioni", "byte_testo_salvati", "estratto", "rilevato_utc", "errore")
+            for key in (
+                "url_richiesto",
+                "url_finale",
+                "codice_http",
+                "intestazioni",
+                "byte_testo_salvati",
+                "estratto",
+                "rilevato_utc",
+                "errore",
+            )
             if key in response
         }
         (proof_dir / f"documentazione-{name}.json").write_text(
@@ -287,7 +342,19 @@ def main() -> None:
             api_evidence["api_robots_error"] = str(error)
             api_evidence["api_measurement_stopped"] = True
             sample_metrics = _wms_fallback(session, ca_bundle, proof_dir, api_evidence)
-            print(json.dumps({"api_robots_error": "HTTP 503", "wms_layer": "radar:srt1", "wms_image_bytes": sample_metrics.get("bytes"), "image_opened": sample_metrics.get("image", {}).get("opened"), "valid_time": None, "sample_deleted": sample_metrics.get("sample_deleted")}, ensure_ascii=False))
+            print(
+                json.dumps(
+                    {
+                        "api_robots_error": "HTTP 503",
+                        "wms_layer": "radar:srt1",
+                        "wms_image_bytes": sample_metrics.get("bytes"),
+                        "image_opened": sample_metrics.get("image", {}).get("opened"),
+                        "valid_time": None,
+                        "sample_deleted": sample_metrics.get("sample_deleted"),
+                    },
+                    ensure_ascii=False,
+                )
+            )
             return
         latest_start = time.perf_counter()
         response = session.get(
@@ -341,15 +408,21 @@ def main() -> None:
             download_url = payload.get("url")
             parsed = urlparse(download_url or "")
             if parsed.scheme != "https" or parsed.hostname != S3_HOST:
-                raise ValueError("URL di download non HTTPS o host S3 non previsto; URL non salvato.")
+                raise ValueError(
+                    "URL di download non HTTPS o host S3 non previsto; URL non salvato."
+                )
             request_record["s3_host"] = parsed.hostname
             request_record["s3_key"] = payload.get("key")
             request_record["url_expires_seconds"] = payload.get("expiresSeconds")
             api_evidence["requests"].append(request_record)
 
-            api_evidence["robots_backoff_events"].extend(_robots_with_backoff(download_url, session))
+            api_evidence["robots_backoff_events"].extend(
+                _robots_with_backoff(download_url, session)
+            )
             head_start = time.perf_counter()
-            with session.head(download_url, timeout=(15, 60), verify=ca_bundle, allow_redirects=False) as head:
+            with session.head(
+                download_url, timeout=(15, 60), verify=ca_bundle, allow_redirects=False
+            ) as head:
                 head_record = {
                     "valid_time_utc": request_record["product_time_utc"],
                     "s3_key": payload.get("key"),
@@ -365,7 +438,9 @@ def main() -> None:
             if len(records) >= 3:
                 break
         if len(records) < 3:
-            raise RuntimeError(f"Trovati solo {len(records)} SRT1 reali dopo {checked} timestamp controllati.")
+            raise RuntimeError(
+                f"Trovati solo {len(records)} SRT1 reali dopo {checked} timestamp controllati."
+            )
 
         latest_ms, sample_url, sample_record = records[0]
         sample_length_text = sample_record["headers"].get("Content-Length", "")
@@ -373,11 +448,23 @@ def main() -> None:
         temp_root = Path(tempfile.gettempdir()).resolve()
         sample_dir = (temp_root / "fonti_dati_campioni").resolve()
         sample_dir.relative_to(temp_root)
-        existing_bytes = sum(path.stat().st_size for path in sample_dir.rglob("*") if path.is_file()) if sample_dir.exists() else 0
+        existing_bytes = (
+            sum(path.stat().st_size for path in sample_dir.rglob("*") if path.is_file())
+            if sample_dir.exists()
+            else 0
+        )
         if sample_length is None:
-            raise RuntimeError("HEAD non ha riportato Content-Length; GET non avviato per mantenere il limite campione.")
-        if sample_length > MAX_SAMPLE_BYTES or existing_bytes + sample_length > MAX_TOTAL_SAMPLE_BYTES:
-            raise RuntimeError("Campione oltre il limite di 50 MiB o budget temporaneo totale di 3 GiB.")
+            raise RuntimeError(
+                "HEAD non ha riportato Content-Length; GET non avviato per mantenere il limite "
+                    "campione."
+            )
+        if (
+            sample_length > MAX_SAMPLE_BYTES
+            or existing_bytes + sample_length > MAX_TOTAL_SAMPLE_BYTES
+        ):
+            raise RuntimeError(
+                "Campione oltre il limite di 50 MiB o budget temporaneo totale di 3 GiB."
+            )
         sample_dir.mkdir(parents=True, exist_ok=True)
         sample_path = sample_dir / f"dpc_srt1_{uuid.uuid4().hex}.tif"
         sample_metrics: dict[str, object] = {"sample_deleted": True}
@@ -385,7 +472,9 @@ def main() -> None:
         try:
             api_evidence["robots_backoff_events"].extend(_robots_with_backoff(sample_url, session))
             get_start = time.perf_counter()
-            with session.get(sample_url, timeout=(15, 90), verify=ca_bundle, allow_redirects=False, stream=True) as download:
+            with session.get(
+                sample_url, timeout=(15, 90), verify=ca_bundle, allow_redirects=False, stream=True
+            ) as download:
                 download.raise_for_status()
                 response_length = download.headers.get("Content-Length")
                 if response_length and int(response_length) > MAX_SAMPLE_BYTES:
@@ -397,15 +486,17 @@ def main() -> None:
                             if downloaded > MAX_SAMPLE_BYTES:
                                 raise RuntimeError("Il download ha superato il limite di 50 MiB.")
                             sample_file.write(block)
-                sample_metrics.update({
-                    "valid_time_utc": datetime.fromtimestamp(latest_ms / 1000, UTC).isoformat(),
-                    "http_status": download.status_code,
-                    "response_headers": _headers(download),
-                    "bytes": downloaded,
-                    "sha256": _sha256(sample_path),
-                    "get_elapsed_seconds": round(time.perf_counter() - get_start, 3),
-                    "raster": _pixel_metadata(sample_path),
-                })
+                sample_metrics.update(
+                    {
+                        "valid_time_utc": datetime.fromtimestamp(latest_ms / 1000, UTC).isoformat(),
+                        "http_status": download.status_code,
+                        "response_headers": _headers(download),
+                        "bytes": downloaded,
+                        "sha256": _sha256(sample_path),
+                        "get_elapsed_seconds": round(time.perf_counter() - get_start, 3),
+                        "raster": _pixel_metadata(sample_path),
+                    }
+                )
         finally:
             if sample_path.exists():
                 sample_path.unlink()
@@ -424,28 +515,45 @@ def main() -> None:
         if last_modified:
             published = parsedate_to_datetime(last_modified).astimezone(UTC)
             latencies.append((published - valid_time).total_seconds())
-    sample_metrics.update({
-        "product_type": PRODUCT,
-        "refresh_period_documented": "PT5M",
-        "measurements": [record[2] for record in records],
-        "valid_times_utc": [value.isoformat() for value in valid_times],
-        "last_modified_minus_valid_time_seconds": latencies,
-        "last_modified_minus_valid_time_min_median_max_minutes": (
-            {
-                "min": round(min(latencies) / 60, 3),
-                "median": round(__import__("statistics").median(latencies) / 60, 3),
-                "max": round(max(latencies) / 60, 3),
-            }
-            if len(latencies) == 3
-            else None
-        ),
-        "sample_deleted": sample_metrics["sample_deleted"],
-        "retrieved_utc": datetime.now(UTC).isoformat(),
-    })
+    sample_metrics.update(
+        {
+            "product_type": PRODUCT,
+            "refresh_period_documented": "PT5M",
+            "measurements": [record[2] for record in records],
+            "valid_times_utc": [value.isoformat() for value in valid_times],
+            "last_modified_minus_valid_time_seconds": latencies,
+            "last_modified_minus_valid_time_min_median_max_minutes": (
+                {
+                    "min": round(min(latencies) / 60, 3),
+                    "median": round(__import__("statistics").median(latencies) / 60, 3),
+                    "max": round(max(latencies) / 60, 3),
+                }
+                if len(latencies) == 3
+                else None
+            ),
+            "sample_deleted": sample_metrics["sample_deleted"],
+            "retrieved_utc": datetime.now(UTC).isoformat(),
+        }
+    )
     (proof_dir / "sample-metrics.json").write_text(
         json.dumps(sample_metrics, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    print(json.dumps({"proof_dir": str(proof_dir), "valid_times": sample_metrics["valid_times_utc"], "latency_minutes": sample_metrics["last_modified_minus_valid_time_min_median_max_minutes"], "sample_bytes": sample_metrics.get("bytes"), "sample_opened": sample_metrics.get("raster", {}).get("opened"), "pdi_covered": sample_metrics.get("raster", {}).get("pdi_covered"), "sample_deleted": sample_metrics["sample_deleted"]}, ensure_ascii=False))
+    print(
+        json.dumps(
+            {
+                "proof_dir": str(proof_dir),
+                "valid_times": sample_metrics["valid_times_utc"],
+                "latency_minutes": sample_metrics[
+                    "last_modified_minus_valid_time_min_median_max_minutes"
+                ],
+                "sample_bytes": sample_metrics.get("bytes"),
+                "sample_opened": sample_metrics.get("raster", {}).get("opened"),
+                "pdi_covered": sample_metrics.get("raster", {}).get("pdi_covered"),
+                "sample_deleted": sample_metrics["sample_deleted"],
+            },
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":

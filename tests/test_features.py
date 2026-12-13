@@ -83,8 +83,7 @@ def finestra_finta(layout: InputLayout, altezza: int = 4, larghezza: int = 5) ->
 
 def campi_statici(layout: InputLayout, altezza: int = 4, larghezza: int = 5) -> dict:
     return {
-        nome: np.zeros((altezza, larghezza), dtype=np.float32)
-        for nome in layout.static_variables
+        nome: np.zeros((altezza, larghezza), dtype=np.float32) for nome in layout.static_variables
     }
 
 
@@ -158,10 +157,14 @@ def test_variabili_escluse_spariscono_dagli_ingressi_ma_restano_normalizzate(
     assert ridotto.n_channels == base.n_channels - per_variabile
     assert ridotto.normalized_variables == base.normalized_variables
     tensore = build_input_tensor(
-        ridotto, finestra_finta(ridotto), stats_neutre(ridotto),
+        ridotto,
+        finestra_finta(ridotto),
+        stats_neutre(ridotto),
         static_fields=campi_statici(ridotto),
-        latitudes=np.linspace(50.0, 45.0, 4), longitudes=np.linspace(10.0, 12.0, 5),
-        reference_time=datetime(2026, 1, 1, tzinfo=UTC), slot_hours=(0, 6, 12, 18),
+        latitudes=np.linspace(50.0, 45.0, 4),
+        longitudes=np.linspace(10.0, 12.0, 5),
+        reference_time=datetime(2026, 1, 1, tzinfo=UTC),
+        slot_hours=(0, 6, 12, 18),
     )
     assert tensore.shape[0] == ridotto.n_channels
 
@@ -231,9 +234,7 @@ class TestImerg:
         acceso = InputLayout.from_config(self._accesa(config))
         assert acceso.n_channels == layout.n_channels + 2 * layout.input_slots
         assert IMERG_VARIABLE in acceso.normalized_variables
-        disponibilita = [
-            c for c in acceso.channels if c.group == GROUP_IMERG_DISPONIBILE
-        ]
+        disponibilita = [c for c in acceso.channels if c.group == GROUP_IMERG_DISPONIBILE]
         assert not any(c.normalized for c in disponibilita)
 
     def test_troppi_slot_mascherati_sono_rifiutati(self, config: Config) -> None:
@@ -242,26 +243,26 @@ class TestImerg:
         with pytest.raises((FeatureError, ValidationError)):
             InputLayout.from_config(Config.model_validate(dati))
 
-    def test_nan_e_slot_mascherati_valgono_zero_e_non_disponibili(
-        self, config: Config
-    ) -> None:
+    def test_nan_e_slot_mascherati_valgono_zero_e_non_disponibili(self, config: Config) -> None:
         acceso = InputLayout.from_config(self._accesa(config))
         finestra = finestra_finta(acceso)
         pioggia = np.full((acceso.input_slots, 4, 5), 2.0, dtype=np.float32)
         pioggia[0] = np.nan
         finestra[IMERG_VARIABLE] = pioggia
         tensore = build_input_tensor(
-            acceso, finestra, stats_neutre(acceso),
+            acceso,
+            finestra,
+            stats_neutre(acceso),
             static_fields=campi_statici(acceso),
-            latitudes=np.linspace(50.0, 45.0, 4), longitudes=np.linspace(10.0, 12.0, 5),
-            reference_time=datetime(2026, 1, 1, tzinfo=UTC), slot_hours=(0, 6, 12, 18),
+            latitudes=np.linspace(50.0, 45.0, 4),
+            longitudes=np.linspace(10.0, 12.0, 5),
+            reference_time=datetime(2026, 1, 1, tzinfo=UTC),
+            slot_hours=(0, 6, 12, 18),
             imerg_masked_slots=1,
         )
         valori = {c.lag: tensore[c.index] for c in acceso.channels if c.group == GROUP_IMERG}
         disponibili = {
-            c.lag: tensore[c.index]
-            for c in acceso.channels
-            if c.group == GROUP_IMERG_DISPONIBILE
+            c.lag: tensore[c.index] for c in acceso.channels if c.group == GROUP_IMERG_DISPONIBILE
         }
         piu_vecchio = acceso.input_slots - 1
         for lag in (0, piu_vecchio):  # mascherato e NaN
@@ -296,7 +297,11 @@ class TestSatellite:
         )
         assert acceso.n_channels == layout.n_channels + 2 * layout.input_slots + len(NEVE_CANALI)
         assert acceso.normalized_variables == layout.normalized_variables
-        nuovi = [c for c in acceso.channels if c.group in (GROUP_NUVOLE, GROUP_NUVOLE_DISPONIBILE, GROUP_NEVE)]
+        nuovi = [
+            c
+            for c in acceso.channels
+            if c.group in (GROUP_NUVOLE, GROUP_NUVOLE_DISPONIBILE, GROUP_NEVE)
+        ]
         assert not any(c.normalized for c in nuovi)
 
     def test_la_neve_richiede_la_maschera_terra_mare(self, config: Config) -> None:
@@ -318,8 +323,10 @@ class TestSatellite:
         neve = np.stack([np.full((4, 5), 0.7), np.full((4, 5), 0.25)]).astype(np.float32)
         argomenti = dict(
             static_fields=campi_statici(acceso),
-            latitudes=np.linspace(50.0, 45.0, 4), longitudes=np.linspace(10.0, 12.0, 5),
-            reference_time=datetime(2026, 1, 1, tzinfo=UTC), slot_hours=(0, 6, 12, 18),
+            latitudes=np.linspace(50.0, 45.0, 4),
+            longitudes=np.linspace(10.0, 12.0, 5),
+            reference_time=datetime(2026, 1, 1, tzinfo=UTC),
+            slot_hours=(0, 6, 12, 18),
         )
         tensore = build_input_tensor(
             acceso, finestra, stats_neutre(acceso), neve_satellite=neve, **argomenti
@@ -327,7 +334,9 @@ class TestSatellite:
         piu_vecchio = acceso.input_slots - 1
         for canale in acceso.channels:
             if canale.group == GROUP_NUVOLE:
-                assert np.all(tensore[canale.index] == (0.0 if canale.lag == piu_vecchio else np.float32(0.3)))
+                assert np.all(
+                    tensore[canale.index] == (0.0 if canale.lag == piu_vecchio else np.float32(0.3))
+                )
             elif canale.group == GROUP_NUVOLE_DISPONIBILE:
                 assert np.all(tensore[canale.index] == (0.0 if canale.lag == piu_vecchio else 1.0))
         for posizione, nome in enumerate(NEVE_CANALI):
@@ -378,8 +387,10 @@ class TestStazioni:
         stats = stats_neutre(acceso)
         argomenti = dict(
             static_fields=campi_statici(acceso),
-            latitudes=np.linspace(50.0, 45.0, 4), longitudes=np.linspace(10.0, 12.0, 5),
-            reference_time=datetime(2026, 1, 1, tzinfo=UTC), slot_hours=(0, 6, 12, 18),
+            latitudes=np.linspace(50.0, 45.0, 4),
+            longitudes=np.linspace(10.0, 12.0, 5),
+            reference_time=datetime(2026, 1, 1, tzinfo=UTC),
+            slot_hours=(0, 6, 12, 18),
         )
         tensore = build_input_tensor(acceso, finestra, stats, **argomenti)
         for nome, _ in STAZIONI_CANALI:
@@ -509,7 +520,8 @@ class TestVersantiECosta:
         )
         assert esteso.n_channels == base.n_channels + 1 + (2 + config.windows.output_slots)
         preesistenti = [
-            canale.name for canale in esteso.channels
+            canale.name
+            for canale in esteso.channels
             if canale.group not in (GROUP_EXPOSURE, GROUP_COAST)
         ]
         assert preesistenti == [canale.name for canale in base.channels]
@@ -520,9 +532,7 @@ class TestVersantiECosta:
         with pytest.raises(ValidationError, match="include_static"):
             Config.model_validate(dati)
 
-    def test_su_terreno_piano_l_esposizione_e_il_coseno_dello_zenith(
-        self, config: Config
-    ) -> None:
+    def test_su_terreno_piano_l_esposizione_e_il_coseno_dello_zenith(self, config: Config) -> None:
         esteso = InputLayout.from_config(self._acceso(config, include_slope_exposure=True))
         statici = campi_statici(esteso, altezza=9, larghezza=9)
         tensore = self._tensore(esteso, statici, config)
@@ -536,9 +546,7 @@ class TestVersantiECosta:
         assert np.allclose(durata[:, 0], daylight_fraction(self.RIFERIMENTO, self.LATITUDINI))
         assert np.ptp(durata, axis=1).max() == 0.0
 
-    def test_un_versante_a_sud_a_mezzogiorno_e_piu_esposto_del_piano(
-        self, config: Config
-    ) -> None:
+    def test_un_versante_a_sud_a_mezzogiorno_e_piu_esposto_del_piano(self, config: Config) -> None:
         esteso = InputLayout.from_config(self._acceso(config, include_slope_exposure=True))
         statici = campi_statici(esteso, altezza=9, larghezza=9)
         # Quota che cresce verso nord: il pendio guarda a sud.
@@ -555,17 +563,25 @@ class TestVersantiECosta:
         )
         statici = campi_statici(esteso, altezza=9, larghezza=9)
         argomenti = dict(
-            static_fields=statici, latitudes=self.LATITUDINI, longitudes=self.LONGITUDINI,
+            static_fields=statici,
+            latitudes=self.LATITUDINI,
+            longitudes=self.LONGITUDINI,
             slot_hours=config.time.slot_hours,
         )
         finestra = finestra_finta(esteso, altezza=9, larghezza=9)
         consapevole = build_input_tensor(
-            esteso, finestra, stats_neutre(esteso),
-            reference_time=self.RIFERIMENTO, **argomenti,
+            esteso,
+            finestra,
+            stats_neutre(esteso),
+            reference_time=self.RIFERIMENTO,
+            **argomenti,
         )
         ingenuo = build_input_tensor(
-            esteso, finestra, stats_neutre(esteso),
-            reference_time=self.RIFERIMENTO.replace(tzinfo=None), **argomenti,
+            esteso,
+            finestra,
+            stats_neutre(esteso),
+            reference_time=self.RIFERIMENTO.replace(tzinfo=None),
+            **argomenti,
         )
         assert np.array_equal(consapevole, ingenuo)
 
@@ -633,8 +649,11 @@ def test_la_precipitazione_dichiara_la_scala_in_millimetri() -> None:
 
 def test_la_normalizzazione_e_invertibile() -> None:
     stats = NormStats(
-        mean={"t2m": 280.0}, std={"t2m": 10.0}, transform={"t2m": "identity"},
-        scale={"t2m": 1.0}, computed_on_split="train",
+        mean={"t2m": 280.0},
+        std={"t2m": 10.0},
+        transform={"t2m": "identity"},
+        scale={"t2m": 1.0},
+        computed_on_split="train",
     )
     valori = np.array([270.0, 290.0], dtype=np.float32)
     assert np.allclose(stats.denormalize("t2m", stats.normalize("t2m", valori)), valori)
@@ -785,7 +804,9 @@ def test_il_tensore_inserisce_la_longitudine_nel_canale_dichiarato(config: Confi
 def test_il_tensore_ha_la_forma_del_layout(layout: InputLayout, config: Config) -> None:
     finestra = finestra_finta(layout)
     tensore = build_input_tensor(
-        layout, finestra, stats_neutre(layout),
+        layout,
+        finestra,
+        stats_neutre(layout),
         static_fields=campi_statici(layout),
         latitudes=np.linspace(75.0, 10.0, 4),
         reference_time=datetime(2024, 1, 15, 12, tzinfo=UTC),
@@ -795,13 +816,13 @@ def test_il_tensore_ha_la_forma_del_layout(layout: InputLayout, config: Config) 
     assert np.isfinite(tensore).all()
 
 
-def test_il_canale_di_stato_prende_lo_slot_giusto(
-    layout: InputLayout, config: Config
-) -> None:
+def test_il_canale_di_stato_prende_lo_slot_giusto(layout: InputLayout, config: Config) -> None:
     """Il canale con lag 0 deve contenere l'ultimo slot, non il primo."""
     finestra = finestra_finta(layout)
     tensore = build_input_tensor(
-        layout, finestra, stats_neutre(layout),
+        layout,
+        finestra,
+        stats_neutre(layout),
         static_fields=campi_statici(layout),
         latitudes=np.linspace(75.0, 10.0, 4),
         reference_time=datetime(2024, 1, 15, 12, tzinfo=UTC),
@@ -817,7 +838,9 @@ def test_il_canale_di_stato_prende_lo_slot_giusto(
 def test_la_tendenza_e_la_differenza_attesa(layout: InputLayout, config: Config) -> None:
     finestra = finestra_finta(layout)
     tensore = build_input_tensor(
-        layout, finestra, stats_neutre(layout),
+        layout,
+        finestra,
+        stats_neutre(layout),
         static_fields=campi_statici(layout),
         latitudes=np.linspace(75.0, 10.0, 4),
         reference_time=datetime(2024, 1, 15, 12, tzinfo=UTC),
@@ -838,23 +861,24 @@ def test_una_finestra_di_lunghezza_sbagliata_e_rifiutata(
         build_input_tensor(layout, corta, stats_neutre(layout))
 
 
-def test_i_campi_statici_mancanti_sono_segnalati(
-    layout: InputLayout, config: Config
-) -> None:
+def test_i_campi_statici_mancanti_sono_segnalati(layout: InputLayout, config: Config) -> None:
     with pytest.raises(FeatureError, match="campo statico"):
         build_input_tensor(
-            layout, finestra_finta(layout), stats_neutre(layout),
-            static_fields={}, latitudes=np.linspace(75.0, 10.0, 4),
+            layout,
+            finestra_finta(layout),
+            stats_neutre(layout),
+            static_fields={},
+            latitudes=np.linspace(75.0, 10.0, 4),
             reference_time=datetime(2024, 1, 15, 12, tzinfo=UTC),
             slot_hours=config.time.slot_hours,
         )
 
 
-def test_i_canali_temporali_sono_costanti_nello_spazio(
-    layout: InputLayout, config: Config
-) -> None:
+def test_i_canali_temporali_sono_costanti_nello_spazio(layout: InputLayout, config: Config) -> None:
     tensore = build_input_tensor(
-        layout, finestra_finta(layout), stats_neutre(layout),
+        layout,
+        finestra_finta(layout),
+        stats_neutre(layout),
         static_fields=campi_statici(layout),
         latitudes=np.linspace(75.0, 10.0, 4),
         reference_time=datetime(2024, 6, 21, 12, tzinfo=UTC),
@@ -868,9 +892,8 @@ def test_i_canali_temporali_sono_costanti_nello_spazio(
 
 def test_i_gruppi_presenti_sono_quelli_attesi(layout: InputLayout) -> None:
     gruppi = {canale.group for canale in layout.channels}
-    assert gruppi == {
-        GROUP_STATE, GROUP_TENDENCY, GROUP_WIND, GROUP_STATIC, "latitude", GROUP_TIME
-    }
+    assert gruppi == {GROUP_STATE, GROUP_TENDENCY, GROUP_WIND, GROUP_STATIC, "latitude", GROUP_TIME}
+
 
 # --------------------------------------------------------------------------- #
 # Conversione di unita' in lettura
@@ -938,9 +961,7 @@ class TestConversioneInCelsius:
     def test_normalizzazione_e_denormalizzazione_restano_inverse(self) -> None:
         # E' la proprieta' che si romperebbe convertendo piu' a valle invece che in
         # lettura: le due funzioni lavorerebbero in unita' diverse.
-        stats = NormStats(
-            {"t2m": 10.0}, {"t2m": 5.0}, {"t2m": "identity"}, {"t2m": 1.0}, "train"
-        )
+        stats = NormStats({"t2m": 10.0}, {"t2m": 5.0}, {"t2m": "identity"}, {"t2m": 1.0}, "train")
         gradi = np.array([-15.0, 0.0, 12.5, 33.0], dtype=np.float32)
         assert np.allclose(stats.denormalize("t2m", stats.normalize("t2m", gradi)), gradi)
 
@@ -952,14 +973,18 @@ class TestConversioneInCelsius:
             {"t2m": 280.0}, {"t2m": 8.0}, {"t2m": "identity"}, {"t2m": 1.0}, "train"
         )
         in_celsius = NormStats(
-            {"t2m": 280.0 - ZERO_CELSIUS_IN_KELVIN}, {"t2m": 8.0},
-            {"t2m": "identity"}, {"t2m": 1.0}, "train",
+            {"t2m": 280.0 - ZERO_CELSIUS_IN_KELVIN},
+            {"t2m": 8.0},
+            {"t2m": "identity"},
+            {"t2m": 1.0},
+            "train",
         )
         assert np.allclose(
             in_kelvin.normalize("t2m", kelvin),
             in_celsius.normalize("t2m", to_working_units("t2m", kelvin)),
             atol=1e-5,
         )
+
 
 def test_il_tensore_inserisce_il_sole_per_ogni_slot(config: Config) -> None:
     from datetime import timedelta
@@ -974,16 +999,21 @@ def test_il_tensore_inserisce_il_sole_per_ogni_slot(config: Config) -> None:
     latitudini = np.array([0.0, 20.0, 45.0, 70.0], dtype=np.float32)
     longitudini = np.array([-40.0, -10.0, 20.0, 40.0, 60.0], dtype=np.float32)
     tensore = build_input_tensor(
-        layout_sol, finestra_finta(layout_sol, altezza=4, larghezza=5),
-        stats_neutre(layout_sol), static_fields=campi_statici(layout_sol),
-        latitudes=latitudini, longitudes=longitudini,
-        reference_time=istante, slot_hours=configurazione.time.slot_hours,
+        layout_sol,
+        finestra_finta(layout_sol, altezza=4, larghezza=5),
+        stats_neutre(layout_sol),
+        static_fields=campi_statici(layout_sol),
+        latitudes=latitudini,
+        longitudes=longitudini,
+        reference_time=istante,
+        slot_hours=configurazione.time.slot_hours,
     )
 
     solari = [canale for canale in layout_sol.channels if canale.group == "solar"]
-    assert len(solari) == (
-        configurazione.windows.input_slots + configurazione.windows.output_slots
-    ) * 3
+    assert (
+        len(solari)
+        == (configurazione.windows.input_slots + configurazione.windows.output_slots) * 3
+    )
     assert layout_sol.index_of("solar_zenith_cos_t-20") >= 0
     assert layout_sol.index_of("solar_zenith_cos_t0") >= 0
     assert layout_sol.index_of("solar_zenith_cos_t+9") >= 0
@@ -992,20 +1022,14 @@ def test_il_tensore_inserisce_il_sole_per_ogni_slot(config: Config) -> None:
     posizione_riferimento = ore.index(istante.hour)
     for canale in solari:
         giorni, posizione = divmod(posizione_riferimento - canale.lag, len(ore))
-        istante_atteso = (istante + timedelta(days=giorni)).replace(
-            hour=ore[posizione]
-        )
-        declinazione, zenith, toa = solar_geometry(
-            istante_atteso, latitudini, longitudini
-        )
+        istante_atteso = (istante + timedelta(days=giorni)).replace(hour=ore[posizione])
+        declinazione, zenith, toa = solar_geometry(istante_atteso, latitudini, longitudini)
         attesi = {
             "solar_declination_rad": np.full((4, 5), declinazione, dtype=np.float32),
             "solar_zenith_cos": zenith,
             "toa_insolation_ratio": toa / SOLAR_CONSTANT_W_M2,
         }
-        assert np.allclose(
-            tensore[canale.index], attesi[canale.source_variable]
-        )
+        assert np.allclose(tensore[canale.index], attesi[canale.source_variable])
 
 
 def test_una_lettura_bloccata_per_poco_si_ripete(monkeypatch: pytest.MonkeyPatch) -> None:

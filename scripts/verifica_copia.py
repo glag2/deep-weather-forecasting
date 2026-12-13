@@ -83,14 +83,20 @@ def confronta(
     for colonna, nome in enumerate(variabili):
         atteso = riferimento.filter(pl.col("variable") == nome).sort("slot_index")
         if atteso.height != calcolate["n_valid"].shape[0]:
-            print(f"  {nome}: righe di riferimento {atteso.height}, slot {calcolate['n_valid'].shape[0]}")
+            print(
+                f"  {nome}: righe di riferimento {atteso.height}, slot "
+                    f"{calcolate['n_valid'].shape[0]}"
+            )
             problemi += 1
             continue
 
         for campo in ("n_valid", "n_nan"):
             differenti = np.nonzero(atteso[campo].to_numpy() != calcolate[campo][:, colonna])[0]
             if differenti.size:
-                print(f"  {nome}/{campo}: {differenti.size} slot diversi, primi {differenti[:5].tolist()}")
+                print(
+                    f"  {nome}/{campo}: {differenti.size} slot diversi, primi "
+                        f"{differenti[:5].tolist()}"
+                )
                 problemi += differenti.size
 
         for campo in ("minimum", "maximum", "mean"):

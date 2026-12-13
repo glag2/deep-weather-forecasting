@@ -1,4 +1,5 @@
-"""Test di contratto sul prototipo di fusione con il satellite: forme, dimensioni dispari, modalita' assente, gradienti, limiti fisici."""
+"""Test di contratto sul prototipo di fusione con il satellite: forme, dimensioni
+dispari, modalita' assente, gradienti, limiti fisici."""
 
 from __future__ import annotations
 
@@ -6,10 +7,10 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from dwf.fusione_satellite.config import SatelliteFusionConfig
-from dwf.fusione_satellite.losses import SatelliteFusionLoss, fair_crps
-from dwf.fusione_satellite.model import SatelliteFusionModel
-from dwf.fusione_satellite.optim import build_optimizers, newton_schulz
+from dwf.fusione_satellite.config import SatelliteFusionConfig  # noqa: E402
+from dwf.fusione_satellite.losses import SatelliteFusionLoss, fair_crps  # noqa: E402
+from dwf.fusione_satellite.model import SatelliteFusionModel  # noqa: E402
+from dwf.fusione_satellite.optim import build_optimizers, newton_schulz  # noqa: E402
 
 VARIABLES = ("t2m", "tp", "tcc")
 
@@ -39,7 +40,9 @@ def make_batch(config: SatelliteFusionConfig, batch: int = 2) -> dict:
     return {
         "state": torch.randn(batch, config.input_slots, config.n_variables, height, width),
         "static": torch.randn(batch, config.static_channels, height, width),
-        "satellite": torch.randint(0, config.satellite_classes, (batch, config.satellite_slots, height, width)),
+        "satellite": torch.randint(
+            0, config.satellite_classes, (batch, config.satellite_slots, height, width)
+        ),
         "satellite_available": torch.ones(batch, config.satellite_slots),
         "satellite_age": torch.full((batch, config.satellite_slots), 30.0),
     }
@@ -51,7 +54,13 @@ def test_forward_shape_on_odd_grid():
     batch = make_batch(config)
     with torch.no_grad():
         out = model(**batch)
-    assert out.shape == (2, config.output_slots, config.n_variables, config.grid_height, config.grid_width)
+    assert out.shape == (
+        2,
+        config.output_slots,
+        config.n_variables,
+        config.grid_height,
+        config.grid_width,
+    )
     assert torch.isfinite(out).all()
 
 
@@ -98,7 +107,9 @@ def test_partial_satellite_availability_is_accepted():
 def test_state_shape_is_validated():
     config = small_config()
     model = SatelliteFusionModel(config)
-    wrong = torch.randn(1, config.input_slots + 1, config.n_variables, config.grid_height, config.grid_width)
+    wrong = torch.randn(
+        1, config.input_slots + 1, config.n_variables, config.grid_height, config.grid_width
+    )
     with pytest.raises(ValueError):
         model(wrong)
 
@@ -215,7 +226,9 @@ def test_optimizer_step_changes_parameters():
     batch = make_batch(config)
     reference = model.fusion.state_encoder.proj.weight.clone()
     attention = next(
-        module.qkv.weight for module in model.modules() if hasattr(module, "qkv") and hasattr(module, "heads")
+        module.qkv.weight
+        for module in model.modules()
+        if hasattr(module, "qkv") and hasattr(module, "heads")
     ).clone()
 
     target = torch.randn(
@@ -228,7 +241,9 @@ def test_optimizer_step_changes_parameters():
 
     assert not torch.allclose(reference, model.fusion.state_encoder.proj.weight)
     updated = next(
-        module.qkv.weight for module in model.modules() if hasattr(module, "qkv") and hasattr(module, "heads")
+        module.qkv.weight
+        for module in model.modules()
+        if hasattr(module, "qkv") and hasattr(module, "heads")
     )
     assert not torch.allclose(attention, updated)
     assert all(torch.isfinite(p).all() for p in model.parameters())

@@ -105,7 +105,8 @@ def build_rope2d(
 
 
 def apply_rope(tensor: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.Tensor:
-    """Applica RoPE a ``(..., tokens, head_dim)`` con ``cos``/``sin`` ``(..., tokens, head_dim // 2)``."""
+    """Applica RoPE a ``(..., tokens, head_dim)`` con ``cos``/``sin``
+    ``(..., tokens, head_dim // 2)``."""
     half = tensor.shape[-1] // 2
     first, second = tensor[..., :half], tensor[..., half:]
     return torch.cat([first * cos - second * sin, first * sin + second * cos], dim=-1)
@@ -138,7 +139,9 @@ def window_reverse(windows: torch.Tensor, window: int, height: int, width: int) 
     return x.view(batch, height, width, channels)
 
 
-def _region_labels(height: int, width: int, window: int, shift: int, device: torch.device) -> torch.Tensor:
+def _region_labels(
+    height: int, width: int, window: int, shift: int, device: torch.device
+) -> torch.Tensor:
     labels = torch.zeros(height, width, device=device)
     if shift <= 0:
         return labels
@@ -257,7 +260,9 @@ class WindowBlock(nn.Module):
         cos, sin = build_rope2d(padded_h, padded_w, self.attn.head_dim, x.device, x.dtype)
         # L'indice resta in float32: in float16 gli interi oltre 2048 non sono esatti.
         index = torch.arange(padded_h * padded_w, device=x.device, dtype=torch.float32)
-        index_windows = window_partition(index.view(1, padded_h, padded_w, 1), window).squeeze(-1).long()
+        index_windows = (
+            window_partition(index.view(1, padded_h, padded_w, 1), window).squeeze(-1).long()
+        )
         cos_win = cos[index_windows]
         sin_win = sin[index_windows]
 
@@ -300,7 +305,9 @@ class GlobalBlock(nn.Module):
         batch, height, width, channels = x.shape
         hidden = self.norm1(x, cond).view(batch, height * width, channels)
         cos, sin = build_rope2d(height, width, self.attn.head_dim, x.device, x.dtype)
-        attended = self.attn.attend(hidden, cos.unsqueeze(0).unsqueeze(0), sin.unsqueeze(0).unsqueeze(0), None)
+        attended = self.attn.attend(
+            hidden, cos.unsqueeze(0).unsqueeze(0), sin.unsqueeze(0).unsqueeze(0), None
+        )
         x = x + attended.view(batch, height, width, channels)
         return x + self.ffn(self.norm2(x, cond))
 
@@ -332,6 +339,8 @@ class Upsample(nn.Module):
 def sinusoidal_embedding(values: torch.Tensor, dim: int) -> torch.Tensor:
     """Embedding sinusoidale di uno scalare per campione, usato per il rumore FGN."""
     half = dim // 2
-    freqs = torch.exp(-math.log(10000.0) * torch.arange(half, device=values.device, dtype=torch.float32) / half)
+    freqs = torch.exp(
+        -math.log(10000.0) * torch.arange(half, device=values.device, dtype=torch.float32) / half
+    )
     angles = values.float().unsqueeze(-1) * freqs
     return torch.cat([angles.sin(), angles.cos()], dim=-1).to(values.dtype)

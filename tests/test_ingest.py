@@ -1,4 +1,4 @@
-﻿"""Test dell'ingestione GRIB -> Zarr.
+"""Test dell'ingestione GRIB -> Zarr.
 
 Le funzioni che manipolano la struttura temporale sono collaudate su dataset sintetici
 costruiti in memoria, che riproducono la forma reale dei file ERA5 verificata sui GRIB

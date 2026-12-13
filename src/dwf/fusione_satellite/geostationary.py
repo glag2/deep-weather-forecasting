@@ -53,11 +53,11 @@ class RegularGrid:
 
     @property
     def height(self) -> int:
-        return int(round((self.north - self.south) / self.step)) + 1
+        return round((self.north - self.south) / self.step) + 1
 
     @property
     def width(self) -> int:
-        return int(round((self.east - self.west) / self.step)) + 1
+        return round((self.east - self.west) / self.step) + 1
 
     @property
     def n_cells(self) -> int:
@@ -134,7 +134,9 @@ def block_lonlat(
     )
     valid = discriminant >= 0.0
 
-    distance = (altitude * cos_x * cos_y - np.sqrt(np.where(valid, discriminant, 0.0))) / denominator
+    distance = (
+        altitude * cos_x * cos_y - np.sqrt(np.where(valid, discriminant, 0.0))
+    ) / denominator
 
     s1 = altitude - distance * cos_x * cos_y
     s2 = distance * sin_x * cos_y

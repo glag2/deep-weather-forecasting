@@ -17,7 +17,6 @@ from urllib.parse import urlparse
 
 import requests
 import xarray as xr
-
 from raccogli_prove_pubbliche import _attendi_e_verifica_robots
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,7 +70,9 @@ def _netcdf_metadata(sample_path: Path) -> dict[str, object]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--url", default=DEFAULT_URL, help="URL for one RprelimD daily NetCDF asset.")
+    parser.add_argument(
+        "--url", default=DEFAULT_URL, help="URL for one RprelimD daily NetCDF asset."
+    )
     asset_url = parser.parse_args().url
     parsed_url = urlparse(asset_url)
     if (
@@ -177,7 +178,9 @@ def main() -> None:
         evidence["request_elapsed_seconds"] = round(time.perf_counter() - started, 3)
         evidence["sample_deleted"] = not sample_path.exists()
         proof_dir.mkdir(parents=True, exist_ok=True)
-        proof_path.write_text(json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        proof_path.write_text(
+            json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
+        )
         if created_sample_dir and not any(sample_dir.iterdir()):
             sample_dir.rmdir()
 

@@ -1,4 +1,5 @@
 """Test della geometria solare deterministica."""
+
 from datetime import UTC, datetime, timedelta, timezone
 from math import asin, degrees
 
@@ -57,7 +58,7 @@ def test_grid_shape_and_physical_bounds_are_preserved() -> None:
 
     assert cos_zenith.shape == (3, 4)
     assert toa.shape == (3, 4)
-    assert np.all((-1.0 <= cos_zenith) & (cos_zenith <= 1.0))
+    assert np.all((cos_zenith >= -1.0) & (cos_zenith <= 1.0))
     assert np.all(toa >= 0.0)
 
 
@@ -110,7 +111,7 @@ def test_complete_leap_year_calendar_is_finite_and_physically_bounded() -> None:
         assert toa.shape == (len(latitudes), len(longitudes))
         assert np.all(np.isfinite(cos_zenith))
         assert np.all(np.isfinite(toa))
-        assert np.all((-1.0 <= cos_zenith) & (cos_zenith <= 1.0))
+        assert np.all((cos_zenith >= -1.0) & (cos_zenith <= 1.0))
         assert np.all(toa >= 0.0)
 
     assert min(declinations) < -0.40
@@ -128,13 +129,13 @@ def test_complete_leap_year_calendar_is_finite_and_physically_bounded() -> None:
     ],
 )
 def test_matches_usno_geocentric_references(
-    moment: datetime, latitude: float, longitude: float, expected_declination: float, expected_altitude: float
+    moment: datetime,
+    latitude: float,
+    longitude: float,
+    expected_declination: float,
+    expected_altitude: float,
 ) -> None:
-    declination, cos_zenith, _ = solar_geometry(
-        moment, np.array([latitude]), np.array([longitude])
-    )
+    declination, cos_zenith, _ = solar_geometry(moment, np.array([latitude]), np.array([longitude]))
 
     assert degrees(declination) == pytest.approx(expected_declination, abs=0.01)
-    assert degrees(asin(float(cos_zenith[0, 0]))) == pytest.approx(
-        expected_altitude, abs=0.01
-    )
+    assert degrees(asin(float(cos_zenith[0, 0]))) == pytest.approx(expected_altitude, abs=0.01)

@@ -167,9 +167,7 @@ COPERTURA_NOMINALE = 0.90
 Z_NOVANTA = 1.6448536269514722
 
 
-def incertezza_dichiarata(
-    sigma: np.ndarray, errore: np.ndarray, scala: float
-) -> dict[str, float]:
+def incertezza_dichiarata(sigma: np.ndarray, errore: np.ndarray, scala: float) -> dict[str, float]:
     """Giudica l'incertezza che il modello dichiara, invece di ignorarla.
 
     Il progetto promette una previsione che dice quanto e' sicura, e senza queste metriche
@@ -217,9 +215,7 @@ def brier_score(probability: np.ndarray, outcome: np.ndarray) -> float:
     return float(np.mean((probability - outcome) ** 2))
 
 
-def gaussian_metrics(
-    mean: np.ndarray, target: np.ndarray, sigma: np.ndarray
-) -> dict[str, float]:
+def gaussian_metrics(mean: np.ndarray, target: np.ndarray, sigma: np.ndarray) -> dict[str, float]:
     """Metriche in spazio normalizzato per una testa gaussiana."""
     error = np.asarray(mean, dtype=np.float64) - np.asarray(target, dtype=np.float64)
     safe_sigma = np.clip(np.asarray(sigma, dtype=np.float64), np.finfo(np.float64).tiny, None)
@@ -232,9 +228,7 @@ def gaussian_metrics(
     }
 
 
-def brier_skill_score(
-    probability: np.ndarray, outcome: np.ndarray, reference: np.ndarray
-) -> float:
+def brier_skill_score(probability: np.ndarray, outcome: np.ndarray, reference: np.ndarray) -> float:
     """Miglioramento relativo del Brier rispetto a una previsione di riferimento.
 
     Vale 1 per una previsione perfetta, 0 se equivale al riferimento e negativo se
@@ -407,9 +401,9 @@ def collect_predictions(
         predizioni_gaussiane = {
             variabile: (
                 layout.select(previsione, variabile, "mean")[0].numpy(),
-                torch.exp(
-                    0.5 * soft_clamp(layout.select(previsione, variabile, "log_var"))
-                )[0].numpy(),
+                torch.exp(0.5 * soft_clamp(layout.select(previsione, variabile, "log_var")))[
+                    0
+                ].numpy(),
                 campione[f"target_{variabile}"].numpy(),
             )
             for variabile in gaussiane
@@ -418,12 +412,10 @@ def collect_predictions(
         media = layout.select(previsione, "t2m", "mean")[0].numpy()
         # La testa dichiara la log-varianza: la deviazione standard e' cio' che si puo'
         # confrontare con l'errore vero, perche' ha le sue stesse unita'.
-        deviazione = torch.exp(
-            0.5 * soft_clamp(layout.select(previsione, "t2m", "log_var"))
-        )[0].numpy()
-        probabilita = torch.sigmoid(
-            layout.select(previsione, "tp", "occurrence_logit")
-        )[0].numpy()
+        deviazione = torch.exp(0.5 * soft_clamp(layout.select(previsione, "t2m", "log_var")))[
+            0
+        ].numpy()
+        probabilita = torch.sigmoid(layout.select(previsione, "tp", "occurrence_logit"))[0].numpy()
 
         bersaglio_t2m = campione["target_t2m"].numpy()
         bersaglio_tp = campione["target_tp_occurrence"].numpy()
@@ -451,7 +443,11 @@ def collect_predictions(
             t2m_pred.append(media[slot].reshape(-1)[scelti])
             t2m_sigma.append(deviazione[slot].reshape(-1)[scelti])
             t2m_vero.append(bersaglio_t2m[slot].reshape(-1)[scelti])
-            for variabile, (media_gaussiana, sigma_gaussiana, bersaglio_gaussiano) in predizioni_gaussiane.items():
+            for variabile, (
+                media_gaussiana,
+                sigma_gaussiana,
+                bersaglio_gaussiano,
+            ) in predizioni_gaussiane.items():
                 accumulo = gaussiane[variabile]
                 accumulo["mean"].append(media_gaussiana[slot].reshape(-1)[scelti])
                 accumulo["sigma"].append(sigma_gaussiana[slot].reshape(-1)[scelti])
@@ -549,10 +545,15 @@ def metrics_table(
         )
         righe.append(
             {
-                "model": model, "split": split, "fold": fold, "variable": "t2m",
+                "model": model,
+                "split": split,
+                "fold": fold,
+                "variable": "t2m",
                 "lead_slot": -1 if scadenza is None else scadenza,
                 "month": -1 if mese is None else mese,
-                "metric": "mae_celsius", "value": mae, "n_values": int(selezione.sum()),
+                "metric": "mae_celsius",
+                "value": mae,
+                "n_values": int(selezione.sum()),
             }
         )
         if prediction.t2m_sigma is not None:
@@ -561,10 +562,14 @@ def metrics_table(
             ).items():
                 righe.append(
                     {
-                        "model": model, "split": split, "fold": fold, "variable": "t2m",
+                        "model": model,
+                        "split": split,
+                        "fold": fold,
+                        "variable": "t2m",
                         "lead_slot": -1 if scadenza is None else scadenza,
                         "month": -1 if mese is None else mese,
-                        "metric": nome, "value": valore,
+                        "metric": nome,
+                        "value": valore,
                         "n_values": int(selezione.sum()),
                     }
                 )
@@ -579,9 +584,7 @@ def metrics_table(
                 # t2m conserva RMSE e MAE storici in gradi; per gli altri campi la
                 # scala normalizzata evita di inventare unita' per trasformazioni diverse.
                 if variabile == "t2m":
-                    valori_gaussiani = {
-                        "nll_normalized": valori_gaussiani["nll_normalized"]
-                    }
+                    valori_gaussiani = {"nll_normalized": valori_gaussiani["nll_normalized"]}
                 for nome, valore in valori_gaussiani.items():
                     righe.append(
                         {
@@ -599,16 +602,23 @@ def metrics_table(
 
         righe.append(
             {
-                "model": model, "split": split, "fold": fold, "variable": "tp",
+                "model": model,
+                "split": split,
+                "fold": fold,
+                "variable": "tp",
                 "lead_slot": -1 if scadenza is None else scadenza,
                 "month": -1 if mese is None else mese,
-                "metric": "brier", "value": brier_score(probabilita, occorrenza),
+                "metric": "brier",
+                "value": brier_score(probabilita, occorrenza),
                 "n_values": int(selezione.sum()),
             }
         )
         righe.append(
             {
-                "model": model, "split": split, "fold": fold, "variable": "tp",
+                "model": model,
+                "split": split,
+                "fold": fold,
+                "variable": "tp",
                 "lead_slot": -1 if scadenza is None else scadenza,
                 "month": -1 if mese is None else mese,
                 "metric": "brier_skill_score",
@@ -618,10 +628,14 @@ def metrics_table(
         )
         righe.append(
             {
-                "model": model, "split": split, "fold": fold, "variable": "tp",
+                "model": model,
+                "split": split,
+                "fold": fold,
+                "variable": "tp",
                 "lead_slot": -1 if scadenza is None else scadenza,
                 "month": -1 if mese is None else mese,
-                "metric": "base_rate", "value": float(occorrenza.mean()),
+                "metric": "base_rate",
+                "value": float(occorrenza.mean()),
                 "n_values": int(selezione.sum()),
             }
         )
@@ -644,10 +658,14 @@ def metrics_table(
             for nome, valore in valori.items():
                 righe.append(
                     {
-                        "model": model, "split": split, "fold": fold, "variable": variabile,
+                        "model": model,
+                        "split": split,
+                        "fold": fold,
+                        "variable": variabile,
                         "lead_slot": -1 if scadenza is None else scadenza,
                         "month": -1 if mese is None else mese,
-                        "metric": nome, "value": float(valore),
+                        "metric": nome,
+                        "value": float(valore),
                         "n_values": int(selezione.sum()),
                     }
                 )
@@ -665,10 +683,15 @@ def metrics_table(
             def registra_quantita(nome: str, valore: float, conteggio: int) -> None:
                 righe.append(
                     {
-                        "model": model, "split": split, "fold": fold, "variable": "tp",
+                        "model": model,
+                        "split": split,
+                        "fold": fold,
+                        "variable": "tp",
                         "lead_slot": -1 if scadenza is None else scadenza,
                         "month": -1 if mese is None else mese,
-                        "metric": nome, "value": float(valore), "n_values": conteggio,
+                        "metric": nome,
+                        "value": float(valore),
+                        "n_values": conteggio,
                     }
                 )
 
@@ -698,19 +721,27 @@ def metrics_table(
             neve_occ = prediction.snow_occurrence[selezione]
             righe.append(
                 {
-                    "model": model, "split": split, "fold": fold, "variable": "sf",
+                    "model": model,
+                    "split": split,
+                    "fold": fold,
+                    "variable": "sf",
                     "lead_slot": -1 if scadenza is None else scadenza,
                     "month": -1 if mese is None else mese,
-                    "metric": "brier", "value": brier_score(neve_prob, neve_occ),
+                    "metric": "brier",
+                    "value": brier_score(neve_prob, neve_occ),
                     "n_values": int(selezione.sum()),
                 }
             )
             righe.append(
                 {
-                    "model": model, "split": split, "fold": fold, "variable": "sf",
+                    "model": model,
+                    "split": split,
+                    "fold": fold,
+                    "variable": "sf",
                     "lead_slot": -1 if scadenza is None else scadenza,
                     "month": -1 if mese is None else mese,
-                    "metric": "base_rate", "value": float(neve_occ.mean()),
+                    "metric": "base_rate",
+                    "value": float(neve_occ.mean()),
                     "n_values": int(selezione.sum()),
                 }
             )
@@ -798,9 +829,7 @@ def persistence_baseline(
         bersaglio_tp = (finestra["tp"][dataset.input_slots :] > soglia).astype(np.float32)
         # Sull'intensita' la persistenza e' l'intensita' osservata alla scadenza di
         # riferimento, nelle stesse unita' normalizzate in cui la prevede il modello.
-        bersaglio_quantita = dataset.stats.normalize(
-            "tp", finestra["tp"][dataset.input_slots :]
-        )
+        bersaglio_quantita = dataset.stats.normalize("tp", finestra["tp"][dataset.input_slots :])
 
         if ha_neve:
             bersaglio_neve = occorrenza_neve(
@@ -824,9 +853,7 @@ def persistence_baseline(
             tp_quantita.append(riferimento_quantita.reshape(-1)[scelti])
             tp_quantita_vera.append(bersaglio_quantita[slot].reshape(-1)[scelti])
             if ha_neve:
-                riferimento_neve = occorrenza_neve(
-                    finestra["tp"][origine], finestra["sf"][origine]
-                )
+                riferimento_neve = occorrenza_neve(finestra["tp"][origine], finestra["sf"][origine])
                 neve_prob.append(riferimento_neve.reshape(-1)[scelti])
                 neve_occ.append(bersaglio_neve[slot].reshape(-1)[scelti])
             mesi.append(np.full(scelti.size, istante.month, dtype=np.int16))

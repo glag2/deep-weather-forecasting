@@ -234,7 +234,14 @@ def initialize_store(config: Config, *, overwrite: bool = False) -> Path:
     )
 
     destinazione.parent.mkdir(parents=True, exist_ok=True)
-    dataset.to_zarr(destinazione, mode="w", consolidated=True, zarr_format=2, write_empty_chunks=False, compute=False)
+    dataset.to_zarr(
+        destinazione,
+        mode="w",
+        consolidated=True,
+        zarr_format=2,
+        write_empty_chunks=False,
+        compute=False,
+    )
     return destinazione
 
 
@@ -268,13 +275,10 @@ def read_instantaneous(
         check_grid(dataset, config)
         richiesti = as_naive_utc(tempi)
         disponibili = pd.to_datetime(dataset.time.values)
-        mancanti = [
-            str(momento) for momento in richiesti if momento not in disponibili.values
-        ]
+        mancanti = [str(momento) for momento in richiesti if momento not in disponibili.values]
         if mancanti:
             raise IngestError(
-                f"{percorso.name}: mancano {len(mancanti)} istanti richiesti, "
-                f"primi: {mancanti[:3]}"
+                f"{percorso.name}: mancano {len(mancanti)} istanti richiesti, primi: {mancanti[:3]}"
             )
         selezione = dataset.sel(time=richiesti)
         return {
@@ -331,9 +335,7 @@ def read_pressure(
             check_grid(dataset, config)
             check_pressure_level(dataset, livello, percorso.name)
             disponibili = pd.to_datetime(dataset.time.values)
-            mancanti = [
-                str(momento) for momento in richiesti if momento not in disponibili.values
-            ]
+            mancanti = [str(momento) for momento in richiesti if momento not in disponibili.values]
             if mancanti:
                 raise IngestError(
                     f"{percorso.name}: mancano {len(mancanti)} istanti richiesti, "
@@ -348,9 +350,7 @@ def read_pressure(
                         f"({nome_cds}). Presenti: {sorted(selezione.data_vars)}"
                     )
                 interno = pressure_spec(nome_cds, livello).short_name
-                risultato[interno] = np.asarray(
-                    selezione[short_grib].values, dtype=np.float32
-                )
+                risultato[interno] = np.asarray(selezione[short_grib].values, dtype=np.float32)
     return risultato
 
 
@@ -462,9 +462,7 @@ def read_accumulated(
     if any(istante < inizio_mese for finestra in finestre for istante in finestra):
         precedente = inizio_mese - pd.DateOffset(months=1)
         serie.append(_hourly_accumulated(config, precedente.year, precedente.month))
-    return sum_accumulation_windows(
-        serie, finestre, f"accumulated_{year:04d}-{month:02d}.grib"
-    )
+    return sum_accumulation_windows(serie, finestre, f"accumulated_{year:04d}-{month:02d}.grib")
 
 
 def spec_by_cds_name_safe(short_name: str) -> Any:
@@ -506,9 +504,7 @@ def ingest_month(config: Config, year: int, month: int) -> MonthResult:
     if config.variables.instantaneous:
         campi.update(read_instantaneous(config, year, month, tempi))
     if config.variables.accumulated:
-        campi.update(
-            read_accumulated(config, year, month, tempi, config.time.accum_alignment)
-        )
+        campi.update(read_accumulated(config, year, month, tempi, config.time.accum_alignment))
     if config.variables.pressure:
         campi.update(read_pressure(config, year, month, tempi))
 
@@ -579,9 +575,7 @@ def build_catalogue(
         [(momento.year, momento.month) in ingested for momento in tempi], dtype=bool
     )
     if stats is not None and stats.height:
-        con_nan = set(
-            stats.filter(pl.col("n_nan") > 0).get_column("slot_index").unique().to_list()
-        )
+        con_nan = set(stats.filter(pl.col("n_nan") > 0).get_column("slot_index").unique().to_list())
         for indice in con_nan:
             utilizzabile[indice] = False
 
@@ -645,8 +639,7 @@ def primo_slot_addestrabile(config: Config) -> int:
     liberi = np.flatnonzero(~escluso)
     if liberi.size == 0:
         raise IngestError(
-            "Il periodo escluso copre tutto l'archivio: non resterebbe nulla su cui "
-            "addestrare"
+            "Il periodo escluso copre tutto l'archivio: non resterebbe nulla su cui addestrare"
         )
     return int(liberi[0])
 

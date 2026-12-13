@@ -118,9 +118,7 @@ class LettoreFinto:
         return {nome: valori[start : start + length] for nome, valori in self._dati.items()}
 
 
-def dataset_finto(
-    config: Config, layout: InputLayout, **kwargs
-) -> WeatherWindowDataset:
+def dataset_finto(config: Config, layout: InputLayout, **kwargs) -> WeatherWindowDataset:
     lettore = LettoreFinto(layout)
     parametri = {"crop_size": None, "crops_per_window": 1, "seed": 0}
     parametri.update(kwargs)
@@ -174,9 +172,7 @@ def test_la_maschera_della_quantita_coincide_con_l_occorrenza(
     assert torch.equal(bersagli["mask_tp_amount"], bersagli["target_tp_occurrence"])
 
 
-def test_la_frazione_di_neve_resta_in_zero_uno(
-    config: Config, layout: InputLayout
-) -> None:
+def test_la_frazione_di_neve_resta_in_zero_uno(config: Config, layout: InputLayout) -> None:
     """I GRIB impacchettano `tp` e `sf` su griglie diverse e il rapporto puo' superare 1."""
     pioggia = np.array([[[0.001, 0.001]]], dtype=np.float32)
     neve = np.array([[[0.00104, 0.0005]]], dtype=np.float32)  # il primo eccede tp
@@ -188,9 +184,7 @@ def test_la_frazione_di_neve_resta_in_zero_uno(
     assert float(frazione.flatten()[0]) == 1.0
 
 
-def test_la_frazione_e_definita_solo_sopra_la_soglia(
-    config: Config, layout: InputLayout
-) -> None:
+def test_la_frazione_e_definita_solo_sopra_la_soglia(config: Config, layout: InputLayout) -> None:
     """Sotto la soglia il rapporto sarebbe dominato dal rumore di quantizzazione."""
     pioggia = np.array([[[1e-8, 0.01]]], dtype=np.float32)
     neve = np.array([[[1e-8, 0.005]]], dtype=np.float32)
@@ -201,13 +195,9 @@ def test_la_frazione_e_definita_solo_sopra_la_soglia(
     assert torch.isfinite(bersagli["target_sf_fraction"]).all()
 
 
-def test_una_variabile_target_mancante_e_segnalata(
-    config: Config, layout: InputLayout
-) -> None:
+def test_una_variabile_target_mancante_e_segnalata(config: Config, layout: InputLayout) -> None:
     with pytest.raises(DatasetError, match="Manca la variabile target"):
-        build_targets(
-            target_specs(config), {"t2m": np.zeros((1, 1, 1))}, stats_neutre(layout)
-        )
+        build_targets(target_specs(config), {"t2m": np.zeros((1, 1, 1))}, stats_neutre(layout))
 
 
 # --------------------------------------------------------------------------- #
@@ -230,9 +220,7 @@ def test_il_campione_e_finito(config: Config, layout: InputLayout) -> None:
             assert torch.isfinite(valore).all(), nome
 
 
-def test_input_e_bersagli_non_si_sovrappongono(
-    config: Config, layout: InputLayout
-) -> None:
+def test_input_e_bersagli_non_si_sovrappongono(config: Config, layout: InputLayout) -> None:
     """Se i bersagli entrassero nell'input il modello leggerebbe la risposta."""
     dataset = dataset_finto(config, layout)
     campione = dataset[0]
@@ -261,14 +249,10 @@ def test_senza_finestre_ammesse_il_dataset_non_si_costruisce(
     config: Config, layout: InputLayout
 ) -> None:
     with pytest.raises(DatasetError, match="Nessuna finestra ammessa"):
-        WeatherWindowDataset(
-            config, layout, stats_neutre(layout), [], LettoreFinto(layout)
-        )
+        WeatherWindowDataset(config, layout, stats_neutre(layout), [], LettoreFinto(layout))
 
 
-def test_piu_ritagli_chiedono_la_stessa_finestra(
-    config: Config, layout: InputLayout
-) -> None:
+def test_piu_ritagli_chiedono_la_stessa_finestra(config: Config, layout: InputLayout) -> None:
     """E' cio' che rende efficace la cache del lettore, e quindi ammortizza la
     lettura, che la misura indica come costo dominante."""
     dataset = dataset_finto(config, layout, crop_size=8, crops_per_window=4)
@@ -277,9 +261,7 @@ def test_piu_ritagli_chiedono_la_stessa_finestra(
     assert len(set(dataset.reader.richieste)) == 1
 
 
-def test_finestre_diverse_chiedono_letture_diverse(
-    config: Config, layout: InputLayout
-) -> None:
+def test_finestre_diverse_chiedono_letture_diverse(config: Config, layout: InputLayout) -> None:
     dataset = dataset_finto(config, layout, crop_size=8, crops_per_window=2)
     dataset[0]
     dataset[2]
@@ -295,9 +277,7 @@ def test_i_ritagli_della_stessa_finestra_sono_in_posizioni_diverse(
     assert len(set(primi)) > 1
 
 
-def test_la_lunghezza_tiene_conto_dei_ritagli(
-    config: Config, layout: InputLayout
-) -> None:
+def test_la_lunghezza_tiene_conto_dei_ritagli(config: Config, layout: InputLayout) -> None:
     dataset = dataset_finto(config, layout, crop_size=8, crops_per_window=3)
     assert len(dataset) == 3 * 3
 
@@ -485,9 +465,7 @@ def test_il_lettore_sopravvive_alla_serializzazione(config: Config) -> None:
     from dwf.data.dataset import ZarrWindowReader
 
     n_slot, altezza, larghezza = 6, 4, 5
-    istanti = [
-        datetime(2024, 1, 1, 6, tzinfo=UTC) + timedelta(hours=6 * i) for i in range(n_slot)
-    ]
+    istanti = [datetime(2024, 1, 1, 6, tzinfo=UTC) + timedelta(hours=6 * i) for i in range(n_slot)]
     store = xr.Dataset(
         {
             "t2m": (
@@ -502,7 +480,12 @@ def test_il_lettore_sopravvive_alla_serializzazione(config: Config) -> None:
             "slot": np.arange(n_slot, dtype=np.int32),
             "latitude": np.linspace(50.0, 47.0, altezza).astype(np.float32),
             "longitude": np.linspace(5.0, 9.0, larghezza).astype(np.float32),
-            "valid_time": ("slot", np.array([istante.replace(tzinfo=None) for istante in istanti], dtype="datetime64[ns]")),
+            "valid_time": (
+                "slot",
+                np.array(
+                    [istante.replace(tzinfo=None) for istante in istanti], dtype="datetime64[ns]"
+                ),
+            ),
         },
     )
     percorso = config.zarr_path
@@ -531,14 +514,25 @@ def test_il_lettore_legge_nuvole_e_neve_da_satellite(tmp_path: Path) -> None:
     from dwf.data.dataset import ZarrWindowReader
 
     n_slot, altezza, larghezza = 8, 3, 4
-    tempi = np.array("2024-01-01T00", dtype="datetime64[ns]") + np.arange(n_slot) * np.timedelta64(6, "h")
+    tempi = np.array("2024-01-01T00", dtype="datetime64[ns]") + np.arange(n_slot) * np.timedelta64(
+        6, "h"
+    )
     griglia = {
         "latitude": np.linspace(50.0, 49.5, altezza).astype(np.float32),
         "longitude": np.linspace(5.0, 5.75, larghezza).astype(np.float32),
     }
     xr.Dataset(
-        {"t2m": (("slot", "latitude", "longitude"), np.full((n_slot, altezza, larghezza), 270.0, dtype=np.float32))},
-        coords={"slot": np.arange(n_slot, dtype=np.int32), "valid_time": ("slot", tempi), **griglia},
+        {
+            "t2m": (
+                ("slot", "latitude", "longitude"),
+                np.full((n_slot, altezza, larghezza), 270.0, dtype=np.float32),
+            )
+        },
+        coords={
+            "slot": np.arange(n_slot, dtype=np.int32),
+            "valid_time": ("slot", tempi),
+            **griglia,
+        },
     ).to_zarr(tmp_path / "era5.zarr", consolidated=True, zarr_format=2)
     xr.Dataset(
         {"lsm": (("latitude", "longitude"), np.ones((altezza, larghezza), dtype=np.float32))},
@@ -556,8 +550,11 @@ def test_il_lettore_legge_nuvole_e_neve_da_satellite(tmp_path: Path) -> None:
             "osservato": (("slot",), osservato),
         },
         coords={
-            "slot": np.arange(n_slot, dtype=np.int32), "valid_time": ("slot", tempi),
-            "classe": np.array(["sereno_acqua", "sereno_terra", "nuvola", "senza_dato"], dtype=object),
+            "slot": np.arange(n_slot, dtype=np.int32),
+            "valid_time": ("slot", tempi),
+            "classe": np.array(
+                ["sereno_acqua", "sereno_terra", "nuvola", "senza_dato"], dtype=object
+            ),
             **griglia,
         },
     ).to_zarr(tmp_path / "nuvole.zarr", consolidated=True, zarr_format=2)
@@ -568,16 +565,24 @@ def test_il_lettore_legge_nuvole_e_neve_da_satellite(tmp_path: Path) -> None:
     neve[4], sereno[4] = 60, 80  # 29/12 sereno
     neve[5], sereno[5] = 5, 20  # 30/12 nuvoloso
     xr.Dataset(
-        {"neve": (("giorno", "latitude", "longitude"), neve), "sereno": (("giorno", "latitude", "longitude"), sereno)},
+        {
+            "neve": (("giorno", "latitude", "longitude"), neve),
+            "sereno": (("giorno", "latitude", "longitude"), sereno),
+        },
         coords={"giorno": giorni, **griglia},
     ).to_zarr(
-        tmp_path / "neve.zarr", consolidated=True, zarr_format=2,
+        tmp_path / "neve.zarr",
+        consolidated=True,
+        zarr_format=2,
         encoding={"neve": {"_FillValue": 255}, "sereno": {"_FillValue": 255}},
     )
 
     lettore = ZarrWindowReader(
-        tmp_path / "era5.zarr", ["t2m"], static_path=tmp_path / "statico.zarr",
-        static_variables=["lsm"], nuvole_path=tmp_path / "nuvole.zarr",
+        tmp_path / "era5.zarr",
+        ["t2m"],
+        static_path=tmp_path / "statico.zarr",
+        static_variables=["lsm"],
+        nuvole_path=tmp_path / "nuvole.zarr",
         neve_path=tmp_path / "neve.zarr",
     )
     nuvole = pickle.loads(pickle.dumps(lettore)).read_window(0, 4)["nuvole_sat"]
@@ -611,12 +616,18 @@ def test_lettore_con_le_stazioni(tmp_path: Path) -> None:
     temperatura_era5 = np.full((n_slot, altezza, larghezza), 270.0, dtype=np.float32)
     xr.Dataset(
         {"t2m": (("slot", "latitude", "longitude"), temperatura_era5)},
-        coords={"slot": np.arange(n_slot, dtype=np.int32), "valid_time": ("slot", tempi),
-                "latitude": latitudini, "longitude": longitudini},
+        coords={
+            "slot": np.arange(n_slot, dtype=np.int32),
+            "valid_time": ("slot", tempi),
+            "latitude": latitudini,
+            "longitude": longitudini,
+        },
     ).to_zarr(tmp_path / "era5.zarr", consolidated=True, zarr_format=2)
     celle = assegna_celle(
         [Stazione("rete", "1", "uno", 49.75, 5.25, 500.0)],
-        latitudini, longitudini, np.zeros((altezza, larghezza)),
+        latitudini,
+        longitudini,
+        np.zeros((altezza, larghezza)),
     )
     istanti = list(pd.DatetimeIndex(tempi).to_pydatetime())
     valori = {"t2m": np.arange(n_slot, dtype=np.float32)[:, None], "tp6": np.full((n_slot, 1), 4.0)}
@@ -652,9 +663,7 @@ def _con_stazioni(config: Config, spente: float) -> tuple[Config, InputLayout]:
     return acceso, InputLayout.from_config(acceso)
 
 
-def _dataset_con_stazioni(
-    config: Config, layout: InputLayout, **kwargs
-) -> WeatherWindowDataset:
+def _dataset_con_stazioni(config: Config, layout: InputLayout, **kwargs) -> WeatherWindowDataset:
     from dwf.data.features import STAZIONI_T2M, STAZIONI_TP
 
     lettore = LettoreFinto(layout)
@@ -667,9 +676,7 @@ def _dataset_con_stazioni(
     parametri.update(kwargs)
     # Come `dataset_finto`: niente inizi con l'ultimo slot d'ingresso alle 00, ora non configurata.
     inizi = [inizio for inizio in range(28) if inizio % 4 != 3]
-    return WeatherWindowDataset(
-        config, layout, stats_neutre(layout), inizi, lettore, **parametri
-    )
+    return WeatherWindowDataset(config, layout, stats_neutre(layout), inizi, lettore, **parametri)
 
 
 def test_le_stazioni_si_spengono_a_caso_per_cella_solo_in_addestramento(config: Config) -> None:
@@ -859,7 +866,9 @@ def test_le_stazioni_puntuali_viaggiano_come_token_e_si_spengono_solo_in_addestr
     lettore = LettoreConPunti(layout)
     valori = lettore.stazioni_punti(inizi[2], acceso.windows.input_slots)
     atteso = token_stazioni(
-        valori["staz_t2m"], valori["staz_tp"], lettore.metadati_stazioni_punti,
+        valori["staz_t2m"],
+        valori["staz_tp"],
+        lettore.metadati_stazioni_punti,
         stats_neutre(layout),
     )
     campione = validazione[2]
@@ -907,9 +916,7 @@ def differenze_finte(percorso: Path, n_istanti: int = 120, lunghezza: int = 21):
             "longitude": np.linspace(-40.0, 60.0, 14),
         },
     ).to_zarr(percorso, consolidated=True, zarr_format=2)
-    return LettoreDifferenzeIfs(
-        percorso, lunghezza=lunghezza, forma=(12, 14), ore=(0, 6, 12, 18)
-    )
+    return LettoreDifferenzeIfs(percorso, lunghezza=lunghezza, forma=(12, 14), ore=(0, 6, 12, 18))
 
 
 def test_le_differenze_ifs_toccano_solo_gli_ingressi_di_addestramento(
@@ -997,9 +1004,7 @@ def test_le_differenze_ifs_usano_il_giorno_del_primo_slot_e_la_sigma_della_confi
     differenze.sequenza = spia
     stagionale = config.model_copy(
         update={
-            "training": config.training.model_copy(
-                update={"differenze_ifs_stagione_giorni": 30.0}
-            )
+            "training": config.training.model_copy(update={"differenze_ifs_stagione_giorni": 30.0})
         }
     )
     for configurazione, sigma in ((config, 0.0), (stagionale, 30.0)):
@@ -1055,9 +1060,7 @@ class TestPeriodoEscluso:
     def _config(self, config: Config, inizio: str | None, fine: str | None) -> Config:
         return config.model_copy(
             update={
-                "windows": config.windows.model_copy(
-                    update={"input_slots": 3, "output_slots": 2}
-                ),
+                "windows": config.windows.model_copy(update={"input_slots": 3, "output_slots": 2}),
                 "split": config.split.model_copy(
                     update={"holdout_start": inizio, "holdout_end": fine}
                 ),
@@ -1092,9 +1095,7 @@ class TestPeriodoEscluso:
         config.tables_dir.mkdir(parents=True, exist_ok=True)
         _scrivi_catalogo(config, [True] * 30)
 
-        inizi = sample_starts(
-            self._config(config, "2024-01-05", "2024-01-06"), 0, HOLDOUT_SPLIT
-        )
+        inizi = sample_starts(self._config(config, "2024-01-05", "2024-01-06"), 0, HOLDOUT_SPLIT)
 
         # Dentro 16..23 stanno per intero solo le finestre che partono da 16 a 19.
         assert inizi == [16, 17, 18, 19]
@@ -1304,9 +1305,7 @@ def test_una_testa_senza_componente_ancorabile_viene_rifiutata(config: Config) -
     uscita = OutputLayout.from_targets(config.targets, config.windows.output_slots)
     previsione = torch.zeros(1, uscita.total_channels, 3, 3)
     with pytest.raises(ValueError, match="ancorabil"):
-        uscita.apply_anchor(
-            previsione, {"sf": torch.zeros(1, config.windows.output_slots, 3, 3)}
-        )
+        uscita.apply_anchor(previsione, {"sf": torch.zeros(1, config.windows.output_slots, 3, 3)})
 
 
 # --------------------------------------------------------------------------- #
@@ -1495,9 +1494,7 @@ def test_un_lotto_puo_attingere_da_piu_finestre() -> None:
 
 
 def test_una_sola_finestra_per_lotto_resta_il_comportamento_predefinito() -> None:
-    campionatore = WindowBatchSampler(
-        n_windows=3, crops_per_window=4, batch_size=4, shuffle=False
-    )
+    campionatore = WindowBatchSampler(n_windows=3, crops_per_window=4, batch_size=4, shuffle=False)
 
     for lotto in campionatore:
         assert len({indice // 4 for indice in lotto}) == 1
@@ -1517,8 +1514,12 @@ def test_ogni_ritaglio_compare_una_volta_sola_nel_giro() -> None:
 
 def test_il_tetto_ai_lotti_vale_anche_con_piu_finestre_per_lotto() -> None:
     campionatore = WindowBatchSampler(
-        n_windows=6, crops_per_window=4, batch_size=4, shuffle=False,
-        windows_per_batch=2, max_batches=3,
+        n_windows=6,
+        crops_per_window=4,
+        batch_size=4,
+        shuffle=False,
+        windows_per_batch=2,
+        max_batches=3,
     )
 
     assert len(list(campionatore)) == 3

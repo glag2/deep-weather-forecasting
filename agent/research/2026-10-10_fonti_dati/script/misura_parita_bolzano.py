@@ -15,10 +15,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
-import requests
-
 import misura_campione_bolzano as live
 import misura_storico_bolzano as historical
+import requests
 from raccogli_prove_pubbliche import _attendi_e_verifica_robots
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,7 +37,11 @@ def _parse_timestamp(raw_timestamp: str) -> datetime:
         timestamp = datetime.fromisoformat(raw_timestamp[:-3].strip())
         return timestamp.replace(tzinfo=ROME).astimezone(UTC)
     timestamp = datetime.fromisoformat(raw_timestamp.replace("Z", "+00:00"))
-    return timestamp.replace(tzinfo=ROME).astimezone(UTC) if timestamp.tzinfo is None else timestamp.astimezone(UTC)
+    return (
+        timestamp.replace(tzinfo=ROME).astimezone(UTC)
+        if timestamp.tzinfo is None
+        else timestamp.astimezone(UTC)
+    )
 
 
 def _to_decimal(value: object) -> Decimal | None:
@@ -53,12 +56,18 @@ def _to_decimal(value: object) -> Decimal | None:
     return result
 
 
-def _current_station_value(payload: dict[str, object]) -> tuple[datetime, Decimal | None, list[str]]:
+def _current_station_value(
+    payload: dict[str, object],
+) -> tuple[datetime, Decimal | None, list[str]]:
     stations = payload.get("stations")
     if not isinstance(stations, list):
         raise ValueError("Live feed has no station list.")
     station = next(
-        (item for item in stations if isinstance(item, dict) and item.get("code") == historical.STATION_CODE),
+        (
+            item
+            for item in stations
+            if isinstance(item, dict) and item.get("code") == historical.STATION_CODE
+        ),
         None,
     )
     if station is None:
@@ -75,7 +84,8 @@ def _current_station_value(payload: dict[str, object]) -> tuple[datetime, Decima
         if not isinstance(raw_timestamp, str):
             continue
         candidates = [
-            key for key in statistic
+            key
+            for key in statistic
             if key.casefold() in VALUE_KEYS or key.casefold().endswith("value")
         ]
         if len(candidates) > 1:
@@ -203,7 +213,9 @@ def main() -> None:
                 sample_dir,
                 ca_bundle,
             )
-            current_timestamp, current_value, current_value_fields = _current_station_value(current_payload)
+            current_timestamp, current_value, current_value_fields = _current_station_value(
+                current_payload
+            )
             query_date = current_timestamp.astimezone(ROME).strftime("%Y%m%d")
             historical_payload, historical_proof = _fetch_history(
                 session,
@@ -261,9 +273,11 @@ def main() -> None:
                     else None
                 ),
                 "target_valid_time_found_in_history": found,
-                "both_values_non_missing": current_value is not None and historical_value is not None,
+                "both_values_non_missing": current_value is not None
+                and historical_value is not None,
                 "values_equal": equal,
-                "interpretation": "One station and valid-time comparison is not proof of complete archive/live parity.",
+                "interpretation": "One station and valid-time comparison is not proof of complete "
+                    "archive/live parity.",
             }
         )
     except Exception as error:
@@ -271,8 +285,12 @@ def main() -> None:
     finally:
         current_path.unlink(missing_ok=True)
         historical_path.unlink(missing_ok=True)
-        evidence["sample_files_deleted"] = not current_path.exists() and not historical_path.exists()
-        evidence_path.write_text(json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        evidence["sample_files_deleted"] = (
+            not current_path.exists() and not historical_path.exists()
+        )
+        evidence_path.write_text(
+            json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
+        )
         if created_sample_dir and not any(sample_dir.iterdir()):
             sample_dir.rmdir()
 
@@ -280,9 +298,15 @@ def main() -> None:
         json.dumps(
             {
                 "target_valid_time_utc": evidence.get("target_valid_time_utc"),
-                "historical_latest_valid_time_utc": evidence.get("historical_latest_valid_time_utc"),
-                "current_minus_historical_latest_seconds": evidence.get("current_minus_historical_latest_seconds"),
-                "target_valid_time_found_in_history": evidence.get("target_valid_time_found_in_history"),
+                "historical_latest_valid_time_utc": evidence.get(
+                    "historical_latest_valid_time_utc"
+                ),
+                "current_minus_historical_latest_seconds": evidence.get(
+                    "current_minus_historical_latest_seconds"
+                ),
+                "target_valid_time_found_in_history": evidence.get(
+                    "target_valid_time_found_in_history"
+                ),
                 "both_values_non_missing": evidence.get("both_values_non_missing"),
                 "values_equal": evidence.get("values_equal"),
                 "sample_files_deleted": evidence.get("sample_files_deleted"),

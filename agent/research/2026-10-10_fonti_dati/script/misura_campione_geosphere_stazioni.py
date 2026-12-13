@@ -15,7 +15,6 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
-
 from raccogli_prove_pubbliche import _attendi_e_verifica_robots
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -172,7 +171,8 @@ def main() -> None:
                 "request_elapsed_seconds": round(time.perf_counter() - started, 3),
                 **_summarize_csv(sample_path),
                 "latency_note": (
-                    "Request duration and historical valid times do not measure publication latency."
+                    "Request duration and historical valid times do not measure publication "
+                        "latency."
                 ),
             }
         )

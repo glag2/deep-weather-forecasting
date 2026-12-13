@@ -10,12 +10,12 @@ import shutil
 import tempfile
 import time
 import uuid
-from datetime import UTC, datetime, time as ora
+from datetime import UTC, datetime
+from datetime import time as ora
 from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
-
 from raccogli_prove_pubbliche import _attendi_e_verifica_robots, recupera
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,12 +70,20 @@ def _riassunto_item(item: dict[str, object]) -> dict[str, object]:
         "asset_count_total": len(assets),
         "cpc_60min_asset_count": len(cpc_assets),
         "first_cpc_asset": (
-            {"name": cpc_assets[0][1], "valid_time_utc": cpc_assets[0][0].isoformat(), **cpc_assets[0][2]}
+            {
+                "name": cpc_assets[0][1],
+                "valid_time_utc": cpc_assets[0][0].isoformat(),
+                **cpc_assets[0][2],
+            }
             if cpc_assets
             else None
         ),
         "last_cpc_asset": (
-            {"name": cpc_assets[-1][1], "valid_time_utc": cpc_assets[-1][0].isoformat(), **cpc_assets[-1][2]}
+            {
+                "name": cpc_assets[-1][1],
+                "valid_time_utc": cpc_assets[-1][0].isoformat(),
+                **cpc_assets[-1][2],
+            }
             if cpc_assets
             else None
         ),
@@ -107,12 +115,18 @@ def _stac_items() -> tuple[list[dict[str, object]], list[dict[str, object]]]:
     )
     while next_url:
         parsed = urlparse(next_url)
-        if parsed.scheme != "https" or parsed.hostname != ALLOWED_HOST or not parsed.path.endswith("/items"):
+        if (
+            parsed.scheme != "https"
+            or parsed.hostname != ALLOWED_HOST
+            or not parsed.path.endswith("/items")
+        ):
             raise ValueError(f"Link di paginazione STAC non consentito: {next_url}")
         page = recupera(next_url)
         raw_body = page.get("corpo_json_raw")
         if page.get("codice_http") != 200 or not isinstance(raw_body, bytes):
-            raise RuntimeError(f"Pagina STAC non acquisita come JSON completo: {page.get('errore')}")
+            raise RuntimeError(
+                f"Pagina STAC non acquisita come JSON completo: {page.get('errore')}"
+            )
         next_payload = json.loads(raw_body)
         next_features = next_payload.get("features")
         if not isinstance(next_features, list) or not next_features:
@@ -161,7 +175,9 @@ def main() -> None:
     sample_dir.relative_to(temp_root)
     created_sample_dir = not sample_dir.exists()
     sample_dir.mkdir(parents=True, exist_ok=True)
-    existing_sample_bytes = sum(path.stat().st_size for path in sample_dir.rglob("*") if path.is_file())
+    existing_sample_bytes = sum(
+        path.stat().st_size for path in sample_dir.rglob("*") if path.is_file()
+    )
     sample_path = sample_dir / f"meteoswiss_radar_{uuid.uuid4().hex}.h5"
     metrics_path = ROOT / "prove" / "meteoswiss-radar-sample-metrics.json"
     evidence: dict[str, object] = {
@@ -208,7 +224,13 @@ def main() -> None:
                         "http_status": risposta.status_code,
                         "headers": {
                             key: risposta.headers[key]
-                            for key in ("Content-Length", "Last-Modified", "Date", "ETag", "Content-Type")
+                            for key in (
+                                "Content-Length",
+                                "Last-Modified",
+                                "Date",
+                                "ETag",
+                                "Content-Type",
+                            )
                             if key in risposta.headers
                         },
                         "head_elapsed_seconds": round(time.perf_counter() - start, 3),
@@ -224,7 +246,9 @@ def main() -> None:
             if latest_length and int(latest_length) > MAX_SAMPLE_BYTES:
                 evidence["sample_skip_reason"] = "Asset oltre 50 MiB; GET non avviato."
             elif existing_sample_bytes + int(latest_length or 0) > MAX_TOTAL_SAMPLE_BYTES:
-                evidence["sample_skip_reason"] = "Budget temporaneo totale oltre 3 GiB; GET non avviato."
+                evidence["sample_skip_reason"] = (
+                    "Budget temporaneo totale oltre 3 GiB; GET non avviato."
+                )
             else:
                 _attendi_e_verifica_robots(latest_url, session)
                 sample_started = time.perf_counter()
@@ -260,7 +284,8 @@ def main() -> None:
                         "sha256": _sha256(sample_path),
                         "hdf5_magic_offset": header.find(magic),
                         "opened_with_hdf5_parser": False,
-                        "parser_note": "h5py/netCDF4 non verificati come disponibili nell'ambiente; nessuna dipendenza installata.",
+                        "parser_note": "h5py/netCDF4 non verificati come disponibili "
+                            "nell'ambiente; nessuna dipendenza installata.",
                     }
         evidence["measured_at_utc"] = datetime.now(UTC).isoformat()
         evidence["total_elapsed_seconds"] = round(time.perf_counter() - started_all, 3)
@@ -281,9 +306,14 @@ def main() -> None:
         json.dumps(
             {
                 "statuses": [row.get("http_status") for row in evidence.get("measurements", [])],
-                "content_lengths": [row.get("headers", {}).get("Content-Length") for row in evidence.get("measurements", [])],
+                "content_lengths": [
+                    row.get("headers", {}).get("Content-Length")
+                    for row in evidence.get("measurements", [])
+                ],
                 "sample_bytes": evidence.get("sample", {}).get("response_bytes"),
-                "download_elapsed_seconds": evidence.get("sample", {}).get("download_elapsed_seconds"),
+                "download_elapsed_seconds": evidence.get("sample", {}).get(
+                    "download_elapsed_seconds"
+                ),
                 "hdf5_magic_offset": evidence.get("sample", {}).get("hdf5_magic_offset"),
                 "sample_deleted": not sample_path.exists(),
                 "evidence": str(metrics_path),

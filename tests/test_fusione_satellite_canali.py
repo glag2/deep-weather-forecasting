@@ -1,4 +1,5 @@
-"""Test dell'ingresso satellitare del prototipo di fusione: frazioni di classe, one-hot, provenienza."""
+"""Test dell'ingresso satellitare del prototipo di fusione: frazioni di classe,
+one-hot, provenienza."""
 
 from __future__ import annotations
 
@@ -6,9 +7,9 @@ import pytest
 
 torch = pytest.importorskip("torch")
 
-from dwf.fusione_satellite.config import SatelliteFusionConfig
-from dwf.fusione_satellite.fusion import satellite_channels
-from dwf.fusione_satellite.model import SatelliteFusionModel
+from dwf.fusione_satellite.config import SatelliteFusionConfig  # noqa: E402
+from dwf.fusione_satellite.fusion import satellite_channels  # noqa: E402
+from dwf.fusione_satellite.model import SatelliteFusionModel  # noqa: E402
 
 VARIABLES = ("t2m", "tp", "tcc")
 
@@ -35,7 +36,11 @@ def small_config(**overrides) -> SatelliteFusionConfig:
 
 def frazioni_casuali(config: SatelliteFusionConfig, batch: int = 2) -> torch.Tensor:
     grezze = torch.rand(
-        batch, config.satellite_slots, config.satellite_classes, config.grid_height, config.grid_width
+        batch,
+        config.satellite_slots,
+        config.satellite_classes,
+        config.grid_height,
+        config.grid_width,
     )
     return grezze / grezze.sum(dim=2, keepdim=True)
 
@@ -43,7 +48,9 @@ def frazioni_casuali(config: SatelliteFusionConfig, batch: int = 2) -> torch.Ten
 def test_one_hot_e_frazioni_producono_gli_stessi_canali():
     config = small_config()
     classi = torch.randint(
-        0, config.satellite_classes, (2, config.satellite_slots, config.grid_height, config.grid_width)
+        0,
+        config.satellite_classes,
+        (2, config.satellite_slots, config.grid_height, config.grid_width),
     )
     equivalenti = (
         torch.nn.functional.one_hot(classi, config.satellite_classes).permute(0, 1, 4, 2, 3).float()
@@ -112,9 +119,7 @@ def test_il_modello_accetta_le_frazioni():
 def test_disponibilita_per_pixel_e_accettata():
     config = small_config()
     model = SatelliteFusionModel(config).eval()
-    disponibili = torch.ones(
-        2, config.satellite_slots, config.grid_height, config.grid_width
-    )
+    disponibili = torch.ones(2, config.satellite_slots, config.grid_height, config.grid_width)
     disponibili[:, :, :, : config.grid_width // 2] = 0.0
     ingressi = {
         "state": torch.randn(

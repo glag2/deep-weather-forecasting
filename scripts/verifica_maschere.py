@@ -42,8 +42,10 @@ def main() -> int:
     pixel = maschere["pixel_per_cella"].values
     print(f"Slot con osservazione: {int(osservato.sum())} su {osservato.size}")
     print(f"Celle con almeno un pixel: {int((pixel > 0).sum())} su {pixel.size}")
-    print(f"Pixel per cella: minimo {int(pixel[pixel > 0].min())}, "
-          f"mediana {int(np.median(pixel[pixel > 0]))}, massimo {int(pixel.max())}")
+    print(
+        f"Pixel per cella: minimo {int(pixel[pixel > 0].min())}, "
+        f"mediana {int(np.median(pixel[pixel > 0]))}, massimo {int(pixel.max())}"
+    )
 
     indici = np.nonzero(osservato)[0]
     if indici.size == 0:
@@ -52,7 +54,9 @@ def main() -> int:
     print(f"Copertura temporale: {primo} .. {ultimo}")
 
     generatore = np.random.default_rng(argomenti.seme)
-    scelti = np.sort(generatore.choice(indici, size=min(argomenti.campioni, indici.size), replace=False))
+    scelti = np.sort(
+        generatore.choice(indici, size=min(argomenti.campioni, indici.size), replace=False)
+    )
 
     somme = []
     nuvola_tutte = []

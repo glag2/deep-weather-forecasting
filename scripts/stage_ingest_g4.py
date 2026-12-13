@@ -1,10 +1,10 @@
 """Ingerisce ERA5 a quattro slot con staging mensile dei GRIB sorgente."""
+
 from __future__ import annotations
 
 import argparse
 import json
 import shutil
-from datetime import date
 from pathlib import Path
 
 import polars as pl
@@ -158,16 +158,21 @@ def main() -> None:
         try:
             result = ingest_month(config, year, month)
         except IngestError as error:
-            raise SystemExit(f"[{index}/{len(months)}] {year:04d}-{month:02d} FALLITO: {error}") from None
+            raise SystemExit(
+                f"[{index}/{len(months)}] {year:04d}-{month:02d} FALLITO: {error}"
+            ) from None
         finally:
             if not args.keep_stage:
                 cleanup_stage(staged)
         batch_stats.append(result.stats)
-        append_batch_record(batch_manifest, {
-            "month": f"{year:04d}-{month:02d}",
-            "n_slots": result.n_slots,
-            "variables": result.variables,
-        })
+        append_batch_record(
+            batch_manifest,
+            {
+                "month": f"{year:04d}-{month:02d}",
+                "n_slots": result.n_slots,
+                "variables": result.variables,
+            },
+        )
         print(f"[{index}/{len(months)}] {year:04d}-{month:02d}: {result.n_slots} slot")
 
     stats_dir = config.tables_dir / "slot_stats_parts"

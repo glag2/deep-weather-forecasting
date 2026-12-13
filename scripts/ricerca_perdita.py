@@ -174,7 +174,8 @@ class Settings:
     flags_dir: Path | None = None
     work_priority: str = "normal"
     poll_seconds: float = 60.0
-    # 2 e non 4: il 27/10 con 4 worker la memoria impegnata e' arrivata al limite (A caduta due volte).
+    # 2 e non 4: il 27/10 con 4 worker la memoria impegnata e' arrivata al limite
+    # (A caduta due volte).
     workers: int = 2
     fold: int = FOLD
     python_xpu: Path | None = None
@@ -1257,9 +1258,7 @@ class Search:
                 f"{path.name} differs from T0 in unexpected ways: "
                 f"{sorted(found ^ expected)} (expected {sorted(expected)})"
             )
-        self._fingerprints.setdefault(
-            (candidate.name, epoch), impronta_configurazione(written)
-        )
+        self._fingerprints.setdefault((candidate.name, epoch), impronta_configurazione(written))
         return path
 
     def _finished_run(

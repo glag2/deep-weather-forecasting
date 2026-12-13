@@ -48,8 +48,7 @@ def month_range(start: date, end: date) -> list[tuple[int, int]]:
         (year, month)
         for year in range(start.year, end.year + 1)
         for month in range(1, 13)
-        if (year, month) >= (start.year, start.month)
-        and (year, month) <= (end.year, end.month)
+        if (year, month) >= (start.year, start.month) and (year, month) <= (end.year, end.month)
     ]
 
 
@@ -103,9 +102,7 @@ def clone_store_with_shared_chunks(source: Path, target: Path) -> None:
             os.link(path, destination)
 
 
-def task_for(
-    config: Config, year: int, month: int, days: tuple[int, ...]
-) -> DownloadTask:
+def task_for(config: Config, year: int, month: int, days: tuple[int, ...]) -> DownloadTask:
     return DownloadTask(
         kind="accumulated",
         variables=ACCUMULATED_VARIABLES,
@@ -283,10 +280,16 @@ def process_month(
     positions, times = slot_positions(config, year, month)
     fields = read_accumulated(config, year, month, times, "precedente")
     for name in ACCUMULATED_VARIABLES:
-        array = zarr.open_array(str(target_store / {"total_precipitation": "tp", "snowfall": "sf"}[name]), mode="r+")
-        values = np.asarray(fields["tp" if name == "total_precipitation" else "sf"], dtype=np.float32)
+        array = zarr.open_array(
+            str(target_store / {"total_precipitation": "tp", "snowfall": "sf"}[name]), mode="r+"
+        )
+        values = np.asarray(
+            fields["tp" if name == "total_precipitation" else "sf"], dtype=np.float32
+        )
         array[positions, :, :] = values
-        assert np.isfinite(array[positions, :, :]).all(), f"NaN dopo scrittura: {name} {year}-{month:02d}"
+        assert np.isfinite(array[positions, :, :]).all(), (
+            f"NaN dopo scrittura: {name} {year}-{month:02d}"
+        )
 
     manifest[f"{year:04d}-{month:02d}"] = {
         "days": [int(day) for day in days],
@@ -316,7 +319,9 @@ def mark_store_6h(target: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--config", type=Path, default=PROJECT_ROOT / "configs" / "h_feat_1_sole.yaml")
+    parser.add_argument(
+        "--config", type=Path, default=PROJECT_ROOT / "configs" / "h_feat_1_sole.yaml"
+    )
     parser.add_argument("--from", dest="start", type=date.fromisoformat)
     parser.add_argument("--to", dest="end", type=date.fromisoformat)
     parser.add_argument("--env-file", type=Path, default=PROJECT_ROOT / ".env")
@@ -333,10 +338,18 @@ def main() -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     months = month_range(start, end)
     print(f"mesi: {len(months)} | sorgente: {source} | destinazione: {target}")
-    print(f"raw temporanei: {config.raw_dir} | griglia: {config.region.n_lat} x {config.region.n_lon}")
+    print(
+        f"raw temporanei: {config.raw_dir} | griglia: {config.region.n_lat} x {config.region.n_lon}"
+    )
     if args.dry_run:
         for year, month in months[:3]:
-            print(task_for(config, *previous_month(year, month), (calendar.monthrange(*previous_month(year, month))[1],)).label)
+            print(
+                task_for(
+                    config,
+                    *previous_month(year, month),
+                    (calendar.monthrange(*previous_month(year, month))[1],),
+                ).label
+            )
             print(task_for(config, year, month, month_days(year, month, start, end)).label)
         return
 

@@ -50,7 +50,9 @@ def costruisci(nome: str, slot_ingresso: int, slot_uscita: int) -> SatelliteFusi
 
 def ingressi(config: SatelliteFusionConfig, lotto: int) -> dict[str, torch.Tensor]:
     altezza, larghezza = config.grid_height, config.grid_width
-    frazioni = torch.rand(lotto, config.satellite_slots, config.satellite_classes, altezza, larghezza)
+    frazioni = torch.rand(
+        lotto, config.satellite_slots, config.satellite_classes, altezza, larghezza
+    )
     return {
         "state": torch.randn(lotto, config.input_slots, config.n_variables, altezza, larghezza),
         "static": torch.randn(lotto, config.static_channels, altezza, larghezza),
@@ -75,16 +77,23 @@ def misura(
     ottimizzatori = build_optimizers(model, use_muon=usa_muon)
 
     parametri = sum(p.numel() for p in model.parameters())
-    token_alto = (-(-config.grid_height // config.patch_size), -(-config.grid_width // config.patch_size))
+    token_alto = (
+        -(-config.grid_height // config.patch_size),
+        -(-config.grid_width // config.patch_size),
+    )
     token_basso = (
         -(-token_alto[0] // 2 ** (config.n_levels - 1)),
         -(-token_alto[1] // 2 ** (config.n_levels - 1)),
     )
     print(
         f"\n[{nome}] dim {config.dim}, livelli {config.n_levels}, "
-        f"parametri {parametri / 1e6:.2f} M, ottimizzatore {'Muon+AdamW' if usa_muon else 'solo AdamW'}"
+        f"parametri {parametri / 1e6:.2f} M, ottimizzatore "
+            f"{'Muon+AdamW' if usa_muon else 'solo ''AdamW'}"
     )
-    print(f"  token: {token_alto[0]}x{token_alto[1]} in cima, {token_basso[0]}x{token_basso[1]} al fondo")
+    print(
+        f"  token: {token_alto[0]}x{token_alto[1]} in cima, {token_basso[0]}x{token_basso[1]} al "
+            f"fondo"
+    )
 
     dati = ingressi(config, lotto)
     bersaglio = torch.randn(
@@ -115,7 +124,10 @@ def misura(
         migliore = min(valori)
         totale += migliore
         print(f"  {fase:<14} {migliore * 1000:>8.0f} ms")
-    print(f"  {'passo completo':<14} {totale * 1000:>8.0f} ms  ({totale / lotto * 1000:.0f} ms per campione)")
+    print(
+        f"  {'passo ''completo':<14} {totale * 1000:>8.0f} ms  ({totale / lotto * 1000:.0f} ms per "
+            f"campione)"
+    )
 
 
 def main() -> int:
@@ -133,7 +145,10 @@ def main() -> int:
     if argomenti.thread:
         torch.set_num_threads(argomenti.thread)
     print(f"Thread di torch: {torch.get_num_threads()}")
-    print(f"Griglia 261x401, {argomenti.slot_ingresso} slot di ingresso, {argomenti.slot_uscita} di uscita")
+    print(
+        f"Griglia 261x401, {argomenti.slot_ingresso} slot di ingresso, {argomenti.slot_uscita} di "
+            f"uscita"
+    )
 
     for nome in argomenti.taglie:
         if argomenti.confronta_ottimizzatori:

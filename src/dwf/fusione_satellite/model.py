@@ -59,7 +59,9 @@ class SatelliteFusionModel(nn.Module):
         self.register_buffer("bound_high", upper, persistent=False)
         self.register_buffer("variable_mean", torch.zeros(config.n_variables), persistent=True)
         self.register_buffer("variable_std", torch.ones(config.n_variables), persistent=True)
-        self.register_buffer("has_normalization", torch.zeros((), dtype=torch.bool), persistent=True)
+        self.register_buffer(
+            "has_normalization", torch.zeros((), dtype=torch.bool), persistent=True
+        )
 
     def set_normalization(self, mean: torch.Tensor, std: torch.Tensor) -> None:
         """Registra media e deviazione standard per variabile, in unita' fisiche.
@@ -75,7 +77,9 @@ class SatelliteFusionModel(nn.Module):
         self.variable_std.copy_(std.to(self.variable_std.dtype))
         self.has_normalization.fill_(True)
 
-    def _condition(self, batch: int, device: torch.device, noise: torch.Tensor | None) -> torch.Tensor | None:
+    def _condition(
+        self, batch: int, device: torch.device, noise: torch.Tensor | None
+    ) -> torch.Tensor | None:
         if self.cond_dim == 0:
             return None
         if noise is None:
@@ -89,10 +93,14 @@ class SatelliteFusionModel(nn.Module):
         fields = self.head(self.head_norm(tokens, cond))
         channels = config.output_slots * config.n_variables
         fields = fields.view(batch, token_h, token_w, channels, patch, patch)
-        fields = fields.permute(0, 3, 4, 5, 1, 2).reshape(batch, channels * patch * patch, token_h, token_w)
+        fields = fields.permute(0, 3, 4, 5, 1, 2).reshape(
+            batch, channels * patch * patch, token_h, token_w
+        )
         fields = nn.functional.pixel_shuffle(fields, patch)
         fields = fields[:, :, : config.grid_height, : config.grid_width]
-        return fields.view(batch, config.output_slots, config.n_variables, config.grid_height, config.grid_width)
+        return fields.view(
+            batch, config.output_slots, config.n_variables, config.grid_height, config.grid_width
+        )
 
     def _apply_bounds(self, prediction: torch.Tensor) -> torch.Tensor:
         if not self.config.apply_bounds or not bool(self.has_normalization):
@@ -126,10 +134,7 @@ class SatelliteFusionModel(nn.Module):
         latent = self.processor(latent, cond, dropout_seed)
         delta = self._decode(latent, cond)
 
-        if config.residual_target:
-            prediction = state[:, -1].unsqueeze(1) + delta
-        else:
-            prediction = delta
+        prediction = state[:, -1].unsqueeze(1) + delta if config.residual_target else delta
 
         if not self.training:
             prediction = self._apply_bounds(prediction)

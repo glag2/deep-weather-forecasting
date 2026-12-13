@@ -196,7 +196,8 @@ def _pesi_finestra() -> np.ndarray:
 def aggrega_su_h(
     neve: np.ndarray, sereno: np.ndarray, latitudini: np.ndarray, longitudini: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Frazioni di neve (sulla terra, nuvole comprese come senza neve) e di sereno sulle celle di H, float32."""
+    """Frazioni di neve (sulla terra, nuvole comprese come senza neve) e di sereno
+    sulle celle di H, float32."""
     latitudini, longitudini = np.asarray(latitudini), np.asarray(longitudini)
     # Primo pixel della finestra 6 x 6: quello che contiene il bordo nord/ovest della cella.
     righe = np.floor((90.0 - (latitudini + 0.125)) / PASSO_CMG + 1e-6).astype(int)
@@ -245,8 +246,10 @@ def ultimo_sereno(
     giorni = neve.shape[0]
     sereno_terra = sereno / np.maximum(terra, TERRA_MINIMA)
     utile = (
-        np.isfinite(neve) & np.isfinite(sereno_terra)
-        & (terra >= TERRA_MINIMA) & (sereno_terra >= SERENO_MINIMO)
+        np.isfinite(neve)
+        & np.isfinite(sereno_terra)
+        & (terra >= TERRA_MINIMA)
+        & (sereno_terra >= SERENO_MINIMO)
     )
     trovato = utile.any(axis=0)
     # Sull'asse rovesciato argmax trova il giorno utile piu' recente.
@@ -256,9 +259,9 @@ def ultimo_sereno(
     sereno_scelto = np.nan_to_num(sereno_terra[ultimo, righe, colonne])
     frazione = np.clip(scelta / np.maximum(sereno_scelto, SERENO_MINIMO), 0.0, 1.0)
     eta = np.minimum((ritardo + giorni - 1 - ultimo) / SCALA_ETA_GIORNI, 1.0)
-    return np.stack(
-        [np.where(trovato, frazione, 0.0), np.where(trovato, eta, 1.0)]
-    ).astype(np.float32)
+    return np.stack([np.where(trovato, frazione, 0.0), np.where(trovato, eta, 1.0)]).astype(
+        np.float32
+    )
 
 
 __all__ = [

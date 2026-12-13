@@ -32,8 +32,8 @@ import xarray as xr
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from dwf.fusione_satellite.cloudmask import CLM_CLASSES, read_cloud_mask
-from dwf.fusione_satellite.geostationary import (
+from dwf.fusione_satellite.cloudmask import CLM_CLASSES, read_cloud_mask  # noqa: E402
+from dwf.fusione_satellite.geostationary import (  # noqa: E402
     RegularGrid,
     build_cell_index,
     geometry_from_grib,
@@ -89,9 +89,13 @@ def verifica_griglia(latitudini: np.ndarray, longitudini: np.ndarray) -> None:
     if trovato != atteso:
         raise SystemExit(f"griglia ERA5 {trovato}, attesa {atteso}")
     if not np.isclose(latitudini[0], GRID.north) or not np.isclose(latitudini[-1], GRID.south):
-        raise SystemExit(f"latitudini da {latitudini[0]} a {latitudini[-1]}, attese {GRID.north}..{GRID.south}")
+        raise SystemExit(
+            f"latitudini da {latitudini[0]} a {latitudini[-1]}, attese {GRID.north}..{GRID.south}"
+        )
     if not np.isclose(longitudini[0], GRID.west) or not np.isclose(longitudini[-1], GRID.east):
-        raise SystemExit(f"longitudini da {longitudini[0]} a {longitudini[-1]}, attese {GRID.west}..{GRID.east}")
+        raise SystemExit(
+            f"longitudini da {longitudini[0]} a {longitudini[-1]}, attese {GRID.west}..{GRID.east}"
+        )
 
 
 def prepara_indice(archivio: Path, cache: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -154,9 +158,7 @@ def inizializza_store(
     )
 
 
-def frazioni_slot(
-    archivio: Path, indice: np.ndarray, dentro: np.ndarray
-) -> np.ndarray:
+def frazioni_slot(archivio: Path, indice: np.ndarray, dentro: np.ndarray) -> np.ndarray:
     classi, _ = read_cloud_mask(archivio)
     piatte = classi.reshape(-1)
     codici = indice[dentro].astype(np.int64) * CLM_CLASSES + piatte[dentro].astype(np.int64)

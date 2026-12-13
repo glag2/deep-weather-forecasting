@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -9,13 +10,11 @@ import shutil
 import tempfile
 import time
 import uuid
-import argparse
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
-
 from raccogli_prove_pubbliche import _attendi_e_verifica_robots
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,7 +89,10 @@ def main() -> None:
     parser.add_argument("--date", default=DEFAULT_QUERY_DATE, help="Local date in YYYYMMDD format.")
     query_date = parser.parse_args().date
     parsed_date = datetime.strptime(query_date, "%Y%m%d")
-    if parsed_date.strftime("%Y%m%d") != query_date or parsed_date.date() > datetime.now(UTC).date():
+    if (
+        parsed_date.strftime("%Y%m%d") != query_date
+        or parsed_date.date() > datetime.now(UTC).date()
+    ):
         raise ValueError("Date must be a valid past day in YYYYMMDD format.")
 
     ca_bundle = os.environ.get("REQUESTS_CA_BUNDLE")
@@ -183,7 +185,9 @@ def main() -> None:
     finally:
         sample_path.unlink(missing_ok=True)
         evidence["sample_deleted"] = not sample_path.exists()
-        evidence_path.write_text(json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        evidence_path.write_text(
+            json.dumps(evidence, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
+        )
         if created_sample_dir and not any(sample_dir.iterdir()):
             sample_dir.rmdir()
 

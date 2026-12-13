@@ -24,9 +24,9 @@ from typing import TYPE_CHECKING
 import numpy as np
 import polars as pl
 
-from dwf.data.topography import descrittori, nomi_descrittori
 from dwf.data.solar import SOLAR_CONSTANT_W_M2, daylight_fraction, solar_geometry
 from dwf.data.surface_forcing import signed_coast_distance_km, slope_solar_exposure
+from dwf.data.topography import descrittori, nomi_descrittori
 from dwf.slots import time_encoding
 from dwf.tables import CHANNELS, NORM_STATS, cast_to_schema
 from dwf.variables import spec_by_short_name
@@ -77,7 +77,11 @@ STAZIONI_CANALI = ((STAZIONI_T2M, "t2m"), (STAZIONI_TP, "tp"))
 RETI_STAZIONI = ("geosphere", "bolzano", "meteoswiss", "dwd", "arpav")
 STAZIONE_GEOMETRIA = ("riga", "colonna", "cos_lat")
 STAZIONE_DESCRITTORI = (
-    "quota_km", "quota_era5_km", "scarto_quota_km", "lat_norm", "lon_norm",
+    "quota_km",
+    "quota_era5_km",
+    "scarto_quota_km",
+    "lat_norm",
+    "lon_norm",
     *(f"rete_{rete}" for rete in RETI_STAZIONI),
 )
 
@@ -261,15 +265,16 @@ class InputLayout:
                 config.features.imerg_mascherati_valutazione,
             )
             if massimo >= input_slots:
-                raise FeatureError(
-                    f"IMERG: {massimo} slot mascherati su {input_slots} d'ingresso"
-                )
+                raise FeatureError(f"IMERG: {massimo} slot mascherati su {input_slots} d'ingresso")
             for lag in reversed(range(input_slots)):
                 aggiungi(f"{IMERG_VARIABLE}_t-{lag}", GROUP_IMERG, IMERG_VARIABLE, lag, True)
             for lag in reversed(range(input_slots)):
                 aggiungi(
-                    f"{IMERG_VARIABLE}_disp_t-{lag}", GROUP_IMERG_DISPONIBILE,
-                    IMERG_VARIABLE, lag, False,
+                    f"{IMERG_VARIABLE}_disp_t-{lag}",
+                    GROUP_IMERG_DISPONIBILE,
+                    IMERG_VARIABLE,
+                    lag,
+                    False,
                 )
 
         # 3c. Nuvole viste da Meteosat, gia' frazioni in [0, 1], con la disponibilita': prima
@@ -279,8 +284,11 @@ class InputLayout:
                 aggiungi(f"{NUVOLE_VARIABLE}_t-{lag}", GROUP_NUVOLE, NUVOLE_VARIABLE, lag, False)
             for lag in reversed(range(input_slots)):
                 aggiungi(
-                    f"{NUVOLE_VARIABLE}_disp_t-{lag}", GROUP_NUVOLE_DISPONIBILE,
-                    NUVOLE_VARIABLE, lag, False,
+                    f"{NUVOLE_VARIABLE}_disp_t-{lag}",
+                    GROUP_NUVOLE_DISPONIBILE,
+                    NUVOLE_VARIABLE,
+                    lag,
+                    False,
                 )
 
         # 3d. Neve da satellite: cambia in giorni, quindi due canali per l'intera finestra.
@@ -370,8 +378,11 @@ class InputLayout:
             aggiungi("slope_exposure_t0", GROUP_EXPOSURE, "slope_exposure", 0, False)
             for anticipo in range(1, config.windows.output_slots + 1):
                 aggiungi(
-                    f"slope_exposure_t+{anticipo}", GROUP_EXPOSURE, "slope_exposure",
-                    -anticipo, False,
+                    f"slope_exposure_t+{anticipo}",
+                    GROUP_EXPOSURE,
+                    "slope_exposure",
+                    -anticipo,
+                    False,
                 )
 
         # 6. Tempo: stagione e ora del giorno, gia' cicliche.
@@ -502,9 +513,7 @@ class NormStats:
 
     def normalize(self, variable: str, values: np.ndarray) -> np.ndarray:
         self._require(variable)
-        trasformati = apply_transform(
-            values, self.transform[variable], self.scale[variable]
-        )
+        trasformati = apply_transform(values, self.transform[variable], self.scale[variable])
         if not isinstance(trasformati, np.ndarray) or trasformati.ndim == 0:
             return (trasformati - self.mean[variable]) / self.std[variable]
         # Le stesse due operazioni di (x - media) / dev, senza temporanei da campo intero in piu'.
@@ -699,8 +708,7 @@ class SlotReader:
                 continue
             if nome not in self._arrays:
                 raise FeatureError(
-                    f"Variabile assente dallo store: {nome!r}. "
-                    f"Disponibili: {sorted(self._arrays)}"
+                    f"Variabile assente dallo store: {nome!r}. Disponibili: {sorted(self._arrays)}"
                 )
             letti[nome] = to_working_units(nome, self._estrai(nome, indici))
         return letti
@@ -758,7 +766,9 @@ def coast_distance_channel(
     Va calcolata sul dominio intero: su un ritaglio la costa fuori bordo sparirebbe.
     """
     distanza = signed_coast_distance_km(
-        static_fields[LAND_SEA_VARIABLE], latitudes, longitudes,
+        static_fields[LAND_SEA_VARIABLE],
+        latitudes,
+        longitudes,
         static_fields.get(LAKE_VARIABLE),
     )
     return np.arcsinh(distanza / COAST_SCALE_KM).astype(np.float32)
@@ -770,7 +780,9 @@ def _solar_time_at_lag(reference_time: datetime, slot_hours: Sequence[int], lag:
     if not ore:
         raise FeatureError("Il layout richiede almeno uno slot orario per il sole")
     if reference_time.hour not in ore:
-        raise FeatureError(f"L ora di riferimento {reference_time.hour} non appartiene agli slot {ore}")
+        raise FeatureError(
+            f"L ora di riferimento {reference_time.hour} non appartiene agli slot {ore}"
+        )
 
     posizione = ore.index(reference_time.hour)
     giorno = reference_time.date()
@@ -786,6 +798,7 @@ def _solar_time_at_lag(reference_time: datetime, slot_hours: Sequence[int], lag:
     return reference_time.replace(
         year=giorno.year, month=giorno.month, day=giorno.day, hour=ore[posizione]
     )
+
 
 def build_input_tensor(
     layout: InputLayout,
@@ -819,9 +832,7 @@ def build_input_tensor(
     attesi = layout.input_slots
     primo = next(iter(window.values()))
     if primo.shape[0] != attesi:
-        raise FeatureError(
-            f"La finestra ha {primo.shape[0]} slot, il layout ne richiede {attesi}"
-        )
+        raise FeatureError(f"La finestra ha {primo.shape[0]} slot, il layout ne richiede {attesi}")
     altezza, larghezza = primo.shape[-2:]
 
     # Le variabili dinamiche si normalizzano una volta sola e si riusano per stato,
@@ -914,8 +925,7 @@ def build_input_tensor(
         elif canale.group == GROUP_TOPOGRAPHY:
             if static_fields is None or ELEVATION_VARIABLE not in static_fields:
                 raise FeatureError(
-                    f"I descrittori topografici richiedono il campo statico "
-                    f"{ELEVATION_VARIABLE!r}"
+                    f"I descrittori topografici richiedono il campo statico {ELEVATION_VARIABLE!r}"
                 )
             if topografia is None:
                 # Calcolati una volta per finestra e non una volta per canale: sono
@@ -938,9 +948,7 @@ def build_input_tensor(
                 raise FeatureError("Il layout richiede tempo, slot e coordinate per il sole")
             if canale.lag not in solare:
                 istante_solare = _solar_time_at_lag(istante_utc, slot_hours, canale.lag)
-                declinazione, zenith, toa = solar_geometry(
-                    istante_solare, latitudes, longitudes
-                )
+                declinazione, zenith, toa = solar_geometry(istante_solare, latitudes, longitudes)
                 solare[canale.lag] = {
                     "solar_declination_rad": np.full(
                         (altezza, larghezza), declinazione, dtype=np.float32
@@ -951,8 +959,11 @@ def build_input_tensor(
             canali[canale.index] = solare[canale.lag][canale.source_variable]
         elif canale.group == GROUP_EXPOSURE:
             if (
-                istante_utc is None or latitudes is None or longitudes is None
-                or slot_hours is None or static_fields is None
+                istante_utc is None
+                or latitudes is None
+                or longitudes is None
+                or slot_hours is None
+                or static_fields is None
                 or ELEVATION_VARIABLE not in static_fields
             ):
                 raise FeatureError(
@@ -964,18 +975,17 @@ def build_input_tensor(
             else:
                 canali[canale.index] = slope_solar_exposure(
                     _solar_time_at_lag(istante_utc, slot_hours, canale.lag),
-                    latitudes, longitudes, static_fields[ELEVATION_VARIABLE],
+                    latitudes,
+                    longitudes,
+                    static_fields[ELEVATION_VARIABLE],
                 )
         elif canale.group == GROUP_COAST:
             if coast_distance is None:
                 if static_fields is None or latitudes is None or longitudes is None:
-                    raise FeatureError(
-                        "Il layout richiede campi statici e coordinate per la costa"
-                    )
+                    raise FeatureError("Il layout richiede campi statici e coordinate per la costa")
                 coast_distance = coast_distance_channel(static_fields, latitudes, longitudes)
             canali[canale.index] = coast_distance
         elif canale.group == GROUP_TIME:
-
             if reference_time is None or slot_hours is None:
                 raise FeatureError("Il layout richiede l'istante di riferimento")
             if tempo is None:
@@ -1028,19 +1038,19 @@ __all__ = [
     "GROUP_CORREZIONE_IFS",
     "GROUP_IMERG",
     "GROUP_IMERG_DISPONIBILE",
+    "GROUP_LATITUDE",
+    "GROUP_LONGITUDE",
     "GROUP_NEVE",
     "GROUP_NUVOLE",
     "GROUP_NUVOLE_DISPONIBILE",
     "GROUP_PROVENIENZA_IFS",
-    "GROUP_LATITUDE",
-    "GROUP_LONGITUDE",
+    "GROUP_SOLAR",
     "GROUP_STATE",
     "GROUP_STATIC",
     "GROUP_STAZIONI",
     "GROUP_STAZIONI_DISPONIBILE",
     "GROUP_TENDENCY",
     "GROUP_TIME",
-    "GROUP_SOLAR",
     "GROUP_TOPOGRAPHY",
     "GROUP_WIND",
     "IMERG_VARIABLE",

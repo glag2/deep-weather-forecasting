@@ -1,4 +1,4 @@
-﻿"""Test dell'algebra degli slot temporali.
+"""Test dell'algebra degli slot temporali.
 
 Le finestre scorrevoli e gli split sono la parte piu' facile da sbagliare in
 silenzio: un off-by-one sposta i target di uno slot senza far fallire nulla, e il

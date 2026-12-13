@@ -14,7 +14,7 @@ import pytest
 torch = pytest.importorskip("torch")
 xr = pytest.importorskip("xarray")
 
-from dwf.fusione_satellite.dataset import (
+from dwf.fusione_satellite.dataset import (  # noqa: E402
     Normalizzazione,
     SatelliteFusionDataset,
     inizi_campione,
@@ -220,7 +220,10 @@ def test_statiche_normalizzate_e_condivise(ambiente):
     percorso = ambiente / "statiche.zarr"
     xr.Dataset(
         {
-            "lsm": (("latitude", "longitude"), np.random.default_rng(1).random((ALTEZZA, LARGHEZZA))),
+            "lsm": (
+                ("latitude", "longitude"),
+                np.random.default_rng(1).random((ALTEZZA, LARGHEZZA)),
+            ),
         },
         coords={
             "latitude": np.linspace(75.0, 70.0, ALTEZZA),

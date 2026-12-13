@@ -27,7 +27,9 @@ def month_label(year: int, month: int) -> str:
 
 def source_files(primary_raw: Path, year: int, month: int) -> list[Path]:
     suffix = f"_{month_label(year, month)}.grib"
-    return sorted(path for path in primary_raw.glob(f"*{suffix}") if path.name != f"instantaneous{suffix}")
+    return sorted(
+        path for path in primary_raw.glob(f"*{suffix}") if path.name != f"instantaneous{suffix}"
+    )
 
 
 def validate_sources(

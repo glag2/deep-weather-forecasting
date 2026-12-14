@@ -30,6 +30,14 @@ il blocco 2015-2017). Corretto in `1a47614`: l'ID resta accanto al parziale e si
 Due duplicati cancellati sul CDS; il blocco 2015-2017 si scarica dalla richiesta gia' pronta
 (`b8d69dc3`). Stazioni Bolzano finite (uscita 0, 10:03).
 
+**14/12 14:25**: catena dei dati di A27 avviata (`ztemp\a27_catena.ps1`, log `ztemp\log\a27_catena.log`,
+PID in `a27_catena.pid`): aspetta la fine dell'accumulo, poi marca/verifica lo store a 6 ore, clona e
+riempie lo store in quota (BitRound 9 bit, valore dell'uso documentato in `costruisci_store_quota.py`,
+non una scelta misurata), scarica la quota dal CDS, poi ERA5 globale parte CDS. In parallelo, senza
+CDS: stazioni `--punti` a store in quota pronto (`a27_stazioni.ps1`) e differenze IFS + correzione
+mensile a quota scaricata (`a27_differenze.ps1`, da lanciare come modulo). Si ferma al primo passo non
+riuscito; rilanciando riprende. Archivi stazioni: tutte le reti uscite con 0, ARPAV 2010-2026.
+
 **Lavori in corso** (riprendono dai manifest):
 
 | Lavoro | Avanzamento al 12/12 17:45 | Note |

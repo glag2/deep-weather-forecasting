@@ -504,6 +504,30 @@ def test_grib_capovolto_o_incompleto_viene_rifiutato(ambiente: dict[str, object]
         scarica.messaggi_del_mese([*indice, v700[0]], mesi[1])
 
 
+def test_posizioni_sbagliate_nell_indice_o_byte_estranei_vengono_rifiutati(
+    ambiente: dict[str, object],
+) -> None:
+    """Oltre 2 GiB eccodes su Windows dava offset 0: si leggeva il primo messaggio in silenzio."""
+    import dataclasses
+    from itertools import pairwise
+
+    _, nuovo = clona_e_aggiungi(ambiente)
+    mesi, griglia = scarica.apri_asse(nuovo)
+    grib = Path(ambiente["grib"]["2002-02"])
+    indice = scarica.indicizza_grib(grib, griglia)
+    assert indice[0].posizione == 0
+    assert all(dopo.posizione == prima.posizione + prima.lunghezza
+               for prima, dopo in pairwise(indice))
+    u850 = scarica.messaggi_del_mese(indice, mesi[1])["u850"]
+    spostato = [dataclasses.replace(u850[0], posizione=u850[1].posizione), *u850[1:]]
+    with pytest.raises(scarica.ErroreDati, match="atteso"):
+        scarica.decodifica(grib, spostato, mesi[1], griglia.forma)
+    sporco = grib.with_name("sporco.grib")
+    sporco.write_bytes(grib.read_bytes() + b"\0" * 8)
+    with pytest.raises(scarica.ErroreDati, match="dopo l'ultimo messaggio"):
+        scarica.indicizza_grib(sporco, griglia)
+
+
 def test_valori_non_plausibili_vengono_rifiutati() -> None:
     with pytest.raises(scarica.ErroreDati, match="vento fuori scala"):
         scarica.controlla_valori("u850", np.array([[[0.0, 130.0]]], np.float32))

@@ -351,38 +351,61 @@ def controlla_geometria(gid: int, griglia: Griglia, descrizione: str) -> None:
             raise ErroreDati(f"{descrizione}: {chiave}={trovato}, atteso {float(atteso)}")
 
 
+def _minuti_validi(gid: int) -> int:
+    """Istante valido del messaggio in minuti dall'epoca."""
+    data, ora = int(_chiave(gid, "validityDate")), int(_chiave(gid, "validityTime"))
+    istante = np.datetime64(
+        f"{data // 10000:04d}-{data // 100 % 100:02d}-{data % 100:02d}"
+        f"T{ora // 100:02d}:{ora % 100:02d}", "m",
+    )
+    return int(istante.astype(np.int64))
+
+
 def indicizza_grib(percorso: Path, griglia: Griglia) -> list[Messaggio]:
-    """Legge le sole intestazioni: posizione, campo, istante valido e passo di ogni messaggio."""
+    """Legge le sole intestazioni: posizione, campo, istante valido e passo di ogni messaggio.
+
+    La posizione e' la somma delle lunghezze precedenti, verificata sui byte `GRIB`/`7777`: la
+    chiave `offset` di eccodes e' un long C, a 32 bit su Windows, e oltre 2 GiB vale 0.
+    """
     import eccodes
 
     messaggi: list[Messaggio] = []
-    with percorso.open("rb") as file:
+    posizione = 0
+    with percorso.open("rb") as file, percorso.open("rb") as verifica:
         while (gid := eccodes.codes_grib_new_from_file(file, headers_only=True)) is not None:
             try:
                 descrizione = f"{percorso.name} messaggio {len(messaggi) + 1}"
                 controlla_geometria(gid, griglia, descrizione)
                 if (livello := _chiave(gid, "typeOfLevel")) != "isobaricInhPa":
                     raise ErroreDati(f"{descrizione}: livello di tipo {livello!r}")
-                data, ora = int(_chiave(gid, "validityDate")), int(_chiave(gid, "validityTime"))
-                istante = np.datetime64(
-                    f"{data // 10000:04d}-{data // 100 % 100:02d}-{data % 100:02d}"
-                    f"T{ora // 100:02d}:{ora % 100:02d}", "m",
-                )
+                lunghezza = int(_chiave(gid, "totalLength"))
+                verifica.seek(posizione)
+                inizio = verifica.read(4)
+                verifica.seek(posizione + lunghezza - 4)
+                if inizio != b"GRIB" or verifica.read(4) != b"7777":
+                    raise ErroreDati(
+                        f"{descrizione}: messaggi non contigui (atteso a byte {posizione})"
+                    )
                 passo = 2.0 ** int(_chiave(gid, "binaryScaleFactor")) * 10.0 ** -int(
                     _chiave(gid, "decimalScaleFactor")
                 )
                 expver = _chiave(gid, "expver")
                 messaggi.append(Messaggio(
-                    posizione=int(_chiave(gid, "offset")),
-                    lunghezza=int(_chiave(gid, "totalLength")),
+                    posizione=posizione,
+                    lunghezza=lunghezza,
                     nome=str(_chiave(gid, "shortName")),
                     livello=int(_chiave(gid, "level")),
-                    minuti=int(istante.astype(np.int64)),
+                    minuti=_minuti_validi(gid),
                     passo=passo,
                     expver=None if expver is None else str(expver),
                 ))
+                posizione += lunghezza
             finally:
                 eccodes.codes_release(gid)
+    if posizione != percorso.stat().st_size:
+        raise ErroreDati(
+            f"{percorso.name}: {percorso.stat().st_size - posizione} byte dopo l'ultimo messaggio"
+        )
     return messaggi
 
 
@@ -433,6 +456,14 @@ def decodifica(
             file.seek(messaggio.posizione)
             gid = eccodes.codes_new_from_message(file.read(messaggio.lunghezza))
             try:
+                # Un indice sbagliato non deve leggere in silenzio un altro campo o istante.
+                letto = (str(_chiave(gid, "shortName")), int(_chiave(gid, "level")),
+                         _minuti_validi(gid))
+                if letto != (messaggio.nome, messaggio.livello, messaggio.minuti):
+                    raise ErroreDati(
+                        f"{percorso.name} a byte {messaggio.posizione}: letto {letto}, atteso "
+                        f"{(messaggio.nome, messaggio.livello, messaggio.minuti)}"
+                    )
                 valori = eccodes.codes_get_values(gid)
             finally:
                 eccodes.codes_release(gid)

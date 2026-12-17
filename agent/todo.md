@@ -38,6 +38,14 @@ CDS: stazioni `--punti` a store in quota pronto (`a27_stazioni.ps1`) e differenz
 mensile a quota scaricata (`a27_differenze.ps1`, da lanciare come modulo). Si ferma al primo passo non
 riuscito; rilanciando riprende. Archivi stazioni: tutte le reti uscite con 0, ARPAV 2010-2026.
 
+**17/12 17:00**: fatti ERA5 globale (WB2 e CDS, 35956/35956 slot, 8,79 GB), accumuli, stazioni
+`--punti`, IMERG. Quota a 36/296 mesi (2002-2004), ferma la notte per 3 SSLError nel download. Le code
+CDS (2-6 ore per richiesta) pesavano 22 volte: `a2fa477` unisce anni interi in una richiesta (4 per
+richiesta, 35040 campi), mette in coda la successiva durante il download, riprende i download con
+Range e porta avanti 2021-2026. Rilanciata con `ztemp\a27_quota_blocchi.ps1` (8 richieste, prima il
+2005 gia' in coda, disco minimo 8 GB per i GRIB da ~7,4 GB); `ztemp\a27_differenze_attesa.ps1` avvia
+differenze e correzione appena i mesi 2024-02..2026-08 sono verificati. Log in `ztemp\log\`.
+
 **Lavori in corso** (riprendono dai manifest):
 
 | Lavoro | Avanzamento al 12/12 17:45 | Note |

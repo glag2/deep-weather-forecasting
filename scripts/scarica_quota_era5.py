@@ -6,10 +6,13 @@ la stessa richiesta e serve solo a controllare l'allineamento contro il `q700` g
 (stessi slot entro l'impacchettamento GRIB, scarto molto piu' grande spostandosi di uno slot); poi
 si scarta.
 
-Richieste a `reanalysis-era5-pressure-levels` di `--mesi-per-richiesta` mesi consecutivi (744
-campi al mese, 8760 all'anno; il limite del CDS e' 60000 per richiesta, endpoint /costing il
-03/11/2026), UNA ALLA VOLTA: dal 22/10/2026 ECMWF disattiva gli account che inviano richieste in
-parallelo. Un thread scarica finche' sul disco restano al piu' `--anticipo` mesi da ingerire; il
+Richieste a `reanalysis-era5-pressure-levels` di `--mesi-per-richiesta` mesi consecutivi, o di
+`--anni-per-richiesta` anni interi consecutivi (744 campi al mese, 8760 all'anno; il limite del
+CDS e' 60000 per richiesta, endpoint /costing il 03/11/2026), UNA ALLA VOLTA in coda: dal
+22/10/2026 ECMWF disattiva gli account che inviano richieste in parallelo. Quando una richiesta e'
+pronta si invia la successiva e si scarica la prima mentre l'altra aspetta in coda; il download
+riprende con Range dopo una connessione caduta. `--prima-dal` porta avanti le richieste da quel
+mese in poi. Un thread scarica finche' sul disco restano al piu' `--anticipo` mesi da ingerire; il
 thread principale aspetta che la memoria impegnata scenda sotto `--soglia-memoria`, decodifica
 con eccodes, controlla griglia e istanti contro lo store, valori finiti e plausibili e
 l'allineamento di q700, scrive per regione sull'asse degli slot, rilegge e cancella il GRIB.
@@ -34,6 +37,7 @@ import calendar
 import ctypes
 import json
 import os
+import re
 import shutil
 import tempfile
 import threading
@@ -56,7 +60,7 @@ from costruisci_store_quota import (
     sha256_file,
 )
 
-from dwf.data.download import PRESSURE_DATASET
+from dwf.data.download import PRESSURE_DATASET, scarica_con_ripresa
 from dwf.variables import pressure_variable
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -78,6 +82,10 @@ BUDGET_GB = 18.0
 # Un anno per richiesta (8760 campi, ~1,8 GB): con la coda del CDS piena (03/11/2026, ~8500
 # richieste in attesa) pesa l'attesa per richiesta, non la dimensione.
 MESI_PER_RICHIESTA = 12
+# Anni interi per richiesta: la coda del CDS (2-6 ore il 15-17/12/2026) pesa per richiesta. Quattro
+# anni sono 35040 campi e ~7,4 GB di GRIB sul disco finche' non sono ingeriti.
+ANNI_PER_RICHIESTA = 4
+LIMITE_CAMPI_CDS = 60000
 # Mesi scaricati e non ancora ingeriti (~150 MB l'uno): lo scaricamento prosegue mentre
 # l'ingestione aspetta la memoria, per esempio durante un addestramento.
 ANTICIPO = 24
@@ -142,7 +150,7 @@ class Mese:
 
 @dataclass(frozen=True)
 class Richiesta:
-    """Una richiesta al CDS: mesi consecutivi dello stesso anno, un solo GRIB."""
+    """Una richiesta al CDS, un solo GRIB: mesi consecutivi dello stesso anno o anni interi."""
 
     mesi: tuple[Mese, ...]
 
@@ -183,12 +191,52 @@ def mesi_dello_store(tempi: np.ndarray) -> list[Mese]:
     return risultato
 
 
-def raggruppa_richieste(mesi: list[Mese], per_richiesta: int) -> list[Richiesta]:
+def anni_interi(gruppo: list[Mese]) -> bool:
+    """Anni di calendario consecutivi e completi, con le stesse ore."""
+    return (
+        len(gruppo) % 12 == 0 and all(mese.completo for mese in gruppo)
+        and all(mese.ore == gruppo[0].ore for mese in gruppo)
+        and [(mese.anno, mese.mese) for mese in gruppo] == [
+            (gruppo[0].anno + posizione // 12, posizione % 12 + 1)
+            for posizione in range(len(gruppo))
+        ]
+    )
+
+
+def raggruppa_richieste(
+    mesi: list[Mese], per_richiesta: int, anni_per_richiesta: int = 1,
+) -> list[Richiesta]:
     """Mesi consecutivi dello stesso anno, al massimo `per_richiesta`; un mese parziale da solo.
+    Poi gli anni interi consecutivi si uniscono, al massimo `anni_per_richiesta`.
 
     Il CDS restituisce il prodotto anni x mesi x giorni x ore: un mese parziale in un gruppo
-    porterebbe con se' giorni non richiesti negli altri mesi.
+    porterebbe con se' giorni non richiesti negli altri mesi, un anno incompleto mesi non richiesti
+    negli altri anni.
     """
+    gruppi = _raggruppa_nell_anno(mesi, per_richiesta)
+    uniti: list[list[Mese]] = []
+    for gruppo in gruppi:
+        ultimo = uniti[-1] if uniti else None
+        if (
+            ultimo is not None and len(ultimo) // 12 < anni_per_richiesta
+            and anni_interi(ultimo) and anni_interi(gruppo)
+            and ultimo[-1].anno + 1 == gruppo[0].anno and ultimo[-1].ore == gruppo[0].ore
+        ):
+            ultimo.extend(gruppo)
+        else:
+            uniti.append(list(gruppo))
+    campi_per_slot = len(VARIABILI_CDS) * len(LIVELLI_CDS)
+    for gruppo in uniti:
+        campi = campi_per_slot * sum(mese.fine - mese.inizio for mese in gruppo)
+        if campi > LIMITE_CAMPI_CDS:
+            raise ValueError(
+                f"{gruppo[0].chiave}..{gruppo[-1].chiave}: {campi} campi, oltre il limite CDS "
+                f"di {LIMITE_CAMPI_CDS}"
+            )
+    return [Richiesta(tuple(gruppo)) for gruppo in uniti]
+
+
+def _raggruppa_nell_anno(mesi: list[Mese], per_richiesta: int) -> list[list[Mese]]:
     gruppi: list[list[Mese]] = []
     for mese in mesi:
         ultimo = gruppi[-1] if gruppi else None
@@ -200,7 +248,18 @@ def raggruppa_richieste(mesi: list[Mese], per_richiesta: int) -> list[Richiesta]
             ultimo.append(mese)
         else:
             gruppi.append([mese])
-    return [Richiesta(tuple(gruppo)) for gruppo in gruppi]
+    return gruppi
+
+
+def prima_dal(richieste: list[Richiesta], chiave: str | None) -> list[Richiesta]:
+    """Le richieste che iniziano da `chiave` (AAAA-MM) in poi davanti, ciascun gruppo in ordine.
+
+    L'ingestione scrive per regione e non dipende dall'ordine dei mesi.
+    """
+    if chiave is None:
+        return list(richieste)
+    avanti = [richiesta for richiesta in richieste if richiesta.mesi[0].chiave >= chiave]
+    return avanti + [richiesta for richiesta in richieste if richiesta.mesi[0].chiave < chiave]
 
 
 def richiesta_cds(richiesta: Richiesta, griglia: Griglia) -> dict[str, Any]:
@@ -210,8 +269,8 @@ def richiesta_cds(richiesta: Richiesta, griglia: Griglia) -> dict[str, Any]:
         "product_type": ["reanalysis"],
         "variable": list(VARIABILI_CDS),
         "pressure_level": [str(livello) for livello in LIVELLI_CDS],
-        "year": [f"{richiesta.mesi[0].anno:04d}"],
-        "month": [f"{mese.mese:02d}" for mese in richiesta.mesi],
+        "year": [f"{anno:04d}" for anno in sorted({mese.anno for mese in richiesta.mesi})],
+        "month": [f"{numero:02d}" for numero in sorted({mese.mese for mese in richiesta.mesi})],
         "day": [f"{giorno:02d}" for giorno in giorni],
         "time": [f"{ora:02d}:00" for ora in richiesta.mesi[0].ore],
         "data_format": "grib",
@@ -650,6 +709,25 @@ class Manifest:
             scrivi_json(self.percorso, self.dati)
 
 
+def avviate_davanti(
+    richieste: list[Richiesta], manifest: Manifest, cartella: Path
+) -> list[Richiesta]:
+    """Davanti le richieste gia' inviate o col GRIB sul disco, nell'ordine dato.
+
+    Una richiesta in coda sul CDS va ripresa prima di inviarne un'altra: due in coda insieme
+    sullo stesso account non sono ammesse.
+    """
+
+    def avviata(richiesta: Richiesta) -> bool:
+        nome = richiesta.grib(cartella).name
+        voce = manifest.mese(richiesta.mesi[0].chiave)
+        return (voce.get("grib") == nome and (cartella / nome).is_file()) or (
+            bool(voce.get("richiesta_in_corso")) and voce.get("grib_in_corso") == nome
+        )
+
+    return [r for r in richieste if avviata(r)] + [r for r in richieste if not avviata(r)]
+
+
 def grib_valido(richiesta: Richiesta, cartella: Path, manifest: Manifest) -> bool:
     """Il GRIB della richiesta e' sul disco con byte e SHA-256 registrati al download."""
     percorso = richiesta.grib(cartella)
@@ -663,36 +741,47 @@ def grib_valido(richiesta: Richiesta, cartella: Path, manifest: Manifest) -> boo
 
 def richieste_da_fare(
     mesi: list[Mese], manifest: Manifest, cartella: Path, per_richiesta: int,
+    anni_per_richiesta: int = 1,
 ) -> list[Richiesta]:
     """Richieste per i mesi non ancora verificati, nell'ordine dell'asse.
 
     Un GRIB ancora sul disco resta la richiesta con cui e' stato scaricato, mesi gia' verificati
     compresi (l'ingestione li salta): ripartire, anche con un altro `--mesi-per-richiesta`, non
-    riscarica nulla. Gli altri mesi si raggruppano di nuovo.
+    riscarica nulla. Allo stesso modo una richiesta gia' inviata tiene i suoi mesi, cosi' si
+    riprende invece di restare in coda accanto a una nuova. Gli altri mesi si raggruppano di nuovo.
     """
     per_grib: dict[str, list[Mese]] = {}
+    per_coda: dict[str, list[Mese]] = {}
     for mese in mesi:
-        if nome := manifest.mese(mese.chiave).get("grib"):
+        voce = manifest.mese(mese.chiave)
+        if nome := voce.get("grib"):
             per_grib.setdefault(nome, []).append(mese)
+        if voce.get("richiesta_in_corso") and (nome := voce.get("grib_in_corso")):
+            per_coda.setdefault(nome, []).append(mese)
     richieste: list[Richiesta] = []
     sciolti: list[Mese] = []
     for mese in mesi:
         voce = manifest.mese(mese.chiave)
         if voce.get("stato") == "verificato":
             continue
-        nome = voce.get("grib")
-        if nome and (cartella / nome).is_file():
-            gruppo = Richiesta(tuple(per_grib[nome]))
+        # Un GRIB sul disco, o una richiesta gia' inviata, tiene i mesi con cui e' nato.
+        nome, gruppi = voce.get("grib"), per_grib
+        if not (nome and (cartella / nome).is_file()):
+            nome = voce.get("grib_in_corso") if voce.get("richiesta_in_corso") else None
+            gruppi = per_coda
+        if nome:
+            gruppo = Richiesta(tuple(gruppi[nome]))
             if gruppo.grib(cartella).name == nome:
                 if gruppo not in richieste:
                     if sciolti:
-                        richieste += raggruppa_richieste(sciolti, per_richiesta)
+                        richieste += raggruppa_richieste(sciolti, per_richiesta,
+                                                         anni_per_richiesta)
                         sciolti = []
                     richieste.append(gruppo)
                 continue
         sciolti.append(mese)
     if sciolti:
-        richieste += raggruppa_richieste(sciolti, per_richiesta)
+        richieste += raggruppa_richieste(sciolti, per_richiesta, anni_per_richiesta)
     return richieste
 
 
@@ -781,18 +870,51 @@ class Lavoro:
         remoto = cliente.submit(PRESSURE_DATASET, richiesta_cds(richiesta, self.griglia))
         for mese in richiesta.mesi:
             self.manifest.aggiorna(mese.chiave, richiesta_in_corso=remoto.request_id,
-                                   grib_in_corso=nome)
+                                   grib_in_corso=nome, inviato_utc=adesso_utc())
+        stampa(f"{richiesta.nome}: inviata la richiesta {remoto.request_id}")
         return remoto
 
-    def _scarica(self, cliente: Any, richiesta: Richiesta) -> None:
+    def _invia_successiva(self, cliente: Any, successiva: Richiesta | None) -> None:
+        """Mette in coda la richiesta successiva mentre si scarica una gia' pronta.
+
+        Sul CDS resta una sola richiesta in coda o in lavorazione: quella pronta e' finita, ne
+        resta solo il file. Un errore qui non conta: la successiva si invia di nuovo al suo turno.
+        """
+        if successiva is None or self.scaricate.get(successiva.nome):
+            return
+        try:
+            self._invia_o_riprendi(cliente, successiva)
+        except Exception as errore:  # il client CDS solleva errori generici
+            stampa(f"{successiva.nome}: invio anticipato non riuscito ({type(errore).__name__}: "
+                   f"{str(errore)[:200]}), si riprova al suo turno")
+
+    def _scarica_risultati(self, risultati: Any, parziale: Path) -> None:
+        """Il file pronto in `parziale`, ripreso con Range dopo ogni connessione caduta.
+
+        Un rifiuto del server dei file (link scaduto) non e' un rifiuto della richiesta: il
+        tentativo successivo riprende la richiesta e chiede il link di nuovo.
+        """
+        import requests
+
+        try:
+            scarica_con_ripresa(
+                risultati.location, int(risultati.content_length), parziale, dormi=self._attendi
+            )
+        except requests.HTTPError as errore:
+            raise RuntimeError(f"download rifiutato: {str(errore)[:300]}") from None
+
+    def _scarica(
+        self, cliente: Any, richiesta: Richiesta, successiva: Richiesta | None = None,
+    ) -> None:
         import requests
 
         destinazione = richiesta.grib(self.cartella)
+        # Il parziale resta fra un tentativo e l'altro: `scarica_con_ripresa` lo riprende se e'
+        # dello stesso file, altrimenti ricomincia.
         parziale = destinazione.with_name(destinazione.name + ".partial")
         chiavi = [mese.chiave for mese in richiesta.mesi]
         for tentativo in range(1, TENTATIVI + 1):
             self.controlla_arresto()
-            parziale.unlink(missing_ok=True)
             for chiave in chiavi:
                 self.manifest.aggiorna(chiave, stato="richiesto", richiesto_utc=adesso_utc(),
                                        tentativo=tentativo)
@@ -801,8 +923,11 @@ class Lavoro:
                 remoto = self._invia_o_riprendi(cliente, richiesta)
                 risultati = remoto.get_results()
                 pronto = time.monotonic()
-                risultati.download(str(parziale))
+                self._invia_successiva(cliente, successiva)
+                self._scarica_risultati(risultati, parziale)
                 scaricato = time.monotonic()
+            except Fermata:
+                raise
             except requests.HTTPError as errore:
                 stato = getattr(errore.response, "status_code", None)
                 if stato is not None and 400 <= stato < 500:
@@ -844,9 +969,14 @@ class Lavoro:
         """Una richiesta alla volta, al piu' `anticipo` mesi sul disco non ancora ingeriti."""
         try:
             cliente = self._cliente()
-            for richiesta in self.richieste:
+            for posizione, richiesta in enumerate(self.richieste):
                 if self.scaricate.get(richiesta.nome):
                     continue
+                successiva = next(
+                    (altra for altra in self.richieste[posizione + 1:]
+                     if not self.scaricate.get(altra.nome)),
+                    None,
+                )
                 with self.condizione:
                     while (
                         self.mesi_in_disco > 0
@@ -863,7 +993,7 @@ class Lavoro:
                     return
                 with self.condizione:
                     self.mesi_in_disco += len(richiesta.mesi)
-                self._scarica(cliente, richiesta)
+                self._scarica(cliente, richiesta, successiva)
                 with self.condizione:
                     self.scaricate[richiesta.nome] = True
                     self.condizione.notify_all()
@@ -1100,6 +1230,10 @@ def leggi_argomenti(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--cartella-grib", type=Path, default=CARTELLA_GRIB)
     parser.add_argument("--mesi", nargs="+", help="solo questi mesi AAAA-MM")
     parser.add_argument("--mesi-per-richiesta", type=int, default=MESI_PER_RICHIESTA)
+    parser.add_argument("--anni-per-richiesta", type=int, default=ANNI_PER_RICHIESTA,
+                        help="anni interi consecutivi uniti in una richiesta")
+    parser.add_argument("--prima-dal", metavar="AAAA-MM",
+                        help="prima le richieste da questo mese in poi, poi le altre")
     parser.add_argument("--anticipo", type=int, default=ANTICIPO)
     parser.add_argument("--soglia-memoria", type=float, default=SOGLIA_MEMORIA)
     parser.add_argument("--disco-minimo-gb", type=float, default=DISCO_MINIMO_GB)
@@ -1114,6 +1248,13 @@ def leggi_argomenti(argv: list[str] | None = None) -> argparse.Namespace:
     argomenti = parser.parse_args(argv)
     if not 1 <= argomenti.mesi_per_richiesta <= 12:
         parser.error("--mesi-per-richiesta fra 1 e 12")
+    # Sei anni sono 52596 campi, sette oltre il limite CDS di 60000.
+    if not 1 <= argomenti.anni_per_richiesta <= 6:
+        parser.error("--anni-per-richiesta fra 1 e 6")
+    if argomenti.prima_dal is not None and not re.fullmatch(
+        r"\d{4}-(0[1-9]|1[0-2])", argomenti.prima_dal
+    ):
+        parser.error("--prima-dal nella forma AAAA-MM")
     if not 1 <= argomenti.anticipo <= 60:
         parser.error("--anticipo fra 1 e 60")
     if not 50.0 <= argomenti.soglia_memoria <= 99.0:
@@ -1136,7 +1277,10 @@ def prepara(argomenti: argparse.Namespace) -> tuple[Path, list[Mese], Griglia, l
         if sconosciuti:
             raise SystemExit(f"Mesi fuori dall'asse dello store: {sorted(sconosciuti)}")
         mesi = [mese for mese in mesi if mese.chiave in set(argomenti.mesi)]
-    return store, mesi, griglia, raggruppa_richieste(mesi, argomenti.mesi_per_richiesta)
+    richieste = raggruppa_richieste(
+        mesi, argomenti.mesi_per_richiesta, argomenti.anni_per_richiesta
+    )
+    return store, mesi, griglia, prima_dal(richieste, argomenti.prima_dal)
 
 
 def esegui(argomenti: argparse.Namespace) -> int:
@@ -1170,7 +1314,11 @@ def esegui(argomenti: argparse.Namespace) -> int:
     priorita_bassa()
     keepbits = None if argomenti.solo_scaricamento else keepbits_dello_store(store)
     da_fare = sum(1 for mese in mesi if manifest.mese(mese.chiave).get("stato") != "verificato")
-    richieste = richieste_da_fare(mesi, manifest, cartella, argomenti.mesi_per_richiesta)
+    richieste = avviate_davanti(prima_dal(
+        richieste_da_fare(mesi, manifest, cartella, argomenti.mesi_per_richiesta,
+                          argomenti.anni_per_richiesta),
+        argomenti.prima_dal,
+    ), manifest, cartella)
     in_richiesta = sum(len(richiesta.mesi) for richiesta in richieste)
     stampa(f"da fare {da_fare} mesi in {len(richieste)} richieste")
     lavoro = Lavoro(
@@ -1183,9 +1331,16 @@ def esegui(argomenti: argparse.Namespace) -> int:
     )
     with blocco_processo(manifest.percorso.with_name(manifest.percorso.name + ".lock")):
         manifest.aggiorna(avvio_utc=adesso_utc(), pid=os.getpid(), keepbits=keepbits,
-                          mesi_per_richiesta=argomenti.mesi_per_richiesta)
+                          mesi_per_richiesta=argomenti.mesi_per_richiesta,
+                          anni_per_richiesta=argomenti.anni_per_richiesta)
+        # Un parziale di una richiesta ancora da fare si riprende; gli altri si cancellano.
+        da_riprendere = {richiesta.grib(cartella).name + ".partial" for richiesta in richieste}
         for parziale in cartella.glob("*.partial"):
-            parziale.unlink()
+            if parziale.name not in da_riprendere:
+                parziale.unlink()
+        for descrittore in cartella.glob("*.partial.json"):
+            if descrittore.name.removesuffix(".json") not in da_riprendere:
+                descrittore.unlink()
         if not argomenti.solo_scaricamento:
             # GRIB che nessun mese da ingerire usa piu' (mesi verificati, raggruppamento cambiato).
             in_uso = {voce.get("grib") for voce in manifest.dati["mesi"].values()

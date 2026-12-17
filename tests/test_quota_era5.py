@@ -328,6 +328,80 @@ def test_mesi_e_richieste_seguono_l_asse_dello_store() -> None:
     assert aprile["area"] == [75.0, -40.0, 74.5, -39.25]
 
 
+def test_gli_anni_interi_si_uniscono_entro_il_limite_del_cds() -> None:
+    tempi = np.arange(
+        np.datetime64("2002-01-01T00", "ns"), np.datetime64("2007-04-01T00", "ns"),
+        np.timedelta64(6, "h"),
+    )
+    mesi = scarica.mesi_dello_store(tempi)
+    richieste = scarica.raggruppa_richieste(mesi, 12, 2)
+    assert [r.nome for r in richieste] == [
+        "2002-01_2003-12", "2004-01_2005-12", "2006-01_2006-12", "2007-01_2007-03",
+    ]
+    assert [r.nome for r in scarica.raggruppa_richieste(mesi, 12)] == [
+        f"{anno}-01_{anno}-12" for anno in range(2002, 2007)
+    ] + ["2007-01_2007-03"]
+    # A mesi non si forma nessun anno intero: niente da unire.
+    assert len(scarica.raggruppa_richieste(mesi, 6, 4)) == 11
+    griglia = scarica.Griglia(LATITUDINI.astype(float), LONGITUDINI.astype(float))
+    biennio = scarica.richiesta_cds(richieste[0], griglia)
+    assert biennio["year"] == ["2002", "2003"]
+    assert biennio["month"] == [f"{mese:02d}" for mese in range(1, 13)]
+    assert len(biennio["day"]) == 31
+    assert scarica.richiesta_cds(richieste[-1], griglia)["year"] == ["2007"]
+    # Il primo trimestre del 2007 non e' un anno intero e resta da solo, anche a 6 anni.
+    assert [r.nome for r in scarica.raggruppa_richieste(mesi, 12, 6)] == [
+        "2002-01_2006-12", "2007-01_2007-03",
+    ]
+    assert [r.nome for r in scarica.prima_dal(richieste, "2006-01")] == [
+        "2006-01_2006-12", "2007-01_2007-03", "2002-01_2003-12", "2004-01_2005-12",
+    ]
+    assert scarica.prima_dal(richieste, None) == richieste
+    sette_anni = scarica.mesi_dello_store(np.arange(
+        np.datetime64("2002-01-01T00", "ns"), np.datetime64("2009-01-01T00", "ns"),
+        np.timedelta64(6, "h"),
+    ))
+    with pytest.raises(ValueError, match="limite CDS"):
+        scarica.raggruppa_richieste(sette_anni, 12, 7)
+
+
+def test_una_richiesta_gia_in_coda_tiene_i_suoi_mesi_e_passa_davanti(tmp_path: Path) -> None:
+    tempi = np.arange(
+        np.datetime64("2002-01-01T00", "ns"), np.datetime64("2007-01-01T00", "ns"),
+        np.timedelta64(6, "h"),
+    )
+    mesi = scarica.mesi_dello_store(tempi)
+    manifest = scarica.Manifest(tmp_path / "manifest.json")
+    for mese in mesi:
+        if mese.anno == 2005:
+            manifest.aggiorna(mese.chiave, stato="richiesto", richiesta_in_corso="vecchia",
+                              grib_in_corso="quota_2005-01_2005-12.grib")
+    richieste = scarica.richieste_da_fare(mesi, manifest, tmp_path, 12, 4)
+    assert [r.nome for r in richieste] == [
+        "2002-01_2004-12", "2005-01_2005-12", "2006-01_2006-12",
+    ]
+    ordinate = scarica.avviate_davanti(scarica.prima_dal(richieste, "2006-01"), manifest, tmp_path)
+    assert [r.nome for r in ordinate] == [
+        "2005-01_2005-12", "2006-01_2006-12", "2002-01_2004-12",
+    ]
+    # Scaricata (nessuna richiesta in corso, GRIB cancellato): i mesi si raggruppano di nuovo.
+    for mese in mesi:
+        if mese.anno == 2005:
+            manifest.aggiorna(mese.chiave, richiesta_in_corso=None)
+    assert [r.nome for r in scarica.richieste_da_fare(mesi, manifest, tmp_path, 12, 4)] == [
+        "2002-01_2005-12", "2006-01_2006-12",
+    ]
+
+
+def test_argomenti_delle_richieste_di_piu_anni() -> None:
+    assert scarica.leggi_argomenti([]).anni_per_richiesta == scarica.ANNI_PER_RICHIESTA
+    assert scarica.leggi_argomenti(["--prima-dal", "2021-01"]).prima_dal == "2021-01"
+    for sbagliati in (["--anni-per-richiesta", "7"], ["--anni-per-richiesta", "0"],
+                      ["--prima-dal", "2021-13"], ["--prima-dal", "2021-1"]):
+        with pytest.raises(SystemExit):
+            scarica.leggi_argomenti(sbagliati)
+
+
 def test_alla_ripresa_un_grib_sul_disco_resta_la_sua_richiesta(tmp_path: Path) -> None:
     tempi = np.arange(
         np.datetime64("2002-01-01T00", "ns"), np.datetime64("2002-06-01T00", "ns"),
@@ -444,13 +518,29 @@ def test_valori_non_plausibili_vengono_rifiutati() -> None:
 # --------------------------------------------------------------------------- #
 
 
+# Indirizzo finto -> contenuto: il download passa da `scarica_con_ripresa`, sostituita nei test.
+_FILE_FINTI: dict[str, bytes] = {}
+
+
 class _Risultati:
     def __init__(self, dati: bytes) -> None:
-        self._dati = dati
+        self.location = f"finto://{hashlib.sha256(dati).hexdigest()}"
+        self.content_length = len(dati)
+        _FILE_FINTI[self.location] = dati
 
-    def download(self, destinazione: str) -> str:
-        Path(destinazione).write_bytes(self._dati)
-        return destinazione
+
+@pytest.fixture(autouse=True)
+def _download_finto(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    scaricati: list[str] = []
+
+    def scarica_finto(url: str, dimensione: int, parziale: Path, **_: object) -> None:
+        dati = _FILE_FINTI[url]
+        assert len(dati) == dimensione
+        scaricati.append(url)
+        parziale.write_bytes(dati)
+
+    monkeypatch.setattr(scarica, "scarica_con_ripresa", scarica_finto)
+    return scaricati
 
 
 class _Remoto:
@@ -473,7 +563,9 @@ class _ClienteFinto:
         assert dataset == "reanalysis-era5-pressure-levels"
         self.richieste.append(richiesta)
         chiave = f"{richiesta['year'][0]}-{richiesta['month'][0]}"
-        return _Remoto(self.per_mese[chiave], f"finto-{len(self.richieste)}")
+        remoto = _Remoto(self.per_mese[chiave], f"finto-{len(self.richieste)}")
+        self.remoti[remoto.request_id] = remoto
+        return remoto
 
     def get_remote(self, identificativo: str) -> _Remoto:
         return self.remoti[identificativo]
@@ -488,8 +580,8 @@ def lavoro_per(
         store=nuovo, cartella=cartella,
         manifest=scarica.Manifest(nuovo.with_name(nuovo.stem + "_manifest.json")),
         griglia=griglia, richieste=richieste or scarica.raggruppa_richieste(mesi, 1),
-        solo_scaricamento=False, anticipo=1, soglia_memoria=99.0, disco_minimo_gb=0.0,
-        budget_gb=1.0, env_file=cartella / ".env", keepbits=9, **opzioni,
+        solo_scaricamento=False, soglia_memoria=99.0, disco_minimo_gb=0.0,
+        budget_gb=1.0, env_file=cartella / ".env", keepbits=9, **{"anticipo": 1, **opzioni},
     )
 
 
@@ -586,6 +678,45 @@ def test_alla_ripartenza_la_richiesta_ancora_in_coda_si_riprende(
                for voce in voci.values())
 
 
+def test_la_successiva_va_in_coda_mentre_si_scarica_la_prima_senza_doppioni(
+    ambiente: dict[str, object], monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _, nuovo = clona_e_aggiungi(ambiente)
+    grib = {chiave: Path(percorso).read_bytes() for chiave, percorso in ambiente["grib"].items()}
+    eventi: list[str] = []
+
+    class _ClienteAnnotato(_ClienteFinto):
+        def submit(self, dataset: str, richiesta: dict[str, object]) -> _Remoto:
+            eventi.append(f"invio {richiesta['month'][0]}")
+            return super().submit(dataset, richiesta)
+
+    def scarica_annotato(url: str, dimensione: int, parziale: Path, **_: object) -> None:
+        eventi.append(f"download {parziale.name}")
+        parziale.write_bytes(_FILE_FINTI[url])
+
+    cliente = _ClienteAnnotato(grib)
+    cartella = Path(ambiente["tmp"]) / "grib_anticipo"
+    cartella.mkdir()
+    lavoro = lavoro_per(nuovo, cartella, anticipo=2)
+    monkeypatch.setattr(scarica, "scarica_con_ripresa", scarica_annotato)
+    monkeypatch.setattr(scarica.Lavoro, "_cliente", lambda self: cliente)
+    monkeypatch.setattr(scarica, "memoria_impegnata", lambda: 10.0)
+    thread = threading.Thread(target=lavoro.scaricatore, daemon=True)
+    thread.start()
+    lavoro.ingestore()
+    thread.join(timeout=60)
+    assert not thread.is_alive() and lavoro.motivo_fermata is None
+    assert eventi == [
+        "invio 01", "invio 02", "download quota_2002-01.grib.partial",
+        "download quota_2002-02.grib.partial",
+    ]
+    voci = lavoro.manifest.dati["mesi"]
+    assert [voci[chiave]["richiesta_id"] for chiave in ("2002-01", "2002-02")] == [
+        "finto-1", "finto-2",
+    ]
+    assert all(voce["stato"] == "verificato" for voce in voci.values())
+
+
 def test_la_ripresa_raggruppa_solo_i_mesi_non_verificati(
     ambiente: dict[str, object], monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -596,9 +727,11 @@ def test_la_ripresa_raggruppa_solo_i_mesi_non_verificati(
     raggruppati: list[list[str]] = []
     raggruppa = scarica.raggruppa_richieste
 
-    def raggruppa_e_annota(mesi: list[scarica.Mese], per_richiesta: int) -> list[scarica.Richiesta]:
+    def raggruppa_e_annota(
+        mesi: list[scarica.Mese], per_richiesta: int, anni_per_richiesta: int = 1,
+    ) -> list[scarica.Richiesta]:
         raggruppati.append([mese.chiave for mese in mesi])
-        return raggruppa(mesi, per_richiesta)
+        return raggruppa(mesi, per_richiesta, anni_per_richiesta)
 
     monkeypatch.setattr(scarica, "raggruppa_richieste", raggruppa_e_annota)
     monkeypatch.setattr(scarica.Lavoro, "_cliente", lambda self: cliente)
@@ -609,8 +742,22 @@ def test_la_ripresa_raggruppa_solo_i_mesi_non_verificati(
         [*comuni, "--mesi", "2002-01", "--mesi-per-richiesta", "1"]
     )) == 0
     (cartella / "quota_avanzo.grib").write_bytes(b"GRIB di un raggruppamento precedente")
+    # Il parziale di febbraio, ancora da fare, si riprende; quello di un gruppo vecchio no.
+    (cartella / "quota_2002-02.grib.partial").write_bytes(b"GR")
+    (cartella / "quota_2002-02.grib.partial.json").write_text("{}", encoding="utf-8")
+    (cartella / "quota_avanzo.grib.partial").write_bytes(b"GR")
+    trovati: list[bool] = []
+
+    def scarica_e_guarda(url: str, dimensione: int, parziale: Path, **_: object) -> None:
+        trovati.append(parziale.exists() and parziale.with_name(parziale.name + ".json").exists()
+                       and not (cartella / "quota_avanzo.grib.partial").exists())
+        parziale.with_name(parziale.name + ".json").unlink(missing_ok=True)
+        parziale.write_bytes(_FILE_FINTI[url])
+
+    monkeypatch.setattr(scarica, "scarica_con_ripresa", scarica_e_guarda)
     # Ora a richieste annuali: gennaio e' gia' verificato, non entra nei gruppi ne' si riscarica.
     assert scarica.esegui(scarica.leggi_argomenti([*comuni, "--mesi-per-richiesta", "12"])) == 0
+    assert trovati == [True]
     assert raggruppati[-1] == ["2002-02"]
     assert [r["month"] for r in cliente.richieste] == [["01"], ["02"]]
     assert list(cartella.iterdir()) == []

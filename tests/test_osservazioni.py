@@ -127,10 +127,11 @@ def test_archivio_tempo_reale_un_buco_nuovo_non_cancella_un_valore(tmp_path: Pat
 class _Risposta:
     def __init__(self, dati: dict, stato: int = 200) -> None:
         self.dati, self.stato = dati, stato
+        self.status_code = stato
 
     def raise_for_status(self) -> None:
         if self.stato >= 400:
-            raise requests.HTTPError(f"HTTP {self.stato}")
+            raise requests.HTTPError(f"HTTP {self.stato}", response=self)
 
     def json(self) -> dict:
         return self.dati
@@ -164,6 +165,38 @@ def test_aggiorna_archivio_per_codice_con_richieste_fallite(
     assert sorted(tabelle) == ["53", "59"]
     assert tabelle["59"].loc["2026-11-12 00:00", "t2m_c"] == 4.0
     assert (tmp_path / "tempo_reale" / "59.csv").exists()
+
+
+def test_codici_sequenziali_ritenta_su_errore_tls_transitorio(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(arpav_tempo_reale, "ATTESA_ELENCO_S", 0.0)
+    chiamate = {"n": 0}
+
+    class _SessioneBallerina:
+        def get(self, url: str, params: dict, timeout: float) -> _Risposta:
+            chiamate["n"] += 1
+            if chiamate["n"] == 1:
+                raise requests.exceptions.SSLError("EOF")
+            return _Risposta({"data": [{"codice_stazione": 59, "codseqst": 300001062}]})
+
+    codici = arpav_tempo_reale.codici_sequenziali(_SessioneBallerina())
+    assert codici == {"59": "300001062"}
+    assert chiamate["n"] == 3
+
+
+def test_codici_sequenziali_non_ritenta_su_404(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(arpav_tempo_reale, "ATTESA_ELENCO_S", 0.0)
+    chiamate = {"n": 0}
+
+    class _Sessione404:
+        def get(self, url: str, params: dict, timeout: float) -> _Risposta:
+            chiamate["n"] += 1
+            return _Risposta({}, stato=404)
+
+    with pytest.raises(requests.HTTPError):
+        arpav_tempo_reale.codici_sequenziali(_Sessione404())
+    assert chiamate["n"] == 1
 
 
 def test_bolzano_fusi_e_somma_oraria(tmp_path: Path) -> None:

@@ -10,23 +10,23 @@ paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25
 Tutto gira su questo PC, nella cartella del progetto (`.venv`); log, pid e
 script di lancio in `ztemp\log` e `ztemp\*.ps1`. I lanciatori decidono dal codice d'uscita (0 fatto; 3 per
 le stazioni = finito con file rifiutati per sempre dal server; altro = si rilancia). Ogni download Python
-cede la banda al browser (`scripts\precedenza_rete.py` + hook in `scripts\avvio_rete`, `db984eb`).
+cede la banda al browser (`scripts\precedenza_rete.py` + hook in `scripts\avvio_rete`, `08c324b`).
 
 **Revisione del codice prima della costruzione (12/12)**, correzioni approvate dall'autore:
-C1 `2dcc577` (store accumuli marcato a 6 ore a fine giro), C2 `b3586f4` (differenze IFS: niente buchi
-silenziosi, si ferma su errori temporanei e su corse non convertite), C3 `0918b9b` (ERA5 globale parte
-anche senza lo store in quota), C4 `c2213c1` (pause di P solo con `--pause-p`; da rivedere ad A27 finito),
-C5 orografia INCA v1 scritta (7-3513 m), C6 `7a8eced` (stazioni: coda dei falliti rielaborata fino a
+C1 `4bcc8c3` (store accumuli marcato a 6 ore a fine giro), C2 `4f9a418` (differenze IFS: niente buchi
+silenziosi, si ferma su errori temporanei e su corse non convertite), C3 `606b814` (ERA5 globale parte
+anche senza lo store in quota), C4 `f29a64a` (pause di P solo con `--pause-p`; da rivedere ad A27 finito),
+C5 orografia INCA v1 scritta (7-3513 m), C6 `080af69` (stazioni: coda dei falliti rielaborata fino a
 svuotarsi), C7 lanciatori sul codice d'uscita.
 
 **Verifiche e lint (12/12)**: Hypothesis e CrossHair nel gruppo `dev`; test di proprieta' su
-ingestione, tempo reale, slot, feature e fisica (`10047e7`); bug di Meteotrentino corretto (`45baf1d`).
+ingestione, tempo reale, slot, feature e fisica (`3b83606`); bug di Meteotrentino corretto (`8f842b1`).
 Suite: 2231 test verdi. `ruff check` pulito su tutto il repo: 603 segnalazioni corrette senza
-cambiare il codice eseguibile (AST confrontato con HEAD): `e4b514e`; notebook con `fold_dir`
-importato: `2c68fd0`; contratti CrossHair senza limiti arbitrari, tutti analizzati: `3b4b5d8`.
+cambiare il codice eseguibile (AST confrontato con HEAD): `1dfb4eb`; notebook con `fold_dir`
+importato: `1f7ac65`; contratti CrossHair senza limiti arbitrari, tutti analizzati: `f28a81e`.
 
 **13/12 11:15**: accumuli CDS, l'attesa caduta reinviava la richiesta (tre sullo stesso account per
-il blocco 2015-2017). Corretto in `1a47614`: l'ID resta accanto al parziale e si riprende quella.
+il blocco 2015-2017). Corretto in `7e01254`: l'ID resta accanto al parziale e si riprende quella.
 Due duplicati cancellati sul CDS; il blocco 2015-2017 si scarica dalla richiesta gia' pronta
 (`b8d69dc3`). Stazioni Bolzano finite (uscita 0, 10:03).
 
@@ -75,7 +75,7 @@ A27, dopo il suo giudizio.
 - [ ] al via di A27: adattare `giornata_p.ps1` (`.venv`, log nel progetto), store recenti di IFS, nuvole,
   neve e stazioni, congelamento nuovo con `congela_p.py --scrivi`, attivita' `\dwf\giornata_p`.
 
-**Git**: `main` e `strumenti-igpu-e-piano-dati-a27`; sul ramo, i commit da `344f2e8` in poi sono solo
+**Git**: `main` e `strumenti-igpu-e-piano-dati-a27`; sul ramo, i commit da `1dfe71a` in poi sono solo
 locali (pubblicazione da approvare).
 
 ## Stato a inizio dicembre 2026 (rami `giudizio-d46` e `terza-griglia`)

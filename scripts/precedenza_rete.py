@@ -29,6 +29,7 @@ import time
 from collections import deque
 from ctypes import wintypes
 from dataclasses import dataclass, field
+from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
 import psutil
@@ -41,6 +42,8 @@ from dwf_ritmo_rete import scrivi_json_atomico  # noqa: E402
 KB = 1024
 STATO_PREDEFINITO = RADICE / "ztemp" / "rete" / "stato.json"
 LOG_PREDEFINITO = RADICE / "ztemp" / "log" / "precedenza_rete.log"
+LOG_BYTE_MASSIMI = 5 * 1024 * 1024
+LOG_COPIE = 2
 BATTITO_VIVO_S = 3.0
 BATTITO_ORFANO_S = 60.0
 
@@ -292,6 +295,25 @@ def istanza_unica(nome: str) -> object | None:
     return maniglia
 
 
+def configura_log(
+    percorso: Path, byte_massimi: int = LOG_BYTE_MASSIMI, copie: int = LOG_COPIE
+) -> logging.Logger:
+    """Configura il log con rotazione per evitare crescita illimitata su disco."""
+    percorso.parent.mkdir(parents=True, exist_ok=True)
+    registro = logging.getLogger("precedenza_rete")
+    for gestore in list(registro.handlers):
+        registro.removeHandler(gestore)
+        gestore.close()
+    gestore = RotatingFileHandler(
+        percorso, maxBytes=byte_massimi, backupCount=copie, encoding="utf-8"
+    )
+    gestore.setFormatter(logging.Formatter("%(asctime)s %(message)s", datefmt="%Y-%m-%d %H:%M:%S"))
+    registro.setLevel(logging.INFO)
+    registro.propagate = False
+    registro.addHandler(gestore)
+    return registro
+
+
 def principale(argomenti: list[str] | None = None) -> int:
     lettore = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     lettore.add_argument("--stato", type=Path, default=STATO_PREDEFINITO)
@@ -305,11 +327,8 @@ def principale(argomenti: list[str] | None = None) -> int:
     if opzioni.intervallo <= 0 or opzioni.obiettivo_ms <= 0 or opzioni.minimo_kb_s <= 0:
         lettore.error("intervallo, obiettivo e minimo devono essere positivi")
 
-    opzioni.log.parent.mkdir(parents=True, exist_ok=True)
     opzioni.stato.parent.mkdir(parents=True, exist_ok=True)
-    logging.basicConfig(filename=opzioni.log, level=logging.INFO,
-                        format="%(asctime)s %(message)s", datefmt="%Y-%m-%d %H:%M:%S")
-    registro = logging.getLogger("precedenza_rete")
+    registro = configura_log(opzioni.log)
     mutex = istanza_unica("Local\\dwf_precedenza_rete")
     if mutex is None:
         registro.info("altro controllore gia' attivo: esco")

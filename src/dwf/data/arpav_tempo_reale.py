@@ -35,19 +35,33 @@ API = "https://api.arpa.veneto.it/REST/v1/"
 SENSORI_ELENCO = (18, 23)
 TIMEOUT_S = 120
 PAUSA_S = 0.2
+TENTATIVI_ELENCO = 3
+ATTESA_ELENCO_S = 5.0
 
 
 def codici_sequenziali(sessione: requests.Session) -> dict[str, str]:
     """Codice della stazione (lo stesso dell'archivio orario) -> `codseqst` dell'API."""
     codici: dict[str, str] = {}
     for sensore in SENSORI_ELENCO:
-        risposta = sessione.get(
-            API + "meteo_meteogrammi",
-            params={"rete": "MGRAMMI", "coordcd": sensore, "orario": 0},
-            timeout=TIMEOUT_S,
-        )
-        risposta.raise_for_status()
-        for voce in risposta.json()["data"]:
+        for tentativo in range(1, TENTATIVI_ELENCO + 1):
+            try:
+                risposta = sessione.get(
+                    API + "meteo_meteogrammi",
+                    params={"rete": "MGRAMMI", "coordcd": sensore, "orario": 0},
+                    timeout=TIMEOUT_S,
+                )
+                risposta.raise_for_status()
+                voci = risposta.json()["data"]
+                break
+            except requests.RequestException as errore:
+                stato = getattr(getattr(errore, "response", None), "status_code", None)
+                if (
+                    tentativo == TENTATIVI_ELENCO
+                    or (isinstance(stato, int) and 400 <= stato < 500 and stato not in (408, 429))
+                ):
+                    raise
+                time.sleep(ATTESA_ELENCO_S * tentativo)
+        for voce in voci:
             codici.setdefault(str(voce["codice_stazione"]), str(voce["codseqst"]))
     return codici
 

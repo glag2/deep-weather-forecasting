@@ -240,3 +240,19 @@ def test_la_scrittura_dello_stato_regge_il_file_aperto_da_un_lettore(tmp_path, m
     )
     assert json.loads(percorso.read_text(encoding="utf-8")) == {"a": 1}
     assert list(tmp_path.glob("*.tmp")) == []
+
+
+def test_configura_log_ruota_il_file_oltre_il_limite(tmp_path) -> None:
+    percorso = tmp_path / "precedenza.log"
+    registro = precedenza_rete.configura_log(percorso, byte_massimi=120, copie=2)
+    try:
+        for indice in range(20):
+            registro.info("riga di prova numero %02d con testo sufficiente", indice)
+    finally:
+        for gestore in list(registro.handlers):
+            registro.removeHandler(gestore)
+            gestore.close()
+    assert percorso.exists()
+    assert (tmp_path / "precedenza.log.1").exists()
+    assert (tmp_path / "precedenza.log.2").exists()
+    assert not (tmp_path / "precedenza.log.3").exists()

@@ -5,7 +5,7 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 12/12/2026, 18:00 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
+## Stato al 17/12/2026, 22:40 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
 
 Tutto gira su questo PC, nella cartella del progetto (`.venv`); log, pid e
 script di lancio in `ztemp\log` e `ztemp\*.ps1`. I lanciatori decidono dal codice d'uscita (0 fatto; 3 per
@@ -45,6 +45,13 @@ richiesta, 35040 campi), mette in coda la successiva durante il download, ripren
 Range e porta avanti 2021-2026. Rilanciata con `ztemp\a27_quota_blocchi.ps1` (8 richieste, prima il
 2005 gia' in coda, disco minimo 8 GB per i GRIB da ~7,4 GB); `ztemp\a27_differenze_attesa.ps1` avvia
 differenze e correzione appena i mesi 2024-02..2026-08 sono verificati. Log in `ztemp\log\`.
+
+**17/12 22:40**: la quota si era fermata alle 21:37 su 2023-03 (q700 non allineato): eccodes da' la
+posizione dei messaggi come long C, a 32 bit su Windows, e oltre 2 GiB del GRIB da 4 anni valeva 0, quindi
+si leggeva il primo messaggio. Nulla scritto (fermato dal controllo q700); i 62 mesi gia' verificati stanno
+sotto 2 GiB e coincidono bit per bit con lo store. Corretto in `fa4b597` (posizione = somma delle lunghezze,
+controllata su `GRIB`/`7777`; la decodifica verifica campo, livello e istante). Rilanciata alle 22:34 dal
+GRIB gia' sul disco (PID in `a27_blocchi.pid`); la richiesta 2026-01..07 (`125df6c8`) e' in coda sul CDS.
 
 **Lavori in corso** (riprendono dai manifest):
 

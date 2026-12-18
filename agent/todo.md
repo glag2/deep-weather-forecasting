@@ -5,7 +5,7 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 17/12/2026, 22:40 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
+## Stato al 18/12/2026, 12:45 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
 
 Tutto gira su questo PC, nella cartella del progetto (`.venv`); log, pid e
 script di lancio in `ztemp\log` e `ztemp\*.ps1`. I lanciatori decidono dal codice d'uscita (0 fatto; 3 per
@@ -52,6 +52,11 @@ si leggeva il primo messaggio. Nulla scritto (fermato dal controllo q700); i 62 
 sotto 2 GiB e coincidono bit per bit con lo store. Corretto in `fa4b597` (posizione = somma delle lunghezze,
 controllata su `GRIB`/`7777`; la decodifica verifica campo, livello e istante). Rilanciata alle 22:34 dal
 GRIB gia' sul disco (PID in `a27_blocchi.pid`); la richiesta 2026-01..07 (`125df6c8`) e' in coda sul CDS.
+
+**18/12 12:45**: quota a 104/296 mesi (verificati 2002-2005 e 2022-01..2026-08); richiesta
+2006-2009 in elaborazione sul CDS dalle 12:12, poi 2010-13, 2014-17, 2018-21 (code di ~5 ore l'una: fine
+stimata sabato 19/12 mattina). Differenze IFS-ERA5 e `correzione_ifs_era5_mensile.npz` fatte (uscita 0,
+08:42).
 
 **Lavori in corso** (riprendono dai manifest):
 

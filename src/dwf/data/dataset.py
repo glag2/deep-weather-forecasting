@@ -920,6 +920,21 @@ def confronta_impronte(
 # --------------------------------------------------------------------------- #
 
 
+def _richiedi_finiti(tensori: dict[str, torch.Tensor], inizio: int, istante: datetime) -> None:
+    """Errore che nomina i tensori del campione con valori non finiti, e il loro numero."""
+    rotti = {
+        nome: int((~torch.isfinite(valori)).sum())
+        for nome, valori in tensori.items()
+        if valori.is_floating_point() and not bool(torch.isfinite(valori).all())
+    }
+    if rotti:
+        raise DatasetError(
+            f"Campione della finestra che inizia allo slot {inizio} ({istante:%Y-%m-%d %H} UTC) "
+            f"con valori non finiti: {rotti}. Store incompleto in questi slot o statistiche di "
+            "normalizzazione non valide"
+        )
+
+
 class ChiaveCampione(NamedTuple):
     """Indice di un campione con l'epoca del campionatore e l'estrazione (le volte che l'indice e'
     gia' uscito nell'epoca). Gli aumenti del campione ne derivano i generatori: non dipendono
@@ -1135,7 +1150,15 @@ class WeatherWindowDataset(Dataset):
                     self.reader.riquadro_globale,
                 )
             )
-        campione.update(build_targets(self.specs, uscita, self.stats))
+        bersagli = build_targets(self.specs, uscita, self.stats)
+        # Ingressi e bersagli ERA5 sono finiti per costruzione (le fonti con buchi passano gia'
+        # da maschere e `nan_to_num`): un non finito qui e' uno store incompleto o statistiche
+        # rotte, e va fermato al campione, non scoperto come perdita NaN a fine epoca.
+        controllati = {
+            nome: campione[nome] for nome in (KEY_FEATURES, KEY_ERA5_GLOBALE) if nome in campione
+        }
+        _richiedi_finiti({**controllati, **bersagli}, inizio, self.reader.valid_time(inizio))
+        campione.update(bersagli)
         campione.update(self._diurnal_baselines(ritagliata))
         campione[KEY_SPATIAL_WEIGHT] = torch.from_numpy(self._spatial_weight(latitudini, colonna))
         return campione
@@ -1478,7 +1501,8 @@ class WindowBatchSampler(Sampler[list[int]]):
         da_saltare, self._da_saltare = self._da_saltare, 0
         estrazioni: dict[int, int] = {}
         ordine = np.arange(self.n_windows)
-        if self.window_block > 1:
+        # Senza finestre (uno split vuoto) l'epoca e' vuota: `concatenate` di zero blocchi fallisce.
+        if self.window_block > 1 and self.n_windows > 0:
             # Si mescolano i blocchi, non le finestre: dentro un blocco l'ordine deve
             # restare consecutivo, altrimenti la campata condivisa non viene riusata.
             avvii = np.arange(0, self.n_windows, self.window_block)

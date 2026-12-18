@@ -220,6 +220,33 @@ def test_il_campione_e_finito(config: Config, layout: InputLayout) -> None:
             assert torch.isfinite(valore).all(), nome
 
 
+@pytest.mark.parametrize("slot_rotto", ["ingresso", "uscita"])
+def test_un_buco_nello_store_ferma_il_campione_con_slot_e_tensore(
+    config: Config, layout: InputLayout, slot_rotto: str
+) -> None:
+    """Uno store in quota non ancora riempito e' NaN: si ferma al campione, non a fine epoca."""
+    dataset = dataset_finto(config, layout)
+    slot = 1 if slot_rotto == "ingresso" else 1 + config.windows.input_slots
+    dataset.reader._dati["t2m"][slot, 3, 4] = np.nan
+    with pytest.raises(DatasetError, match=r"slot 1 .*non finiti") as errore:
+        dataset[1]
+    atteso = KEY_FEATURES if slot_rotto == "ingresso" else "target_t2m"
+    assert atteso in str(errore.value)
+
+
+def test_statistiche_con_deviazione_nulla_fermano_il_campione(
+    config: Config, layout: InputLayout
+) -> None:
+    stats = stats_neutre(layout)
+    stats.std["t2m"] = 0.0
+    dataset = WeatherWindowDataset(
+        config, layout, stats, [0, 1, 2], LettoreFinto(layout),
+        crop_size=None, crops_per_window=1, seed=0,
+    )
+    with pytest.raises(DatasetError, match="non finiti"):
+        dataset[0]
+
+
 def test_input_e_bersagli_non_si_sovrappongono(config: Config, layout: InputLayout) -> None:
     """Se i bersagli entrassero nell'input il modello leggerebbe la risposta."""
     dataset = dataset_finto(config, layout)

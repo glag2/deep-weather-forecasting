@@ -28,7 +28,9 @@ import numpy as np
 
 from dwf import slots
 from dwf.data import meteotrentino, operational
+from dwf.data.dataset import WindowBatchSampler
 from dwf.data.operational import IndexEntry
+from dwf.models.losses import slot_interval_hours
 
 # Data di partenza dei contratti sul calendario: copre anche la data di passaggio agli stream.
 DATA_BASE = date(2020, 1, 1)
@@ -461,3 +463,50 @@ def numero_meteotrentino(testo: str | None) -> None:
         assert valore == float(pulito)
     else:
         assert math.isnan(valore)
+
+
+# --------------------------------------------------------------------------- #
+# Addestramento: campionatore a lotti e intervalli fra scadenze
+# --------------------------------------------------------------------------- #
+
+
+def lotti_del_campionatore(
+    finestre: int, ritagli: int, lotto: int, per_lotto: int, blocco: int, salto: int
+) -> None:
+    """``WindowBatchSampler`` senza mescolamento: ``len`` e' il numero di lotti consegnati, ogni
+    ritaglio esce una volta sola, nessun lotto e' vuoto o mescola piu' di ``per_lotto`` finestre,
+    e saltare ``salto`` lotti consegna esattamente la coda dello stesso giro."""
+    assert finestre >= 0 and ritagli >= 1 and lotto >= 1 and per_lotto >= 1 and blocco >= 1
+    assert salto >= 0
+    parametri = {"shuffle": False, "windows_per_batch": per_lotto, "window_block": blocco}
+    campionatore = WindowBatchSampler(finestre, ritagli, lotto, **parametri)
+    try:
+        lotti = list(campionatore)
+    except (MemoryError, ValueError) as errore:
+        # Oltre la memoria l'epoca non si costruisce: un errore rumoroso e' ammesso, un risultato
+        # sbagliato no.
+        assert isinstance(errore, MemoryError) or "size" in str(errore)
+        return
+    assert len(lotti) == len(campionatore)
+    consegnati = [indice for gruppo in lotti for indice in gruppo]
+    assert sorted(consegnati) == list(range(finestre * ritagli))
+    for gruppo in lotti:
+        assert gruppo
+        assert len({indice // ritagli for indice in gruppo}) <= per_lotto
+    ripreso = WindowBatchSampler(finestre, ritagli, lotto, **parametri)
+    ripreso.salta_lotti(salto)
+    assert list(ripreso) == lotti[salto:]
+
+
+def intervalli_fra_scadenze(ore: list[int], uscite: int, fase: int) -> None:
+    """``slot_interval_hours``: intervalli positivi; ``len(ore)`` intervalli consecutivi coprono
+    un giorno esatto, qualunque sia la fase."""
+    assert ore and _ore_valide(ore)
+    if uscite < 2:
+        assert solleva(lambda: slot_interval_hours(ore, uscite, fase))
+        return
+    intervalli = slot_interval_hours(ore, uscite, fase)
+    assert len(intervalli) == uscite - 1
+    assert all(intervallo > 0 for intervallo in intervalli)
+    for inizio in range(len(intervalli) - len(ore) + 1):
+        assert sum(intervalli[inizio : inizio + len(ore)]) == 24.0

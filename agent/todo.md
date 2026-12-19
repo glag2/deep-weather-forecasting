@@ -5,7 +5,7 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 19/12/2026, 14:00 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
+## Stato al 19/12/2026, 19:30 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
 
 Tutto gira su questo PC, nella cartella del progetto (`.venv`); log, pid e
 script di lancio in `ztemp\log` e `ztemp\*.ps1`. I lanciatori decidono dal codice d'uscita (0 fatto; 3 per
@@ -105,6 +105,15 @@ arriva con ~8 giorni di ritardo): serve solo all'esercizio operativo.
   poco altro aperto. Un'epoca vera (1024 + 256) su CPU ~6 ore; la iGPU (7,6 s/passo sintetico) richiede
   il ripiego in `train_model.py` (decisione aperta, `2026-12-09_igpu_iris_xe.md`).
 - [ ] addestramento di A27; il giudizio si decide alla fine (autore, 19/12: niente regola pre-registrata ora).
+  **iGPU (19/12 sera)**, scelta dell'autore: addestrare sulla Iris Xe. Corretti l'allocatore XPU (`b94dc65`,
+  segmenti espandibili: 6,1 -> 4,1 GiB riservati) e la copia dei lotti (` a6fe75`, nel thread che addestra,
+  senza memoria bloccata). Passo sintetico stabile (61 passi, 8 s); sui dati veri ~10 s a passo contro
+  ~17 s su CPU. Ma l'addestramento sulla iGPU occupa ~10 GiB di RAM di sistema (processo ~7-9 GiB, di cui
+  ~2 di kernel compilati tenuti in memoria, piu' ~3 della iGPU fuori dal processo): con 15,8 GB le tre
+  corse vere sono cadute (UR_RESULT_ERROR_UNKNOWN) dopo che la RAM disponibile era scesa sotto 0,8 GB
+  (al passo 10, al primo passo, a fine validazione). Il ricalcolo dei blocchi risparmia solo 0,6 GiB
+  di sistema per +20% di tempo (scartato); senza la cache dei kernel in RAM la iGPU cade subito.
+  Lanciatore `ztemp\a27_addestramento.ps1` (iGPU o CPU, ripresa dallo snapshot).
 
 **Esercizio P**: il P del 06/12 e' chiuso senza emissioni verificate (D48, 11/12). Il prossimo P parte con
 A27, dopo il suo giudizio.

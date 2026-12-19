@@ -150,6 +150,26 @@ def test_batch_anticipati_tiene_ordine_e_risultato_della_copia_nel_ciclo() -> No
     assert anticipati == attesi
 
 
+def test_sulla_igpu_la_copia_sul_device_si_fa_nel_thread_che_addestra(monkeypatch) -> None:
+    import threading
+
+    import dwf.train as addestramento
+
+    thread_delle_copie = []
+    copia_originale = addestramento._sul_device
+
+    def copia(batch, device):
+        thread_delle_copie.append(threading.get_ident())
+        return copia_originale(batch, device)
+
+    monkeypatch.setattr(addestramento, "memoria_condivisa", lambda device: True)
+    monkeypatch.setattr(addestramento, "_sul_device", copia)
+    batches = [{"features": torch.full((1,), float(valore))} for valore in range(3)]
+    letti = [b["features"].item() for b in batch_anticipati(batches, torch.device("cpu"))]
+    assert letti == [0.0, 1.0, 2.0]
+    assert thread_delle_copie == [threading.get_ident()] * 3
+
+
 def test_batch_anticipati_rilancia_gli_errori_del_loader() -> None:
     def loader():
         yield {"features": torch.zeros(1)}

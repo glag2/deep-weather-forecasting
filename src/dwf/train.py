@@ -110,6 +110,7 @@ from dwf.persistence import (
     save_model,
 )
 from dwf.provenienza import CHIAVE_PROVENIENZA, impronta_configurazione, provenienza
+from dwf.ripiego_xpu import xpu_senza_fp64
 from dwf.tables import NORM_STATS, read_table, write_table
 
 if TYPE_CHECKING:  # pragma: no cover - solo per i tipi
@@ -845,11 +846,20 @@ def riduci_su_plateau(
     return fattore.livello
 
 
+def memoria_condivisa(device: torch.device) -> bool:
+    """Vero per la iGPU senza FP64: la sua memoria e' la RAM e le serve `dwf.ripiego_xpu`."""
+    return device.type == "xpu" and xpu_senza_fp64()
+
+
 def _sul_device(batch: dict[str, Any], device: torch.device) -> dict[str, Any]:
+    condivisa = memoria_condivisa(device)
+
     def sposta(valore: Any) -> Any:
         if not isinstance(valore, torch.Tensor):
             return valore
-        if device.type == "cpu":
+        # Sulla iGPU la memoria bloccata non accorcia nulla e l'allocatore che la gestisce
+        # trattiene i blocchi: RAM in piu' a ogni forma di batch.
+        if device.type == "cpu" or condivisa:
             return valore.to(device)
         # Prima in memoria bloccata: rilettura dallo swap e copia restano a questo thread,
         # mentre la GPU calcola; il trasferimento che segue e' breve.
@@ -866,16 +876,21 @@ def batch_anticipati(
     Copiato nel ciclo, il batch (~0,3 GB) teneva ferma la GPU per il 40% del tempo (py-spy,
     18/10). L'ordine dei batch resta quello del loader; sul device ce n'e' al piu' uno in
     anticipo.
+
+    Sulla iGPU senza FP64 il thread legge soltanto e la copia sul device si fa nel thread che
+    addestra: il modo di `dwf.ripiego_xpu` vale per thread, e operazioni sulla XPU da due thread
+    insieme sono un rischio in piu' su un device che PyTorch non supporta.
     """
     pronti: queue.Queue[Any] = queue.Queue()
     posto = threading.Semaphore(1)
     fine = object()
+    copia_nel_thread = not memoria_condivisa(device)
 
     def prepara() -> None:
         try:
             for batch in loader:
                 posto.acquire()
-                pronti.put(_sul_device(batch, device))
+                pronti.put(_sul_device(batch, device) if copia_nel_thread else batch)
         except Exception as errore:
             pronti.put(errore)
         finally:
@@ -889,7 +904,7 @@ def batch_anticipati(
         if isinstance(elemento, Exception):
             raise elemento
         posto.release()
-        yield elemento
+        yield elemento if copia_nel_thread else _sul_device(elemento, device)
 
 
 # Canali perturbati con `input_noise_canali: dinamici`: stato ERA5 di ogni slot, sue tendenze

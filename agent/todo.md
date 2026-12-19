@@ -63,20 +63,21 @@ stimata sabato 19/12 mattina). Differenze IFS-ERA5 e `correzione_ifs_era5_mensil
 finiti; array in quota 25,3 GB, disco libero 19,6 GB. Nessuna richiesta CDS aperta. La catena dei dati di A27
 e' completa: restano le decisioni dell'autore (INCA v2, regola di giudizio) e la misura della memoria.
 
-**Lavori in corso** (riprendono dai manifest):
+**Ingestione dei dati di A27: completa al 19/12** (log in `ztemp\log`, tutti usciti con 0):
 
-| Lavoro | Avanzamento al 12/12 17:45 | Note |
+| Lavoro | Esito | Data |
 |---|---|---|
-| IFS 15 canali e campi in quota (copia Planetary Computer) | fatti: 1.056 corse 21/11/2025-11/08/2026 | |
-| Conversione IFS -> `era5_slots_ifs_oper(_quota).zarr` | 236 corse, a 18/01/2026 | `ztemp\catena_ifs_conversione.ps1` |
-| Analisi IFS globale, slot di validazione A27 | 6/220 slot | `ztemp\catena_ifs_globale.ps1`, 813 MB da scaricare |
-| ERA5 globale da WeatherBench2 (`--solo wb2`) | appena partito, 480 blocchi da 64 slot | `ztemp\era5_globale_wb2.ps1`; la parte CDS dopo gli accumuli |
-| Accumuli ERA5 a 6 ore | scritti 2002-2008; job CDS 2009-2011 a 6,2/11 GB | il CDS non riprende un download interrotto: a 10,9 GB e' ripartito da zero |
-| IMERG | a 2021-09 | 91 slot in errore da ripassare a fine giro |
-| Neve da satellite | fatto: mancano solo giorni senza granuli nel catalogo (uscite di MODIS 2002-2003, 2008, e i giorni recenti) | |
-| INCA v1 | fatto: 190 mesi 2011-03 -> 2026-12, con orografia | |
-| Stazioni: DWD fatto; GeoSphere 13 stazioni saltate (codice vecchio); MeteoSvizzera in corso, poi Bolzano | | `ztemp\stazioni_reti.ps1`, poi `ztemp\geosphere_ripresa.ps1` col codice nuovo |
-| Storico orario ARPAV | a 2010 (si scarica dal piu' recente) | poi tempo reale; poi `ztemp\arpav_ripresa.ps1` col codice nuovo |
+| IFS 15 canali e campi in quota (copia Planetary Computer) | 1.056 corse 21/11/2025-11/08/2026 | 12/12 |
+| Conversione IFS -> `era5_slots_ifs_oper(_quota).zarr` | 1.056 istanti, 0 errori | 12/12 |
+| Analisi IFS globale, slot di validazione A27 | 220/220 slot, 813 MB | 12/12 |
+| ERA5 globale (WeatherBench2 + CDS) | 35956/35956 slot, 8,79 GB | 17/12 |
+| Accumuli ERA5 a 6 ore | finiti, store marcato e verificato | 14/12 |
+| IMERG | slot in errore ripassati: 0 errori | 14/12 |
+| Neve da satellite | fatto: mancano solo giorni senza granuli nel catalogo (uscite di MODIS 2002-2003, 2008, e i giorni recenti) | 12/12 |
+| INCA v1 | 190 mesi 2011-03 -> 2026-12, con orografia | 12/12 |
+| Stazioni (tutte le reti, ARPAV 2010-2026) e `--punti` | tutte le reti uscite con 0 | 14/12 |
+| Quota ERA5 `era5_slots_g_6h_quota.zarr` | 296/296 mesi, verifica `corretto` | 19/12 |
+| Differenze IFS-ERA5 e correzione mensile | `correzione_ifs_era5_mensile.npz` | 18/12 |
 
 **Raccolta delle fonti che tengono pochi giorni**: attivita' pianificata `\dwf\raccolta_stazioni` ogni 6
 ore (`scripts\raccolta_stazioni.ps1`): ARPAV in tempo reale (~2,5 giorni) e Meteotrentino (168 h, solo

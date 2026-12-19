@@ -51,6 +51,15 @@ def test_errore_non_del_driver_non_si_nasconde():
     assert not modo.ripieghi
 
 
+def test_errore_unknown_non_si_nasconde_nel_ripiego():
+    modo = RipiegoConversioni()
+    operazione = OperazioneRifiutata(rifiuti=1, messaggio="UR_RESULT_ERROR_UNKNOWN")
+    with pytest.raises(RuntimeError, match="UR_RESULT_ERROR_UNKNOWN"):
+        modo.__torch_dispatch__(operazione, (), (torch.ones(2), torch.ones(2)))
+    assert not modo.ripieghi
+    assert not modo.firme_fallite
+
+
 def test_foreach_modificano_gli_originali_e_restano_sul_loro_device():
     primo, secondo = torch.tensor([1.0, 2.0]), torch.tensor([3.0])
     modo = RipiegoConversioni()

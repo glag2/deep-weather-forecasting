@@ -119,8 +119,9 @@ class MediaEsponenziale:
         lascerebbe altrimenti la rete con i pesi medi e l'addestramento proseguirebbe da
         una posizione diversa da quella raggiunta, senza alcun segnale.
         """
+        # Copia su CPU per non duplicare i pesi sulla memoria del device durante la validazione.
         originali = {
-            nome: valore.detach().clone() for nome, valore in network.state_dict().items()
+            nome: valore.detach().cpu().clone() for nome, valore in network.state_dict().items()
         }
         try:
             network.load_state_dict(

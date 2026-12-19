@@ -1016,8 +1016,17 @@ def run_epoch(
     totali_precipitazione: dict[str, tuple[float, int]] = {}
     totali_fini: dict[str, tuple[float, int]] = {}
 
+    condivisa = device is not None and memoria_condivisa(device)
+    sorgente = (
+        loader
+        if device is None or condivisa
+        else batch_anticipati(loader, device)
+    )
     with torch.set_grad_enabled(allena):
-        for batch in loader if device is None else batch_anticipati(loader, device):
+        for batch in sorgente:
+            if condivisa:
+                assert device is not None
+                batch = _sul_device(batch, device)
             caratteristiche = batch[KEY_FEATURES]
             if channels_last:
                 caratteristiche = caratteristiche.contiguous(
@@ -1111,6 +1120,10 @@ def run_epoch(
                 ).items():
                     precedente, numero = totali_precipitazione.get(nome, (0.0, 0))
                     totali_precipitazione[nome] = (precedente + somma_errori, numero + punti)
+            if condivisa:
+                # Libera i tensori del passo prima che il giro successivo copi il nuovo lotto
+                # sulla memoria condivisa della iGPU.
+                del batch, caratteristiche, bersagli, riferimenti, uscita, previsione, perdita
 
     if conteggio == 0:
         raise TrainingError("Nessun batch prodotto: controllare le finestre ammesse")
@@ -1775,74 +1788,73 @@ def train_fold(
     start_epoch = 0
     ripresa_parziale: tuple[int, list[list[float]], list[str]] | None = None
     if resume:
-        if not latest.exists():
-            raise TrainingError(
-                f"Nessuno snapshot latest da riprendere in {latest}. "
-                "Avvia prima la corsa senza --resume."
+        if latest.exists():
+            try:
+                check_destination_free(latest, config.model.architecture, impronta)
+                latest_weights, latest_metadata = load_model(latest)
+                snapshot = load_training_state(latest)
+            except (CheckpointError, PersistenceError) as errore:
+                raise TrainingError(f"Snapshot latest non utilizzabile: {errore}") from errore
+            if latest_metadata.get("in_channels") != input_layout.n_channels:
+                raise TrainingError(
+                    f"Lo snapshot latest attende {latest_metadata.get('in_channels')} canali, "
+                    f"la configurazione ne produce {input_layout.n_channels}"
+                )
+            verifica_piano_dei_canali(latest_metadata, input_layout)
+            if snapshot.get("epoch") != latest_metadata.get("epoch"):
+                raise TrainingError(
+                    "Snapshot latest incoerente: l'epoca dei pesi non coincide "
+                    "con quella dello stato runtime."
+                )
+            if snapshot.get("completed"):
+                raise TrainingError(
+                    "Lo snapshot latest appartiene a una corsa gia' completata; "
+                    "rimuovere --resume per avviare una nuova corsa."
+                )
+            network.load_state_dict(
+                {nome: torch.from_numpy(valori) for nome, valori in latest_weights.items()}
             )
-        try:
-            check_destination_free(latest, config.model.architecture, impronta)
-            latest_weights, latest_metadata = load_model(latest)
-            snapshot = load_training_state(latest)
-        except (CheckpointError, PersistenceError) as errore:
-            raise TrainingError(f"Snapshot latest non utilizzabile: {errore}") from errore
-        if latest_metadata.get("in_channels") != input_layout.n_channels:
-            raise TrainingError(
-                f"Lo snapshot latest attende {latest_metadata.get('in_channels')} canali, "
-                f"la configurazione ne produce {input_layout.n_channels}"
+            try:
+                restore_training_state(
+                    snapshot,
+                    optimizer=optimizer,
+                    scheduler=scheduler,
+                    media=media,
+                    dispositivo=dispositivo,
+                )
+            except (CheckpointError, KeyError, ValueError, RuntimeError) as errore:
+                raise TrainingError(
+                    f"Stato runtime latest non ripristinabile: {errore}"
+                ) from errore
+            if media is not None:
+                media.ombra = {nome: valore.to(dispositivo) for nome, valore in media.ombra.items()}
+            cronologia = [EpochRecord(**record) for record in snapshot["history"]]
+            migliore = float(snapshot["best_val_loss"])
+            epoca_migliore = int(snapshot["best_epoch"])
+            start_epoch = int(snapshot["epoch"]) + 1
+            if start_epoch >= n_epoche:
+                raise TrainingError(
+                    f"Lo snapshot latest si ferma all'epoca {start_epoch - 1}, "
+                    f"oltre il limite corrente di {n_epoche} epoche."
+                )
+            # Il migliore si salva prima di latest: una caduta fra i due lascia quello dell'epoca
+            # dopo, con una perdita minore. Resta il riferimento, se no un'epoca peggiore lo
+            # sovrascriverebbe.
+            su_disco = stato_del_migliore(
+                checkpoint, start_epoch - 1, epoca_migliore, migliore, ammessi=("avanti",)
             )
-        verifica_piano_dei_canali(latest_metadata, input_layout)
-        if snapshot.get("epoch") != latest_metadata.get("epoch"):
-            raise TrainingError(
-                "Snapshot latest incoerente: l'epoca dei pesi non coincide "
-                "con quella dello stato runtime."
-            )
-        if snapshot.get("completed"):
-            raise TrainingError(
-                "Lo snapshot latest appartiene a una corsa gia' completata; "
-                "rimuovere --resume per avviare una nuova corsa."
-            )
-        network.load_state_dict(
-            {nome: torch.from_numpy(valori) for nome, valori in latest_weights.items()}
-        )
-        try:
-            restore_training_state(
-                snapshot,
-                optimizer=optimizer,
-                scheduler=scheduler,
-                media=media,
-                dispositivo=dispositivo,
-            )
-        except (CheckpointError, KeyError, ValueError, RuntimeError) as errore:
-            raise TrainingError(f"Stato runtime latest non ripristinabile: {errore}") from errore
-        if media is not None:
-            media.ombra = {nome: valore.to(dispositivo) for nome, valore in media.ombra.items()}
-        cronologia = [EpochRecord(**record) for record in snapshot["history"]]
-        migliore = float(snapshot["best_val_loss"])
-        epoca_migliore = int(snapshot["best_epoch"])
-        start_epoch = int(snapshot["epoch"]) + 1
-        if start_epoch >= n_epoche:
-            raise TrainingError(
-                f"Lo snapshot latest si ferma all'epoca {start_epoch - 1}, "
-                f"oltre il limite corrente di {n_epoche} epoche."
-            )
-        # Il migliore si salva prima di latest: una caduta fra i due lascia quello dell'epoca dopo,
-        # con una perdita minore. Resta il riferimento, se no un'epoca peggiore lo sovrascriverebbe.
-        su_disco = stato_del_migliore(
-            checkpoint, start_epoch - 1, epoca_migliore, migliore, ammessi=("avanti",)
-        )
-        if su_disco == "avanti":
-            epoca_migliore, migliore = start_epoch, float(load_metadata(checkpoint)["val_loss"])
+            if su_disco == "avanti":
+                epoca_migliore, migliore = start_epoch, float(load_metadata(checkpoint)["val_loss"])
+                if verbose:
+                    print(
+                        f"  migliore {epoca_migliore} ({migliore:.4f}) salvato prima della caduta, "
+                        "non in latest: resta il riferimento"
+                    )
             if verbose:
                 print(
-                    f"  migliore {epoca_migliore} ({migliore:.4f}) salvato prima della caduta, "
-                    "non in latest: resta il riferimento"
+                    f"  ripresa da epoca {start_epoch} con migliore {epoca_migliore} "
+                    f"({migliore:.4f})"
                 )
-        if verbose:
-            print(
-                f"  ripresa da epoca {start_epoch} con migliore {epoca_migliore} "
-                f"({migliore:.4f})"
-            )
         trovato = _ripresa_parziale(
             destinazione / PARZIALE_NAME,
             start_epoch,
@@ -1851,6 +1863,11 @@ def train_fold(
             input_layout.n_channels,
             len(loader_train),
         )
+        if not latest.exists() and trovato is None:
+            raise TrainingError(
+                f"Nessuno snapshot latest da riprendere in {latest}. "
+                "Avvia prima la corsa senza --resume."
+            )
         if trovato is not None:
             pesi_parziali, stato_parziale, ripresa_parziale = trovato
             network.load_state_dict(
@@ -2018,8 +2035,7 @@ def train_fold(
             terra=terra,
             avanzamento=avanzamento(epoca, 0),
             innesto=perdita_innesto,
-            # Senza latest non c'e' da dove riprendere: niente snapshot nella prima epoca.
-            parziale=salva_parziale(epoca) if latest.exists() else None,
+            parziale=salva_parziale(epoca),
             ripresa=ripresa_parziale if epoca == start_epoch else None,
         )
         perdita_val, componenti_val = run_epoch(

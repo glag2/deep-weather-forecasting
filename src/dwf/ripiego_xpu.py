@@ -26,7 +26,9 @@ import torch
 from torch.utils._python_dispatch import TorchDispatchMode
 from torch.utils._pytree import tree_leaves, tree_map
 
-ERRORI_DRIVER = ("UR_RESULT_ERROR_INVALID_ARGUMENT", "UR_RESULT_ERROR_UNKNOWN")
+# Solo INVALID_ARGUMENT indica un kernel con istruzioni FP64 rifiutato dal driver Xe-LP.
+# UR_RESULT_ERROR_UNKNOWN e DEVICE_LOST sono errori di memoria/contesto e non vanno mascherati.
+ERRORI_DRIVER = ("UR_RESULT_ERROR_INVALID_ARGUMENT",)
 PREFISSI_SEMPRE_CPU = ("aten._foreach_",)
 
 

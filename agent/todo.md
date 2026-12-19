@@ -5,7 +5,7 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 19/12/2026, 19:30 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
+## Stato al 19/12/2026, 21:45 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
 
 Tutto gira su questo PC, nella cartella del progetto (`.venv`); log, pid e
 script di lancio in `ztemp\log` e `ztemp\*.ps1`. I lanciatori decidono dal codice d'uscita (0 fatto; 3 per
@@ -106,7 +106,7 @@ arriva con ~8 giorni di ritardo): serve solo all'esercizio operativo.
   il ripiego in `train_model.py` (decisione aperta, `2026-12-09_igpu_iris_xe.md`).
 - [ ] addestramento di A27; il giudizio si decide alla fine (autore, 19/12: niente regola pre-registrata ora).
   **iGPU (19/12 sera)**, scelta dell'autore: addestrare sulla Iris Xe. Corretti l'allocatore XPU (`b94dc65`,
-  segmenti espandibili: 6,1 -> 4,1 GiB riservati) e la copia dei lotti (` a6fe75`, nel thread che addestra,
+  segmenti espandibili: 6,1 -> 4,1 GiB riservati) e la copia dei lotti (`41aed96`, nel thread che addestra,
   senza memoria bloccata). Passo sintetico stabile (61 passi, 8 s); sui dati veri ~10 s a passo contro
   ~17 s su CPU. Ma l'addestramento sulla iGPU occupa ~10 GiB di RAM di sistema (processo ~7-9 GiB, di cui
   ~2 di kernel compilati tenuti in memoria, piu' ~3 della iGPU fuori dal processo): con 15,8 GB le tre
@@ -114,6 +114,21 @@ arriva con ~8 giorni di ritardo): serve solo all'esercizio operativo.
   (al passo 10, al primo passo, a fine validazione). Il ricalcolo dei blocchi risparmia solo 0,6 GiB
   di sistema per +20% di tempo (scartato); senza la cache dei kernel in RAM la iGPU cade subito.
   Lanciatore `ztemp\a27_addestramento.ps1` (iGPU o CPU, ripresa dallo snapshot).
+  **Misura di sistema (19/12, 20-21:30)**, senza toccare progetto, modello o dati (autore): Windows concede
+  alla memoria condivisa della iGPU meta' della RAM (~7,9 GB) per tutti i processi; il driver ne usa ~1 GB,
+  gli altri programmi ~1,3 (dwm 0,43). L'allocatore di PyTorch crede di avere 6,99 GiB e allarga la cache
+  (in validazione 5,33 GiB riservati con 1,3-1,7 allocati): cadute. Rimedio: tetto all'allocatore
+  (`set_per_process_memory_fraction(0.69)` = 4,82 GiB, picco allocato 4,52) da un involucro,
+  `ztemp\addestra_xpu_con_tetto.py`, che avvia `train_model.py` invariato; il lanciatore lo usa sulla iGPU.
+  Prova da 16 campioni: perdite identiche alla CPU (8,4956 / 7,7732), iGPU 7,22 -> 6,54 GB di picco,
+  RAM disponibile media 1,46 -> 2,09 GB, epoca 227 s contro 344 su CPU. Collaudo (2 x 64, caduta simulata
+  e `--resume`): epoca 0 completa (819 s, identica alla corsa senza tetto), ripresa corretta, epoca 1
+  addestrata e validata, poi DEVICE_LOST alla prima copia della validazione con EMA, senza pressione di
+  memoria (disponibile 2,3-3,4 GB, iGPU 5,5 GB); stesso punto della caduta delle 18:24. Nessun evento 4101
+  nel registro di sistema; il registro Dxgkrnl-Admin (reset del motore) richiede l'amministratore.
+  Scartati: tetto alla cache dei kernel SYCL (64 MB: passo 110 s e caduta; 256 MB: -0,45 GiB, +25% tempo),
+  pool USM di Level Zero spento (nessun effetto). Leva di sistema non applicata: la compressione della
+  memoria trattiene ~2,4 GB di pagine fredde del processo (`Disable-MMAgent -MemoryCompression`, admin).
 
 **Esercizio P**: il P del 06/12 e' chiuso senza emissioni verificate (D48, 11/12). Il prossimo P parte con
 A27, dopo il suo giudizio.

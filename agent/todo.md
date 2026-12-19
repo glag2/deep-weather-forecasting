@@ -129,6 +129,12 @@ arriva con ~8 giorni di ritardo): serve solo all'esercizio operativo.
   Scartati: tetto alla cache dei kernel SYCL (64 MB: passo 110 s e caduta; 256 MB: -0,45 GiB, +25% tempo),
   pool USM di Level Zero spento (nessun effetto). Leva di sistema non applicata: la compressione della
   memoria trattiene ~2,4 GB di pagine fredde del processo (`Disable-MMAgent -MemoryCompression`, admin).
+  Il registro Dxgkrnl-Admin e' vuoto (nessun reset della GPU da Windows) e 30 cicli sintetici
+  addestramento/validazione/EMA non cadono: la caduta residua resta attribuita al driver, frequenza ignota.
+  Decisioni dell'autore 19/12 sera: compressione della memoria lasciata attiva; A27 avviato sulla iGPU alle
+  21:59 (`ztemp\a27_addestramento.ps1`, fino a 1000 tentativi con ripresa; avanzamento in una finestra con
+  `ztemp\a27_progresso.ps1`, barra generale e barra dell'epoca). Nella prima epoca `train_fold` non scrive
+  snapshot parziali (servono `latest`): una caduta prima della fine dell'epoca 0 (~3,5 h) la fa ripartire.
 
 **Esercizio P**: il P del 06/12 e' chiuso senza emissioni verificate (D48, 11/12). Il prossimo P parte con
 A27, dopo il suo giudizio.

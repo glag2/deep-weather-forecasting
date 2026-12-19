@@ -5,7 +5,7 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 18/12/2026, 12:45 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
+## Stato al 19/12/2026, 08:45 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
 
 Tutto gira su questo PC, nella cartella del progetto (`.venv`); log, pid e
 script di lancio in `ztemp\log` e `ztemp\*.ps1`. I lanciatori decidono dal codice d'uscita (0 fatto; 3 per
@@ -58,6 +58,11 @@ GRIB gia' sul disco (PID in `a27_blocchi.pid`); la richiesta 2026-01..07 (`125df
 stimata sabato 19/12 mattina). Differenze IFS-ERA5 e `correzione_ifs_era5_mensile.npz` fatte (uscita 0,
 08:42).
 
+**19/12 08:45**: quota finita (uscita 0 alle 08:27, 296/296 mesi verificati, ultimo blocco 2018-21 pronto in
+380 min dopo ~6 ore di coda). Verifica finale `corretto: true`: u/v 850-700 e q850 con 4495/4495 chunk e 0 non
+finiti; array in quota 25,3 GB, disco libero 19,6 GB. Nessuna richiesta CDS aperta. La catena dei dati di A27
+e' completa: restano le decisioni dell'autore (INCA v2, regola di giudizio) e la misura della memoria.
+
 **Lavori in corso** (riprendono dai manifest):
 
 | Lavoro | Avanzamento al 12/12 17:45 | Note |
@@ -79,12 +84,12 @@ verifica indipendente, non ingresso). Il tempo reale ARPAV non serve all'addestr
 arriva con ~8 giorni di ritardo): serve solo all'esercizio operativo.
 
 **Mancano per A27** (`configs/h_6h_5g_grezzi_globale.yaml`), in ordine:
-- [ ] finiti gli accumuli: rilanciare una volta `aggiorna_accumulo_6h.py` (marca lo store a 6 ore, C1),
+- [x] finiti gli accumuli: rilanciare una volta `aggiorna_accumulo_6h.py` (marca lo store a 6 ore, C1),
   `verifica_accumulo_6h.py`; poi `costruisci_store_quota.py` e `scarica_quota_era5.py` (CDS) ->
   `era5_slots_g_6h_quota.zarr`.
-- [ ] `costruisci_differenze_complete.py`, poi `stima_correzione_mensile.py` -> `correzione_ifs_era5_mensile.npz`.
-- [ ] stazioni: a archivi completi `costruisci_stazioni_ingresso.py --punti` -> `stazioni_punti_6h.zarr`.
-- [ ] ERA5 globale, parte CDS (dal 10/01/2023), dopo `scarica_quota_era5.py`: una richiesta CDS alla volta.
+- [x] `costruisci_differenze_complete.py`, poi `stima_correzione_mensile.py` -> `correzione_ifs_era5_mensile.npz`.
+- [x] stazioni: a archivi completi `costruisci_stazioni_ingresso.py --punti` -> `stazioni_punti_6h.zarr`.
+- [x] ERA5 globale, parte CDS (dal 10/01/2023), dopo `scarica_quota_era5.py`: una richiesta CDS alla volta.
 - [ ] INCA v2 (`scarica_inca.py --versione 2`, dal 01/10/2026) e, chiusa la v1 a fine 2026,
   `stima_raccordo_inca.py` -> `raccordo_inca_v2_v1.npz`: non servono al giudizio di A27 (tutto prima del
   10/2026), servono all'esercizio dal 2027; decisione dell'autore aperta.

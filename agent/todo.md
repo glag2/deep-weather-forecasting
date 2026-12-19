@@ -5,7 +5,7 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 19/12/2026, 08:45 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
+## Stato al 19/12/2026, 14:00 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
 
 Tutto gira su questo PC, nella cartella del progetto (`.venv`); log, pid e
 script di lancio in `ztemp\log` e `ztemp\*.ps1`. I lanciatori decidono dal codice d'uscita (0 fatto; 3 per
@@ -93,8 +93,18 @@ arriva con ~8 giorni di ritardo): serve solo all'esercizio operativo.
 - [x] ERA5 globale, parte CDS (dal 10/01/2023), dopo `scarica_quota_era5.py`: una richiesta CDS alla volta.
 - [ ] INCA v2 (`scarica_inca.py --versione 2`, dal 01/10/2026) e, chiusa la v1 a fine 2026,
   `stima_raccordo_inca.py` -> `raccordo_inca_v2_v1.npz`: non servono al giudizio di A27 (tutto prima del
-  10/2026), servono all'esercizio dal 2027; decisione dell'autore aperta.
-- [ ] regola di giudizio di A27, pre-registrata dall'autore; misura della memoria; addestramento.
+  10/2026), servono all'esercizio dal 2027; per ora non interessano (autore, 19/12). La config di A27 li
+  nomina e il lettore apre la v2 all'avvio: senza lo store la corsa cade. Per addestrare vanno messi a
+  `null` (`inca_store_v2`, `inca_raccordo`; nel periodo di A27 la v1 copre tutto), da approvare.
+- [x] misura della memoria sui dati veri (19/12, CPU, fold 94, 1 epoca da 16 campioni + 4 di validazione,
+  `ztemp\a27_misura_memoria.ps1`, campioni ogni 5 s in `ztemp\log\a27_misura_memoria.csv`): uscita 0, perdite
+  finite (train 8,50, val 7,77). Statistiche di normalizzazione 30 min (in cache), avvio 5 min, epoca 344 s
+  (~17 s a campione, validazione compresa). Picco del processo 6,3 GiB residenti / 8,1 GiB privati; memoria
+  impegnata 16,4 GiB con 10,4 gia' occupati prima del via: RAM disponibile scesa a 0,16 GiB e file di
+  paging allargato da Windows (limite 22,5 -> 26,5 GiB). Su questo PC (15,8 GB) A27 ci sta solo con
+  poco altro aperto. Un'epoca vera (1024 + 256) su CPU ~6 ore; la iGPU (7,6 s/passo sintetico) richiede
+  il ripiego in `train_model.py` (decisione aperta, `2026-12-09_igpu_iris_xe.md`).
+- [ ] addestramento di A27; il giudizio si decide alla fine (autore, 19/12: niente regola pre-registrata ora).
 
 **Esercizio P**: il P del 06/12 e' chiuso senza emissioni verificate (D48, 11/12). Il prossimo P parte con
 A27, dopo il suo giudizio.

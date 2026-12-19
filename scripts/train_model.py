@@ -18,6 +18,11 @@ from collections.abc import Iterator
 from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
+# Prima di importare torch. Sulla iGPU la memoria del dispositivo e' RAM: con i blocchi fissi
+# l'allocatore XPU riservava 6,1 GiB per 3,9 usati e il processo arrivava a 10,4 GiB privati;
+# con i segmenti espandibili 4,3 (passo sintetico di A27, 19/12). Un valore gia' dato resta.
+os.environ.setdefault("PYTORCH_ALLOC_CONF", "expandable_segments:True")
+
 import psutil
 
 from dwf.config import Config

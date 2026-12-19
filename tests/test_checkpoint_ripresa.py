@@ -407,8 +407,14 @@ def test_stato_del_migliore_contro_lo_stato_di_latest(tmp_path: Path) -> None:
         stato(tmp_path / "vuota", 4, 2, 0.5, ammessi=("avanti", "indietro"))
 
 @pytest.mark.parametrize(
-    ("epoche", "fermata", "salvato", "lotti_letti"),
-    [(2, (1, 2), True, 1), (2, (1, 2), False, 2), (3, (2, 1), False, 3)],
+    ("epoche", "fermata", "salvato", "lotti_letti", "epoca_parziale"),
+    [
+        (2, (1, 2), True, 1, 1),
+        (2, (1, 2), False, 2, 1),
+        (3, (2, 1), False, 3, 1),
+        # Nell'epoca 0, senza latest ne' migliore: si riprende dal solo snapshot parziale.
+        (2, (0, 1), True, 2 + 3, 0),
+    ],
 )
 def test_una_caduta_a_meta_epoca_riprende_dallo_snapshot_parziale(
     tmp_path: Path,
@@ -418,10 +424,12 @@ def test_una_caduta_a_meta_epoca_riprende_dallo_snapshot_parziale(
     fermata: tuple[int, int],
     salvato: bool,
     lotti_letti: int,
+    epoca_parziale: int,
 ) -> None:
     """nucleo-02: con lo snapshot dell'epoca in corso la ripresa salta i lotti fatti e arriva ai
     pesi e alle perdite della corsa continua; quello di un'epoca gia' chiusa (caduta al primo
-    lotto dell'epoca 2, prima del suo snapshot) si ignora e l'epoca riparte da latest."""
+    lotto dell'epoca 2, prima del suo snapshot) si ignora e l'epoca riparte da latest. Vale anche
+    nell'epoca 0, quando latest non c'e' ancora."""
     monkeypatch.setattr(train, "PASSI_PARZIALE", 1)
     continua = _config(tmp_path, "continua", epochs=epoche, ema_decay=0.9)
     esito = train_fold(continua, 0, device="cpu", verbose=False)
@@ -441,7 +449,7 @@ def test_una_caduta_a_meta_epoca_riprende_dallo_snapshot_parziale(
         train_fold(interrotta, 0, device="cpu", verbose=False)
     monkeypatch.setattr(train, "_salva_parziale", originale)
     parziale = load_training_state(interrotta.fold_dir(0) / train.PARZIALE_NAME)
-    assert parziale["epoch"] == 1
+    assert parziale["epoch"] == epoca_parziale
     letti: list[int] = []
     leggi = LettoreSintetico.read_window
     monkeypatch.setattr(

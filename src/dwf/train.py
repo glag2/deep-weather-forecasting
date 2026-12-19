@@ -1398,7 +1398,7 @@ def _salva_parziale(
     nomi_componenti: list[str],
     epoch: int,
     best_epoch: int,
-    best_val_loss: float,
+    best_val_loss: float | None,
     history: list[EpochRecord],
     optimizer: torch.optim.Optimizer,
     scheduler: torch.optim.lr_scheduler.LRScheduler | None,
@@ -2011,7 +2011,9 @@ def train_fold(
                 nomi_componenti=nomi,
                 epoch=epoca,
                 best_epoch=epoca_migliore,
-                best_val_loss=migliore,
+                # Nell'epoca 0 non c'e' ancora un migliore (inf) e il JSON non ammette valori
+                # non finiti: senza questo lo snapshot fallirebbe in silenzio.
+                best_val_loss=migliore if math.isfinite(migliore) else None,
                 history=cronologia,
                 optimizer=optimizer,
                 scheduler=scheduler,

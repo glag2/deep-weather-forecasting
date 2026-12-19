@@ -78,7 +78,7 @@ def contenuti_dello_stato(
     *,
     epoch: int,
     best_epoch: int,
-    best_val_loss: float,
+    best_val_loss: float | None,
     history: list[dict[str, Any]],
     completed: bool,
     optimizer: torch.optim.Optimizer,
@@ -90,6 +90,7 @@ def contenuti_dello_stato(
     """I due file dello stato runtime in byte, per una generazione di `dwf.persistence`.
 
     Con `dispositivo` XPU c'e' anche il suo generatore; `aggiunte` sono voci in coda al JSON.
+    `best_val_loss` None solo negli snapshot dell'epoca 0, prima di una validazione.
     """
     arrays: dict[str, np.ndarray] = {}
     runtime = {

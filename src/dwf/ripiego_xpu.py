@@ -127,6 +127,13 @@ class RipiegoConversioni(TorchDispatchMode):
         return tree_map(a_destinazione, risultato)
 
 
+def xpu_senza_fp64() -> bool:
+    """Vero se c'e' una XPU e non ha FP64: la iGPU che ha bisogno del ripiego."""
+    if not (hasattr(torch, "xpu") and torch.xpu.is_available()):
+        return False
+    return not torch.xpu.get_device_properties().has_fp64
+
+
 def disattiva_foreach_xpu() -> None:
     """Fa usare a ottimizzatori e `clip_grad_norm_` il percorso per singolo tensore sulla XPU.
 

@@ -15,7 +15,7 @@ import argparse
 import json
 import os
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 import psutil
@@ -23,7 +23,8 @@ import psutil
 from dwf.config import Config
 from dwf.data.dataset import sample_starts
 from dwf.registro import registra_esecuzione
-from dwf.train import LATEST_NAME, TrainingError, fold_dir, train_fold
+from dwf.ripiego_xpu import RipiegoConversioni, disattiva_foreach_xpu, xpu_senza_fp64
+from dwf.train import LATEST_NAME, TrainingError, fold_dir, resolve_device, train_fold
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 NOME_BLOCCO = ".addestramento_in_corso"
@@ -202,6 +203,13 @@ def main() -> None:
         f"crop {config.training.crop_size}"
     )
 
+    # Sulla iGPU senza FP64 il driver rifiuta le conversioni di tipo e sbaglia le `_foreach_*`:
+    # quelle operazioni vanno su CPU (agent/research/2026-12-09_igpu_iris_xe.md).
+    ripiego = resolve_device(args.device).type == "xpu" and xpu_senza_fp64()
+    if ripiego:
+        disattiva_foreach_xpu()
+        print("XPU senza FP64: operazioni rifiutate dal driver eseguite su CPU (dwf.ripiego_xpu)")
+
     sorgente = (
         Config.load(args.estendi_da, project_root=PROJECT_ROOT)
         if args.estendi_da is not None
@@ -218,7 +226,10 @@ def main() -> None:
             )
             continue
         try:
-            with blocca_destinazione(cartella):
+            with (
+                blocca_destinazione(cartella),
+                RipiegoConversioni() if ripiego else nullcontext(),
+            ):
                 esiti.append(
                     train_fold(
                         config,

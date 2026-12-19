@@ -266,9 +266,16 @@ def test_la_config_di_prova_e_la_ricetta_di_d46_con_la_griglia_globale() -> None
         "globale_interrogazioni_per_pezzo",
         "innesto_raggruppamento_chiavi",
     )
+    # Decisione dell'autore 19/12: in A27 niente INCA v2, senza dati nel suo periodo.
+    assert prova.features.inca_store_v2 is None and prova.features.inca_raccordo is None
     for dati in (dati_prova, dati_d46):
         dati.pop("paths")
-        for campo in ("include_era5_globale", "era5_globale_store"):
+        for campo in (
+            "include_era5_globale",
+            "era5_globale_store",
+            "inca_store_v2",
+            "inca_raccordo",
+        ):
             dati["features"].pop(campo)
         for campo in nuovi_del_modello:
             dati["model"].pop(campo)

@@ -1,4 +1,4 @@
-# todo A27: la ricetta di D46 (configs/h_6h_5g_grezzi.yaml, invariata) con la terza griglia di token, l'ERA5 globale a 2 gradi (datasets/era5_globale_2p0.zarr, scripts/scarica_era5_globale.py): 16 campi negli slot d'ingresso in token di 4 x 4 celle (8 gradi) larghi quanto quelli grossi, con un vettore appreso di risoluzione, che attraversano gli stessi blocchi con gli stessi pesi come INCA integrata; le chiavi del ramo globale comprendono i token globali, uno per chiave, cosi' la griglia regionale legge le correnti oltre il bordo a 40 W. Decisione dell'autore: anche i token INCA entrano fra le chiavi uno per uno (innesto_raggruppamento_chiavi 1), i blocchi grossi restano compressi 4 x 4. Statistiche proprie dei campi globali sugli slot d'addestramento. La corsa non parte finche' lo store globale non ha scritto tutti gli slot d'ingresso delle finestre di addestramento e validazione. Decisione dell'autore: in validazione, con le analisi IFS grezze, anche la griglia globale riceve analisi IFS a 2 gradi (datasets/ifs_globale_2p0.zarr, scripts/costruisci_ifs_globale.py), mentre l'addestramento resta ERA5. Decisione dell'autore: l'attenzione del ramo globale va a pezzi con checkpoint, per la memoria (1024 interrogazioni per pezzo, risultato invariato). Gli ingressi operativi e la regola di giudizio sono da decidere.
+# todo A27: la ricetta di D46 (configs/h_6h_5g_grezzi.yaml, invariata) con la terza griglia di token, l'ERA5 globale a 2 gradi (datasets/era5_globale_2p0.zarr, scripts/scarica_era5_globale.py): 16 campi negli slot d'ingresso in token di 4 x 4 celle (8 gradi) larghi quanto quelli grossi, con un vettore appreso di risoluzione, che attraversano gli stessi blocchi con gli stessi pesi come INCA integrata; le chiavi del ramo globale comprendono i token globali, uno per chiave, cosi' la griglia regionale legge le correnti oltre il bordo a 40 W. Decisione dell'autore: anche i token INCA entrano fra le chiavi uno per uno (innesto_raggruppamento_chiavi 1), i blocchi grossi restano compressi 4 x 4. Statistiche proprie dei campi globali sugli slot d'addestramento. La corsa non parte finche' lo store globale non ha scritto tutti gli slot d'ingresso delle finestre di addestramento e validazione. Decisione dell'autore: in validazione, con le analisi IFS grezze, anche la griglia globale riceve analisi IFS a 2 gradi (datasets/ifs_globale_2p0.zarr, scripts/costruisci_ifs_globale.py), mentre l'addestramento resta ERA5. Decisione dell'autore: l'attenzione del ramo globale va a pezzi con checkpoint, per la memoria (1024 interrogazioni per pezzo, risultato invariato). Gli ingressi operativi e la regola di giudizio sono da decidere. Decisione dell'autore 19/12: INCA v2 e raccordo spenti, nel periodo di A27 non ci sono dati v2 (la v1 copre tutto).
 region:
   name: euro_atlantic
   north: 75.0
@@ -93,8 +93,8 @@ features:
   stazioni_spente_addestramento: 0.5
   include_inca: true
   inca_store: inca_pdi_6h.zarr
-  inca_store_v2: inca_v2_pdi_6h.zarr
-  inca_raccordo: raccordo_inca_v2_v1.npz
+  inca_store_v2: null
+  inca_raccordo: null
   inca_variabili: [t2m, td2m, u10, v10, gl]
   inca_bersagli: [t2m, td2m, u10, v10]
   inca_spenta_addestramento: 0.1

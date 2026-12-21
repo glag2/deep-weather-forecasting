@@ -5,22 +5,24 @@ campi statici ERA5, temperatura a 2 m di ERA5 (solo addestramento, in grigio) e 
 (tempo reale, `era5_slots_ifs_oper_quota.zarr`), pioggia osservata NASA IMERG Late a 6 ore,
 frazione nuvolosa Meteosat, neve da satellite MODIS/VIIRS del giorno e le 1.470 stazioni (qui
 quelle del riquadro). L'ultimo strato e' INCA: la temperatura a 2 m di
-INCA-v1 a 1 km (`inca_pdi_6h.zarr`) sul suo riquadro attorno a PDI, col rilievo INCA in ombra.
+INCA-v1 a 1 km (`inca_pdi_6h.zarr`) sul suo riquadro nelle Dolomiti, col rilievo INCA in ombra.
 Gli strati cadono uno sull'altro; i sei della griglia da 28 km si fondono nell'ingresso a griglia
-(687 canali, docs/WINDOWGIST.md sezione 0), stazioni e INCA restano ingressi a parte. Accanto a
+(canali dal `metadata.json` di A27), stazioni e INCA restano ingressi a parte. Accanto a
 ogni strato in tempo reale il ritardo misurato (docs/OPERATIVITA.md, sezione 3); INCA e la neve da
 satellite non ne hanno uno misurato (~1 giorno era di Suomi NPP, fermo dal 02/11/2026; NOAA-20, in
 esercizio, non e' misurato). Le scritte sono ferme dal primo fotogramma: si muovono solo fogli,
-linee e segni.
+linee e segni. Nessun punto segnato sulle mappe (dal 21/12/2026). Con `--readme` copia la GIF
+anche in `image/README/dati_strati.gif`.
 
 Uso:
-    python scripts/presentazione/gif_dati.py --istante 2026-03-12T00
+    python scripts/presentazione/gif_dati.py --istante 2026-03-12T00 [--readme]
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 from datetime import datetime
 
 import matplotlib.pyplot as plt
@@ -40,13 +42,13 @@ from grafica import (
     OMBRA_NUVOLE,
     PANNELLO,
     PANNELLO_SCURO,
+    PROJECT_ROOT,
     PRUGNA,
     SFONDO,
     TEMPERATURA,
     TERRA,
     TESTO,
     TESTO_TENUE,
-    PDI,
     campi_statici,
     figura_cm,
     griglia,
@@ -278,7 +280,6 @@ def disegna_strato(dati: dict[str, object], tipo: str) -> np.ndarray:
         )
         asse.add_patch(Polygon(angoli, closed=True, fill=False, edgecolor=ACCENTO, linewidth=1.8))
     asse.contour(lon, lat, terra, levels=[0.5], colors=[COSTA], linewidths=0.6, alpha=0.8)
-    asse.plot(PDI[1], PDI[0], "o", color=ACCENTO, markersize=3.5)
     asse.set_xlim(estensione[0], estensione[1])
     asse.set_ylim(estensione[2], estensione[3])
     asse.set_aspect("auto")
@@ -286,6 +287,12 @@ def disegna_strato(dati: dict[str, object], tipo: str) -> np.ndarray:
     pixel = np.asarray(fig.canvas.buffer_rgba()).copy()
     plt.close(fig)
     return pixel
+
+
+def canali_griglia() -> int:
+    """Canali d'ingresso della griglia a 0,25 gradi di A27, dal suo `metadata.json`."""
+    metadata = PROJECT_ROOT / "models" / "h_6h_5g_grezzi_globale" / "fold_94" / "metadata.json"
+    return int(json.loads(metadata.read_text(encoding="utf-8"))["in_channels"])
 
 
 def morbido(valore: float) -> float:
@@ -296,6 +303,7 @@ def morbido(valore: float) -> float:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--istante", default="2026-03-12T00")
+    parser.add_argument("--readme", action="store_true", help="copia anche in image/README/")
     args = parser.parse_args()
     imposta_carattere()
     dati = leggi_strati(args.istante)
@@ -405,7 +413,7 @@ def main() -> None:
     scritta(
         x_nomi,
         y_griglia,
-        "ONE 28-KM GRID INPUT  \u00b7  687 CHANNELS",
+        f"ONE 28-KM GRID INPUT  \u00b7  {canali_griglia()} CHANNELS",
         11,
         ACCENTO_SCURO,
         "semibold",
@@ -565,6 +573,9 @@ def main() -> None:
     fotogrammi = fotogrammi[inizio_pila:] + fotogrammi[:inizio_pila]
     durate = durate[inizio_pila:] + durate[:inizio_pila]
     percorso = salva_gif(fotogrammi, "04_dati_strati.gif", durate, colori=230)
+    if args.readme:
+        (PROJECT_ROOT / "image" / "README").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(percorso, PROJECT_ROOT / "image" / "README" / "dati_strati.gif")
     print(
         f"{percorso}: {len(fotogrammi)} fotogrammi, {sum(durate) / 1000:.1f} s, "
         f"{percorso.stat().st_size / 1e6:.1f} MB; {len(dati['stazioni'])} stazioni nel riquadro"

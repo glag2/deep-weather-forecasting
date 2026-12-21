@@ -592,7 +592,7 @@ def main() -> None:
             f"Composite loss L = {float(t['perdita_totale']):.3f} on this window",
             [
                 "Gaussian NLL for T, cloud and wind, cross-entropy for rain and",
-                "snow, Huber for the rain amount; cells by area, +50% near PDI",
+                "snow, Huber for the rain amount; cells by area, +50% on the Dolomites",
             ],
         ),
         (
@@ -892,7 +892,7 @@ def main() -> None:
     x_stazioni = x_globale + largo_globale + 8
     y_mappe = cima - 45 - alto_mappe
     fondo = y_mappe - 23
-    pannello(cima, fondo, "attention of the PDI token", f"mean of {teste} heads")
+    pannello(cima, fondo, "attention of one Dolomites token", f"mean of {teste} heads")
     for x, voce in (
         (x_locale, f"local {finestra_locale}\u00d7{finestra_locale}"),
         (x_globale, f"global, {righe_globali} \u00d7 {colonne_globali} keys"),

@@ -1,23 +1,24 @@
 # Presentazione: cosa contiene e come si rigenera
 
 Presentazione tecnica del progetto per un pubblico misto (anche fuori dall'IA e dalla
-meteorologia): 14 diapositive in inglese piu' una di prova (15), GIF con dati reali, note del relatore in PDF.
-Aggiornata il 06/12/2026.
+meteorologia): 15 diapositive in inglese, GIF e figure con dati reali, note del relatore in PDF.
+Rifatta il 21/12/2026 attorno ai dati e alla ricetta in addestramento (vedi l'aggiornamento sotto).
 
 | File | Cosa |
 |---|---|
-| `deep_weather_forecasting.pptx` | la presentazione da usare (PowerPoint, transizioni Morph) |
+| `deep_weather_forecasting.pptx` | la presentazione da usare (PowerPoint, transizioni Morph); **da rigenerare**: il PPTX del 06/12 non c'e' piu' e su questo PC manca PowerPoint |
 | `deep_weather_forecasting_speaker_notes.pdf` | le note: cosa c'e' sullo schermo, cosa dire, le basi da spiegare, numeri e fonti, domande probabili |
-| `media/` | GIF e grafici delle diapositive, fuori da git (li rigenerano gli script); restano versionati i JSON dei numeri (`confronto_ifs.json`, `risultati_r.json`, `decisioni.json`, `innesto_errore_per_giorno.json`, `addestramento_errori.json`) |
+| `media/` | GIF e grafici delle diapositive, fuori da git (li rigenerano gli script); restano versionati i JSON dei numeri (`confronto_ifs.json`, `risultati_r.json`, `decisioni.json`, `innesto_errore_per_giorno.json`, `addestramento_errori.json`, `traiettorie.json`) |
 | `anteprime/` | passaggi intermedi, fuori da git: l'ODP, `transizioni.json`, le diapositive in PNG e l'HTML delle note |
 
 Gli script stanno in [`scripts/presentazione/`](../../scripts/presentazione/); ognuno ha uso e
 fonti nel proprio docstring. Con le stesse figure `punto_della_situazione.py` scrive, in italiano,
-il punto della situazione [../2026-12-02_punto_della_situazione.pdf](../2026-12-02_punto_della_situazione.pdf).
+il punto della situazione [../2026-12-02_punto_della_situazione.pdf](../2026-12-02_punto_della_situazione.pdf)
+(non aggiornato il 21/12).
 
 ## Regole del contenuto
 
-Decisioni dell'autore (25/11/2026, completate il 03/12 e il 06/12), da rispettare a ogni modifica:
+Decisioni dell'autore (25/11/2026, completate il 03/12, il 06/12 e il 21/12), da rispettare a ogni modifica:
 
 - tutto in inglese; poche parole e molte immagini; il titolo di ogni diapositiva e' un'affermazione
   col messaggio, la figura sotto ne e' la prova (assertion-evidence);
@@ -34,34 +35,35 @@ Decisioni dell'autore (25/11/2026, completate il 03/12 e il 06/12), da rispettar
 - GIF lente e lunghe, sempre con dati reali; in tutte le GIF si muovono mappe, cursori, barre e
   flussi, mai le scritte;
 - il discorso dura 25,0 minuti: la somma dei tempi suggeriti nelle note;
-- il portatile resta anonimo (nessun modello di processore, scheda grafica o memoria).
+- il portatile resta anonimo (nessun modello di processore, scheda grafica o memoria);
+- il punto d'interesse nelle Dolomiti non si nomina ne' si segna: niente nome del paese, coordinate,
+  quota o stazioni vicine nelle diapositive, nelle figure e nelle note (21/12); si dice "the
+  Dolomites" o "valley stations".
 
 ## Diapositive e figure
 
-| # | Diapositiva | Figura | Script | Dati | Da rigenerare |
+| # | Diapositiva | Figura | Script | Dati | Stato al 21/12 |
 |---|---|---|---|---|---|
-| 1 | Cover | `01_titolo_nuvole.gif`, `00_velo.png` | `gif_titolo.py --da ... --a ...` | nuvole Meteosat `msg_clm_recente.zarr` | per aggiornare la data (ultimi 10 giorni) |
-| 2 | Problem | `02_problema_zoom.gif` | `gif_problema.py` | quota ERA5, DEM Copernicus 30 m | no |
-| 3 | Idea | `03_idea.png` | `diagramma_idea.py` | ERA5, `traccia_rete.npz`, ultima previsione della finale in `datasets/previsioni/` | a ogni ricostruzione (mostra la previsione dal vivo) |
-| 4 | Data | `04_dati_strati.gif` | `gif_dati.py --istante 2026-03-12T00` | store d'ingresso e INCA v1 (`inca_pdi_6h.zarr`) | no |
-| 5 | Data problem | solo testo | | numeri misurati nel progetto; fonti e periodi nelle note del relatore | no |
-| 6 | Bets | solo testo | | | |
-| 7 | Test | `06_verifica_fold.gif`, `06_decisioni.png` | `gif_verifica.py`, `grafici_decisioni.py` | `metadata.json` dei fold 94 e 82 della finale, `valid_time` dello store, `media/confronto_ifs.json`, `media/decisioni.json` con le valutazioni salvate dei sei confronti (`models/<corsa>/fold_94/valutazione_quota_val_ifs.npz`) | dopo `confronto_ifs.py` |
-| 8 | Model | `07_architettura.gif` | `traccia_rete.py` e `traccia_rete.py --config configs/h_6h_5g_innesto.yaml` (scrive `traccia_rete_inca.npz`), poi `gif_architettura.py` | finale, fold 94, epoca 45; righe INCA dalla versione con INCA, epoca 52 | solo se cambia il modello congelato o la versione con INCA |
-| 9 | Training | `08_curva_apprendimento.png`, `08_addestramento.gif` | `grafico_addestramento.py`, `gif_addestramento.py` | `history.json` della finale; pesi per epoca della corsa con INCA (0-11, 40, migliore 52, ultima 75) | no |
-| 10 | Results | `09_r_temperatura.png`, `09_r_neve.png` | `grafici_risultati.py --log ...` | log di `valuta_periodo_r.py` (R, aperto una volta il 23/11) | no |
-| 11-12 | Against the professionals | `10_confronto_ampio.png`, `10_confronto_pdi.png` | `retroprevisioni.py`, poi `confronto_ifs.py` | retro-previsioni, step IFS archiviati, stazioni | per allungare il periodo |
-| 13 | A finer lens | `11_innesto.gif`, `11_errore_per_giorno.png` | `gif_innesto.py --emissione 2026-12-02T00`, `grafici_decisioni.py` | uscite a 1 km della versione con INCA e campi delle Dolomiti della finale della stessa emissione, quota ERA5, t2m ARPAV (`stazioni_punti_recente.zarr`), `media/innesto_errore_per_giorno.json` con le valutazioni salvate a 1 km (`models/h_6h_5g_innesto/fold_94/valutazione_innesto_val[_ifs].npz`) | dopo l'aggiornamento delle stazioni di `giornata_p` (~09:35 UTC) |
-| 14 | What's next | solo testo | | | |
-| 15 | Path (di prova, 1 minuto in piu') | `15_traiettorie.png` | `grafico_traiettorie.py` | `history.json` delle corse a 6 h e 5 giorni del fold 94 (stessa validazione), scrive anche `media/traiettorie.json` | solo se cambiano le corse |
+| 1 | Cover | `01_titolo_nuvole.gif`, `00_velo.png` | `gif_titolo.py --store msg_clm_griglia_2004.zarr --da 2026-03-03T00 --a 2026-03-12T18` | nuvole Meteosat (storico 2004-2026) | rifatta |
+| 2 | Idea | solo testo | | fold di addestramento della ricetta corrente | |
+| 3 | Data | `04_dati_strati.gif` | `gif_dati.py --istante 2026-03-12T00` | store d'ingresso, stazioni, INCA v1 | rifatta |
+| 4 | Grids | `05_dati_griglie.png` | `figure_dati.py --solo griglie` | ERA5 globale, rilievo, stazioni, INCA v1 | nuova |
+| 5 | Sources | `05_dati_fonti.png` | `figure_dati.py --solo fonti` | assi dei tempi degli store, ritardi di `docs/OPERATIVITA.md` sez. 3, `metadata.json` del fold | nuova |
+| 6 | Window | `05_dati_finestra.png` | `figure_dati.py --solo finestra` | config della ricetta corrente | nuova |
+| 7 | Channels | `05_dati_canali.png` | `figure_dati.py --solo canali` | `metadata.json` del fold (gruppi di canali) | nuova |
+| 8 | Data problem | solo testo | | numeri misurati nel progetto; fonti e periodi nelle note del relatore | |
+| 9 | Model | `07_schema_rete.gif` | `gif_schema_rete.py` | ingressi reali del 12/03/2026 (IFS globale, IFS regionale, INCA, stazioni); nessuna rete caricata | nuova |
+| 10 | Test | `06_decisioni.png` | `grafici_decisioni.py --solo-grafici` | `media/decisioni.json` | ridisegnata dal JSON |
+| 11 | Training | solo testo | | avanzamento della corsa in addestramento, scritto a mano | da aggiornare a fine corsa |
+| 12 | Results (modello di novembre) | `09_r_temperatura.png`, `09_r_neve.png` | `grafici_risultati.py --solo-grafici` | `media/risultati_r.json` | ridisegnata dal JSON |
+| 13 | Against the professionals | `10_confronto_ampio.png` | `confronto_ifs.py --solo-grafici` | `media/confronto_ifs.json` | ridisegnata dal JSON |
+| 14 | A finer lens | `11_errore_per_giorno.png` | `grafici_decisioni.py --solo-grafici` | `media/innesto_errore_per_giorno.json` | ridisegnata dal JSON |
+| 15 | What's next | solo testo | | | |
 
 I testi delle diapositive stanno in `contenuti.py`, quelli delle note in `note_relatore.py`. I
-numeri del confronto con IFS (diapositive 11-12 e note) si leggono da `media/confronto_ifs.json`:
+numeri del confronto con IFS (diapositiva 13 e note) si leggono da `media/confronto_ifs.json`:
 dopo un nuovo `confronto_ifs.py` vanno ricontrollate le frasi che giudicano (per esempio
-"on par", "IFS better") e quelle scritte a mano sui numeri di oggi: titolo e frase sulla pioggia
-della diapositiva 12, sottoperiodi di PDI nelle note (calcolati con `confronto_ifs.py --da ... --a ...`
-sui due periodi, poi di nuovo sull'intero, che deve restare l'ultimo). I giorni significativi delle note
-si leggono dal JSON.
+"on par", "IFS better") e il titolo. I giorni significativi delle note si leggono dal JSON.
 
 ## Come si ricostruisce
 
@@ -72,31 +74,21 @@ a volte non fa nulla: meglio i comandi qui sotto):
 cd "<cartella del repo>"
 $env:PYTHONPATH = "$PWD\src;$PWD;$PWD\scripts\presentazione"; $env:OPENBLAS_NUM_THREADS = '1'
 # 1. le figure da aggiornare (vedi la tabella), per esempio:
-.\.venv-local\Scripts\python.exe scripts\presentazione\gif_titolo.py --da 2026-11-23T00 --a 2026-12-02T00
-.\.venv-local\Scripts\python.exe scripts\presentazione\diagramma_idea.py
-.\.venv-local\Scripts\python.exe scripts\presentazione\grafici_decisioni.py
+.\.venv\Scripts\python.exe scripts\presentazione\figure_dati.py --readme
+.\.venv\Scripts\python.exe scripts\presentazione\gif_dati.py --readme
+.\.venv\Scripts\python.exe scripts\presentazione\gif_schema_rete.py --readme
+.\.venv\Scripts\python.exe scripts\presentazione\grafici_decisioni.py --solo-grafici
 # 2. ODP intermedio e transizioni
-.\.venv-local\Scripts\python.exe scripts\presentazione\costruisci_presentazione.py
-# 3. PowerPoint e anteprime delle diapositive
+.\.venv\Scripts\python.exe scripts\presentazione\costruisci_presentazione.py
+# 3. PowerPoint e anteprime delle diapositive (serve PowerPoint installato)
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\presentazione\esporta.ps1 -Pptx -Diapositive
 # 4. note del relatore: HTML con le anteprime, poi PDF
-.\.venv-local\Scripts\python.exe scripts\presentazione\note_relatore.py
+.\.venv\Scripts\python.exe scripts\presentazione\note_relatore.py
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\presentazione\esporta.ps1 -Pdf
-# 5. punto della situazione in italiano (stesse figure, numeri dai JSON di media/)
-.\.venv-local\Scripts\python.exe scripts\presentazione\punto_della_situazione.py
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\presentazione\esporta.ps1 -Pdf -Html docs\presentazione\anteprime\punto_della_situazione.html -PercorsoPdf docs\2026-12-02_punto_della_situazione.pdf
 ```
 
-Per allungare il confronto con IFS (diapositive 11-12): retro-previsioni della finale e del
-modello di sicurezza sulle nuove emissioni (la catena congelata di P, con l'uscita deviata in
-`datasets/previsioni_retrospettive/`, mai nell'archivio di P), poi il confronto. Un'emissione si
-puo' usare quando le stazioni coprono tutti i suoi 5 giorni.
-
-```powershell
-.\.venv-local\Scripts\python.exe scripts\presentazione\retroprevisioni.py --config configs\h_6h_5g_finale.yaml --da 2026-11-20 --a 2026-11-27
-.\.venv-local\Scripts\python.exe scripts\presentazione\retroprevisioni.py --config configs\h_6h_5g_base40.yaml --da 2026-11-20 --a 2026-11-27
-.\.venv-local\Scripts\python.exe scripts\presentazione\confronto_ifs.py --da 2026-10-06 --a 2026-11-27
-```
+`--readme` copia le figure dei dati e lo schema della rete anche in `image/README/`, dove le usa il
+README del progetto.
 
 ## Attenzione
 
@@ -115,8 +107,42 @@ puo' usare quando le stazioni coprono tutti i suoi 5 giorni.
   ai colori di marca. Per controllarne una, estrarre qualche fotogramma con PIL
   (`Image.open(...).seek(n)`) e guardarlo.
 - **Carico.** `gif_addestramento.py` e `traccia_rete.py` caricano reti, altri leggono gli store
-  ERA5: sempre `OPENBLAS_NUM_THREADS=1`, e niente mentre la macchina addestra o mentre gira la
-  giornata di P (09:30-09:45 UTC e, dal 07/12, 13:30-13:45 UTC).
+  ERA5: sempre `OPENBLAS_NUM_THREADS=1`, e niente reti mentre la macchina addestra.
+
+## Aggiornamento del 21/12/2026
+
+Richiesta dell'autore: presentazione rifatta, piu' immagini sui dati, nessuna menzione del punto
+d'interesse, la GIF dell'architettura anche nel README del progetto.
+
+- **Mazzo nuovo, 15 diapositive, 25,0 minuti**: idea; cinque diapositive sui dati (strati, tre
+  griglie, periodi e ritardi delle fonti, finestra, canali); problema dei dati; rete (schema animato);
+  metodo; addestramento in corso (solo testo: epoca 8 di 200, migliore perdita di validazione 3,54
+  all'epoca 7, numeri provvisori, giudizio solo a fine corsa); risultati, confronto con IFS e INCA del
+  modello di novembre, dichiarati come tali; prossimi passi (il P di dicembre e' chiuso senza emissioni
+  verificate, il prossimo parte con la nuova ricetta). Tolte la diapositiva del problema (zoom sul
+  paese), quella delle scommesse, il primo piano sulle tre stazioni di valle e quella di prova sui
+  percorsi.
+- **Nuovi script, senza reti**: `figure_dati.py` (quattro figure dei dati da store e `metadata.json`) e
+  `gif_schema_rete.py` (schema della rete con ingressi reali; le linee del passo globale sono esempi,
+  non pesi misurati). `gif_dati.py` non segna piu' il punto e conta i canali dal `metadata.json` (760).
+  `gif_titolo.py` non segna piu' il punto e con `--store` legge lo storico delle nuvole (manca
+  `msg_clm_recente.zarr`). `grafici_risultati.py` e `grafici_decisioni.py` hanno `--solo-grafici`, che
+  ridisegna dai JSON versionati senza log ne' valutazioni salvate.
+- **Controlli fatti**: fotogrammi delle GIF e figure guardati; nessuna occorrenza del punto
+  d'interesse nell'HTML delle note; riquadri del mazzo dentro la pagina e senza sovrapposizioni (salvo
+  la copertina, com'era); somma dei tempi delle note 25,0 minuti; PDF delle note stampato con Edge.
+  L'ODP e' stato reso in PDF con LibreOffice solo come controllo (fuori dal repository).
+- **Da rigenerare**: `deep_weather_forecasting.pptx` e le anteprime (`esporta.ps1 -Pptx -Diapositive`),
+  poi di nuovo `note_relatore.py` ed `esporta.ps1 -Pdf` per avere le anteprime nelle note: su questo
+  PC PowerPoint non e' installato (COM non registrato).
+- **Non rigenerabili oggi** (dati assenti dal disco): `02_problema_zoom.gif` (manca `datasets/dem`),
+  `03_idea.png`, `06_verifica_fold.gif`, `07_architettura.gif`, `08_curva_apprendimento.png`,
+  `08_addestramento.gif`, `11_innesto.gif`, `15_traiettorie.png` (mancano le corse di novembre, i
+  loro pesi per epoca e `traccia_rete*.npz`); `09_r_*` e `10_confronto_*` si ridisegnano solo dai JSON.
+- **GIF dell'architettura sui tensori veri**: `traccia_rete.py` e `gif_architettura.py` seguono la rete
+  di novembre (`network.innesto` come `Innesto`); la nuova ricetta ha INCA integrata (`IncaIntegrata`)
+  e la griglia globale (`network.griglia_globale`), quindi vanno adattati prima di tracciarla, a
+  addestramento finito. Nelle etichette visibili di `gif_architettura.py` il punto non e' piu' nominato.
 
 ## Aggiornamento del 06/12/2026 (notte)
 

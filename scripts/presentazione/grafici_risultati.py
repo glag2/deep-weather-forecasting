@@ -8,6 +8,7 @@ blocco `aggregati` (scritto a mano dalle righe del log, citato da diapositive e 
 
 Uso:
     python scripts/presentazione/grafici_risultati.py --log %TEMP%/dwf_bench/valuta_periodo_r.log
+    python scripts/presentazione/grafici_risultati.py --solo-grafici
 """
 
 from __future__ import annotations
@@ -218,8 +219,18 @@ def grafico_neve(numeri: dict) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--log", type=Path, default=LOG_PREDEFINITO)
+    parser.add_argument(
+        "--solo-grafici",
+        action="store_true",
+        help="ridisegna i PNG da risultati_r.json, senza il log",
+    )
     args = parser.parse_args()
     imposta_carattere()
+    if args.solo_grafici:
+        salvati = json.loads((CARTELLA_MEDIA / "risultati_r.json").read_text(encoding="utf-8"))
+        for percorso in (grafico_temperatura(salvati), grafico_neve(salvati)):
+            print(percorso)
+        return
     numeri = leggi_log(args.log)
     CARTELLA_MEDIA.mkdir(parents=True, exist_ok=True)
     destinazione = CARTELLA_MEDIA / "risultati_r.json"

@@ -19,13 +19,14 @@ JSON porta il file e la riga del rapporto da cui viene. Le figure sono grandi qu
 quindi i corpi sono quelli proiettati: 11 pt.
 
 Uso:
-    python scripts/presentazione/grafici_decisioni.py
+    python scripts/presentazione/grafici_decisioni.py [--solo-grafici]
 """
 
 # Testi ed etichette delle figure restano interi su una riga.
 # ruff: noqa: E501
 from __future__ import annotations
 
+import argparse
 import json
 from collections.abc import Sequence
 from pathlib import Path
@@ -361,15 +362,23 @@ def grafico_errore(dati: dict) -> Path:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--solo-grafici",
+        action="store_true",
+        help="ridisegna i PNG dai JSON cosi' come sono, senza le valutazioni salvate",
+    )
+    args = parser.parse_args()
     imposta_carattere()
     for percorso, ricalcola, grafico in (
         (DECISIONI, ricalcola_decisioni, grafico_decisioni),
         (ERRORE_PER_GIORNO, ricalcola_errore_per_giorno, grafico_errore),
     ):
         dati = json.loads(percorso.read_text(encoding="utf-8"))
-        ricalcola(dati)
-        percorso.write_text(json.dumps(dati, indent=1) + "\n", encoding="utf-8")
-        print(percorso)
+        if not args.solo_grafici:
+            ricalcola(dati)
+            percorso.write_text(json.dumps(dati, indent=1) + "\n", encoding="utf-8")
+            print(percorso)
         print(grafico(dati))
 
 

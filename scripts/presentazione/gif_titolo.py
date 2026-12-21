@@ -1,14 +1,15 @@
 """GIF del titolo: nuvole Meteosat reali che scorrono sul dominio, a 6 ore, in ciclo.
 
-Fonte: maschera di nuvole Meteosat (store operativo `msg_clm_recente.zarr`, CLM di EUMETSAT
-sulla griglia ERA5), che per cella conta i pixel di ogni classe: la frazione nuvolosa e' la
-quota di pixel `nuvola` fra quelli osservati. Fra due istanti reali le nuvole non sfumano sul
+Fonte: maschera di nuvole Meteosat (store operativo `msg_clm_recente.zarr` o, con `--store`, lo
+storico `msg_clm_griglia_2004.zarr`; CLM di EUMETSAT sulla griglia ERA5), che per cella conta i
+pixel di ogni classe: la frazione nuvolosa e' la quota di pixel `nuvola` fra quelli osservati.
+Fra due istanti reali le nuvole non sfumano sul
 posto ma si spostano: lo spostamento viene stimato dai due campi (correlazione di fase su
 riquadri sovrapposti) e i fotogrammi intermedi trasportano il primo campo in avanti e il
 secondo all'indietro prima di mescolarli. Un istante senza osservazioni si salta (le nuvole si
 fermerebbero per poi saltare) e ogni intervallo ha fotogrammi in proporzione alle sue ore.
-Testi fissi dal primo fotogramma, la didascalia con fonte e periodo e il nome di PDI;
-si muovono le nuvole, l'impulso su PDI e la barra sottile del ciclo.
+Testi fissi dal primo fotogramma, la didascalia con fonte e periodo; si muovono le nuvole e la
+barra sottile del ciclo. Nessun punto segnato sulla mappa (dal 21/12/2026).
 Lo store ha un buco dal 10/11 12 UTC al 14/11 18 UTC: il periodo predefinito (10 giorni) parte
 dopo. Il velo chiaro dietro al titolo non sta nella GIF ma nella diapositiva; sotto il velo la GIF
 tiene i colori del fotogramma prima con piu' tolleranza, perche' li' si vedono attenuati: se il
@@ -16,6 +17,8 @@ velo cambia, la GIF va rifatta.
 
 Uso (periodo della presentazione):
     python scripts/presentazione/gif_titolo.py --da 2026-11-23T00 --a 2026-12-02T00
+    python scripts/presentazione/gif_titolo.py --store msg_clm_griglia_2004.zarr \
+        --da 2026-03-03T00 --a 2026-03-12T18
 """
 
 from __future__ import annotations
@@ -32,7 +35,6 @@ from grafica import (
     OMBRA_NUVOLE,
     PANNELLO,
     TESTO,
-    PDI,
     campi_statici,
     figura_cm,
     griglia,
@@ -56,8 +58,6 @@ PASSI_INTERMEDI = 3
 DURATA_MS = 110
 # Dall'ultimo istante si torna al primo con una dissolvenza, senza spostamento.
 FOTOGRAMMI_CHIUSURA = 8
-# Un impulso attorno a PDI ogni 12 fotogrammi.
-PERIODO_IMPULSO = 12
 # Le nuvole sottili restano trasparenti: alfa = frazione^1,6, al piu' 0,93.
 NUVOLE_MORBIDE = LinearSegmentedColormap.from_list(
     "nuvole_morbide", [(1, 1, 1, 0.93 * (valore / 8) ** 1.6) for valore in range(9)]
@@ -74,8 +74,8 @@ VELO_CM, VELO_PIENO, VELO_ALFA = 19.0, 0.45, 0.92
 SCARTO_VISIBILE = 8
 
 
-def frazioni_nuvolose(da: str, a: str) -> tuple[np.ndarray, np.ndarray]:
-    store = xr.open_zarr(DATASETS / "msg_clm_recente.zarr", consolidated=None)
+def frazioni_nuvolose(da: str, a: str, nome_store: str) -> tuple[np.ndarray, np.ndarray]:
+    store = xr.open_zarr(DATASETS / nome_store, consolidated=None)
     tempi = store["valid_time"].values
     scelti = np.flatnonzero((tempi >= np.datetime64(da)) & (tempi <= np.datetime64(a)))
     if scelti.size < 2:
@@ -171,11 +171,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--da", default="2026-11-15T00")
     parser.add_argument("--a", default="2026-11-24T18")
+    parser.add_argument(
+        "--store", default="msg_clm_recente.zarr", help="store delle nuvole in datasets/"
+    )
     args = parser.parse_args()
     imposta_carattere()
     latitudini, longitudini = griglia()
     terra, quota = campi_statici()
-    frazioni, tempi = frazioni_nuvolose(args.da, args.a)
+    frazioni, tempi = frazioni_nuvolose(args.da, args.a, args.store)
 
     def ombra_di(campo: np.ndarray) -> np.ndarray:
         return gaussian_filter(sposta(campo, SPOSTAMENTO_OMBRA, order=1, cval=0.0), sigma=1.5)
@@ -207,41 +210,6 @@ def main() -> None:
         extent=estensione,
         origin="upper",
         interpolation="bilinear",
-    )
-    (impulso,) = asse.plot(
-        PDI[1],
-        PDI[0],
-        "o",
-        markerfacecolor="none",
-        markeredgecolor=ACCENTO,
-        markeredgewidth=1.6,
-        zorder=5,
-    )
-    asse.plot(
-        PDI[1],
-        PDI[0],
-        "o",
-        color=ACCENTO,
-        markersize=10,
-        markeredgecolor=PANNELLO,
-        markeredgewidth=1.5,
-        zorder=6,
-    )
-    asse.annotate(
-        "PDI",
-        (PDI[1], PDI[0]),
-        xytext=(12, 0),
-        textcoords="offset points",
-        fontsize=12,
-        color=TESTO,
-        va="center",
-        zorder=7,
-        bbox={
-            "boxstyle": "round,pad=0.3,rounding_size=0.5",
-            "facecolor": PANNELLO,
-            "edgecolor": "none",
-            "alpha": 0.9,
-        },
     )
     asse.set_xlim(OVEST, EST)
     asse.set_ylim(SUD, NORD)
@@ -317,9 +285,6 @@ def main() -> None:
         ombra.set_data(ombra_di(campo))
         avanzamento = (numero + 1) / len(sequenza)
         barra.set_xdata([scritta.x0, scritta.x0 + scritta.width * avanzamento])
-        fase = (numero % PERIODO_IMPULSO) / PERIODO_IMPULSO
-        impulso.set_markersize(10 + 20 * fase)
-        impulso.set_alpha(0.9 * (1 - fase) ** 1.5)
         fotogrammi.append(immagine_della_figura(fig))
     # Tolleranza per colonna: SCARTO_VISIBILE fuori dal velo, di piu' dove il velo attenua.
     x_cm = (np.arange(LARGHEZZA) + 0.5) * LARGHEZZA_CM / LARGHEZZA

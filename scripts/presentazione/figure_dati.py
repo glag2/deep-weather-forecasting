@@ -224,16 +224,20 @@ def figura_griglie(istante: str) -> None:
     a_dom.set_ylim(latitudini[-1] - 0.125, latitudini[0] + 0.125)
     a_dom.set_aspect("auto")
     titolo_cm(10.25, "Regional grid \u00b7 0.25\u00b0 (~28 km)", f"{len(latitudini)} \u00d7 {len(longitudini)} cells \u00b7 {len(anagrafica):,} stations \u00b7 INCA area")
-    for numero, (rete, colore) in enumerate(COLORI_RETI.items()):
-        riga, colonna = divmod(numero, 3)
-        fig.text(
-            (10.25 + (0.0, 2.0, 4.8)[colonna]) / LARGHEZZA_CM,
-            (0.95 - 0.5 * riga) / altezza_cm,
-            f"{NOMI_RETI[rete]} {conteggi[rete]:,}",
-            fontsize=11,
-            color=TESTO_TENUE if rete == "dwd" else colore,
-            va="center",
-        )
+    # Legenda su due righe, ogni voce subito dopo la precedente: le larghezze vengono dal renderer.
+    disegnatore = fig.canvas.get_renderer()
+    for riga, reti in enumerate((("dwd", "geosphere", "arpav"), ("meteoswiss", "bolzano"))):
+        x_cm = 10.25
+        for rete in reti:
+            voce = fig.text(
+                x_cm / LARGHEZZA_CM,
+                (0.95 - 0.5 * riga) / altezza_cm,
+                f"{NOMI_RETI[rete]} {conteggi[rete]:,}",
+                fontsize=11,
+                color=TESTO_TENUE if rete == "dwd" else COLORI_RETI[rete],
+                va="center",
+            )
+            x_cm += voce.get_window_extent(disegnatore).width / fig.dpi * 2.54 + 0.35
 
     # 3. INCA a 1 km: temperatura con il rilievo in ombra.
     colori = TEMPERATURA(np.clip((t2m_inca + 15.0) / 30.0, 0.0, 1.0))[..., :3]

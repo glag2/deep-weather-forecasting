@@ -35,6 +35,8 @@ EUMETSAT_CREDENTIALS_SETUP.txt
 # Previsione stampata: la rigenera `scripts/report_forecast.py`, pesa oltre un megabyte
 # e cambia a ogni esecuzione.
 /report_previsione.pdf
+/report_modello.pdf
+/docs/*.pdf
 # GIF, grafici e anteprime della presentazione: li rigenerano gli script di
 # `scripts/presentazione/` (circa 35 MB). Restano versionati l'ODP, il PDF delle note e i JSON
 # con i numeri delle diapositive (quello di R viene da un log che sta solo in TEMP).

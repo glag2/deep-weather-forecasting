@@ -13,7 +13,7 @@ Aggiornata il 06/12/2026.
 
 Gli script stanno in [`scripts/presentazione/`](../../scripts/presentazione/); ognuno ha uso e
 fonti nel proprio docstring. Con le stesse figure `punto_della_situazione.py` scrive, in italiano,
-il punto della situazione [../2026-12-02_punto_della_situazione.pdf](../2026-12-02_punto_della_situazione.pdf).
+il punto della situazione `2026-12-02_punto_della_situazione.pdf` (non versionato).
 
 ## Regole del contenuto
 

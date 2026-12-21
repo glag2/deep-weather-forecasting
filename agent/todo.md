@@ -5,7 +5,28 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 19/12/2026, 21:45 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
+## Stato al 21/12/2026, 22:45 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
+
+**A27 si addestra sulla iGPU**, epoca 10 di 200; migliore l'epoca 9 (`val_loss` 3,3856, MAE t2m 1,750 C).
+Circa 4 ore a epoca. Se l'andamento e' quello del modello di novembre, il migliore arriva verso il 28-29/12
+e l'arresto anticipato il 2-3/01. Nessun giudizio prima della fine (autore, 19/12).
+
+- **Cadute del driver risolte (20/12)**: con `UR_L0_SERIALIZE=2` nessuna caduta dalle 12:59 del 20/12.
+  `UR_L0_SERIALIZE=1` provato: stessa velocita', si tiene 2.
+- **Velocita'**: lettura anticipata di un lotto (13,6 -> 11,6 s a passo). Registratore e snapshot frequenti
+  non costavano quasi nulla.
+- **Strumenti in `scripts/igpu/`** (21/12, da `ztemp/`; tabella in `docs/SCRIPT.md`). La corsa in atto usa
+  ancora le copie in `ztemp/`, equivalenti: si passa ai nuovi al prossimo riavvio voluto, non prima.
+- **Punto di interesse (PDI)**: le coordinate si leggono da `DWF_PDI` nel `.env`; senza, vale il centro
+  arrotondato (`dwf.punto`). I PDF dei rapporti non sono piu' versionati.
+- [ ] **A fine A27**: gli store INCA si chiamano qui `inca_pdi_6h.zarr` e `inca_v2_pdi_6h.zarr`, su questo PC
+  hanno ancora il nome di prima, che entra nell'impronta della corsa. Finche' A27 non e' finita non
+  rinominarli e non cambiare ramo nella cartella da cui gira.
+- [ ] Regola di giudizio di A27: quella di D46 chiede i pesi di novembre, che non esistono piu' (D48).
+- [ ] Dopo un riavvio del PC niente rilancia A27.
+- RX 580 da 4 GB: non utilizzabile per l'addestramento (verificato il 20/12).
+
+## Stato al 19/12/2026, 21:45
 
 Tutto gira su questo PC, nella cartella del progetto (`.venv`); log, pid e
 script di lancio in `ztemp\log` e `ztemp\*.ps1`. I lanciatori decidono dal codice d'uscita (0 fatto; 3 per
@@ -142,7 +163,7 @@ A27, dopo il suo giudizio.
   neve e stazioni, congelamento nuovo con `congela_p.py --scrivi`, attivita' `\dwf\giornata_p`.
 
 **Git**: `main` e `strumenti-igpu-e-piano-dati-a27`; sul ramo, i commit da `1dfe71a` in poi sono solo
-locali (pubblicazione da approvare).
+locali (pubblicazione da approvare). Superato il 21/12: ramo riscritto e pubblicato.
 
 ## Stato a inizio dicembre 2026 (rami `giudizio-d46` e `terza-griglia`)
 

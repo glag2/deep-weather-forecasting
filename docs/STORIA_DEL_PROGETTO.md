@@ -26,9 +26,9 @@ stati ricongelati il 06/12/2026 alle 19:35 UTC (D43) e P conta dall'emissione de
 - [agent/research/2026-10-06_contratto_prodotto.md](../agent/research/2026-10-06_contratto_prodotto.md):
   che cosa significa "buono", regole di scelta, pre-registrazione di P.
 - [docs/OPERATIVITA.md](OPERATIVITA.md): la catena operativa in tempo reale.
-- Tre rapporti PDF: [2026-11-02_dati_in_ingresso_H.pdf](2026-11-02_dati_in_ingresso_H.pdf),
-  [2026-11-10_punto_della_situazione_H.pdf](2026-11-10_punto_della_situazione_H.pdf) e
-  [2026-12-02_punto_della_situazione.pdf](2026-12-02_punto_della_situazione.pdf).
+- Tre rapporti PDF: `2026-11-02_dati_in_ingresso_H.pdf` (non versionato),
+  `2026-11-10_punto_della_situazione_H.pdf` (non versionato) e
+  `2026-12-02_punto_della_situazione.pdf` (non versionato).
 - [presentazione/README.md](presentazione/README.md): la presentazione in inglese (14 diapositive,
   note del relatore) e come ricostruirla.
 
@@ -263,7 +263,7 @@ Fonti: [agent/research/2026-10-06_contratto_prodotto.md](../agent/research/2026-
   neve viene da **VJ110C1 (NOAA-20)**; contro VNP10C1 su 12 giorni MAE 0,006 sul dominio e 0,033
   sulle Dolomiti. Ripieghi VJ210C1, poi MOD10C1. La CLM MSG a 0 gradi è garantita fino a fine
   marzo 2027; decisione sul ripiego entro il 28/02/2027.
-- Primo rapporto PDF: [2026-11-02_dati_in_ingresso_H.pdf](2026-11-02_dati_in_ingresso_H.pdf).
+- Primo rapporto PDF: `2026-11-02_dati_in_ingresso_H.pdf` (non versionato).
 
 ## Prova D: regolarizzazione (01/11 -> 03/11)
 
@@ -321,7 +321,7 @@ Fonte: [agent/research/2026-11-10_prova_quota_esito.md](../agent/research/2026-1
   su decisione dell'autore; soglia di disco a 8 GB per gli aggiornamenti incrementali; archivio IFS
   in quota fermo al 03/11 18 UTC, da recuperare.
 - Secondo rapporto PDF:
-  [2026-11-10_punto_della_situazione_H.pdf](2026-11-10_punto_della_situazione_H.pdf).
+  `2026-11-10_punto_della_situazione_H.pdf` (non versionato).
 
 ## Replica e stazioni come ingressi: A22 (10/11 -> 14/11)
 

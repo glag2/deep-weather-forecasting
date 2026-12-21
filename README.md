@@ -46,7 +46,7 @@ verso il clima di ERA5), pioggia osservata NASA IMERG, nuvole Meteosat, neve da 
 - Correzione locale sopra IFS alle stazioni (D40, fuori da P): il 03/12 ha superato la prova con la
   regola fissata in anticipo; da decidere se farla girare ogni giorno accanto a P.
 
-Sintesi in [docs/2026-12-02_punto_della_situazione.pdf](docs/2026-12-02_punto_della_situazione.pdf);
+Sintesi in `docs/2026-12-02_punto_della_situazione.pdf` (non versionato);
 stato in [agent/STATE.md](agent/STATE.md), prossimi passi in [agent/todo.md](agent/todo.md), come
 riprendere il lavoro in [agent/HANDOFF.md](agent/HANDOFF.md); presentazione (14 diapositive in
 inglese, con le note del relatore) in [docs/presentazione/](docs/presentazione/README.md).

@@ -67,6 +67,25 @@ misure di passo (`.venv-xpu`). "Supervisore" = lanciato da `scripts/supervisore.
 | `misura_passo_igpu.py` | passo di A27 (con INCA, griglia globale e stazioni) su CPU o iGPU senza FP64 con `--ripiego` (`dwf.ripiego_xpu`); `--confronta` controlla uscite, gradienti e aggiornamento contro la CPU ([agent/research/2026-12-09_igpu_iris_xe.md](../agent/research/2026-12-09_igpu_iris_xe.md)) |
 | `esegui_esperimenti.ps1`, `lancia_addestramento.ps1` | lanciatori delle campagne di agosto (superati dalla coda) |
 
+### Addestramento sulla iGPU (`scripts/igpu/`)
+
+Nati per A27, portati qui da `ztemp/` il 21/12/2026. Log, PID, istantanee di validazione e cache dei
+kernel restano in `ztemp/`: si possono perdere senza perdere la corsa, che riprende da `models/`.
+
+| Script | Cosa fa | Quando |
+|---|---|---|
+| `addestramento.ps1` | addestra e, dopo una caduta, riprende dallo snapshot (fino a 1000 tentativi); `-Config`, `-Cartella`, `-Nome`, `-Fold`, `-Device` | a mano o dalla sorveglianza |
+| `sorveglianza.ps1` | termina un addestramento fermo da 20 minuti, riavvia il lanciatore chiuso, evita la sospensione del PC; si spegne creando `ztemp/log/a27_FERMA` | a mano, accanto al lanciatore |
+| `progresso.ps1` | barre, perdite per epoca e stato della corsa; sola lettura, `-UnaVolta` per una stampa | a mano |
+| `campiona_sistema.ps1` | memoria del sistema, della iGPU e del processo ogni 5 s in CSV | dal lanciatore |
+| `addestra_xpu_con_tetto.py` | `train_model.py` invariato, con il tetto all'allocatore e le leve qui sotto | dal lanciatore |
+| `opzioni_xpu.py` | le leve e i valori collaudati: serializzazione dei comandi, snapshot ogni 64 passi, lettura anticipata | importato |
+| `anticipo_xpu.py` | legge il lotto successivo mentre la iGPU calcola (13,6 -> 11,6 s a passo) | importato |
+| `riprese_fini_xpu.py` | riprende la validazione dal lotto interrotto, con lo stesso risultato | importato |
+| `diagnosi_xpu.py` | `UR_L0_SERIALIZE` e registratore delle operazioni per capire le cadute del driver | importato |
+
+Prove su CPU in `tests/test_igpu.py`.
+
 ## Ingressi IFS e osservazioni
 
 | Script | Cosa fa |

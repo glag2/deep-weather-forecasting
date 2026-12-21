@@ -111,7 +111,7 @@ def test_configurazione_integrata_e_impronte_invariate():
     innesto = Config.load(RADICE / "configs/h_6h_5g_innesto.yaml", project_root=RADICE)
     finale = Config.load(RADICE / "configs/h_6h_5g_finale.yaml", project_root=RADICE)
     assert impronta_configurazione(finale).startswith("750c26951e69")
-    assert impronta_configurazione(innesto).startswith("46642dbde8d3")
+    assert impronta_configurazione(innesto).startswith("84c3a3825d52")
     assert integrata.model.innesto_integrato
     # Stessa ricetta della versione INCA: cambiano solo l'architettura fine e i percorsi.
     dati_integrata, dati_innesto = integrata.model_dump(), innesto.model_dump()

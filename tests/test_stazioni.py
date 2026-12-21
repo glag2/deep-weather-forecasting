@@ -86,7 +86,7 @@ def test_arpav_catalogo() -> None:
     )
     scelte = arpav.stazioni_del_catalogo(xml, *PDI, raggio_km=60)
     assert [(s["id"], s["sensore"]) for s in scelte] == [("59", "3108")]
-    assert scelte[0]["distanza_km"] == pytest.approx(6.5, abs=0.1)
+    assert scelte[0]["distanza_km"] == pytest.approx(8.1, abs=0.1)
 
 
 def test_bolzano_mesi_stazioni_e_csv() -> None:

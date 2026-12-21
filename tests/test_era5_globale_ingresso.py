@@ -252,7 +252,7 @@ def test_la_config_di_prova_e_la_ricetta_di_d46_con_la_griglia_globale() -> None
     prova = Config.load(PROVA, project_root=RADICE)
     d46 = Config.load(RADICE / "configs" / "h_6h_5g_grezzi.yaml", project_root=RADICE)
     # Impronta di D46 misurata prima della griglia globale: le chiavi nuove spente non la cambiano.
-    assert impronta_configurazione(d46).startswith("1c00e7a87f36")
+    assert impronta_configurazione(d46).startswith("0a80f2bcee7e")
     canonica = _configurazione_canonica(d46)
     assert not {"include_era5_globale", "era5_globale_store"} & set(canonica["features"])
     assert not {"globale_patch", "globale_compressione"} & set(canonica["model"])

@@ -14,13 +14,34 @@ Uso:
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 
 import numpy as np
 
-# Centro del paese (PDI = punto di interesse; coordinate esatte fuori dal repository).
-# Il punto di focus dell'addestramento (12,5308 E) e' circa 4 km piu' a est, su un rilievo.
-PDI_CENTRO = (46.5, 12.5)
+from dwf.credentials import parse_env_file
+
+# PDI = punto di interesse. Le coordinate esatte non stanno nel repository: si leggono dalla
+# variabile DWF_PDI ("lat,lon"), nell'ambiente o nel `.env` della radice; senza, vale il centro
+# arrotondato. Il punto di focus dell'addestramento (12,5308 E) e' un altro, su un rilievo vicino.
+PDI_ARROTONDATO = (46.5, 12.5)
+FILE_ENV = Path(__file__).resolve().parents[2] / ".env"
+
+
+def centro_pdi(file_env: Path = FILE_ENV) -> tuple[float, float]:
+    """Latitudine e longitudine del punto di interesse."""
+    testo = os.environ.get("DWF_PDI")
+    if not testo and file_env.exists():
+        testo = parse_env_file(file_env).get("DWF_PDI")
+    if not testo:
+        return PDI_ARROTONDATO
+    lat, lon = (float(parte) for parte in testo.split(","))
+    if not (-90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0):
+        raise ValueError("DWF_PDI fuori dai limiti: attese latitudine e longitudine in gradi")
+    return lat, lon
+
+
+PDI_CENTRO = centro_pdi()
 
 # Gradiente annuo medio nelle Alpi orientali italiane: -0,54...-0,58 °C/100 m secondo
 # Rolland 2003 (J. Climate 16, 1032). Il ciclo stagionale e le inversioni invernali di
@@ -127,7 +148,9 @@ def previsione_al_punto(
 
 __all__ = [
     "GRADIENTE_TERMICO_K_PER_M",
+    "PDI_ARROTONDATO",
     "PDI_CENTRO",
+    "centro_pdi",
     "correggi_t2m_per_quota",
     "interpola_al_punto",
     "nome_tile_copernicus",

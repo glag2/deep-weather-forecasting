@@ -9,6 +9,8 @@ import pytest
 
 from dwf.punto import (
     GRADIENTE_TERMICO_K_PER_M,
+    PDI_ARROTONDATO,
+    centro_pdi,
     correggi_t2m_per_quota,
     interpola_al_punto,
     nome_tile_copernicus,
@@ -78,3 +80,16 @@ def test_quota_letta_dal_pixel_giusto(tmp_path: Path) -> None:
     assert quota_da_tile(percorso, 46.45, 12.45) == pytest.approx(951.0)
     with pytest.raises(ValueError, match="fuori"):
         quota_da_tile(percorso, 45.5, 12.45)
+
+
+def test_centro_pdi_da_ambiente_poi_env_poi_arrotondato(monkeypatch, tmp_path):
+    file_env = tmp_path / ".env"
+    monkeypatch.delenv("DWF_PDI", raising=False)
+    assert centro_pdi(file_env) == PDI_ARROTONDATO
+    file_env.write_text("DWF_PDI=45.25,11.75\n", encoding="utf-8")
+    assert centro_pdi(file_env) == (45.25, 11.75)
+    monkeypatch.setenv("DWF_PDI", "44.5, 10.5")
+    assert centro_pdi(file_env) == (44.5, 10.5)
+    monkeypatch.setenv("DWF_PDI", "144.5,10.5")
+    with pytest.raises(ValueError, match="DWF_PDI"):
+        centro_pdi(file_env)

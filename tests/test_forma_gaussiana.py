@@ -190,14 +190,16 @@ def test_la_media_oltre_il_limite_si_legge_riportata_al_limite() -> None:
     assert "tcc_z2" not in metriche and "t2m_z2" in metriche
 
 
-def test_la_crps_limitata_conserva_solo_gli_ingressi_e_non_cambia_i_gradienti() -> None:
+@pytest.mark.parametrize("limiti", [None, (-1.3, 1.1)])
+def test_la_crps_conserva_solo_gli_ingressi_e_non_cambia_i_gradienti(
+    limiti: tuple[float, float] | None,
+) -> None:
     generatore = torch.Generator().manual_seed(3)
     media, log_var, bersaglio = (
         torch.randn(1, 2, 8, 9, generator=generatore, dtype=torch.float64) for _ in range(3)
     )
     media.requires_grad_()
     log_var.requires_grad_()
-    limiti = (-1.3, 1.1)
     ingressi = {t.untyped_storage().data_ptr() for t in (media, log_var, bersaglio)}
     conservati = []
 

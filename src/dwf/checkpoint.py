@@ -90,7 +90,7 @@ def contenuti_dello_stato(
     """I due file dello stato runtime in byte, per una generazione di `dwf.persistence`.
 
     Con `dispositivo` XPU c'e' anche il suo generatore; `aggiunte` sono voci in coda al JSON.
-    `best_val_loss` None solo negli snapshot dell'epoca 0, prima di una validazione.
+    `best_val_loss` None negli snapshot prima di una validazione: epoca 0 o perdita cambiata.
     """
     arrays: dict[str, np.ndarray] = {}
     runtime = {
@@ -116,6 +116,16 @@ def contenuti_dello_stato(
         "completed": completed,
         "runtime": _encode(runtime, arrays),
     } | (aggiunte or {})
+    return _in_byte(payload, arrays)
+
+
+def contenuti_dello_stato_letto(stato: dict[str, Any]) -> dict[str, bytes]:
+    """I due file di uno stato di `load_training_state`, per riscriverlo dopo una modifica."""
+    arrays: dict[str, np.ndarray] = {}
+    return _in_byte(stato | {"runtime": _encode(stato["runtime"], arrays)}, arrays)
+
+
+def _in_byte(payload: dict[str, Any], arrays: dict[str, np.ndarray]) -> dict[str, bytes]:
     archive = io.BytesIO()
     np.savez(archive, **arrays)
     text = json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False)
@@ -232,6 +242,7 @@ __all__ = [
     "STATE_METADATA_NAME",
     "CheckpointError",
     "contenuti_dello_stato",
+    "contenuti_dello_stato_letto",
     "load_training_state",
     "restore_training_state",
     "ripristina_generatori",

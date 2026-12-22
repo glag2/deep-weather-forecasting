@@ -184,9 +184,9 @@ def gaussian_crps(
     dispersione troppo stretta non domina la perdita. A differenza della NLL dipende dalle
     unita': bersagli con scale diverse vogliono pesi propri (`gaussian_per_target`).
     """
-    if limiti is not None and torch.is_grad_enabled():
-        # La forma censurata terrebbe per il backward cinque volte i tensori della NLL: si
-        # conservano solo gli ingressi e si ricalcola.
+    if torch.is_grad_enabled():
+        # Per il backward terrebbe il doppio dei tensori della NLL, cinque volte tanto con i
+        # limiti: si conservano solo gli ingressi e si ricalcola.
         punto = checkpoint(
             gaussian_crps_punto,
             mean,

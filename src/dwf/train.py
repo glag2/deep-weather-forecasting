@@ -1884,7 +1884,10 @@ def train_fold(
             if media is not None:
                 media.ombra = {nome: valore.to(dispositivo) for nome, valore in media.ombra.items()}
             cronologia = [EpochRecord(**record) for record in snapshot["history"]]
-            migliore = float(snapshot["best_val_loss"])
+            # None dopo un cambio di perdita (scripts/cambia_perdita.py): il migliore arriva con
+            # la prima validazione.
+            senza_migliore = snapshot["best_val_loss"] is None
+            migliore = math.inf if senza_migliore else float(snapshot["best_val_loss"])
             epoca_migliore = int(snapshot["best_epoch"])
             start_epoch = int(snapshot["epoch"]) + 1
             if start_epoch >= n_epoche:
@@ -1895,9 +1898,11 @@ def train_fold(
             # Il migliore si salva prima di latest: una caduta fra i due lascia quello dell'epoca
             # dopo, con una perdita minore. Resta il riferimento, se no un'epoca peggiore lo
             # sovrascriverebbe.
-            su_disco = stato_del_migliore(
-                checkpoint, start_epoch - 1, epoca_migliore, migliore, ammessi=("avanti",)
-            )
+            su_disco = None
+            if not senza_migliore or (checkpoint / METADATA_NAME).exists():
+                su_disco = stato_del_migliore(
+                    checkpoint, start_epoch - 1, epoca_migliore, migliore, ammessi=("avanti",)
+                )
             if su_disco == "avanti":
                 epoca_migliore, migliore = start_epoch, float(load_metadata(checkpoint)["val_loss"])
                 if verbose:

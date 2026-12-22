@@ -5,12 +5,18 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 21/12/2026, 22:45 (ramo `strumenti-igpu-e-piano-dati-a27`; quadro da tenere aggiornato)
+## Stato al 22/12/2026, 17:50 (ramo `perdita-gaussiana`; quadro da tenere aggiornato)
 
-**A27 si addestra sulla iGPU**, epoca 10 di 200; migliore l'epoca 9 (`val_loss` 3,3856, MAE t2m 1,750 C).
+**A27 si addestra sulla iGPU**, epoca 15 di 200; migliore l'epoca 14 (`val_loss` 3,1279, MAE t2m 1,672 C).
 Circa 4 ore a epoca. Se l'andamento e' quello del modello di novembre, il migliore arriva verso il 28-29/12
 e l'arresto anticipato il 2-3/01. Nessun giudizio prima della fine (autore, 19/12).
 
+- **Perdita rivista (22/12)**, prove su un banco piccolo in `agent/research/2026-12-22_perdita_crps.md`:
+  nuvolosita' censurata a [0, 1] -8,3% di MAE; CRPS al posto della NLL su temperatura e vento -2,5 / -2,8%,
+  meta' o piu' dalla scelta dell'epoca. A27 resta com'e'.
+- [ ] **A fine A27, decide l'autore**: scegliere l'epoca con CRPS o MAE e correggere il sigma sulla validazione
+  (senza riaddestrare; pesi per epoca in `ztemp/epoche_a27`), e se lanciare la prova
+  `configs/h_6h_5g_globale_crps.yaml` (prima il controllo della memoria sulla iGPU).
 - **Cadute del driver risolte (20/12)**: con `UR_L0_SERIALIZE=2` nessuna caduta dalle 12:59 del 20/12.
   `UR_L0_SERIALIZE=1` provato: stessa velocita', si tiene 2.
 - **Velocita'**: lettura anticipata di un lotto (13,6 -> 11,6 s a passo). Registratore e snapshot frequenti

@@ -5,16 +5,20 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 22/12/2026, 20:15 (ramo `perdita-gaussiana`; quadro da tenere aggiornato)
+## Stato al 22/12/2026, 20:45 (ramo `perdita-gaussiana`; quadro da tenere aggiornato)
 
 **A27 prosegue sulla iGPU con la perdita nuova** (autore, 22/12): fermata alle 17:58 e ripresa alle 18:04
 con `configs/h_6h_5g_globale_crps.yaml` in `models/h_6h_5g_globale_crps`, dai pesi dell'epoca 14 piu' 576 passi
 della 15 (`scripts/cambia_perdita.py`); la 15 si rifa' intera. Migliore, pazienza e plateau ripartono da
-capo. Circa 4 ore a epoca, 200 al massimo. La `val_loss` nuova **non** si confronta con la vecchia: valgono le
+capo. Circa 3,6-3,9 ore a epoca, 200 al massimo. La `val_loss` nuova **non** si confronta con la vecchia: valgono le
 MAE. Epoca 14 con la NLL: `val_loss` 3,1279, t2m 1,672 C, vento 2,498 m/s, nuvole 25,71 punti.
 Nessun giudizio prima della fine (autore, 19/12). In pausa dalle 18:31 alle 20:01 (GPU all'autore), ripresa dal
 passo 64 della 15 con le derivate della CRPS in forma chiusa: stessi valori, 0,47 s a passo in meno.
 
+- **Una validazione sola (autore, 22/12 sera)**: dal riavvio delle 20:37 (passo 192 della 15) A27 gira con
+  `--solo-pesi-medi`, cioe' a fine epoca valida solo la media esponenziale dei pesi. Con la NLL la media aveva
+  vinto in tutte le 13 epoche dopo la prima: 19 minuti a epoca risparmiati. L'addestramento e' identico e
+  l'impronta non cambia; si rinuncia ad accorgersi di un'epoca in cui vincerebbero i pesi grezzi.
 - **Ritmo di A27**: con la NLL 11,5-12,3 s a passo a PC libero o quasi, 13-15 col PC in uso (rallenta anche la
   lettura dei dati, tutta su CPU). Con la CRPS 14-16 prima della correzione, 12,9 nei primi 28 passi dopo: da
   ricontrollare a PC libero. Le righe `[anticipo ...]` del log danno ogni 64 lotti ora, lettura e attesa.

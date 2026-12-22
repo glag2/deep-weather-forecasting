@@ -75,6 +75,7 @@ from dwf.data.ingressi_ifs import (
     LettoreDifferenzeIfs,
     LettoreIngressiIfs,
 )
+from dwf.evaluate import Z_NOVANTA
 from dwf.models.global_network import GlobalContextNet, GlobalNetworkSpec
 from dwf.models.heads import OutputLayout
 from dwf.models.losses import (
@@ -84,6 +85,8 @@ from dwf.models.losses import (
     CompositeLoss,
     LossBreakdown,
     PerditaInnesto,
+    gaussian_crps,
+    soft_clamp,
 )
 from dwf.models.network import DeepWeatherNet, NetworkSpec
 from dwf.models.window_gist.griglia_globale import GlobaleSpec
@@ -126,6 +129,8 @@ AVANZAMENTO_OGNI_SECONDI = 20.0
 # Pesi delle ultime epoche, per mediarli a fine corsa ("model soup").
 EPOCHE_NAME = "epoche"
 EPOCHE_TENUTE = 5
+# Limiti fisici usati dalle metriche di validazione, uguali per ogni forma della perdita.
+LIMITI_METRICHE = {"tcc": (0.0, 1.0)}
 # Snapshot a meta' epoca (nucleo-02): ogni `PASSI_PARZIALE` passi di addestramento, in una
 # cartella a parte; una ripresa che lo trova per l'epoca in corso salta i lotti gia' fatti.
 PARZIALE_NAME = "latest_parziale"
@@ -1231,7 +1236,7 @@ def readable_validation_metrics(
     def physical_mean(variable: str) -> tuple[torch.Tensor, torch.Tensor]:
         mean = float(stats.mean[variable])
         std = float(stats.std[variable])
-        predicted = layout.select(prediction, variable, "mean").detach() * std + mean
+        predicted = layout.media_prevista(prediction, variable, stats).detach() * std + mean
         target = targets[f"target_{variable}"].detach() * std + mean
         return predicted, target
 
@@ -1241,8 +1246,13 @@ def readable_validation_metrics(
     if "tcc" in layout.variables:
         predicted, target = physical_mean("tcc")
         metrics["tcc_mae_percentage_points"] = float(100.0 * (predicted - target).abs().mean())
+        # Tolleranza: una media riportata al limite puo' valere 1,0000001 in float32.
         metrics["tcc_out_of_bounds_percent"] = float(
-            100.0 * ((predicted < 0.0) | (predicted > 1.0)).float().mean()
+            100.0 * ((predicted < -1e-6) | (predicted > 1.0 + 1e-6)).float().mean()
+        )
+        # Come in esercizio (`dwf.predict`), dove la nuvolosita' si riporta fra 0 e 1.
+        metrics["tcc_mae_limitata_pp"] = float(
+            100.0 * (predicted.clamp(0.0, 1.0) - target).abs().mean()
         )
     if "u10" in layout.variables and "v10" in layout.variables:
         predicted_u, target_u = physical_mean("u10")
@@ -1254,6 +1264,48 @@ def readable_validation_metrics(
             .abs()
             .mean()
         )
+    # Uguali per ogni `loss_weights.gaussian_form`: confrontano corse con perdite diverse.
+    for variable in layout.variables:
+        if layout.head_of(variable) != "gaussian":
+            continue
+        mean, std = float(stats.mean[variable]), float(stats.std[variable])
+        bounds = LIMITI_METRICHE.get(variable)
+        metrics |= gaussian_readable_metrics(
+            layout.select(prediction, variable, "mean").detach(),
+            layout.select(prediction, variable, "log_var").detach(),
+            targets[f"target_{variable}"].detach(),
+            variable,
+            std,
+            None if bounds is None else ((bounds[0] - mean) / std, (bounds[1] - mean) / std),
+        )
+    return metrics
+
+
+def gaussian_readable_metrics(
+    mean: torch.Tensor,
+    log_var: torch.Tensor,
+    target: torch.Tensor,
+    name: str,
+    scale: float,
+    limiti: tuple[float, float] | None = None,
+) -> dict[str, float]:
+    """CRPS in unita' fisiche, scarto quadratico in unita' di sigma e copertura al 90%.
+
+    `z2` vale 1 se la dispersione e' giusta e supera 1 se e' troppo stretta; con `limiti`
+    (distribuzione censurata) non ha senso e manca, e l'intervallo al 90% si ferma ai limiti.
+    """
+    crps = gaussian_crps(mean, log_var, target, limiti=limiti)
+    metrics = {f"{name}_crps_fisica": scale * float(crps)}
+    half_width = Z_NOVANTA * torch.exp(0.5 * soft_clamp(log_var))
+    low, high = mean - half_width, mean + half_width
+    if limiti is None:
+        metrics[f"{name}_z2"] = float(
+            ((target - mean).square() * torch.exp(-soft_clamp(log_var))).mean()
+        )
+    else:
+        # Tolleranza: 0 e 1 normalizzati in float32 non coincidono al bit con i limiti.
+        low, high = low.clamp(*limiti) - 1e-5, high.clamp(*limiti) + 1e-5
+    metrics[f"{name}_copertura_90"] = float(((target >= low) & (target <= high)).float().mean())
     return metrics
 
 
@@ -1679,12 +1731,15 @@ def train_fold(
         input_slots=config.windows.input_slots,
         frequenze_soglie=frequenze_soglie(config),
         soglie_solo_terra=config.training.soglie_neve_solo_terra,
+        stats=stats,
     )
     perdita_innesto = (
         PerditaInnesto(
             tuple(config.features.inca_bersagli),
             config.windows.output_slots,
             config.training.loss_weights.innesto,
+            forma=config.training.loss_weights.gaussian_form,
+            pesi=config.training.loss_weights.innesto_per_target,
         )
         if config.features.include_inca and config.features.inca_bersagli
         else None

@@ -15,8 +15,13 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
+import numpy as np
 import torch
+
+if TYPE_CHECKING:
+    from dwf.data.features import NormStats
 
 # Componenti prodotte da ciascun tipo di testa, nell'ordine in cui occupano i canali.
 HEAD_COMPONENTS: dict[str, tuple[str, ...]] = {
@@ -62,6 +67,8 @@ class OutputLayout:
 
     blocks: tuple[ChannelBlock, ...]
     output_slots: int
+    # (variabile, minimo, massimo) in unita' fisiche delle teste gaussiane censurate.
+    limiti: tuple[tuple[str, float, float], ...] = ()
 
     @property
     def total_channels(self) -> int:
@@ -111,6 +118,25 @@ class OutputLayout:
         target_block = self.block(variable, component)
         return prediction[:, target_block.start : target_block.stop]
 
+    def limiti_normalizzati(self, stats: NormStats) -> dict[str, tuple[float, float]]:
+        """Limiti fisici delle teste censurate nelle unita' normalizzate dei bersagli."""
+        return {
+            nome: tuple(map(float, stats.normalize(nome, np.array([minimo, massimo]))))
+            for nome, minimo, massimo in self.limiti
+        }
+
+    def media_prevista(
+        self, prediction: torch.Tensor, variable: str, stats: NormStats
+    ) -> torch.Tensor:
+        """Media normalizzata di una testa gaussiana, riportata nei limiti fisici se dichiarati.
+
+        Con la censura la rete mette apposta la media oltre un limite quando ne e' sicura (cielo
+        coperto): la previsione da leggere e' il valore limitato, mediana della distribuzione.
+        """
+        media = self.select(prediction, variable, "mean")
+        limiti = self.limiti_normalizzati(stats).get(variable)
+        return media if limiti is None else media.clamp(*limiti)
+
     def split(self, prediction: torch.Tensor) -> dict[tuple[str, str], torch.Tensor]:
         """Scompone la previsione in un dizionario indicizzato per (variabile, componente)."""
         return {
@@ -157,7 +183,12 @@ class OutputLayout:
                     )
                 )
                 cursor += output_slots
-        return cls(blocks=tuple(blocks), output_slots=output_slots)
+        limiti = tuple(
+            (target.name, *map(float, target.limiti))
+            for target in targets
+            if getattr(target, "limiti", None) is not None
+        )
+        return cls(blocks=tuple(blocks), output_slots=output_slots, limiti=limiti)
 
     def apply_anchor(
         self, prediction: torch.Tensor, baselines: dict[str, torch.Tensor]

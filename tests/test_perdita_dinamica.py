@@ -46,6 +46,7 @@ class Pesi:
     """Pesi espliciti, per accendere un solo termine alla volta."""
 
     gaussian = 0.0
+    gaussian_form = "nll"
     precip_occurrence = 0.0
     precip_amount = 0.0
     snow_fraction = 0.0
@@ -105,6 +106,7 @@ def test_con_i_pesi_nuovi_a_zero_la_perdita_non_cambia(
     class SoloVecchi:
         gaussian = 1.0
         gaussian_per_target: ClassVar[dict[str, float]] = {}
+        gaussian_form = "nll"
         precip_occurrence = 0.5
         precip_amount = 1.0
         snow_fraction = 0.5

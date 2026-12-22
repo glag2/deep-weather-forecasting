@@ -400,7 +400,7 @@ def collect_predictions(
 
         predizioni_gaussiane = {
             variabile: (
-                layout.select(previsione, variabile, "mean")[0].numpy(),
+                layout.media_prevista(previsione, variabile, dataset.stats)[0].numpy(),
                 torch.exp(0.5 * soft_clamp(layout.select(previsione, variabile, "log_var")))[
                     0
                 ].numpy(),

@@ -347,7 +347,10 @@ def test_config_collega_embedding_e_preserva_impronta_precedente() -> None:
     precedente["training"].pop("input_noise_canali")
     precedente["training"].pop("soglie_neve_solo_terra")
     precedente["training"]["loss_weights"].pop("snow_thresholds")
+    precedente["training"]["loss_weights"].pop("gaussian_form")
+    precedente["training"]["loss_weights"].pop("innesto_per_target")
     for bersaglio in precedente["targets"]:
+        bersaglio.pop("limiti")
         bersaglio.pop("soglie_24h_mm")
         bersaglio.pop("soglie_24h_frequenze")
     precedente["time"].pop("accum_alignment")

@@ -853,11 +853,14 @@ def rifinisci(
         input_slots=config.windows.input_slots,
         frequenze_soglie=frequenze_soglie(config),
         soglie_solo_terra=config.training.soglie_neve_solo_terra,
+        stats=stats,
     )
     perdita_fine = PerditaInnesto(
         tuple(config.features.inca_bersagli),
         config.windows.output_slots,
         config.training.loss_weights.innesto,
+        forma=config.training.loss_weights.gaussian_form,
+        pesi=config.training.loss_weights.innesto_per_target,
     )
     canale_quota = ingressi.index_of("z") if "z" in ingressi.static_variables else None
     terra = terra_per_soglie(config, ingressi, stats)

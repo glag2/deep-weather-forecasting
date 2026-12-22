@@ -135,7 +135,13 @@ def _configurazione_canonica(config: Config) -> dict[str, Any]:
         dati.pop("rifinitura")
     if not dati["training"]["loss_weights"]["snow_thresholds"]:
         dati["training"]["loss_weights"].pop("snow_thresholds")
+    if dati["training"]["loss_weights"]["gaussian_form"] == "nll":
+        dati["training"]["loss_weights"].pop("gaussian_form")
+    if not dati["training"]["loss_weights"]["innesto_per_target"]:
+        dati["training"]["loss_weights"].pop("innesto_per_target")
     for bersaglio in dati["targets"]:
+        if bersaglio.get("limiti") is None:
+            bersaglio.pop("limiti", None)
         if bersaglio.get("soglie_24h_mm") is None:
             bersaglio.pop("soglie_24h_mm", None)
         if bersaglio.get("soglie_24h_frequenze") is None:

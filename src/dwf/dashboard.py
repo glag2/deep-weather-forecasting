@@ -953,7 +953,7 @@ def ispeziona_uscite(
             uscita_grossa(chiama_rete(rete, campione, aggiungi_lotto=True)),
             {nome: valore.unsqueeze(0) for nome, valore in riferimenti.items()},
         )
-        media = output_layout.select(uscita, variabile, "mean")[0].numpy()
+        media = output_layout.media_prevista(uscita, variabile, stats)[0].numpy()
 
     osservato_tutto = campione[f"target_{variabile}"].numpy()
     inizio = int(campione["start_slot"])

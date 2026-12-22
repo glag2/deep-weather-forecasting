@@ -319,9 +319,20 @@ class TargetConfig(_Base):
     # Frequenza climatologica su terra di ogni evento di soglia nel train: la testa k pesa
     # H(p_0) / H(p_k), con H l'entropia binaria (prova E, todo A16).
     soglie_24h_frequenze: list[Annotated[float, Field(gt=0.0, lt=0.5)]] | None = None
+    # Solo per `gaussian`: minimo e massimo fisici della variabile. La gaussiana e' censurata ai
+    # due estremi (la nuvolosita' vale esattamente 0 o 1 in un terzo dei punti ERA5). Vuole
+    # `loss_weights.gaussian_form: crps`.
+    limiti: tuple[float, float] | None = None
 
     @model_validator(mode="after")
     def _check_head_arguments(self) -> Self:
+        if self.limiti is not None:
+            if self.head != "gaussian":
+                raise ValueError(
+                    f"target {self.name!r}: 'limiti' e' ammesso solo con la testa 'gaussian'"
+                )
+            if not self.limiti[0] < self.limiti[1]:
+                raise ValueError(f"target {self.name!r}: 'limiti' deve essere [minimo, massimo]")
         if self.head == "hurdle" and self.threshold is None:
             raise ValueError(f"target {self.name!r}: la testa 'hurdle' richiede 'threshold'")
         if self.head == "fraction_of":
@@ -752,6 +763,11 @@ class LossWeights(_Base):
     gaussian_per_target: dict[str, Annotated[float, Field(ge=0.0)]] = Field(
         default_factory=dict
     )
+    # Forma della perdita di tutte le teste gaussiane, uscite a 1 km comprese. `nll` cresce col
+    # quadrato dello scarto in unita' di sigma e punisce molto una dispersione troppo stretta;
+    # `crps` cresce in modo lineare, ma dipende dalle unita': senza pesi per bersaglio la
+    # temperatura, che ha il sigma piu' piccolo, conterebbe meno di vento e nuvole.
+    gaussian_form: Literal["nll", "crps"] = "nll"
     precip_occurrence: Annotated[float, Field(ge=0.0)] = 0.5
     precip_amount: Annotated[float, Field(ge=0.0)] = 1.0
     snow_fraction: Annotated[float, Field(ge=0.0)] = 0.5
@@ -774,8 +790,10 @@ class LossWeights(_Base):
     # Bias medio con segno della temperatura per fasce di quota: in orografia complessa
     # l'errore ha una componente sistematica che il solo errore quadratico non distingue.
     elevation_bias: Annotated[float, Field(ge=0.0)] = 0.0
-    # Log-verosimiglianza gaussiana delle uscite a 1 km dell'innesto INCA, media sulle variabili.
+    # Perdita gaussiana (`gaussian_form`) delle uscite a 1 km dell'innesto INCA, media sulle
+    # variabili, e pesi per variabile dentro quella media; le chiavi assenti valgono 1.
     innesto: Annotated[float, Field(ge=0.0)] = 1.0
+    innesto_per_target: dict[str, Annotated[float, Field(ge=0.0)]] = Field(default_factory=dict)
 
 
 class SpatialWeighting(_Base):
@@ -1126,6 +1144,26 @@ class Config(_Base):
         # Lo store globale e' sugli slot dello store regionale a 6 ore.
         if self.time.slots_per_day * 6 != 24:
             raise ValueError("features.include_era5_globale vuole slot ogni 6 ore")
+        return self
+
+    @model_validator(mode="after")
+    def _check_innesto_per_target(self) -> Self:
+        fuori = sorted(
+            set(self.training.loss_weights.innesto_per_target) - set(self.features.inca_bersagli)
+        )
+        if fuori:
+            raise ValueError(
+                f"loss_weights.innesto_per_target {fuori} non sono in features.inca_bersagli"
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _check_limiti(self) -> Self:
+        limitati = [target.name for target in self.targets if target.limiti is not None]
+        if limitati and self.training.loss_weights.gaussian_form != "crps":
+            raise ValueError(
+                f"I bersagli {limitati} con 'limiti' vogliono loss_weights.gaussian_form crps"
+            )
         return self
 
     @model_validator(mode="after")

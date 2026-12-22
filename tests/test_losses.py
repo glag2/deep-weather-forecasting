@@ -223,6 +223,7 @@ def test_un_peso_nullo_annulla_il_contributo(
         gaussian = 0.0
         # Nessun test lo modifica, quindi condividerlo fra istanze non nasconde nulla.
         gaussian_per_target: ClassVar[dict[str, float]] = {}
+        gaussian_form = "nll"
         precip_occurrence = 1.0
         precip_amount = 0.0
         snow_fraction = 0.0

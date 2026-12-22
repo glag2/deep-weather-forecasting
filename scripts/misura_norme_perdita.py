@@ -177,6 +177,7 @@ def main() -> int:
         slot_hours=config.time.slot_hours, input_slots=config.windows.input_slots,
         frequenze_soglie=frequenze_soglie(config),
         soglie_solo_terra=config.training.soglie_neve_solo_terra,
+        stats=stats,
     )
     # Misura: tutti i termini a 1, cosi' le norme sono confrontabili fra loro.
     pesi_unitari = config.training.loss_weights.model_copy(
@@ -187,6 +188,7 @@ def main() -> int:
         slot_hours=config.time.slot_hours, input_slots=config.windows.input_slots,
         frequenze_soglie=frequenze_soglie(config),
         soglie_solo_terra=config.training.soglie_neve_solo_terra,
+        stats=stats,
     )
 
     passo_di_apprendimento = (

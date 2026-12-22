@@ -419,6 +419,7 @@ def main() -> None:
         input_slots=config.windows.input_slots,
         frequenze_soglie=frequenze_soglie(config),
         soglie_solo_terra=config.training.soglie_neve_solo_terra,
+        stats=stats,
     )
     perdita_inca = None
     if con_inca:
@@ -428,6 +429,8 @@ def main() -> None:
             tuple(config.features.inca_bersagli),
             config.windows.output_slots,
             config.training.loss_weights.innesto,
+            forma=config.training.loss_weights.gaussian_form,
+            pesi=config.training.loss_weights.innesto_per_target,
         )
     uscita_rete = chiama_rete(network, lotto, caratteristiche=caratteristiche)
     previsione = output_layout.apply_anchor(uscita_grossa(uscita_rete), riferimenti)

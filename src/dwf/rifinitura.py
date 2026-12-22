@@ -222,6 +222,7 @@ def rifinisci_fold(
         input_slots=config.windows.input_slots,
         frequenze_soglie=frequenze_soglie(config),
         soglie_solo_terra=config.training.soglie_neve_solo_terra,
+        stats=stats,
     )
     canale_quota = input_layout.index_of("z") if "z" in input_layout.static_variables else None
     terra = terra_per_soglie(config, input_layout, stats)

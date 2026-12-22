@@ -14,16 +14,21 @@ Mediare sui punti esclusi spingerebbe il modello verso lo zero ovunque.
 from __future__ import annotations
 
 import math
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 import torch
 import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint
 
 from dwf.data.inca import chiave_inca
 from dwf.models.heads import OutputLayout
 from dwf.models.window_gist.innesto import blocco_innesto
 from dwf.slots import expected_steps
+
+if TYPE_CHECKING:
+    from dwf.data.features import NormStats
 
 # Limiti della log-varianza prevista. Senza di essi la rete puo' minimizzare la NLL
 # facendo esplodere la varianza sui punti difficili invece di migliorare la media,
@@ -32,6 +37,8 @@ MIN_LOG_VAR = -10.0
 MAX_LOG_VAR = 10.0
 
 LOG_TWO_PI = math.log(2.0 * math.pi)
+RADICE_2 = math.sqrt(2.0)
+RADICE_PI = math.sqrt(math.pi)
 
 # Sotto questo numero di punti validi il contributo viene ignorato: una media su
 # pochissimi punti e' rumore che destabilizza il gradiente.
@@ -122,6 +129,86 @@ def gaussian_nll(
     residuo = target - mean
     punto = 0.5 * (LOG_TWO_PI + limitata + residuo.square() * torch.exp(-limitata))
     return masked_mean(punto, mask)
+
+
+def _primitiva_ripartizione_quadra(z: torch.Tensor) -> torch.Tensor:
+    """Primitiva di Phi(z)^2 che si annulla a meno infinito, con Phi la ripartizione normale."""
+    ripartizione = 0.5 * torch.erfc(-z / RADICE_2)
+    densita = torch.exp(-0.5 * z.square()) / math.sqrt(2.0 * math.pi)
+    return (
+        z * ripartizione.square()
+        + 2.0 * densita * ripartizione
+        - 0.5 * torch.erfc(-z) / RADICE_PI
+    )
+
+
+def gaussian_crps_punto(
+    mean: torch.Tensor,
+    log_var: torch.Tensor,
+    target: torch.Tensor,
+    limiti: tuple[float, float] | None = None,
+) -> torch.Tensor:
+    """CRPS in forma chiusa di una gaussiana, punto per punto, nelle unita' del bersaglio.
+
+    Con `limiti` la gaussiana e' censurata: la probabilita' fuori dall'intervallo si concentra
+    sui due estremi, come nella nuvolosita', dove un terzo dei valori ERA5 e' esattamente 0 o 1.
+    """
+    # Formule: Gneiting et al. 2005 (gaussiana), Jordan, Krueger e Lerch 2019 (censurata).
+    sigma = torch.exp(0.5 * soft_clamp(log_var))
+    z = (target - mean) / sigma
+    punto = (
+        z * torch.erf(z / RADICE_2)
+        + math.sqrt(2.0 / math.pi) * torch.exp(-0.5 * z.square())
+        - 1.0 / RADICE_PI
+    )
+    if limiti is not None:
+        minimo, massimo = limiti
+        punto = (
+            punto
+            - _primitiva_ripartizione_quadra((minimo - mean) / sigma)
+            - _primitiva_ripartizione_quadra((mean - massimo) / sigma)
+        )
+    return sigma * punto
+
+
+def gaussian_crps(
+    mean: torch.Tensor,
+    log_var: torch.Tensor,
+    target: torch.Tensor,
+    mask: torch.Tensor | None = None,
+    limiti: tuple[float, float] | None = None,
+) -> torch.Tensor:
+    """CRPS gaussiana media sui punti ammessi: come la NLL, minima quando media e sigma sono giuste.
+
+    Cresce in modo lineare e non quadratico con lo scarto in unita' di sigma, quindi una
+    dispersione troppo stretta non domina la perdita. A differenza della NLL dipende dalle
+    unita': bersagli con scale diverse vogliono pesi propri (`gaussian_per_target`).
+    """
+    if limiti is not None and torch.is_grad_enabled():
+        # La forma censurata terrebbe per il backward cinque volte i tensori della NLL: si
+        # conservano solo gli ingressi e si ricalcola.
+        punto = checkpoint(
+            gaussian_crps_punto,
+            mean,
+            log_var,
+            target,
+            limiti,
+            use_reentrant=False,
+            preserve_rng_state=False,
+        )
+    else:
+        punto = gaussian_crps_punto(mean, log_var, target, limiti)
+    return masked_mean(punto, mask)
+
+
+FORME_GAUSSIANE = {"nll": gaussian_nll, "crps": gaussian_crps}
+
+
+def perdita_gaussiana(forma: str) -> Callable[..., torch.Tensor]:
+    """La funzione della forma scelta in `loss_weights.gaussian_form`."""
+    if forma not in FORME_GAUSSIANE:
+        raise ValueError(f"Forma gaussiana sconosciuta: {forma!r}. Ammesse {list(FORME_GAUSSIANE)}")
+    return FORME_GAUSSIANE[forma]
 
 
 def hurdle_occurrence_loss(
@@ -505,6 +592,7 @@ class CompositeLoss:
     # rinominato in configurazione, gli scostamenti per bersaglio sarebbero ignorati e la
     # corsa girerebbe con la temperatura declassata senza dirlo.
     NOME_PESI_PER_BERSAGLIO = "gaussian_per_target"
+    NOME_FORMA_GAUSSIANA = "gaussian_form"
 
     def __init__(
         self,
@@ -514,6 +602,7 @@ class CompositeLoss:
         input_slots: int | None = None,
         frequenze_soglie: Mapping[str, Sequence[float]] | None = None,
         soglie_solo_terra: bool = False,
+        stats: NormStats | None = None,
     ) -> None:
         self.layout = layout
         self.slot_hours = None if slot_hours is None else tuple(slot_hours)
@@ -529,11 +618,21 @@ class CompositeLoss:
         for attributo, nome in self.NOMI_DEI_PESI:
             setattr(self, attributo, float(getattr(weights, nome)))
 
-        if not hasattr(weights, self.NOME_PESI_PER_BERSAGLIO):
+        for nome in (self.NOME_PESI_PER_BERSAGLIO, self.NOME_FORMA_GAUSSIANA):
+            if not hasattr(weights, nome):
+                raise ValueError(
+                    f"Pesi della perdita incompleti: manca {nome!r}. "
+                    f"Dichiararlo esplicitamente, anche vuoto, invece di lasciarlo al caso"
+                )
+        self.forma_gaussiana = str(getattr(weights, self.NOME_FORMA_GAUSSIANA))
+        self.perdita_gaussiana = perdita_gaussiana(self.forma_gaussiana)
+        # Fail-closed: limiti dichiarati e ignorati darebbero una corsa che sembra censurata.
+        if layout.limiti and (self.forma_gaussiana != "crps" or stats is None):
             raise ValueError(
-                f"Pesi della perdita incompleti: manca {self.NOME_PESI_PER_BERSAGLIO!r}. "
-                f"Dichiararlo esplicitamente, anche vuoto, invece di lasciarlo al caso"
+                "I bersagli con 'limiti' vogliono gaussian_form 'crps' e le statistiche di "
+                "normalizzazione (`stats`)"
             )
+        self.limiti = layout.limiti_normalizzati(stats) if layout.limiti else {}
         self.pesi_gaussiani = {
             str(nome): float(valore)
             for nome, valore in (getattr(weights, self.NOME_PESI_PER_BERSAGLIO) or {}).items()
@@ -639,13 +738,17 @@ class CompositeLoss:
                 peso_punto = self._combina(
                     batch.get(f"mask_{variabile}"), peso_spaziale
                 )
-                perdita = gaussian_nll(
+                censura = (
+                    {"limiti": self.limiti[variabile]} if variabile in self.limiti else {}
+                )
+                perdita = self.perdita_gaussiana(
                     media,
                     self.layout.select(prediction, variabile, "log_var"),
                     bersaglio,
                     peso_punto,
+                    **censura,
                 )
-                componenti[f"{variabile}_nll"] = perdita
+                componenti[f"{variabile}_{self.forma_gaussiana}"] = perdita
                 totale = totale + self.peso_gaussiano(variabile) * perdita
 
                 if self.weight_spectral > 0.0:
@@ -764,7 +867,7 @@ def _require(batch: dict[str, torch.Tensor], key: str) -> torch.Tensor:
 
 @dataclass(frozen=True)
 class PerditaInnesto:
-    """Log-verosimiglianza gaussiana delle uscite a 1 km dell'innesto INCA, media sulle variabili.
+    """Perdita gaussiana delle uscite a 1 km dell'innesto INCA, media sulle variabili.
 
     Come le teste gaussiane grosse, la media prevista si somma all'ancora diurna del campione; le
     maschere tolgono pixel e scadenze senza INCA. Restituisce il termine pesato e le componenti.
@@ -773,11 +876,15 @@ class PerditaInnesto:
     variabili: tuple[str, ...]
     output_slots: int
     peso: float
+    forma: str = "nll"
+    # Pesi per variabile dentro la media; assente = 1.
+    pesi: Mapping[str, float] = field(default_factory=dict)
 
     def __call__(
         self, uscita_fine: torch.Tensor, batch: Mapping[str, torch.Tensor]
     ) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
         componenti = {}
+        perdita = perdita_gaussiana(self.forma)
         for nome in self.variabili:
             media = blocco_innesto(
                 uscita_fine, self.variabili, self.output_slots, nome, "mean"
@@ -785,18 +892,21 @@ class PerditaInnesto:
             log_var = blocco_innesto(
                 uscita_fine, self.variabili, self.output_slots, nome, "log_var"
             )
-            componenti[f"innesto_{nome}"] = gaussian_nll(
+            componenti[f"innesto_{nome}"] = perdita(
                 media,
                 log_var,
                 batch[chiave_inca("bersaglio", nome)],
                 batch[chiave_inca("maschera", nome)],
             )
-        totale = torch.stack(list(componenti.values())).mean()
+        totale = torch.stack(
+            [self.pesi.get(nome, 1.0) * componenti[f"innesto_{nome}"] for nome in self.variabili]
+        ).mean()
         return self.peso * totale, componenti
 
 
 __all__ = [
     "ELEVATION_BANDS",
+    "FORME_GAUSSIANE",
     "KEY_ELEVATION",
     "KEY_SPATIAL_WEIGHT",
     "KEY_START_SLOT",
@@ -808,10 +918,13 @@ __all__ = [
     "PerditaInnesto",
     "elevation_bias_loss",
     "fraction_loss",
+    "gaussian_crps",
+    "gaussian_crps_punto",
     "gaussian_nll",
     "hurdle_amount_loss",
     "hurdle_occurrence_loss",
     "masked_mean",
+    "perdita_gaussiana",
     "pesi_soglie",
     "slot_interval_hours",
     "soft_clamp",

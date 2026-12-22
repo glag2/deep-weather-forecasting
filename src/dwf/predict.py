@@ -242,7 +242,7 @@ def predict_window(
     def _media_fisica(nome: str) -> np.ndarray | None:
         if nome not in output_layout.variables:
             return None
-        media = output_layout.select(previsione, nome, "mean")[0].numpy()
+        media = output_layout.media_prevista(previsione, nome, stats)[0].numpy()
         return stats.denormalize(nome, media).astype(np.float32)
 
     # Gli istanti previsti sono nel futuro e nello store non ci sono: leggerli da li'

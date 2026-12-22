@@ -115,6 +115,32 @@ def test_col_monitor_a_1_km_la_validazione_mostra_la_parte_a_1_km(
     assert righe[-1].endswith(ultima_voce)
 
 
+def test_le_voci_della_perdita_seguono_forma_e_pesi_per_bersaglio(tmp_path: Path) -> None:
+    config = tmp_path / "prova.yaml"
+    config.write_text(
+        "    gaussian: 1.0\n    gaussian_form: crps\n"
+        "    gaussian_per_target: {t2m: 10.0, u10: 2.0}  # v10: 7\n    innesto: 1.0\n",
+        encoding="utf-8",
+    )
+    blocco = tmp_path / "blocco.yaml"
+    blocco.write_text(
+        "    gaussian: 1.0\n    gaussian_per_target:\n      t2m: 3.0\n    innesto: 1.0\n",
+        encoding="utf-8",
+    )
+    chiamata = "\n".join(
+        [
+            "$voci = [pscustomobject]@{ t2m_crps = 0.5; u10_crps = 0.25; v10_crps = 0.125 }",
+            f"$ora = VociPerdita $voci (PesiPerdita '{config}')",
+            "Riga '' ('{0:0.000} {1:0.000}' -f $ora.T, $ora.vento)",
+            "$voci = [pscustomobject]@{ t2m_nll = -0.5; u10_nll = 0.25; v10_nll = 0.125 }",
+            f"$ora = VociPerdita $voci (PesiPerdita '{blocco}')",
+            "Riga '' ('{0:0.000} {1:0.000}' -f $ora.T, $ora.vento)",
+        ]
+    )
+    righe = [riga.replace(",", ".") for riga in _quadro(tmp_path, chiamata)]
+    assert righe == ["5.000 0.625|", "-1.500 0.375|"]
+
+
 MATTINO = [
     r"2026-12-07 09:30:05 giornata P, emissioni alle 00 UTC: configs\h_6h_5g_finale.yaml",
     "2026-12-07 09:40:12 aggiornamento delle stazioni d'ingresso: uscita 3 (mancanti o errore, "

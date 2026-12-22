@@ -95,7 +95,7 @@ def main() -> None:
     quantita = output_layout.select(previsione, "tp", "amount")[0].numpy()
     campi = {
         "t2m": fisico("t2m"),
-        "tcc": 100.0 * fisico("tcc"),
+        "tcc": 100.0 * np.clip(fisico("tcc"), 0.0, 1.0),
         "vento": np.hypot(u10, v10),
         "prob_pioggia": probabilita.numpy(),
         "pioggia_mm": 1000.0 * np.maximum(stats.denormalize("tp", quantita), 0.0),

@@ -368,7 +368,29 @@ function PesiPerdita([string]$config) {
         $valore = TestoConfig $config $chiave
         if ($valore) { $pesi[$chiave] = [double]::Parse($valore, [Globalization.CultureInfo]::InvariantCulture) }
     }
+    $pesi.bersagli = PesiBersaglio $config
     return $pesi
+}
+
+function PesiBersaglio([string]$config) {
+    # gaussian_per_target, su una riga o in blocco: sostituisce `gaussian` per i bersagli elencati.
+    $pesi = @{}
+    if (-not (Test-Path $config)) { return $pesi }
+    $testo = (Get-Content -Raw -LiteralPath $config) -replace '#[^\r\n]*', '' -replace '\r', ''
+    if ($testo -match '(?m)^([ ]*)gaussian_per_target:[ ]*(\{[^}]*\}|\n(?:\1[ ]+[^\n]*(?:\n|\z))+)') {
+        foreach ($coppia in [regex]::Matches($Matches[2], '(\w+):\s*([\d.]+)')) {
+            $pesi[$coppia.Groups[1].Value] = [double]::Parse($coppia.Groups[2].Value, [Globalization.CultureInfo]::InvariantCulture)
+        }
+    }
+    return $pesi
+}
+
+function VoceGaussiana($componenti, $pesi, [string]$nome) {
+    # La voce si chiama come la forma della perdita: <bersaglio>_nll oppure <bersaglio>_crps.
+    $peso = $pesi.gaussian
+    if ($pesi['bersagli'] -and $pesi['bersagli'].ContainsKey($nome)) { $peso = $pesi['bersagli'][$nome] }
+    $forma = if ($componenti.PSObject.Properties["${nome}_crps"]) { 'crps' } else { 'nll' }
+    return $peso * [double]$componenti."${nome}_$forma"
 }
 
 function VociPerdita($componenti, $pesi) {
@@ -376,9 +398,9 @@ function VociPerdita($componenti, $pesi) {
     $soglie = 0.0
     foreach ($voce in $componenti.PSObject.Properties) { if ($voce.Name -match '^sf_soglia_\d+$') { $soglie += [double]$voce.Value } }
     return [ordered]@{
-        T = $pesi.gaussian * [double]$componenti.t2m_nll
-        vento = $pesi.gaussian * ([double]$componenti.u10_nll + [double]$componenti.v10_nll)
-        nuvole = $pesi.gaussian * [double]$componenti.tcc_nll
+        T = VoceGaussiana $componenti $pesi 't2m'
+        vento = (VoceGaussiana $componenti $pesi 'u10') + (VoceGaussiana $componenti $pesi 'v10')
+        nuvole = VoceGaussiana $componenti $pesi 'tcc'
         pioggia = $pesi.precip_occurrence * [double]$componenti.tp_occurrence + $pesi.precip_amount * [double]$componenti.tp_amount
         neve = $pesi.snow_fraction * [double]$componenti.sf_fraction + $pesi.snow_thresholds * $soglie
     }

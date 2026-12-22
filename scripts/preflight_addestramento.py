@@ -324,6 +324,7 @@ def _check_validation(
         input_slots=config.windows.input_slots,
         frequenze_soglie=frequenze_soglie(config),
         soglie_solo_terra=config.training.soglie_neve_solo_terra,
+        stats=stats,
     )
     started = time.perf_counter()
     loss, components = run_epoch(
@@ -382,6 +383,7 @@ def _check_training_budget(
         input_slots=config.windows.input_slots,
         frequenze_soglie=frequenze_soglie(config),
         soglie_solo_terra=config.training.soglie_neve_solo_terra,
+        stats=stats,
     )
     optimizer = build_optimizer(
         network,

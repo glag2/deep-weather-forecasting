@@ -1486,7 +1486,12 @@ def pagina_avvia() -> None:
         )
 
     st.markdown("**Pesi della perdita**")
-    pesi_attuali = config.training.loss_weights.model_dump()
+    # Solo i pesi scalari: forma della perdita e pesi per bersaglio restano quelli del file.
+    pesi_attuali = {
+        nome: valore
+        for nome, valore in config.training.loss_weights.model_dump().items()
+        if isinstance(valore, (int, float))
+    }
     colonne = st.columns(len(pesi_attuali))
     pesi_scelti = {
         nome_peso: colonna.number_input(

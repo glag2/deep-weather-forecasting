@@ -20,6 +20,7 @@ class Pesi:
 
     gaussian: float = 1.0
     gaussian_per_target: dict[str, float] = field(default_factory=dict)
+    gaussian_form: str = "nll"
     precip_occurrence: float = 0.0
     precip_amount: float = 0.0
     snow_fraction: float = 0.0

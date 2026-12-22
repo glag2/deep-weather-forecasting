@@ -310,7 +310,7 @@ def _pesi(**campi: float) -> dict[str, object]:
     pesi: dict[str, object] = dict(
         gaussian=1.0, precip_occurrence=0.5, precip_amount=1.0, snow_fraction=0.5,
         snow_thresholds=1.0, spectral=0.0, gradient=0.0, tendency=0.0, water_budget=0.0,
-        elevation_bias=0.0, gaussian_per_target={},
+        elevation_bias=0.0, gaussian_per_target={}, gaussian_form="nll",
     )
     pesi.update(campi)
     return pesi

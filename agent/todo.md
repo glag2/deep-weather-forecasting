@@ -5,15 +5,21 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 22/12/2026, 18:05 (ramo `perdita-gaussiana`; quadro da tenere aggiornato)
+## Stato al 22/12/2026, 20:15 (ramo `perdita-gaussiana`; quadro da tenere aggiornato)
 
 **A27 prosegue sulla iGPU con la perdita nuova** (autore, 22/12): fermata alle 17:58 e ripresa alle 18:04
 con `configs/h_6h_5g_globale_crps.yaml` in `models/h_6h_5g_globale_crps`, dai pesi dell'epoca 14 piu' 576 passi
 della 15 (`scripts/cambia_perdita.py`); la 15 si rifa' intera. Migliore, pazienza e plateau ripartono da
 capo. Circa 4 ore a epoca, 200 al massimo. La `val_loss` nuova **non** si confronta con la vecchia: valgono le
 MAE. Epoca 14 con la NLL: `val_loss` 3,1279, t2m 1,672 C, vento 2,498 m/s, nuvole 25,71 punti.
-Nessun giudizio prima della fine (autore, 19/12).
+Nessun giudizio prima della fine (autore, 19/12). In pausa dalle 18:31 alle 20:01 (GPU all'autore), ripresa dal
+passo 64 della 15 con le derivate della CRPS in forma chiusa: stessi valori, 0,47 s a passo in meno.
 
+- **Ritmo di A27**: con la NLL 11,5-12,3 s a passo a PC libero o quasi, 13-15 col PC in uso (rallenta anche la
+  lettura dei dati, tutta su CPU). Con la CRPS 14-16 prima della correzione, 12,9 nei primi 28 passi dopo: da
+  ricontrollare a PC libero. Le righe `[anticipo ...]` del log danno ogni 64 lotti ora, lettura e attesa.
+- **Pausa e ripresa**: creare `ztemp\log\a27_FERMA`, chiudere lanciatore e corsa; per ripartire togliere il file,
+  mettere da parte i log e avviare lanciatore e sorveglianza. Si perdono al piu' 64 passi.
 - **Perdita rivista (22/12)**, prove su un banco piccolo in `agent/research/2026-12-22_perdita_crps.md`:
   nuvolosita' censurata a [0, 1] -8,3% di MAE; CRPS al posto della NLL su temperatura e vento -2,5 / -2,8%,
   meta' o piu' dalla scelta dell'epoca.
@@ -33,7 +39,7 @@ Nessun giudizio prima della fine (autore, 19/12).
 - **Punto di interesse (PDI)**: le coordinate si leggono da `DWF_PDI` nel `.env`; senza, vale il centro
   arrotondato (`dwf.punto`). I PDF dei rapporti non sono piu' versionati.
 - [ ] **A fine A27**: gli store INCA si chiamano qui `inca_pdi_6h.zarr` e `inca_v2_pdi_6h.zarr`, su questo PC
-  hanno ancora il nome di prima, che entra nell'impronta della corsa. Finche' A27 non e' finita non
+  hanno ancora il nome di prima e al primo si arriva dal collegamento qui sopra. Finche' A27 non e' finita non
   rinominarli e non cambiare ramo nella cartella da cui gira.
 - [ ] Regola di giudizio di A27: quella di D46 chiede i pesi di novembre, che non esistono piu' (D48).
 - [ ] Dopo un riavvio del PC niente rilancia A27.

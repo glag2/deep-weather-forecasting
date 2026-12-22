@@ -77,8 +77,9 @@ dell'intervallo al 90% da 0,85-0,87 a 0,90, CRPS -0,3% (seme 1, sia NLL sia CRPS
 
 ## Verifiche
 
-- 2383 test verdi, eseguiti a gruppi. Due test di proprieta' (finestre, richieste CDS) avevano superato i 200
-  ms di Hypothesis col PC carico: verdi senza quel limite. `ruff` pulito.
+- Suite completa sul codice finale: 2390 test, nessun fallimento, 5 saltati, senza il limite di 200 ms di
+  Hypothesis, che col PC carico due test di proprieta' superavano. `ruff` pulito.
+- iGPU, configurazione vera: picco allocato 4,49 GiB su un tetto di 4,82, perdite finite.
 - `tests/test_supervisore.py` ha un test nuovo ma **non e' stato eseguito**; le funzioni cambiate sono state
   provate a parte sulla cronologia di A27 (quadro identico, somma delle voci uguale alla `val_loss`).
 

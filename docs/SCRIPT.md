@@ -48,7 +48,7 @@ misure di passo (`.venv-xpu`). "Supervisore" = lanciato da `scripts/supervisore.
 
 | Script | Cosa fa |
 |---|---|
-| `train_model.py` | addestra un fold (`--resume`, `--estendi-da`: prosegue un'altra corsa con le sue statistiche, senza ricalcolarle); rifiuta corse doppie |
+| `train_model.py` | addestra un fold (`--resume`, `--estendi-da`: prosegue un'altra corsa con le sue statistiche, senza ricalcolarle; `--solo-pesi-medi`: a fine epoca valida solo la media dei pesi, in meta' tempo); rifiuta corse doppie |
 | `rifinisci_modello.py` | rifinitura sugli ingressi IFS veri (config con `rifinitura:`) |
 | `media_pesi_epoche.py` | media dei pesi delle ultime 5 epoche come modello a parte |
 | `verifica_campagna.py`, `preflight_addestramento.py` | controlli prima di lanciare una corsa |

@@ -80,7 +80,8 @@ class MediaEsponenziale:
 
     Cosa non fa. Non decide nulla da sola: chi la usa deve valutare *entrambe* le copie
     sulla validazione e conservare quella che vince. E' l'unico modo di aggiungerla senza
-    scommettere, dato che il suo effetto in questo regime non e' misurato.
+    scommettere finche' il suo effetto non e' misurato. In A27 lo e' (22/12/2026): ha vinto in
+    tutte le 13 epoche dopo la prima, e da li' si valuta solo lei (`solo_pesi_medi`).
     """
 
     def __init__(self, network: nn.Module, decay: float) -> None:

@@ -11,6 +11,7 @@ nucleo-02: una caduta a meta' epoca riparte dallo snapshot dei lotti gia' fatti.
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 from datetime import UTC, datetime, timedelta
@@ -160,6 +161,66 @@ def test_una_corsa_ripresa_arriva_agli_stessi_pesi_della_continua(
     assert metadati["epoch"] == 1 and set(ripresi) == set(attesi)
     for nome, valori in attesi.items():
         assert np.array_equal(ripresi[nome], valori), nome
+
+
+def _annota_le_validazioni(monkeypatch: pytest.MonkeyPatch) -> list[float]:
+    """Le perdite delle validazioni di `train_fold`, nell'ordine in cui le calcola."""
+    vera = train.run_epoch
+    perdite: list[float] = []
+
+    def annotata(rete, loader, criterio, ottimizzatore, *altri, **nominali):
+        esito = vera(rete, loader, criterio, ottimizzatore, *altri, **nominali)
+        if ottimizzatore is None:
+            perdite.append(esito[0])
+        return esito
+
+    monkeypatch.setattr(train, "run_epoch", annotata)
+    return perdite
+
+
+def test_solo_pesi_medi_salta_una_validazione_e_non_tocca_l_addestramento(
+    tmp_path: Path, senza_dati: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    perdite = _annota_le_validazioni(monkeypatch)
+    comuni = {"epochs": 3, "early_stopping_patience": 0, "ema_decay": 0.9}
+    entrambe = _config(tmp_path, "entrambe", **comuni)
+    train_fold(entrambe, 0, device="cpu", verbose=False)
+    assert len(perdite) == 6
+    dei_medi = perdite[1::2]
+    perdite.clear()
+
+    sola = _config(tmp_path, "sola", **comuni)
+    esito = train_fold(sola, 0, device="cpu", verbose=False, solo_pesi_medi=True)
+    assert perdite == dei_medi == [record.val_loss for record in esito.history]
+    attesi, _ = load_model(entrambe.fold_dir(0) / LATEST_NAME)
+    ottenuti, _ = load_model(sola.fold_dir(0) / LATEST_NAME)
+    assert all(np.array_equal(ottenuti[nome], valori) for nome, valori in attesi.items())
+    assert load_model(sola.fold_dir(0))[1]["weights"] == "media_esponenziale"
+    avanzamento = json.loads(
+        (sola.fold_dir(0) / train.AVANZAMENTO_NAME).read_text(encoding="utf-8")
+    )
+    assert [fase["nome"] for fase in avanzamento["fasi"]] == ["addestramento", "validazione media"]
+    assert (avanzamento["indice_fase"], avanzamento["fatti"]) == (1, avanzamento["totale"])
+
+
+def test_solo_pesi_medi_si_accende_riprendendo_una_corsa(
+    tmp_path: Path, senza_dati: None, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    config = _config(tmp_path, "corsa", epochs=4, early_stopping_patience=0, ema_decay=0.9)
+    _ferma_all_epoca(monkeypatch, 2)
+    with pytest.raises(Interruzione):
+        train_fold(config, 0, device="cpu", verbose=False)
+    monkeypatch.setattr(train, "_save_latest_checkpoint", SALVA_LATEST)
+    perdite = _annota_le_validazioni(monkeypatch)
+    esito = train_fold(config, 0, device="cpu", verbose=False, resume=True, solo_pesi_medi=True)
+    assert [record.epoch for record in esito.history] == [0, 1, 2, 3]
+    assert perdite == [record.val_loss for record in esito.history[2:]]
+
+
+def test_solo_pesi_medi_senza_la_media_si_rifiuta(tmp_path: Path, senza_dati: None) -> None:
+    config = _config(tmp_path, "senza_media", ema_decay=0.0)
+    with pytest.raises(TrainingError, match="ema_decay"):
+        train_fold(config, 0, device="cpu", verbose=False, solo_pesi_medi=True)
 
 
 def test_un_estensione_interrotta_si_riprende_col_migliore_ereditato(

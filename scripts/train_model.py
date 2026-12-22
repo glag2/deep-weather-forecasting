@@ -162,6 +162,11 @@ def main() -> None:
         help="Processi di lettura dati; non entra nell'impronta della config.",
     )
     parser.add_argument(
+        "--solo-pesi-medi",
+        action="store_true",
+        help="Valida solo la media dei pesi, non anche i grezzi; non entra nell'impronta.",
+    )
+    parser.add_argument(
         "--ricalcola-statistiche",
         action="store_true",
         help="Ignora la cache delle statistiche di normalizzazione.",
@@ -246,6 +251,7 @@ def main() -> None:
                             fold_dir(sorgente, indice) if sorgente is not None else None
                         ),
                         num_workers=args.num_workers,
+                        solo_pesi_medi=args.solo_pesi_medi,
                     )
                 )
         except TrainingError as errore:

@@ -1549,6 +1549,7 @@ def train_fold(
     device: str = "auto",
     extend_from: Path | None = None,
     num_workers: int | None = None,
+    solo_pesi_medi: bool = False,
 ) -> FoldResult:
     """Addestra un fold e salva il checkpoint migliore secondo la validazione.
 
@@ -1556,7 +1557,11 @@ def train_fold(
     ripartono dal suo `latest`, con passo costante, in una destinazione nuova, e le
     statistiche di normalizzazione sono le sue (non si ricalcolano).
     `num_workers` sostituisce quello in configurazione senza cambiarne l'impronta.
+    `solo_pesi_medi` valida la media esponenziale dei pesi e non anche quelli grezzi: meta'
+    del tempo di validazione, stesso addestramento, e anche qui l'impronta non cambia.
     """
+    if solo_pesi_medi and config.training.ema_decay <= 0.0:
+        raise TrainingError("Per validare i soli pesi medi serve ema_decay > 0")
     if resume and extend_from is not None:
         raise TrainingError("--resume e l'estensione da un'altra corsa si escludono")
     if recalculate_stats and extend_from is not None:
@@ -1801,6 +1806,8 @@ def train_fold(
             f"{len(starts_val)} di validazione, {input_layout.n_channels} canali, "
             f"{network.n_parameters:,} parametri, device {dispositivo}, worker {operai}"
         )
+        if solo_pesi_medi:
+            print("validazione dei soli pesi medi")
         if differenze_ifs is not None:
             stagione = config.training.differenze_ifs_stagione_giorni
             probabilita = config.training.differenze_ifs_probabilita
@@ -2027,7 +2034,9 @@ def train_fold(
         if not isinstance(campionatore, WindowBatchSampler):
             raise TrainingError("La ripresa a meta' epoca richiede WindowBatchSampler")
         campionatore.salta_lotti(ripresa_parziale[0])
-    fasi = [("addestramento", len(loader_train)), ("validazione", len(loader_val))]
+    fasi = [("addestramento", len(loader_train))]
+    if not solo_pesi_medi:
+        fasi.append(("validazione", len(loader_val)))
     if media is not None:
         fasi.append(("validazione media", len(loader_val)))
 
@@ -2100,19 +2109,20 @@ def train_fold(
             parziale=salva_parziale(epoca),
             ripresa=ripresa_parziale if epoca == start_epoch else None,
         )
-        perdita_val, componenti_val = run_epoch(
-            network, loader_val, criterion, None, None, output_layout,
-            channels_last=config.training.channels_last,
-            canale_quota=canale_quota,
-            readable_stats=stats,
-            device=dispositivo,
-            terra=terra,
-            avanzamento=avanzamento(epoca, 1),
-            innesto=perdita_innesto,
-        )
+        if not solo_pesi_medi:
+            perdita_val, componenti_val = run_epoch(
+                network, loader_val, criterion, None, None, output_layout,
+                channels_last=config.training.channels_last,
+                canale_quota=canale_quota,
+                readable_stats=stats,
+                device=dispositivo,
+                terra=terra,
+                avanzamento=avanzamento(epoca, 1),
+                innesto=perdita_innesto,
+            )
         # I pesi medi vengono giudicati sulla stessa validazione dei pesi veri, e vince
         # chi ha il numero piu' basso. Cosi' la media non puo' peggiorare il risultato:
-        # nel caso peggiore non viene scelta mai.
+        # nel caso peggiore non viene scelta mai. `solo_pesi_medi` rinuncia a questo confronto.
         pesi_scelti = "grezzi"
         if media is not None:
             with media.applicata(network):
@@ -2123,10 +2133,10 @@ def train_fold(
                     readable_stats=stats,
                     device=dispositivo,
                     terra=terra,
-                    avanzamento=avanzamento(epoca, 2),
+                    avanzamento=avanzamento(epoca, len(fasi) - 1),
                     innesto=perdita_innesto,
                 )
-            if perdita_media < perdita_val:
+            if solo_pesi_medi or perdita_media < perdita_val:
                 perdita_val = perdita_media
                 # Anche la scomposizione deve venire dai pesi che hanno vinto, altrimenti
                 # la somma dei termini registrati non tornerebbe con la perdita registrata.

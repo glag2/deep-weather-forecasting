@@ -16,11 +16,11 @@ from __future__ import annotations
 import math
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import torch
 import torch.nn.functional as F
-from torch.utils.checkpoint import checkpoint
+from torch.autograd.function import once_differentiable
 
 from dwf.data.inca import chiave_inca
 from dwf.models.heads import OutputLayout
@@ -131,15 +131,53 @@ def gaussian_nll(
     return masked_mean(punto, mask)
 
 
-def _primitiva_ripartizione_quadra(z: torch.Tensor) -> torch.Tensor:
-    """Primitiva di Phi(z)^2 che si annulla a meno infinito, con Phi la ripartizione normale."""
+def _ripartizione_quadra(z: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """Phi(z)^2 e il resto R(z) della sua primitiva z * Phi(z)^2 + R(z), nulla a meno infinito."""
     ripartizione = 0.5 * torch.erfc(-z / RADICE_2)
-    densita = torch.exp(-0.5 * z.square()) / math.sqrt(2.0 * math.pi)
-    return (
-        z * ripartizione.square()
-        + 2.0 * densita * ripartizione
-        - 0.5 * torch.erfc(-z) / RADICE_PI
-    )
+    densita = torch.exp(-0.5 * z * z) / math.sqrt(2.0 * math.pi)
+    resto = 2.0 * densita * ripartizione - 0.5 * torch.erfc(-z) / RADICE_PI
+    return ripartizione * ripartizione, resto
+
+
+class _CrpsGaussiana(torch.autograd.Function):
+    """CRPS punto per punto, con le derivate rispetto a media e sigma in forma chiusa.
+
+    Sono termini gia' calcolati per il valore. L'autograd sulle stesse formule terrebbe fino a
+    cinque volte la memoria della NLL e costerebbe quasi il triplo sulla iGPU.
+    """
+
+    # Formule: Gneiting et al. 2005 (gaussiana), Jordan, Krueger e Lerch 2019 (censurata).
+    @staticmethod
+    def forward(
+        ctx: Any,
+        mean: torch.Tensor,
+        sigma: torch.Tensor,
+        target: torch.Tensor,
+        limiti: tuple[float, float] | None,
+    ) -> torch.Tensor:
+        z = (target - mean) / sigma
+        simmetrica = torch.erf(z / RADICE_2)
+        derivata_media = -simmetrica
+        derivata_sigma = math.sqrt(2.0 / math.pi) * torch.exp(-0.5 * z * z) - 1.0 / RADICE_PI
+        punto = z * simmetrica + derivata_sigma
+        if limiti is not None:
+            minimo, massimo = limiti
+            for estremo, verso in (
+                ((minimo - mean) / sigma, 1.0),
+                ((mean - massimo) / sigma, -1.0),
+            ):
+                quadrata, resto = _ripartizione_quadra(estremo)
+                punto = punto - (estremo * quadrata + resto)
+                derivata_media = derivata_media + verso * quadrata
+                derivata_sigma = derivata_sigma - resto
+        ctx.save_for_backward(derivata_media, derivata_sigma)
+        return sigma * punto
+
+    @staticmethod
+    @once_differentiable
+    def backward(ctx: Any, gradiente: torch.Tensor) -> tuple[torch.Tensor | None, ...]:
+        derivata_media, derivata_sigma = ctx.saved_tensors
+        return gradiente * derivata_media, gradiente * derivata_sigma, None, None
 
 
 def gaussian_crps_punto(
@@ -152,23 +190,9 @@ def gaussian_crps_punto(
 
     Con `limiti` la gaussiana e' censurata: la probabilita' fuori dall'intervallo si concentra
     sui due estremi, come nella nuvolosita', dove un terzo dei valori ERA5 e' esattamente 0 o 1.
+    Il gradiente arriva a media e log-varianza, non al bersaglio.
     """
-    # Formule: Gneiting et al. 2005 (gaussiana), Jordan, Krueger e Lerch 2019 (censurata).
-    sigma = torch.exp(0.5 * soft_clamp(log_var))
-    z = (target - mean) / sigma
-    punto = (
-        z * torch.erf(z / RADICE_2)
-        + math.sqrt(2.0 / math.pi) * torch.exp(-0.5 * z.square())
-        - 1.0 / RADICE_PI
-    )
-    if limiti is not None:
-        minimo, massimo = limiti
-        punto = (
-            punto
-            - _primitiva_ripartizione_quadra((minimo - mean) / sigma)
-            - _primitiva_ripartizione_quadra((mean - massimo) / sigma)
-        )
-    return sigma * punto
+    return _CrpsGaussiana.apply(mean, torch.exp(0.5 * soft_clamp(log_var)), target, limiti)
 
 
 def gaussian_crps(
@@ -184,21 +208,7 @@ def gaussian_crps(
     dispersione troppo stretta non domina la perdita. A differenza della NLL dipende dalle
     unita': bersagli con scale diverse vogliono pesi propri (`gaussian_per_target`).
     """
-    if torch.is_grad_enabled():
-        # Per il backward terrebbe il doppio dei tensori della NLL, cinque volte tanto con i
-        # limiti: si conservano solo gli ingressi e si ricalcola.
-        punto = checkpoint(
-            gaussian_crps_punto,
-            mean,
-            log_var,
-            target,
-            limiti,
-            use_reentrant=False,
-            preserve_rng_state=False,
-        )
-    else:
-        punto = gaussian_crps_punto(mean, log_var, target, limiti)
-    return masked_mean(punto, mask)
+    return masked_mean(gaussian_crps_punto(mean, log_var, target, limiti), mask)
 
 
 FORME_GAUSSIANE = {"nll": gaussian_nll, "crps": gaussian_crps}

@@ -63,8 +63,10 @@ dell'intervallo al 90% da 0,85-0,87 a 0,90, CRPS -0,3% (seme 1, sia NLL sia CRPS
   circa 4 volte meno del vento. Peso = 1 / CRPS di A27 all'epoca 14 in unita' normalizzate, cosi' un
   miglioramento dell'1% dell'errore vale quanto con la NLL. Controllato sulla perdita vera con le statistiche
   di A27: sensibilita' 1,0 per t2m, u10, v10 e 0,98-1,0 a 1 km. Il peso di tcc (2,4) viene dal banco.
-- Per il backward la CRPS terrebbe 75 MB per variabile, 209 con i limiti, contro 42 della NLL: si conservano
-  solo gli ingressi e si ricalcola. Gradienti identici.
+- Per il backward l'autograd terrebbe 75 MB per variabile, 209 con i limiti, contro 42 della NLL. Le derivate
+  sono quindi scritte in forma chiusa (`_CrpsGaussiana`): 42 MB anche con i limiti, uguali a quelle numeriche.
+  Sulla iGPU le otto perdite gaussiane costano 0,29 s a passo contro 0,28 della NLL. La prima versione, che
+  ricalcolava nel backward, ne costava 0,75.
 - `scripts/cambia_perdita.py` prosegue una corsa fermata con un'altra perdita in una cartella nuova: pesi,
   ottimizzatore, media dei pesi e passo della sorgente; migliore, pazienza, plateau e cronologia da capo,
   perche' la `val_loss` ha un'altra scala. Rifiuta config che differiscono in altro.

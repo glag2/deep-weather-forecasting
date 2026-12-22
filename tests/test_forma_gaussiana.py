@@ -1,6 +1,7 @@
 """Forma della perdita gaussiana: CRPS in forma chiusa, limiti, impronta e metriche comuni."""
 
 import math
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -191,33 +192,44 @@ def test_la_media_oltre_il_limite_si_legge_riportata_al_limite() -> None:
 
 
 @pytest.mark.parametrize("limiti", [None, (-1.3, 1.1)])
-def test_la_crps_conserva_solo_gli_ingressi_e_non_cambia_i_gradienti(
+def test_le_derivate_in_forma_chiusa_sono_quelle_numeriche(
     limiti: tuple[float, float] | None,
 ) -> None:
     generatore = torch.Generator().manual_seed(3)
     media, log_var, bersaglio = (
-        torch.randn(1, 2, 8, 9, generator=generatore, dtype=torch.float64) for _ in range(3)
+        2.0 * torch.randn(6, 7, generator=generatore, dtype=torch.float64) for _ in range(3)
     )
+    # Molti bersagli cadono esattamente sui limiti, come il cielo sereno e quello coperto.
+    bersaglio = bersaglio.clamp(-1.3, 1.1)
+    assert int((bersaglio.abs() >= 1.1).sum()) > 10
+    assert torch.autograd.gradcheck(
+        lambda m, s: gaussian_crps_punto(m, s, bersaglio, limiti),
+        (media.requires_grad_(), log_var.requires_grad_()),
+    )
+
+
+@pytest.mark.parametrize("limiti", [None, (-1.3, 1.1)])
+def test_la_crps_non_conserva_piu_memoria_della_nll(limiti: tuple[float, float] | None) -> None:
+    """Il margine sulla iGPU e' piccolo: la perdita nuova deve stare dove stava la vecchia."""
+    generatore = torch.Generator().manual_seed(3)
+    media, log_var, bersaglio = (torch.randn(2, 8, 9, generator=generatore) for _ in range(3))
     media.requires_grad_()
     log_var.requires_grad_()
-    ingressi = {t.untyped_storage().data_ptr() for t in (media, log_var, bersaglio)}
-    conservati = []
 
-    def conserva(tensore: torch.Tensor) -> torch.Tensor:
-        if tensore.dim() == 4 and tensore.untyped_storage().data_ptr() not in ingressi:
-            conservati.append(tensore)
-        return tensore
+    def conservati(perdita: Callable[[], torch.Tensor]) -> int:
+        byte: dict[int, int] = {}
 
-    with torch.autograd.graph.saved_tensors_hooks(conserva, lambda tensore: tensore):
-        perdita = gaussian_crps(media, log_var, bersaglio, limiti=limiti)
-    assert len(conservati) <= 1
-    diretta = gaussian_crps_punto(media, log_var, bersaglio, limiti).mean()
-    for ottenuto, atteso in zip(
-        torch.autograd.grad(perdita, (media, log_var)),
-        torch.autograd.grad(diretta, (media, log_var)),
-        strict=True,
-    ):
-        torch.testing.assert_close(ottenuto, atteso)
+        def conserva(tensore: torch.Tensor) -> torch.Tensor:
+            byte[tensore.untyped_storage().data_ptr()] = tensore.untyped_storage().nbytes()
+            return tensore
+
+        with torch.autograd.graph.saved_tensors_hooks(conserva, lambda tensore: tensore):
+            valore = perdita()
+        assert valore.requires_grad
+        return sum(byte.values())
+
+    nuova = conservati(lambda: gaussian_crps(media, log_var, bersaglio, limiti=limiti))
+    assert 0 < nuova <= conservati(lambda: gaussian_nll(media, log_var, bersaglio))
 
 
 def test_i_limiti_ignorati_fermano_la_costruzione() -> None:

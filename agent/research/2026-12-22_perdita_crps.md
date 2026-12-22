@@ -4,8 +4,8 @@
 limiti, ma in ERA5 (dominio H) il 16,4% dei valori e' esattamente 0 e il 17,5% esattamente 1. Con una
 gaussiana censurata a [0, 1] il MAE di test scende dell'8,3%. Su temperatura e vento la CRPS al posto
 della NLL da' -2,5 / -2,8%, da circa meta' a oltre l'80% per la scelta dell'epoca. Prove su un banco piccolo,
-non sul modello vero. A27 non si tocca: la prova successiva e' `configs/h_6h_5g_globale_crps.yaml`,
-uguale ad A27 tranne la perdita. **Parte solo se lo decide l'autore, a fine A27.**
+non sul modello vero. **Per decisione dell'autore A27 prosegue con la perdita nuova dal 22/12 alle 18:04**
+(`configs/h_6h_5g_globale_crps.yaml`), dai pesi dell'epoca 14 piu' 576 passi della 15.
 
 ## Perche'
 
@@ -63,8 +63,11 @@ dell'intervallo al 90% da 0,85-0,87 a 0,90, CRPS -0,3% (seme 1, sia NLL sia CRPS
   circa 4 volte meno del vento. Peso = 1 / CRPS di A27 all'epoca 14 in unita' normalizzate, cosi' un
   miglioramento dell'1% dell'errore vale quanto con la NLL. Controllato sulla perdita vera con le statistiche
   di A27: sensibilita' 1,0 per t2m, u10, v10 e 0,98-1,0 a 1 km. Il peso di tcc (2,4) viene dal banco.
-- La forma censurata terrebbe per il backward 209 MB per variabile contro 42 della NLL: si conservano solo
-  gli ingressi e si ricalcola. Gradienti identici.
+- Per il backward la CRPS terrebbe 75 MB per variabile, 209 con i limiti, contro 42 della NLL: si conservano
+  solo gli ingressi e si ricalcola. Gradienti identici.
+- `scripts/cambia_perdita.py` prosegue una corsa fermata con un'altra perdita in una cartella nuova: pesi,
+  ottimizzatore, media dei pesi e passo della sorgente; migliore, pazienza, plateau e cronologia da capo,
+  perche' la `val_loss` ha un'altra scala. Rifiuta config che differiscono in altro.
 - Metriche di validazione uguali per ogni forma (`*_crps_fisica`, `*_z2`, `*_copertura_90`,
   `tcc_mae_limitata_pp`): la `val_loss` della prova **non** si confronta con quella di A27.
 - `supervisore.ps1` leggeva solo le voci `*_nll` e ignorava `gaussian_per_target`: con la CRPS avrebbe
@@ -76,14 +79,10 @@ dell'intervallo al 90% da 0,85-0,87 a 0,90, CRPS -0,3% (seme 1, sia NLL sia CRPS
   ms di Hypothesis col PC carico: verdi senza quel limite. `ruff` pulito.
 - `tests/test_supervisore.py` ha un test nuovo ma **non e' stato eseguito**; le funzioni cambiate sono state
   provate a parte sulla cronologia di A27 (quadro identico, somma delle voci uguale alla `val_loss`).
-- **Non provato**: la configurazione nuova sulla iGPU. Prima di lanciarla serve il controllo della memoria.
 
-## Da decidere a fine A27
+## Che cosa il cambio a meta' corsa non dimostra
 
-1. **Senza riaddestrare**: scegliere l'epoca di A27 con CRPS o MAE invece che con la NLL e correggere il sigma
-   sulla validazione. I pesi per epoca si copiano in `ztemp/epoche_a27` dalla 9 in poi; i precedenti non
-   esistono piu' (la corsa tiene le ultime 5).
-2. **Prova della perdita**: circa 4 ore a epoca, da zero. `--estendi-da` non parte dai pesi di A27, perche'
-   rifiuta le configurazioni con ERA5 globale.
+Manca una corsa di confronto: i miglioramenti dopo la 14 uniscono perdita nuova e altre epoche. Lo stato
+della corsa con la NLL e' conservato, quindi il confronto si puo' fare riprendendola.
 
 Resta aperta la quantita' di pioggia (Huber sul logaritmo: accumuli sottostimati), non toccata qui.

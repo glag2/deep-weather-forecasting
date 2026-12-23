@@ -5,7 +5,7 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 22/12/2026, 20:45 (ramo `perdita-gaussiana`; quadro da tenere aggiornato)
+## Stato al 23/12/2026, 1:30 (ramo `cruscotto-avanzamento`, sopra `perdita-gaussiana`; quadro da tenere aggiornato)
 
 **A27 prosegue sulla iGPU con la perdita nuova** (autore, 22/12): fermata alle 17:58 e ripresa alle 18:04
 con `configs/h_6h_5g_globale_crps.yaml` in `models/h_6h_5g_globale_crps`, dai pesi dell'epoca 14 piu' 576 passi
@@ -14,14 +14,16 @@ capo. Circa 3,6-3,9 ore a epoca, 200 al massimo. La `val_loss` nuova **non** si 
 MAE. Epoca 14 con la NLL: `val_loss` 3,1279, t2m 1,672 C, vento 2,498 m/s, nuvole 25,71 punti.
 Nessun giudizio prima della fine (autore, 19/12). In pausa dalle 18:31 alle 20:01 (GPU all'autore), ripresa dal
 passo 64 della 15 con le derivate della CRPS in forma chiusa: stessi valori, 0,47 s a passo in meno.
+Epoca 15, la prima con la CRPS, chiusa alle 00:23 del 23/12: t2m 1,654 C, vento 2,405 m/s, nuvole 23,19 punti
+(limitate a [0, 1]; prima il 4% delle previsioni ne usciva), `val_loss` 5,5671 nella scala nuova.
 
 - **Una validazione sola (autore, 22/12 sera)**: dal riavvio delle 20:37 (passo 192 della 15) A27 gira con
   `--solo-pesi-medi`, cioe' a fine epoca valida solo la media esponenziale dei pesi. Con la NLL la media aveva
   vinto in tutte le 13 epoche dopo la prima: 19 minuti a epoca risparmiati. L'addestramento e' identico e
   l'impronta non cambia; si rinuncia ad accorgersi di un'epoca in cui vincerebbero i pesi grezzi.
 - **Ritmo di A27**: con la NLL 11,5-12,3 s a passo a PC libero o quasi, 13-15 col PC in uso (rallenta anche la
-  lettura dei dati, tutta su CPU). Con la CRPS 14-16 prima della correzione, 12,9 nei primi 28 passi dopo: da
-  ricontrollare a PC libero. Le righe `[anticipo ...]` del log danno ogni 64 lotti ora, lettura e attesa.
+  lettura dei dati, tutta su CPU). Con la CRPS, dopo la correzione, 12,4-16,3 fra le 21 del 22/12 e l'1:20 (media
+  13,9), con 0,7-2 GB di RAM libera: da ricontrollare a PC libero. Le righe `[anticipo ...]` del log danno ogni 64 lotti ora, lettura e attesa.
 - **Pausa e ripresa**: creare `ztemp\log\a27_FERMA`, chiudere lanciatore e corsa; per ripartire togliere il file,
   mettere da parte i log e avviare lanciatore e sorveglianza. Si perdono al piu' 64 passi.
 - **Perdita rivista (22/12)**, prove su un banco piccolo in `agent/research/2026-12-22_perdita_crps.md`:
@@ -40,6 +42,8 @@ passo 64 della 15 con le derivate della CRPS in forma chiusa: stessi valori, 0,4
   non costavano quasi nulla.
 - **Strumenti in `scripts/igpu/`** (21/12, da `ztemp/`; tabella in `docs/SCRIPT.md`). La corsa in atto usa
   ancora le copie in `ztemp/`, equivalenti: si passa ai nuovi al prossimo riavvio voluto, non prima.
+  `progresso.ps1` rifatto il 23/12 (uguale a `ztemp\a27_progresso.ps1`): una schermata con stato, ora di fine, errori,
+  epoche (anche quelle con la NLL), ritmo, memoria e quanto si perderebbe con una caduta.
 - **Punto di interesse (PDI)**: le coordinate si leggono da `DWF_PDI` nel `.env`; senza, vale il centro
   arrotondato (`dwf.punto`). I PDF dei rapporti non sono piu' versionati.
 - [ ] **A fine A27**: gli store INCA si chiamano qui `inca_pdi_6h.zarr` e `inca_v2_pdi_6h.zarr`, su questo PC

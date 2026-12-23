@@ -5,12 +5,9 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 23/12/2026, 14:35 (ramo `cruscotto-avanzamento`, sopra `perdita-gaussiana`; quadro da tenere aggiornato)
+## Stato al 23/12/2026, 16:20 (ramo `cruscotto-avanzamento`, sopra `perdita-gaussiana`; quadro da tenere aggiornato)
 
-**A27 e' in pausa dalle 14:31 del 23/12, fino a nuovo ordine dell'autore**: epoca 18, ripresa dal passo 576 di 1024.
-Non riavviarla senza che lo chieda.
-
-**Prosegue sulla iGPU con la perdita nuova** (autore, 22/12): fermata alle 17:58 e ripresa alle 18:04
+**A27 prosegue sulla iGPU con la perdita nuova** (autore, 22/12): fermata alle 17:58 e ripresa alle 18:04
 con `configs/h_6h_5g_globale_crps.yaml` in `models/h_6h_5g_globale_crps`, dai pesi dell'epoca 14 piu' 576 passi
 della 15 (`scripts/cambia_perdita.py`); la 15 si rifa' intera. Migliore, pazienza e plateau ripartono da
 capo. Circa 3,6-3,9 ore a epoca, 200 al massimo. La `val_loss` nuova **non** si confronta con la vecchia: valgono le
@@ -20,7 +17,8 @@ passo 64 della 15 con le derivate della CRPS in forma chiusa: stessi valori, 0,4
 Epoca 15, la prima con la CRPS, chiusa alle 00:23 del 23/12: t2m 1,654 C, vento 2,405 m/s, nuvole 23,19 punti
 (limitate a [0, 1]; prima il 4% delle previsioni ne usciva), `val_loss` 5,5671 nella scala nuova. Epoca 16, chiusa
 alle 5:58: `val_loss` 5,5412, t2m 1,646 C, vento 2,38 m/s, nuvole 22,87 punti. Epoca 17, chiusa alle 12:30, la
-migliore finora: `val_loss` 5,510, t2m 1,632 C, vento 2,37 m/s, nuvole 22,8 punti.
+migliore finora: `val_loss` 5,510, t2m 1,632 C, vento 2,37 m/s, nuvole 22,8 punti. In pausa dalle 14:31 alle 16:11
+(autore), ripresa dal passo 576 della 18.
 
 - **Una validazione sola (autore, 22/12 sera)**: dal riavvio delle 20:37 (passo 192 della 15) A27 gira con
   `--solo-pesi-medi`, cioe' a fine epoca valida solo la media esponenziale dei pesi. Con la NLL la media aveva

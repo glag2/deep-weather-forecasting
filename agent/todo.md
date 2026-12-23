@@ -5,7 +5,7 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 23/12/2026, 1:30 (ramo `cruscotto-avanzamento`, sopra `perdita-gaussiana`; quadro da tenere aggiornato)
+## Stato al 23/12/2026, 11:45 (ramo `cruscotto-avanzamento`, sopra `perdita-gaussiana`; quadro da tenere aggiornato)
 
 **A27 prosegue sulla iGPU con la perdita nuova** (autore, 22/12): fermata alle 17:58 e ripresa alle 18:04
 con `configs/h_6h_5g_globale_crps.yaml` in `models/h_6h_5g_globale_crps`, dai pesi dell'epoca 14 piu' 576 passi
@@ -15,7 +15,8 @@ MAE. Epoca 14 con la NLL: `val_loss` 3,1279, t2m 1,672 C, vento 2,498 m/s, nuvol
 Nessun giudizio prima della fine (autore, 19/12). In pausa dalle 18:31 alle 20:01 (GPU all'autore), ripresa dal
 passo 64 della 15 con le derivate della CRPS in forma chiusa: stessi valori, 0,47 s a passo in meno.
 Epoca 15, la prima con la CRPS, chiusa alle 00:23 del 23/12: t2m 1,654 C, vento 2,405 m/s, nuvole 23,19 punti
-(limitate a [0, 1]; prima il 4% delle previsioni ne usciva), `val_loss` 5,5671 nella scala nuova.
+(limitate a [0, 1]; prima il 4% delle previsioni ne usciva), `val_loss` 5,5671 nella scala nuova. Epoca 16, chiusa
+alle 5:58: `val_loss` 5,5412, t2m 1,646 C, vento 2,38 m/s, nuvole 22,87 punti.
 
 - **Una validazione sola (autore, 22/12 sera)**: dal riavvio delle 20:37 (passo 192 della 15) A27 gira con
   `--solo-pesi-medi`, cioe' a fine epoca valida solo la media esponenziale dei pesi. Con la NLL la media aveva
@@ -23,7 +24,12 @@ Epoca 15, la prima con la CRPS, chiusa alle 00:23 del 23/12: t2m 1,654 C, vento 
   l'impronta non cambia; si rinuncia ad accorgersi di un'epoca in cui vincerebbero i pesi grezzi.
 - **Ritmo di A27**: con la NLL 11,5-12,3 s a passo a PC libero o quasi, 13-15 col PC in uso (rallenta anche la
   lettura dei dati, tutta su CPU). Con la CRPS, dopo la correzione, 12,4-16,3 fra le 21 del 22/12 e l'1:20 (media
-  13,9), con 0,7-2 GB di RAM libera: da ricontrollare a PC libero. Le righe `[anticipo ...]` del log danno ogni 64 lotti ora, lettura e attesa.
+  13,9), con 0,7-2 GB di RAM libera; 12,3 di notte a PC fermo. Le righe `[anticipo ...]` del log danno ogni 64 lotti
+  ora, lettura e attesa.
+- **Coperchio del portatile aperto durante A27**: nella notte del 23/12 era chiuso, col monitor esterno collegato, e il
+  PC teneva CPU e GPU insieme a 10 W invece di 25: 23-25 s a passo dalle 2:45 alle 11:31, 12,8 appena riaperto. Nelle
+  notti del 21 e 22/12, coperchio aperto e schermo spento, 11,5. Lo stato e' negli eventi Kernel-Power 506
+  (`LidOpenState`).
 - **Pausa e ripresa**: creare `ztemp\log\a27_FERMA`, chiudere lanciatore e corsa; per ripartire togliere il file,
   mettere da parte i log e avviare lanciatore e sorveglianza. Si perdono al piu' 64 passi.
 - **Perdita rivista (22/12)**, prove su un banco piccolo in `agent/research/2026-12-22_perdita_crps.md`:

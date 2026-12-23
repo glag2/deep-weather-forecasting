@@ -76,7 +76,7 @@ kernel restano in `ztemp/`: si possono perdere senza perdere la corsa, che ripre
 |---|---|---|
 | `addestramento.ps1` | addestra e, dopo una caduta, riprende dallo snapshot (fino a 1000 tentativi); `-Config`, `-Cartella`, `-Nome`, `-Fold`, `-Device` | a mano o dalla sorveglianza |
 | `sorveglianza.ps1` | termina un addestramento fermo da 20 minuti, riavvia il lanciatore chiuso, evita la sospensione del PC; si spegne creando `ztemp/log/a27_FERMA` | a mano, accanto al lanciatore |
-| `progresso.ps1` | barre, perdite per epoca e stato della corsa; sola lettura, `-UnaVolta` per una stampa | a mano |
+| `progresso.ps1` | cruscotto: stato, ora di fine, errori ed epoche (anche della corsa proseguita con un'altra perdita), ritmo, memoria e protezioni; sola lettura, `-UnaVolta` per il riepilogo in testo | a mano |
 | `campiona_sistema.ps1` | memoria del sistema, della iGPU e del processo ogni 5 s in CSV | dal lanciatore |
 | `addestra_xpu_con_tetto.py` | `train_model.py` invariato, con il tetto all'allocatore e le leve qui sotto | dal lanciatore |
 | `opzioni_xpu.py` | le leve e i valori collaudati: serializzazione dei comandi, snapshot ogni 64 passi, lettura anticipata | importato |

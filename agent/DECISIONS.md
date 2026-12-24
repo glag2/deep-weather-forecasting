@@ -749,3 +749,17 @@ A27 at about the same cost. Therefore:
 - configs/congelamento_p.json stays as the record of the closed P until that freeze replaces it;
 - the collection of short-lived station data (scripts/raccolta_stazioni.ps1) continues, since
   the next P needs the same inputs.
+
+## D49 - ECMWF as the yardstick for A27: IFS HRES is the baseline, AIFS Single the target (23/12)
+
+Author's decision (23/12, evening). At the end of its training A27 is also compared with ECMWF, from 1
+to 5 days ahead: the physical model, IFS HRES, is the baseline and the deterministic AI model, AIFS
+Single, is the target to beat. Both stay a reference outside H (D17): their forecasts are never inputs.
+
+How it is measured was chosen in the implementation and is open to revision:
+- same start times (00 UTC on the 80 days from 15/04 to 03/07/2026, inside the fold 94 test), same 0.25
+  degree grid, same formulas (`src/dwf/confronto_ecmwf.py`), our inputs as in operation (IFS analyses);
+- three judges, because none is neutral on everything: the stations; ERA5, which favours our network
+  and AIFS, both trained on it; the IFS analysis, which favours ECMWF;
+- paired differences with the block jackknife-t of D44, blocks of 10 days;
+- it is a measurement, not a promotion rule: the author wants no rules before the run ends (19/12).

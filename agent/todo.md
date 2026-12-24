@@ -5,7 +5,7 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 23/12/2026, 18:50 (ramo `cruscotto-avanzamento`, sopra `perdita-gaussiana`; quadro da tenere aggiornato)
+## Stato al 24/12/2026, 18:00 (ramo `confronto-ecmwf`, sopra `cruscotto-avanzamento`; quadro da tenere aggiornato)
 
 **A27 prosegue sulla iGPU con la perdita nuova** (autore, 22/12): fermata alle 17:58 e ripresa alle 18:04
 con `configs/h_6h_5g_globale_crps.yaml` in `models/h_6h_5g_globale_crps`, dai pesi dell'epoca 14 piu' 576 passi
@@ -18,8 +18,21 @@ Epoca 15, la prima con la CRPS, chiusa alle 00:23 del 23/12: t2m 1,654 C, vento 
 (limitate a [0, 1]; prima il 4% delle previsioni ne usciva), `val_loss` 5,5671 nella scala nuova. Epoca 16, chiusa
 alle 5:58: `val_loss` 5,5412, t2m 1,646 C, vento 2,38 m/s, nuvole 22,87 punti. Epoca 17, chiusa alle 12:30:
 `val_loss` 5,510, t2m 1,632 C, vento 2,37 m/s, nuvole 22,8 punti. In pausa dalle 14:31 alle 16:11 (autore),
-ripresa dal passo 576 della 18. Epoca 18, chiusa alle 18:09, la migliore finora: `val_loss` 5,481, t2m 1,620 C,
-vento 2,35 m/s, nuvole 22,7 punti; 0 cadute dalla ripresa.
+ripresa dal passo 576 della 18. Epoca 18, chiusa alle 18:09: `val_loss` 5,481, t2m 1,620 C, vento 2,35 m/s,
+nuvole 22,7 punti. Poi ogni epoca e' stata la migliore: 19 `val_loss` 5,455, t2m 1,615 C; 20 5,431, 1,601 C;
+21 5,401, 1,589 C; 22 5,382, 1,581 C; 23, chiusa alle 15:24 del 24/12, 5,374, 1,581 C, vento 2,30 m/s, nuvole
+22,4 punti. 0 cadute dalla ripresa del 23/12.
+
+**Confronto con ECMWF (autore, 23/12, D49)**: base IFS HRES, bersaglio AIFS Single, da 1 a 5 giorni.
+Scheda, comandi e limiti in `agent/research/2026-12-24_confronto_ecmwf.md`. In inverno (11 partenze) AIFS fa
+0,83 C contro ERA5 e IFS 1,12; A27 all'epoca 23 fa 1,58.
+- [x] `scripts/scarica_confronto_ecmwf.py`: provato, corse invernali misurate; le 160 del test in scarico
+  dal 24/12 (`datasets/confronto_ecmwf/`, si riprende rilanciando).
+- [x] `scripts/confronta_ecmwf.py`: rapporto AIFS contro IFS provato sui dati veri; la parte che fa prevedere
+  la rete provata solo con una rete finta.
+- [ ] ingressi del test: analisi IFS globali (`costruisci_ifs_globale.py`, 1,5 GB) e correzione mensile
+  stimata senza il periodo di test (`stima_correzione_mensile.py --escludi`, 0,3 GB).
+- [ ] a corsa finita, prova con `--split val`, poi il test.
 
 - **Una validazione sola (autore, 22/12 sera)**: dal riavvio delle 20:37 (passo 192 della 15) A27 gira con
   `--solo-pesi-medi`, cioe' a fine epoca valida solo la media esponenziale dei pesi. Con la NLL la media aveva

@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -36,6 +37,7 @@ from dwf.data.ingressi_ifs import (
 from dwf.models.heads import OutputLayout
 from dwf.predict import PredictionError, predict_window
 from dwf.provenienza import _configurazione_canonica
+from scripts import stima_correzione_mensile
 from scripts.stima_correzione_mensile import stima
 
 RADICE = Path(__file__).resolve().parents[1]
@@ -313,6 +315,30 @@ def test_la_stima_mensile_usa_tre_mesi_e_ripiega_sull_anno(tmp_path: Path) -> No
     # Luglio ha giugno-agosto (92 istanti per ora); maggio solo giugno (30 < 60): ripiego.
     assert not ripiego[1, 6].any() and ripiego[1, 4].all() and ripiego[1, 0].all()
     assert np.allclose(scarto[1], 1.0)
+    # Senza marzo, estremi compresi: febbraio resta con gennaio (0) e febbraio (1).
+    marzo = (date(2025, 3, 1), date(2025, 3, 31))
+    scarto, conteggi, _ = stima(percorso, ("t2m",), minimo=30, escluso=marzo)
+    assert np.allclose(scarto[0, 1], (31 * 0 + 28 * 1) / 59, atol=1e-5)
+    assert conteggi[0, 1, 0] == 59 and conteggi[0, 2, 0] == 28 + 30
+
+
+def test_la_stima_senza_un_periodo_non_tocca_il_file_dell_addestramento(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    finta = SimpleNamespace(
+        training=SimpleNamespace(differenze_ifs_variabili=["t2m"]),
+        differenze_ifs_path=tmp_path / "differenze.zarr",
+        correzione_ifs_mensile_path=tmp_path / "correzione.npz",
+    )
+    monkeypatch.setattr(
+        stima_correzione_mensile, "Config", SimpleNamespace(load=lambda *_, **__: finta)
+    )
+    argomenti = ["stima", "--config", "finta.yaml", "--escludi", "2026-04-10", "2026-07-08"]
+    for uscita in ([], ["--uscita", str(tmp_path / "correzione.npz")]):
+        monkeypatch.setattr("sys.argv", [*argomenti, *uscita])
+        with pytest.raises(SystemExit):
+            stima_correzione_mensile.main()
+        assert "vuole un'altra --uscita" in capsys.readouterr().err
 
 
 # --------------------------------------------------------------------------- #

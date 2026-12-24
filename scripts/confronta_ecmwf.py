@@ -6,20 +6,22 @@ rapporto; senza `--config` il rapporto confronta solo AIFS con IFS, cioe' dice q
 l'asticella.
 
 La rete riceve le analisi IFS come in esercizio (`--ingressi era5` usa ERA5, che pero' al T0 ha gia'
-visto osservazioni successive: non e' un confronto alla pari). I tre giudici, con chi favoriscono,
-sono in `dwf.confronto_ecmwf`. Alle stazioni la t2m di ogni modello si interpola e si porta dalla
-quota della sua orografia a quella della stazione con lo stesso gradiente; la temperatura vera e'
-quella all'istante della scadenza (D43). Le variazioni sono appaiate sugli stessi T0, con intervalli
-al 95% jackknife-t a blocchi di `--giorni-per-blocco` giorni (D44): "meglio" o "peggio" solo se
-l'intervallo sta tutto da una parte dello zero. E' una misura, non una regola di promozione.
+visto osservazioni successive: non e' un confronto alla pari); nel test la correzione verso ERA5 che
+le accompagna deve essere stimata senza quel periodo (`CORREZIONE_DEL_TEST`). I tre giudici, con chi
+favoriscono, sono in `dwf.confronto_ecmwf`. Alle stazioni la t2m di ogni modello si interpola e si
+porta dalla quota della sua orografia a quella della stazione con lo stesso gradiente; la
+temperatura vera e' quella all'istante della scadenza (D43). Le variazioni sono appaiate sugli
+stessi T0, con intervalli al 95% jackknife-t a blocchi di `--giorni-per-blocco` giorni (D44):
+"meglio" o "peggio" solo se l'intervallo sta tutto da una parte dello zero. E' una misura, non una
+regola di promozione.
 
 La rete da' probabilita' e valori attesi, IFS e AIFS Single una sola corsa: il Brier la avvantaggia
 per costruzione, l'ETS della pioggia in 24 ore no. Il rapporto riporta anche il dettaglio spaziale:
 un campo piu' liscio del vero abbassa MAE e RMSE senza essere una previsione migliore.
 
 Il rapporto (`rapporto.md`) e tutti i numeri per giorno e gruppo (`rapporto.csv`) si scrivono
-accanto ai pesi in `confronto_ecmwf_<ingressi>_<split>/`, o in `datasets/confronto_ecmwf/` senza la
-rete.
+accanto ai pesi in `confronto_ecmwf_<ingressi>_<split>/`, o senza la rete in
+`datasets/confronto_ecmwf/rapporto_<split>/`.
 
 Uso:
     python scripts/confronta_ecmwf.py
@@ -91,6 +93,9 @@ BASE, BERSAGLIO = "ifs", "aifs"
 RETE, RETE_1KM = "rete", "rete_1km"
 ORIGINE_SLOT = datetime(2002, 1, 1)
 RAGGIO_PDI_KM = 10.0
+# Correzione mensile IFS -> ERA5 per gli ingressi del test, sotto la radice dei dati: quella
+# dell'addestramento e' stimata anche sui mesi del test.
+CORREZIONE_DEL_TEST = "correzione_ifs_era5_mensile_senza_test.npz"
 # Oltre questa distanza dal pixel piu' vicino la stazione e' fuori dalle uscite a 1 km.
 DISTANZA_MASSIMA_KM = 1.0
 TEMPI = (*(f"giorno {giorno}" for giorno in range(1, GIORNI + 1)), f"giorni 1-{GIORNI}")
@@ -179,6 +184,25 @@ def punti_fini(reader: Any, stazioni: Sequence[Stazione]) -> PuntiFini:
     )
 
 
+def correzione_del_test(config: Config, corse: Sequence[datetime]) -> str:
+    """Il nome del file `CORREZIONE_DEL_TEST`; errore se manca o se i giorni che esclude non coprono
+    tutti gli ingressi delle `corse`."""
+    percorso = config.data_root / CORREZIONE_DEL_TEST
+    primo = (min(corse) - timedelta(hours=6 * (config.windows.input_slots - 1))).date()
+    ultimo = max(corse).date()
+    escluso: list[date] = []
+    if percorso.exists():
+        with np.load(percorso, allow_pickle=False) as dati:
+            escluso = [date.fromisoformat(str(g)) for g in np.atleast_1d(dati["escluso"]) if g]
+    if len(escluso) != 2 or primo < escluso[0] or ultimo > escluso[1]:
+        raise SystemExit(
+            f"{percorso.name} manca o non esclude i giorni {primo} - {ultimo}: prima "
+            f"scripts/stima_correzione_mensile.py --config <config> --escludi {primo} {ultimo} "
+            f"--uscita {percorso}"
+        )
+    return percorso.name
+
+
 def misura_la_rete(
     args: argparse.Namespace, corse: Sequence[datetime], stazioni: Sequence[Stazione]
 ) -> tuple[Path, list[datetime]]:
@@ -195,7 +219,8 @@ def misura_la_rete(
     config = Config.load(args.config, project_root=args.progetto)
     pesi = fold_dir(config, args.fold)
     cartella = pesi / f"{CARTELLA}_{args.ingressi}_{args.split}"
-    epoca = load_metadata(pesi).get("epoch")
+    # Contata da 1, come nel cruscotto dell'addestramento.
+    epoca = int(load_metadata(pesi)["epoch"]) + 1
     impronta = hashlib.sha256((pesi / WEIGHTS_NAME).read_bytes()).hexdigest()
     versione = f"epoca {epoca}, pesi {impronta[:12]}"
 
@@ -208,7 +233,10 @@ def misura_la_rete(
     if len(pronte) == len(corse):
         return cartella, pronte
 
-    modello = Modello(args.config, args, args.progetto)
+    correzione = None
+    if args.ingressi_ifs and args.split == "test" and config.features.correzione_ifs_canali:
+        correzione = correzione_del_test(config, corse)
+    modello = Modello(args.config, args, args.progetto, correzione)
     reader, n_ingresso = modello.reader, config.windows.input_slots
     n_uscita = config.windows.output_slots
     posizioni = {
@@ -829,7 +857,7 @@ def main() -> None:
     stazioni = leggi_stazioni_dei_punti(config.stazioni_punti_path)
     cartelle = {modello: misure / modello for modello in MODELLI_ECMWF}
     nomi = {modello: voce.nome for modello, voce in MODELLI_ECMWF.items()}
-    uscita = misure
+    uscita = misure / f"rapporto_{args.split}"
     if args.config is not None:
         cartelle[RETE], corse = misura_la_rete(args, corse, stazioni)
         nomi |= {RETE: args.nome, RETE_1KM: f"{args.nome} 1 km"}

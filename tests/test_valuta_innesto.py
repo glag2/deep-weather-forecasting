@@ -260,6 +260,17 @@ def test_ogni_testa_riceve_gli_ingressi_ifs_del_suo_modello(
     assert (campione[canali(layout, GROUP_PROVENIENZA_IFS)] == 1.0).all()
     assert campione[canali(layout, GROUP_CORREZIONE_IFS)].all()
 
+    # Con un'altra correzione mensile (il doppio) cambiano solo i suoi canali.
+    mensile = nuovo_config.correzione_ifs_mensile_path
+    with np.load(mensile) as dati:
+        np.savez(mensile.with_name("altra.npz"), **{**dati, "scarto": 2.0 * dati["scarto"]})
+    altro = valuta_innesto.Modello(Path("grezzi.yaml"), args, correzione_mensile="altra.npz")
+    diverso = altro.dataset[0][KEY_FEATURES].numpy()
+    di_correzione = canali(layout, GROUP_CORREZIONE_IFS)
+    np.testing.assert_allclose(diverso[di_correzione], 2.0 * campione[di_correzione], rtol=1e-5)
+    resto = np.setdiff1d(np.arange(len(campione)), di_correzione)
+    np.testing.assert_array_equal(diverso[resto], campione[resto])
+
     rivale = valuta_innesto.Modello(Path("versione_inca.yaml"), args)
     assert rivale.reader.percorso_correzione == scarto_medio
     ingressi = InputLayout.from_config(vecchia)

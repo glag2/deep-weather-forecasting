@@ -294,7 +294,9 @@ def _config_finta(radice: Path) -> SimpleNamespace:
         stazioni_punti_path=dati / "stazioni.zarr",
         paths=SimpleNamespace(models_subdir="finta"),
         windows=SimpleNamespace(input_slots=21, output_slots=len(SCADENZE_ORE)),
-        features=SimpleNamespace(include_inca=True, inca_bersagli=["t2m"]),
+        features=SimpleNamespace(
+            include_inca=True, inca_bersagli=["t2m"], correzione_ifs_canali=True
+        ),
         training=SimpleNamespace(
             spatial_weighting=SimpleNamespace(focus_lat=46.4, focus_lon=12.4, focus_radius_deg=1.5)
         ),
@@ -330,8 +332,9 @@ class _ReteFinta:
 
     costruite = 0
 
-    def __init__(self, percorso: Path, args: object, radice: Path) -> None:
+    def __init__(self, percorso: Path, args: object, radice: Path, correzione: str) -> None:
         type(self).costruite += 1
+        assert correzione == confronta_ecmwf.CORREZIONE_DEL_TEST
         bersagli = [
             SimpleNamespace(name="t2m", head="gaussian"),
             SimpleNamespace(name="tp", head="hurdle"),
@@ -414,6 +417,14 @@ def test_dalla_rete_al_rapporto_con_errori_noti(
             return list(csv.DictReader(file))
 
     cartella = pesi / "confronto_ecmwf_ifs_test"
+    # Senza la correzione stimata fuori dal periodo di test, ingressi compresi, non si misura.
+    correzione = config.data_root / confronta_ecmwf.CORREZIONE_DEL_TEST
+    for escluso in (None, "", ["2026-05-28", "2026-07-08"]):
+        if escluso is not None:
+            np.savez(correzione, escluso=np.array(escluso))
+        with pytest.raises(SystemExit, match="--escludi 2026-05-27 2026-07-01"):
+            lancia(CORSE[-1])
+    np.savez(correzione, escluso=np.array(["2026-05-27", "2026-07-08"]))
     righe = lancia(CORSE[-1])
     assert "1 T0 senza finestra nello split test o senza ingressi ifs" in capsys.readouterr().out
 
@@ -452,6 +463,7 @@ def test_dalla_rete_al_rapporto_con_errori_noti(
     assert contenuto["neve24_era5"][..., :2].sum() == 0
     testo = (cartella / "rapporto.md").read_text(encoding="utf-8")
     assert "# Confronto con ECMWF: Finta" in testo and "6 corse" in testo
+    assert "Finta epoca 8, pesi " in testo
     assert "Solo con le ultime versioni dei modelli (4 corse dal 11/06/2026)" in testo
     assert "Vale AIFS Single al giorno" in testo
 

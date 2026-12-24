@@ -118,17 +118,31 @@ GIORNI_PER_BLOCCO_REGOLA = 5
 class Modello:
     """Checkpoint con lettore e dataset deterministico sulle finestre dello split."""
 
-    def __init__(self, percorso: Path, args: argparse.Namespace, radice: Path = RADICE) -> None:
+    def __init__(
+        self,
+        percorso: Path,
+        args: argparse.Namespace,
+        radice: Path = RADICE,
+        correzione_mensile: str | None = None,
+    ) -> None:
+        """Con `correzione_mensile` gli ingressi IFS ricevono la correzione di quel file sotto la
+        radice dei dati, al posto di quella dell'addestramento."""
         self.config = Config.load(percorso, project_root=radice)
         self.nome = self.config.paths.models_subdir
         self.rete, self.stats, input_layout, self.layout = load_checkpoint(self.config, args.fold)
         self.reader = build_reader(self.config, input_layout)
         self.starts = sample_starts(self.config, args.fold, args.split)[: args.max_windows]
-        correzione_mensile = None
+        correzione = None
         if args.ingressi_ifs:
             escluse = set(self.config.features.exclude_input_variables)
-            self.reader, correzione_mensile = ingressi_ifs_del_modello(
-                self.config,
+            config_ingressi = self.config
+            if correzione_mensile is not None:
+                nuova = {"correzione_ifs_mensile": correzione_mensile}
+                config_ingressi = self.config.model_copy(
+                    update={"features": self.config.features.model_copy(update=nuova)}
+                )
+            self.reader, correzione = ingressi_ifs_del_modello(
+                config_ingressi,
                 self.reader,
                 [nome for nome in input_layout.dynamic_variables if nome not in escluse],
                 correzione=self.config.ifs_correction_path,
@@ -144,7 +158,7 @@ class Modello:
             crops_per_window=1,
             seed=self.config.training.seed,
             deterministic_crops=True,
-            correzione_ifs=correzione_mensile,
+            correzione_ifs=correzione,
             ingressi_ifs=args.ingressi_ifs,
         )
         self.rete.eval()

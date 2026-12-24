@@ -7,8 +7,14 @@ di `--minimo` istanti a quell'ora (tcc e sd ci sono solo dal 20/11/2025) vale lo
 l'anno a quell'ora, e il ripiego si registra. In ingresso la rete riceve -scarto, interpolato fra
 i centri dei mesi (`CorrezioneMensileIfs`).
 
+Con `--escludi` restano fuori i giorni indicati, e la stima va in un file a parte (`--uscita`):
+serve agli ingressi del test, perche' le differenze arrivano oltre la sua fine (come in D41).
+
 Uso:
     python scripts/stima_correzione_mensile.py --config configs/h_6h_5g_grezzi.yaml
+    python scripts/stima_correzione_mensile.py --config configs/h_6h_5g_globale_crps.yaml
+        --escludi 2026-04-10 2026-07-08
+        --uscita datasets/correzione_ifs_era5_mensile_senza_test.npz
 """
 
 from __future__ import annotations
@@ -32,11 +38,15 @@ CELLA_PDI = (114, 207)
 
 
 def stima(
-    store: Path, variabili: Sequence[str], minimo: int, blocco: int = 64
+    store: Path,
+    variabili: Sequence[str],
+    minimo: int,
+    blocco: int = 64,
+    escluso: tuple[date, date] | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Scarto medio IFS - ERA5 `(variabili, mesi, ore, H, W)`, istanti usati e ripiego
     `(variabili, mesi, ore)`. Un istante conta per una variabile solo se il suo campo e' finito
-    ovunque."""
+    ovunque e non cade nei giorni di `escluso`, estremi compresi."""
     with xr.open_zarr(store, consolidated=True, chunks=None) as differenze:
         segno = np.asarray(differenze[VARIABILE_SCRITTO].values)
         if not segno.size or not (segno == 1).all():
@@ -44,6 +54,10 @@ def stima(
         tempi = pd.DatetimeIndex(pd.to_datetime(differenze.valid_time.values))
         mesi = tempi.month.to_numpy() - 1
         ore = tempi.hour.to_numpy() // PASSO_ORE
+        fuori = np.zeros(len(tempi), dtype=bool)
+        if escluso is not None:
+            giorni = tempi.normalize()
+            fuori = (giorni >= pd.Timestamp(escluso[0])) & (giorni <= pd.Timestamp(escluso[1]))
         altezza, larghezza = differenze.sizes["latitude"], differenze.sizes["longitude"]
         forma = (len(variabili), MESI, len(ORE))
         scarto = np.empty((*forma, altezza, larghezza), dtype=np.float32)
@@ -56,7 +70,7 @@ def stima(
                 fetta = slice(inizio, inizio + blocco)
                 valori = np.asarray(differenze[nome].isel(istante=fetta).values, dtype=np.float64)
                 for passo, campo in enumerate(valori):
-                    if np.isfinite(campo).all():
+                    if not fuori[inizio + passo] and np.isfinite(campo).all():
                         somme[mesi[inizio + passo], ore[inizio + passo]] += campo
                         quanti[mesi[inizio + passo], ore[inizio + passo]] += 1
             totale = quanti.sum(axis=0)
@@ -86,15 +100,30 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--minimo", type=int, default=60, help="istanti per mese e ora")
+    parser.add_argument(
+        "--escludi",
+        type=date.fromisoformat,
+        nargs=2,
+        metavar=("DA", "FINO"),
+        help="giorni da lasciare fuori, estremi compresi",
+    )
+    parser.add_argument("--uscita", type=Path, help="file da scrivere al posto di quello di config")
+    parser.add_argument("--progetto", type=Path, default=PROJECT_ROOT, help="contiene datasets")
     args = parser.parse_args()
 
-    config = Config.load(args.config, project_root=PROJECT_ROOT)
+    config = Config.load(args.config, project_root=args.progetto)
     variabili = tuple(config.training.differenze_ifs_variabili)
     store = config.differenze_ifs_path
-    destinazione = config.correzione_ifs_mensile_path
-    scarto, conteggi, ripiego = stima(store, variabili, args.minimo)
-    with xr.open_zarr(store, consolidated=True, chunks=None) as differenze:
-        escluso = str(differenze.attrs.get("escluso", ""))
+    destinazione = args.uscita or config.correzione_ifs_mensile_path
+    if args.escludi and destinazione.resolve() == config.correzione_ifs_mensile_path.resolve():
+        parser.error("--escludi vuole un'altra --uscita: il file di config lo usa l'addestramento")
+    escludi = tuple(args.escludi) if args.escludi else None
+    scarto, conteggi, ripiego = stima(store, variabili, args.minimo, escluso=escludi)
+    if escludi is not None:
+        escluso = np.array([giorno.isoformat() for giorno in escludi])
+    else:
+        with xr.open_zarr(store, consolidated=True, chunks=None) as differenze:
+            escluso = np.array(str(differenze.attrs.get("escluso", "")))
     temporanea = destinazione.with_name(destinazione.stem + ".parziale.npz")
     np.savez_compressed(
         temporanea,
@@ -106,7 +135,7 @@ def main() -> None:
         ripiego=ripiego,
         minimo=np.int64(args.minimo),
         store=np.array(store.name),
-        escluso=np.array(escluso),
+        escluso=escluso,
         creato=np.array(date.today().isoformat()),
     )
     temporanea.replace(destinazione)

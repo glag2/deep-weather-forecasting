@@ -9,6 +9,8 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 OPERATIONAL_AWS_ROOT = "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"
 OPERATIONAL_ECMWF_ROOT = "https://data.ecmwf.int/forecasts"
 # Copia di Open Data sul Microsoft Planetary Computer, stessi percorsi; vuole un token SAS
@@ -22,6 +24,9 @@ SOURCE_ROOTS = {
 # Sorgente delle corse oltre la finestra di data.ecmwf.int: dal 09/12/2026 il mirror AWS
 # risponde 503 SlowDown a ogni GET, la copia del Planetary Computer no.
 ARCHIVED_SOURCE = "pc"
+# Modelli deterministici di Open Data a 0,25 gradi: stessa struttura di cartelle e di indici. AIFS
+# Single ha sempre lo stream `oper`, a tutte le ore.
+OPEN_DATA_MODELS = ("ifs", "aifs-single")
 SCDA_TO_OPER_DATE = date(2026, 5, 12)
 
 ANALYSIS_FIELDS: dict[str, tuple[str, str, int | None]] = {
@@ -77,13 +82,14 @@ GLOBAL_FIELDS: dict[str, tuple[str, str, int | None]] = {
 
 @dataclass(frozen=True, slots=True)
 class OperationalRun:
-    """Identita' di una run IFS operativa."""
+    """Identita' di una run operativa di Open Data, IFS o AIFS Single."""
 
     run_date: date
     run_hour: int
     step_hours: int
     stream: str = "oper"
     source: str = "aws"
+    model: str = "ifs"
 
     def __post_init__(self) -> None:
         if self.run_hour not in (0, 6, 12, 18):
@@ -94,6 +100,8 @@ class OperationalRun:
             raise ValueError(f"Stream non supportato: {self.stream}")
         if self.source not in SOURCE_ROOTS:
             raise ValueError(f"Sorgente non supportata: {self.source}")
+        if self.model not in OPEN_DATA_MODELS:
+            raise ValueError(f"Modello non supportato: {self.model}")
 
     @property
     def date_token(self) -> str:
@@ -105,7 +113,7 @@ class OperationalRun:
 
     @property
     def directory_token(self) -> str:
-        return f"{self.date_token}/{self.run_hour:02d}z/ifs/0p25/{self.stream}"
+        return f"{self.date_token}/{self.run_hour:02d}z/{self.model}/0p25/{self.stream}"
 
     @property
     def stem(self) -> str:
@@ -148,17 +156,22 @@ def read_index(path: Path) -> tuple[IndexEntry, ...]:
     """Legge un indice JSON Lines e controlla i campi strutturali."""
     if not path.is_file():
         raise FileNotFoundError(path)
+    return parse_index(path.read_text(encoding="utf-8"), str(path))
+
+
+def parse_index(text: str, origin: str) -> tuple[IndexEntry, ...]:
+    """Le voci di un indice JSON Lines; `origin` (file o URL) serve ai messaggi d'errore."""
     entries: list[IndexEntry] = []
-    for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for line_number, line in enumerate(text.splitlines(), 1):
         if not line.strip():
             continue
         try:
             record = json.loads(line)
             entries.append(IndexEntry.from_record(record))
         except (KeyError, TypeError, ValueError, json.JSONDecodeError) as error:
-            raise ValueError(f"Indice {path}, riga {line_number} non valida: {error}") from error
+            raise ValueError(f"Indice {origin}, riga {line_number} non valida: {error}") from error
     if not entries:
-        raise ValueError(f"Indice vuoto: {path}")
+        raise ValueError(f"Indice vuoto: {origin}")
     return tuple(entries)
 
 
@@ -309,6 +322,16 @@ def cumulative_increment(previous: float, current: float) -> float:
     return increment
 
 
+def cumulata_monotona(cumulata: np.ndarray) -> np.ndarray:
+    """Cumulata dall'inizio della corsa (step sul primo asse) resa non decrescente col minimo a
+    ritroso, che conserva il totale della corsa; i valori mancanti restano mancanti."""
+    # Dal 21/10/2026 l'open data IFS quantizza le cumulate a 0,06-0,12 mm: i passi +q, -q
+    # tagliati a zero aggiungevano pioggia che la corsa non ha.
+    valori = np.asarray(cumulata, dtype=np.float64)
+    monotona = np.fmin.accumulate(valori[::-1], axis=0)[::-1]
+    return np.where(np.isnan(valori), np.nan, monotona)
+
+
 def has_hourly_forecast_steps(entries: tuple[IndexEntry, ...], parameter: str) -> bool:
     """Verifica se un cumulato ha passi consecutivi di un'ora."""
     steps = forecast_steps(entries, parameter)
@@ -321,6 +344,7 @@ __all__ = [
     "EXTENSION_FIELDS",
     "GLOBAL_FIELDS",
     "GRAVITY_M_S2",
+    "OPEN_DATA_MODELS",
     "OPERATIONAL_AWS_ROOT",
     "OPERATIONAL_ECMWF_ROOT",
     "SCDA_TO_OPER_DATE",
@@ -329,11 +353,13 @@ __all__ = [
     "alternative_fields_used",
     "analysis_entry",
     "byte_range",
+    "cumulata_monotona",
     "cumulative_increment",
     "find_entry",
     "forecast_steps",
     "has_hourly_forecast_steps",
     "missing_analysis_fields",
+    "parse_index",
     "read_index",
     "selected_analysis_bytes",
     "selected_analysis_entries",

@@ -69,7 +69,7 @@ from dwf.data.inca import QUOTA_RIFERIMENTO_M, chiave_inca, denormalizza_inca
 from dwf.data.ingressi_ifs import ingressi_ifs_del_modello
 from dwf.data.stazioni import RAGGIO_TERRA_KM, distanza_km
 from dwf.data.topography import quota_in_metri
-from dwf.models.window_gist.innesto import UsciteInnesto, blocco_innesto
+from dwf.models.window_gist.innesto import UsciteInnesto, blocco_innesto, uscita_grossa
 from dwf.neve24 import SLOT_PER_GIORNO
 from dwf.osservazioni import leggi_stazioni, valori_agli_slot, verita_agli_slot
 from dwf.persistence import load_metadata
@@ -118,8 +118,8 @@ GIORNI_PER_BLOCCO_REGOLA = 5
 class Modello:
     """Checkpoint con lettore e dataset deterministico sulle finestre dello split."""
 
-    def __init__(self, percorso: Path, args: argparse.Namespace) -> None:
-        self.config = Config.load(percorso, project_root=RADICE)
+    def __init__(self, percorso: Path, args: argparse.Namespace, radice: Path = RADICE) -> None:
+        self.config = Config.load(percorso, project_root=radice)
         self.nome = self.config.paths.models_subdir
         self.rete, self.stats, input_layout, self.layout = load_checkpoint(self.config, args.fold)
         self.reader = build_reader(self.config, input_layout)
@@ -149,17 +149,24 @@ class Modello:
         )
         self.rete.eval()
 
+    def prevedi(
+        self, posizione: int
+    ) -> tuple[dict[str, torch.Tensor], torch.Tensor | UsciteInnesto, torch.Tensor]:
+        """Campione, uscita della rete e previsione grossa normalizzata, sull'ancora diurna."""
+        campione = self.dataset[posizione]
+        _, riferimenti = split_baselines(campione)
+        uscita = chiama_rete(self.rete, campione, aggiungi_lotto=True)
+        previsione = self.layout.apply_anchor(
+            uscita_grossa(uscita),
+            {chiave: valore.unsqueeze(0) for chiave, valore in riferimenti.items()},
+        )
+        return campione, uscita, previsione
+
     def esegui(
         self, posizione: int
     ) -> tuple[dict[str, torch.Tensor], torch.Tensor | UsciteInnesto, dict[str, np.ndarray]]:
         """Campione, uscita della rete e campi grossi fisici `(scadenza, lat, lon)`."""
-        campione = self.dataset[posizione]
-        _, riferimenti = split_baselines(campione)
-        uscita = chiama_rete(self.rete, campione, aggiungi_lotto=True)
-        grossa = uscita.grossa if isinstance(uscita, UsciteInnesto) else uscita
-        previsione = self.layout.apply_anchor(
-            grossa, {chiave: valore.unsqueeze(0) for chiave, valore in riferimenti.items()}
-        )
+        campione, uscita, previsione = self.prevedi(posizione)
         campi = {
             nome: self.stats.denormalize(
                 nome, self.layout.select(previsione, nome, "mean")[0].numpy()

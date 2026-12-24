@@ -34,6 +34,7 @@ import torch
 from dwf.data.dataset import DatasetError, WeatherWindowDataset
 from dwf.data.features import NormStats
 from dwf.data.inca import KEY_INCA, NORMALIZZAZIONE_INCA, normalizza_inca
+from dwf.data.operational import cumulata_monotona
 
 CARTELLA_CORSE = "ifs_corse_dolomiti"
 # Nomi delle variabili INCA: si normalizzano come i canali INCA omonimi (`NORMALIZZAZIONE_INCA`).
@@ -89,16 +90,6 @@ def descrizione_canali(stats: NormStats) -> dict[str, Any]:
         "normalizzazione": normalizzazione,
         "quota_spenta_addestramento": QUOTA_CORSE_SPENTE,
     }
-
-
-def cumulata_monotona(cumulata: np.ndarray) -> np.ndarray:
-    """Cumulata dall'inizio della corsa (step sul primo asse) resa non decrescente col minimo a
-    ritroso, che conserva il totale della corsa; i valori mancanti restano mancanti."""
-    # Dal 21/10/2026 l'open data IFS quantizza le cumulate a 0,06-0,12 mm: i passi +q, -q
-    # tagliati a zero aggiungevano pioggia che la corsa non ha.
-    valori = np.asarray(cumulata, dtype=np.float64)
-    monotona = np.fmin.accumulate(valori[::-1], axis=0)[::-1]
-    return np.where(np.isnan(valori), np.nan, monotona)
 
 
 def pioggia_6h_mm(tp_cumulata_m: np.ndarray) -> np.ndarray:

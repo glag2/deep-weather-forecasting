@@ -29,8 +29,9 @@ AIFS paga un'orografia diversa (102 m in media nel riquadro delle Dolomiti). Con
 contrario: l'orografia di IFS ne dista 115 m, quella di AIFS 56. Alle stazioni, dove ogni modello si riporta
 alla quota giusta, AIFS vince.
 
-**Il test** (80 partenze, 15/04-03/07/2026) e' misurato fino al 17/05, 68 corse su 160: lo scarico e' stato
-fermato il 24/12 alle 17:48 perche' accanto ad A27 la RAM non basta. Si riprende rilanciando, ~40 minuti.
+**Il test** (80 partenze, 15/04-03/07/2026): misurate 68 corse su 160, quelle fino al 17/05 e quelle del
+01/06. Lo scarico si e' fermato il 24/12 alle 17:48 perche' accanto ad A27 la RAM non basta. Si riprende
+rilanciando: ne restano 92, circa 55 minuti ai 34 s l'una misurati finora.
 
 ## Dove sta A27 oggi
 

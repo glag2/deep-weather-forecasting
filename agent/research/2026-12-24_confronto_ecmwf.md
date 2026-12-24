@@ -29,7 +29,8 @@ AIFS paga un'orografia diversa (102 m in media nel riquadro delle Dolomiti). Con
 contrario: l'orografia di IFS ne dista 115 m, quella di AIFS 56. Alle stazioni, dove ogni modello si riporta
 alla quota giusta, AIFS vince.
 
-**Il test** (80 partenze, 15/04-03/07/2026) e' in scarico: qui la tabella appena finisce.
+**Il test** (80 partenze, 15/04-03/07/2026) e' misurato fino al 17/05, 68 corse su 160: lo scarico e' stato
+fermato il 24/12 alle 17:48 perche' accanto ad A27 la RAM non basta. Si riprende rilanciando, ~40 minuti.
 
 ## Dove sta A27 oggi
 
@@ -70,7 +71,8 @@ sopra AIFS non e' mai stato provato, ed e' fuori da H "puro".
 
 ## Come si lancia a fine corsa
 
-La rete su CPU ha preso 6-8 GB di RAM nella misura del 19/12: si lancia ad addestramento fermo.
+Tutto ad addestramento fermo: la rete su CPU ha preso 6-8 GB di RAM nella misura del 19/12, e accanto ad A27
+non c'e' posto nemmeno per gli scarichi.
 
 ```
 python scripts/scarica_confronto_ecmwf.py

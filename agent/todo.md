@@ -26,8 +26,9 @@ nuvole 22,7 punti. Poi ogni epoca e' stata la migliore: 19 `val_loss` 5,455, t2m
 **Confronto con ECMWF (autore, 23/12, D49)**: base IFS HRES, bersaglio AIFS Single, da 1 a 5 giorni.
 Scheda, comandi e limiti in `agent/research/2026-12-24_confronto_ecmwf.md`. In inverno (11 partenze) AIFS fa
 0,83 C contro ERA5 e IFS 1,12; A27 all'epoca 23 fa 1,58.
-- [x] `scripts/scarica_confronto_ecmwf.py`: provato, corse invernali misurate; le 160 del test in scarico
-  dal 24/12 (`datasets/confronto_ecmwf/`, si riprende rilanciando).
+- [x] `scripts/scarica_confronto_ecmwf.py`: provato, corse invernali misurate (`datasets/confronto_ecmwf/`).
+- [ ] le corse del test: 68 su 160, fermate il 24/12 per RAM scarsa accanto ad A27; a corsa ferma si riprende
+  rilanciando, ~40 minuti.
 - [x] `scripts/confronta_ecmwf.py`: rapporto AIFS contro IFS provato sui dati veri; la parte che fa prevedere
   la rete provata solo con una rete finta.
 - [ ] ingressi del test: analisi IFS globali (`costruisci_ifs_globale.py`, 1,5 GB) e correzione mensile

@@ -8,8 +8,8 @@ decodifica in parallelo) e ritagliati sul dominio, diventano le somme degli erro
 contro l'analisi IFS, i valori alle stazioni e i nodi delle Dolomiti
 (`dwf.confronto_ecmwf.misura_corsa`), circa 0,3 MB a corsa in
 `datasets/confronto_ecmwf/<modello>/<AAAAMMGGHH>.npz`. Le corse gia' misurate si saltano: per
-riprendere basta rilanciare. Non usa torch, resta sotto circa 0,5 GB di memoria e gira a priorita'
-bassa: puo' stare accanto a un addestramento.
+riprendere basta rilanciare. Non usa torch e gira a priorita' bassa, ma prende fino a 0,35 GB di RAM
+(0,8 impegnati, 0,25 con OPENBLAS_NUM_THREADS=1): su un PC da 16 GB non accanto a un addestramento.
 
 Di default le 80 corse delle 00 UTC che corrispondono alle finestre di test del fold 94 (T0 dal
 15/04 al 03/07/2026). Il 13/05/2026, dentro il periodo, cambiano insieme le versioni di entrambi

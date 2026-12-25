@@ -422,7 +422,7 @@ function Get-Dati {
         $d.addestra = $avanzamento.fase -eq 'addestramento'
         $d.fatti = [int]$avanzamento.fatti; $d.totale = [int]$avanzamento.totale
         $d.fase = [int]$avanzamento.indice_fase + 1; $d.fasi = @($avanzamento.fasi).Count
-        $d.parteEpoca = $fatto / $durata; $d.quotaAddestramento = $tempi[0] / $durata
+        $d.parteEpoca = $fatto / $durata
         $d.parteCorsa = ($avanzamento.epoca + $d.parteEpoca) / $epocheTotali
         if ($d.ritmo -and $d.stato.viva) {
             $resto = $durata - $fatto
@@ -530,10 +530,8 @@ function Get-RigheAvanzamento($d, [int]$larghezza) {
     # Sotto gli 80 caratteri niente colonna di destra: l'ora di fine prende il posto del dettaglio.
     $destra = if ($larghezza -ge 80) { 36 } else { 0 }
     $lunga = [math]::Max(4, $larghezza - 18 - $destra)
-    # La barra dell'epoca ha due tratti, addestramento e validazione, lunghi quanto il tempo che prendono.
-    $primo = [int][math]::Round(($lunga - 1) * $d.quotaAddestramento)
-    $barra = (Format-Barra ($d.parteEpoca / $d.quotaAddestramento) $primo) + ' ' +
-        (Format-Barra (($d.parteEpoca - $d.quotaAddestramento) / (1 - $d.quotaAddestramento)) ($lunga - 1 - $primo))
+    # Una barra sola per addestramento e validazione: uno stacco in mezzo sembrerebbe un difetto.
+    $barra = Format-Barra $d.parteEpoca $lunga
     $passo = '{0} di {1}' -f (Format-Numero $d.fatti 0), (Format-Numero $d.totale 0)
     $fase = if ($d.addestra) { "addestramento, passo $passo; poi la validazione" } else { "validazione, lotto $passo; addestramento finito" }
     if ($lunga -lt 46) { $fase = $fase.Split(';')[0] }

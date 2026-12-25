@@ -170,10 +170,14 @@ arriva con ~8 giorni di ritardo): serve solo all'esercizio operativo.
   `null` (`inca_store_v2`, `inca_raccordo`; nel periodo di A27 la v1 copre tutto), da approvare.
   Le due versioni a confronto il 25/12, dall'API (30 x 31 km nelle Dolomiti, 01/10-24/12, ore degli slot):
   stessa griglia e stessi orari; |v2 - v1| medio 0,73 C per t2m (0,98 a dicembre), 1,00 C per td2m, 0,83 e
-  0,97 m/s per u10 e v10 (su 1,25 e 1,57 tipici). Uno scarto fisso per cella e ora, provato su settimane
-  mai viste, toglie il 7% a t2m e l'1-2% al resto. GeoSphere spegne la v1 a fine dicembre e la nostra
-  arriva al 12/12: i giorni dopo li copre la v2, quindi la proposta e' non scaricarli. Resta da misurare
-  quanto cambia A27 con la v2 in ingresso, sui 72 giorni in comune.
+  0,97 m/s per u10 e v10 (su 1,25 e 1,57 tipici). Una versione non si riconduce all'altra, in nessuno dei
+  due versi: su settimane mai viste uno scarto fisso per cella e ora toglie il 6% a t2m e l'1-3% al resto,
+  una regressione per cella con tutte le variabili dal 2 al 29%; su dicembre mai visto la regressione
+  toglie fra 0 e 17% e lo scarto fisso peggiora il vento del 4-7%.
+  Proposta a fine corsa: A27 con la v2 cosi' com'e', con la v2 raccordata e senza INCA; se la v2 pesa, una
+  rifinitura che sommi agli ingressi v1 le differenze v2 - v1 vere, come si fa gia' per IFS
+  (`aumento_differenze_ifs`). Per quella servono piu' giorni in comune possibile: la nostra v1 arriva al
+  12/12 e GeoSphere la spegne a fine dicembre. Scaricare il resto entro il 31/12 e' da approvare.
 - [x] misura della memoria sui dati veri (19/12, CPU, fold 94, 1 epoca da 16 campioni + 4 di validazione,
   `ztemp\a27_misura_memoria.ps1`, campioni ogni 5 s in `ztemp\log\a27_misura_memoria.csv`): uscita 0, perdite
   finite (train 8,50, val 7,77). Statistiche di normalizzazione 30 min (in cache), avvio 5 min, epoca 344 s

@@ -5,7 +5,7 @@ salvo dipendenze dichiarate. Il todo precedente, con storia, motivazioni e fonti
 paper, e' integro in `agent/research/2026-10-08_archivio_todo.md`; quello del 25/09 in
 `agent/research/2026-09-25_archivio_todo.md`. Risultati e report stanno in `agent/research/`.
 
-## Stato al 24/12/2026, 18:00 (ramo `confronto-ecmwf`, sopra `cruscotto-avanzamento`; quadro da tenere aggiornato)
+## Stato al 25/12/2026, 11:00 (ramo `confronto-ecmwf`, sopra `cruscotto-avanzamento`; quadro da tenere aggiornato)
 
 **A27 prosegue sulla iGPU con la perdita nuova** (autore, 22/12): fermata alle 17:58 e ripresa alle 18:04
 con `configs/h_6h_5g_globale_crps.yaml` in `models/h_6h_5g_globale_crps`, dai pesi dell'epoca 14 piu' 576 passi
@@ -21,7 +21,8 @@ alle 5:58: `val_loss` 5,5412, t2m 1,646 C, vento 2,38 m/s, nuvole 22,87 punti. E
 ripresa dal passo 576 della 18. Epoca 18, chiusa alle 18:09: `val_loss` 5,481, t2m 1,620 C, vento 2,35 m/s,
 nuvole 22,7 punti. Poi ogni epoca e' stata la migliore: 19 `val_loss` 5,455, t2m 1,615 C; 20 5,431, 1,601 C;
 21 5,401, 1,589 C; 22 5,382, 1,581 C; 23, chiusa alle 15:24 del 24/12, 5,374, 1,581 C, vento 2,30 m/s, nuvole
-22,4 punti. 0 cadute dalla ripresa del 23/12.
+22,4 punti; 24 5,360, 1,576 C; 25 5,337, 1,568 C; 26 5,326, 1,564 C; 27 5,309, 1,561 C. 0 cadute dalla
+ripresa del 23/12; dalla notte del 25/12 il ritmo oscilla fra 12 e 19 s a passo, forse per il calore.
 
 **Confronto con ECMWF (autore, 23/12, D49)**: base IFS HRES, bersaglio AIFS Single, da 1 a 5 giorni.
 Scheda, comandi e limiti in `agent/research/2026-12-24_confronto_ecmwf.md`. In inverno (11 partenze) AIFS fa
@@ -167,6 +168,12 @@ arriva con ~8 giorni di ritardo): serve solo all'esercizio operativo.
   10/2026), servono all'esercizio dal 2027; per ora non interessano (autore, 19/12). La config di A27 li
   nomina e il lettore apre la v2 all'avvio: senza lo store la corsa cade. Per addestrare vanno messi a
   `null` (`inca_store_v2`, `inca_raccordo`; nel periodo di A27 la v1 copre tutto), da approvare.
+  Le due versioni a confronto il 25/12, dall'API (30 x 31 km nelle Dolomiti, 01/10-24/12, ore degli slot):
+  stessa griglia e stessi orari; |v2 - v1| medio 0,73 C per t2m (0,98 a dicembre), 1,00 C per td2m, 0,83 e
+  0,97 m/s per u10 e v10 (su 1,25 e 1,57 tipici). Uno scarto fisso per cella e ora, provato su settimane
+  mai viste, toglie il 7% a t2m e l'1-2% al resto. GeoSphere spegne la v1 a fine dicembre e la nostra
+  arriva al 12/12: i giorni dopo li copre la v2, quindi la proposta e' non scaricarli. Resta da misurare
+  quanto cambia A27 con la v2 in ingresso, sui 72 giorni in comune.
 - [x] misura della memoria sui dati veri (19/12, CPU, fold 94, 1 epoca da 16 campioni + 4 di validazione,
   `ztemp\a27_misura_memoria.ps1`, campioni ogni 5 s in `ztemp\log\a27_misura_memoria.csv`): uscita 0, perdite
   finite (train 8,50, val 7,77). Statistiche di normalizzazione 30 min (in cache), avvio 5 min, epoca 344 s

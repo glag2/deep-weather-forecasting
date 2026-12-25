@@ -169,7 +169,7 @@ $memoria = @{
     ritmi = @{ addestramento = New-Object System.Collections.Generic.List[double]
         validazione = New-Object System.Collections.Generic.List[double] }
     codaRam = @{}; ram = New-Object System.Collections.Generic.List[double]
-    processo = $null
+    processo = $null; oraSensori = [datetime]::MinValue; watt = $null; gradi = $null
 }
 $testoConfig = Read-Testo (Join-Path $Radice "configs\$(Split-Path $Cartella -Leaf).yaml")
 $epocheTotali = if ($testoConfig -match '(?m)^\s*epochs:\s*(\d+)') { [int]$Matches[1] } else { 200 }
@@ -303,6 +303,20 @@ function Update-Ram {
     if ($memoria.ram.Count -gt 720) { $memoria.ram.RemoveRange(0, $memoria.ram.Count - 720) }
 }
 
+function Update-Sensori {
+    # Potenza e temperatura spiegano i rallentamenti; una lettura al minuto. Senza sensori restano vuote.
+    if (((Get-Date) - $memoria.oraSensori).TotalSeconds -lt 60) { return }
+    $memoria.oraSensori = Get-Date; $memoria.watt = $null; $memoria.gradi = $null
+    try {
+        $potenza = Get-CimInstance Win32_PerfFormattedData_PowerMeterCounter_EnergyMeter -Filter "Name LIKE '%PKG'" |
+            Measure-Object Power -Maximum
+        if ($potenza.Maximum) { $memoria.watt = $potenza.Maximum / 1000 }
+        $calore = Get-CimInstance Win32_PerfFormattedData_Counters_ThermalZoneInformation |
+            Measure-Object HighPrecisionTemperature -Maximum
+        if ($calore.Maximum) { $memoria.gradi = $calore.Maximum / 10 - 273.15 }
+    } catch { return }
+}
+
 function Get-Processo {
     # Riusa il processo gia' trovato finche' e' vivo: chiederlo a CIM ogni volta costa molto di piu'.
     $noto = $memoria.processo
@@ -369,7 +383,7 @@ function Get-Stato($d) {
 }
 
 function Get-Dati {
-    Update-Registro; Update-Storia; Update-Salvataggio; Update-Ritmo; Update-Ram
+    Update-Registro; Update-Storia; Update-Salvataggio; Update-Ritmo; Update-Ram; Update-Sensori
     $adesso = Get-Date
     $filePid = Join-Path $cartellaLog "$Nome.pid"
     $script:lanciatore = 0
@@ -434,6 +448,10 @@ function Get-Dati {
     # Meno di 0,5 GB liberi: e' successo in un campione su mille fra il 19 e il 22/12.
     if ($d.ramLibera -lt 0.5) { $d.avviso += "RAM quasi finita ($(Format-Numero $d.ramLibera 1) GB): l'addestramento rallenta" }
     if ($d.disco -lt 5) { $d.avviso += "disco quasi pieno ($(Format-Numero $d.disco 1) GB)" }
+    # In corsa ne usa 22-27; a coperchio chiuso, o troppo caldo, Windows lo tiene a 10.
+    if ($d.stato.viva -and $d.addestra -and $memoria.watt -and $memoria.watt -lt 13) {
+        $d.avviso += "processore limitato a $(Format-Numero $memoria.watt 0) W: coperchio chiuso o troppo caldo"
+    }
     if ($recenti -ge 3) { $d.avviso += "$recenti cadute nell'ultima ora" }
     if ($d.processo -and -not $d.sorveglianza) { $d.avviso += 'sorveglianza spenta: un blocco non verrebbe riavviato' }
     return $d
@@ -509,8 +527,8 @@ function Join-Affiancati($primo, $secondo) {
 # --- Riquadri -------------------------------------------------------------------------------------
 function Get-RigheAvanzamento($d, [int]$larghezza) {
     if (-not $d.epoca) { return "in attesa del primo avanzamento dell'addestramento" }
-    # Sotto i 70 caratteri niente colonna di destra: l'ora di fine prende il posto del dettaglio.
-    $destra = if ($larghezza -ge 96) { 36 } elseif ($larghezza -ge 70) { 28 } else { 0 }
+    # Sotto gli 80 caratteri niente colonna di destra: l'ora di fine prende il posto del dettaglio.
+    $destra = if ($larghezza -ge 80) { 36 } else { 0 }
     $lunga = [math]::Max(4, $larghezza - 18 - $destra)
     # La barra dell'epoca ha due tratti, addestramento e validazione, lunghi quanto il tempo che prendono.
     $primo = [int][math]::Round(($lunga - 1) * $d.quotaAddestramento)
@@ -518,6 +536,7 @@ function Get-RigheAvanzamento($d, [int]$larghezza) {
         (Format-Barra (($d.parteEpoca - $d.quotaAddestramento) / (1 - $d.quotaAddestramento)) ($lunga - 1 - $primo))
     $passo = '{0} di {1}' -f (Format-Numero $d.fatti 0), (Format-Numero $d.totale 0)
     $fase = if ($d.addestra) { "addestramento, passo $passo; poi la validazione" } else { "validazione, lotto $passo; addestramento finito" }
+    if ($lunga -lt 46) { $fase = $fase.Split(';')[0] }
     $fineEpoca = ''; $fineCorsa = ''; $restoEpoca = ''; $restoCorsa = ''
     if ($d.fineEpoca) {
         $fineEpoca = 'fine fra le {0} e le {1}' -f (Format-Orario $d.fineEpoca[0]), (Format-Orario $d.fineEpoca[1])
@@ -548,6 +567,33 @@ function Format-Variazione($nuovo, $vecchio) {
     return $testo
 }
 
+function Add-Ingrandimento($linea, [double[]]$valori, [int]$larghezza) {
+    # La discesa iniziale schiaccia le ultime epoche: si ridisegnano ingrandite nell'angolo in alto a
+    # destra, ma solo dove la curva lascia libero lo spazio.
+    $quante = 10
+    $largo = [int][math]::Floor($larghezza * 0.44)
+    if ($valori.Count -lt 2 * $quante -or $largo -lt 20) { return $linea }
+    $da = $larghezza - $largo
+    $nude = @($linea | ForEach-Object { $_ -replace $ansi, '' })
+    $libere = 0
+    while ($libere -lt $nude.Count -and -not $nude[$libere].Substring($da - 1).Trim()) { $libere++ }
+    # Una riga di titolo, almeno tre di curva e una vuota che la stacca da quella sotto.
+    $alto = [math]::Min(7, $libere - 2)
+    if ($alto -lt 3) { return $linea }
+    $ultimi = [double[]]@($valori | Select-Object -Last $quante)
+    $estremi = $ultimi | Measure-Object -Minimum -Maximum
+    $dettaglio = @(New-Linea $ultimi ($largo - 6) $alto)
+    for ($r = 0; $r -lt $nude.Count; $r++) {
+        if ($r -gt $alto) { $linea[$r]; continue }
+        $sinistra = $nude[$r].Substring(0, $da).Replace($segno.taglio, "$fine$($tinte.tenue)$($segno.taglio)$fine$($tinte.dato)")
+        $destra = if ($r -eq 0) { Format-Tinta 'tenue' "      ultime $quante epoche" } else {
+            $scala = if ($r -eq 1) { Format-Numero $estremi.Maximum 2 } elseif ($r -eq $alto) { Format-Numero $estremi.Minimum 2 } else { '' }
+            (Format-Tinta 'tenue' ('{0,4}  ' -f $scala)) + $dettaglio[$r - 1]
+        }
+        $tinte.dato + $sinistra + $fine + $destra
+    }
+}
+
 function Get-RigheErrori([int]$larghezza, [int]$altezza) {
     $storia = $memoria.storia
     if (-not $storia.Count) { return 'le misure arrivano alla fine della prima epoca' }
@@ -555,6 +601,11 @@ function Get-RigheErrori([int]$larghezza, [int]$altezza) {
     $tabella = New-Object System.Collections.Generic.List[string]
     $testa = '{0,-19}{1,14}' -f '', 'ultima'
     if ($penultima) { $testa += '{0,11}{1,11}' -f "dalla $($penultima.numero)", "dalla $($storia[0].numero)" }
+    # Nello spazio a destra delle colonne, l'andamento recente di ogni misura.
+    $recenti = @($storia | Select-Object -Last 10)
+    $traccia = [math]::Min(20, $larghezza - 57)
+    if ($recenti.Count -lt 3 -or $traccia -lt 5) { $traccia = 0 }
+    if ($traccia) { $testa += '  ' + $(if ($traccia -ge 9) { "ultime $($recenti.Count)" } else { "ult. $($recenti.Count)" }) }
     $tabella.Add((Format-Tinta 'tenue' $testa))
     foreach ($misura in $misure) {
         $valore = $ultima.valori[$misura.chiave]
@@ -564,10 +615,12 @@ function Get-RigheErrori([int]$larghezza, [int]$altezza) {
             $riga += (Format-Variazione $valore $penultima.valori[$misura.chiave]) +
                 (Format-Variazione $valore $storia[0].valori[$misura.chiave])
         }
+        $serie = @($recenti | ForEach-Object { $_.valori[$misura.chiave] } | Where-Object { $null -ne $_ })
+        if ($traccia -and $serie.Count -gt 2) { $riga += '  ' + (New-Linea ([double[]]$serie) $traccia 1) }
         $tabella.Add($riga)
     }
     # Il grafico prende le righe che restano: senza almeno tre non si leggerebbe.
-    $alto = [math]::Min(14, $altezza - $tabella.Count - 1)
+    $alto = [math]::Min(22, $altezza - $tabella.Count - 1)
     $viste = @($storia | Where-Object { $null -ne $_.valori.t2m_mae_celsius } | Select-Object -Last $pazienza)
     if ($alto -ge 3 -and $viste.Count -gt 1) {
         $valori = [double[]]@($viste | ForEach-Object { $_.valori.t2m_mae_celsius })
@@ -575,6 +628,7 @@ function Get-RigheErrori([int]$larghezza, [int]$altezza) {
         for ($i = 1; $i -lt $viste.Count; $i++) { if ($viste[$i].corsa -ne $viste[$i - 1].corsa) { $taglio = $i - 0.5 } }
         $estremi = $valori | Measure-Object -Minimum -Maximum
         $linea = @(New-Linea $valori ($larghezza - 6) $alto $taglio)
+        $linea = @(Add-Ingrandimento $linea $valori ($larghezza - 6))
         for ($r = 0; $r -lt $alto; $r++) {
             $scala = if ($r -eq 0) { Format-Numero $estremi.Maximum 2 } elseif ($r -eq $alto - 1) { Format-Numero $estremi.Minimum 2 } else { '' }
             (Format-Tinta 'tenue' ('{0,4}  ' -f $scala)) + $linea[$r]
@@ -586,7 +640,7 @@ function Get-RigheErrori([int]$larghezza, [int]$altezza) {
     $tabella
 }
 
-function Get-RigheEpoche($d, [int]$altezza) {
+function Get-RigheEpoche($d, [int]$altezza, [int]$larghezza = 0) {
     $storia = $memoria.storia
     $righe = New-Object System.Collections.Generic.List[string]
     if ($storia.Count) {
@@ -598,7 +652,12 @@ function Get-RigheEpoche($d, [int]$altezza) {
         else { "$($segno.rombo) L'ultima, la $($ultima.numero), e' la migliore finora" }
         $righe.Add((Format-Tinta 'forte' (ConvertTo-Accenti $verdetto)))
     }
-    $righe.Add((Format-Tinta 'tenue' ('{0,5}{1,9}{2,10}{3,12}{4,11}' -f 'epoca', 'loss', 'val loss', 'differenza', "temp. $($segno.gradi)")))
+    # Se c'e' posto, anche vento e nuvole (47 caratteri di base, 3 per il rombo).
+    $altre = @(if ($larghezza -ge 61) { @{ titolo = 'vento m/s'; largo = 11; misura = $misure[2] } }
+        if ($larghezza -ge 70) { @{ titolo = 'nuvole'; largo = 9; misura = $misure[3] } })
+    $testa = '{0,5}{1,9}{2,10}{3,12}{4,11}' -f 'epoca', 'loss', 'val loss', 'differenza', "temp. $($segno.gradi)"
+    foreach ($colonna in $altre) { $testa += $colonna.titolo.PadLeft($colonna.largo) }
+    $righe.Add((Format-Tinta 'tenue' $testa))
     $parziale = $memoria.lossParziale
     if ($d.epoca -and (-not $storia.Count -or $d.epoca -gt $storia[-1].numero)) {
         $corso = if ($parziale -and $parziale.epoca -eq $d.epoca) {
@@ -616,6 +675,10 @@ function Get-RigheEpoche($d, [int]$altezza) {
         $riga = '{0,5}{1,9}{2,10}' -f $epoca.numero, (Format-Numero $epoca.loss 3), (Format-Numero $epoca.val 3)
         $riga += if ($peggiora) { Format-Tinta 'attenzione' ('{0,12}' -f "$($segno.su) $differenza") } else { '{0,12}' -f $differenza }
         $riga += '{0,11}' -f $gradi
+        foreach ($colonna in $altre) {
+            $valore = $epoca.valori[$colonna.misura.chiave]
+            $riga += $(if ($null -ne $valore) { Format-Numero $valore $colonna.misura.decimali } else { '' }).PadLeft($colonna.largo)
+        }
         if ($epoca.numero -eq $memoria.migliore) { $riga += '  ' + (Format-Tinta 'dato' $segno.rombo) }
         $righe.Add($riga)
         if ($prima -and -not $confrontabile -and $righe.Count -lt $altezza) {
@@ -648,11 +711,15 @@ function Get-RigheComputer($d, [int]$larghezza) {
         $linea = New-Linea $minimi $traccia 1
     }
     Join-Estremi (Format-Tinta $(if ($d.ramLibera -lt 0.5) { 'attenzione' } else { 'forte' }) "RAM libera $(Format-Numero $d.ramLibera 1) su $(Format-Numero $d.ramTotale 1) GB") $linea $larghezza
-    Format-Tinta $(if ($d.disco -lt 5) { 'attenzione' } else { 'normale' }) "disco libero $(Format-Numero $d.disco 0) GB"
+    $disco = Format-Tinta $(if ($d.disco -lt 5) { 'attenzione' } else { 'normale' }) "disco libero $(Format-Numero $d.disco 1) GB"
     if ($memoria.gpu) {
         $tetto = if ($memoria.tettoGpu) { " su $(Format-Numero $memoria.tettoGpu 1)" } else { '' }
-        "memoria GPU $(Format-Numero $memoria.gpu 1)$tetto GB"
+        $disco += ", GPU $(Format-Numero $memoria.gpu 1)$tetto"
     }
+    $disco
+    $sensori = @(if ($memoria.watt) { "$(Format-Numero $memoria.watt 0) W" }
+        if ($memoria.gradi) { "$(Format-Numero $memoria.gradi 0) $($segno.gradi)" })
+    if ($sensori.Count) { "processore $($sensori -join ', ')" }
 }
 
 function Get-RigheSicurezza($d) {
@@ -680,20 +747,20 @@ function Get-Cruscotto($d, [int]$colonne, [int]$altezza, [string]$errore = '') {
     $schermo = New-Object System.Collections.Generic.List[string]
     $stato = (Format-Tinta $d.stato.tinta " $($d.stato.simbolo) $($d.stato.parola) ") + ' ' + (ConvertTo-Accenti $d.stato.dettaglio)
     $schermo.Add((Join-Estremi $stato (Format-Tinta 'tenue' "A27  $($d.adesso.ToString('ddd d MMM, H:mm', $italiano)) ") $larghezza))
-    # La riga degli avvisi resta vuota finche' non c'e' nulla da segnalare.
-    $schermo.Add($(if ($d.avviso.Count) { ' ' + (Format-Tinta 'attenzione' "$($segno.su) $(ConvertTo-Accenti ($d.avviso -join '; '))") } else { '' }))
+    # La riga degli avvisi c'e' solo quando serve: altrimenti il posto va al grafico e alle epoche.
+    if ($d.avviso.Count) { $schermo.Add(' ' + (Format-Tinta 'attenzione' "$($segno.su) $(ConvertTo-Accenti ($d.avviso -join '; '))")) }
     foreach ($riga in New-Riquadro 'Avanzamento' '' @(Get-RigheAvanzamento $d ($larghezza - 4)) $larghezza 4) { $schermo.Add($riga) }
     $libere = $altezza - $schermo.Count - 1
     $basso = ConvertTo-Accenti "piu' basso e' meglio"
     if ($larghezza -ge 118 -and $libere -ge 15) {
         $sinistra = [int][math]::Floor($larghezza * 0.52); $destra = $larghezza - $sinistra - 1
-        # Oltre le righe utili (grafico da 14 o tutte le epoche) lo spazio resta vuoto in fondo.
-        $interne = [math]::Min($libere - 7, [math]::Max($misure.Count + 16, $memoria.storia.Count + 4))
+        # Oltre le righe utili (grafico da 22 o tutte le epoche) lo spazio resta vuoto in fondo.
+        $interne = [math]::Min($libere - 7, [math]::Max($misure.Count + 24, $memoria.storia.Count + 4))
         # Grafico e tabelle cambiano solo a ogni salvataggio: si ridisegnano allora, non a ogni giro.
         $chiave = "$($memoria.firmaStoria)$($memoria.firmaParziale)$($d.epoca);${larghezza}x$interne"
         if ($memoria.chiaveCentro -ne $chiave) {
             $errori = @(New-Riquadro 'Errore in validazione' $basso @(Get-RigheErrori ($sinistra - 4) $interne) $sinistra $interne)
-            $epoche = @(New-Riquadro 'Epoche' '' @(Get-RigheEpoche $d $interne) $destra $interne)
+            $epoche = @(New-Riquadro 'Epoche' '' @(Get-RigheEpoche $d $interne ($destra - 4)) $destra $interne)
             $memoria.centro = @(Join-Affiancati $errori $epoche); $memoria.chiaveCentro = $chiave
         }
         foreach ($riga in $memoria.centro) { $schermo.Add($riga) }
@@ -709,7 +776,7 @@ function Get-Cruscotto($d, [int]$colonne, [int]$altezza, [string]$errore = '') {
         $perEpoche = $libere - 3 - $(if ($conErrori) { $errori.Count + 2 } else { 0 })
         if ($perEpoche -ge 3) {
             $interne = [math]::Min($perEpoche, $memoria.storia.Count + 4)
-            foreach ($riga in New-Riquadro 'Epoche' '' @(Get-RigheEpoche $d $interne) $larghezza $interne) { $schermo.Add($riga) }
+            foreach ($riga in New-Riquadro 'Epoche' '' @(Get-RigheEpoche $d $interne ($larghezza - 4)) $larghezza $interne) { $schermo.Add($riga) }
         }
         if ($conErrori) { foreach ($riga in New-Riquadro 'Errore in validazione' $basso $errori $larghezza $errori.Count) { $schermo.Add($riga) } }
         $ritmo = if ($d.ritmo) { "$(Format-Numero $d.ritmo.tipico 1) s a passo, " } else { '' }

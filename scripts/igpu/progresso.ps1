@@ -653,7 +653,7 @@ function Get-RigheEpoche($d, [int]$altezza, [int]$larghezza = 0) {
     # Se c'e' posto, anche vento e nuvole (47 caratteri di base, 3 per il rombo).
     $altre = @(if ($larghezza -ge 61) { @{ titolo = 'vento m/s'; largo = 11; misura = $misure[2] } }
         if ($larghezza -ge 70) { @{ titolo = 'nuvole'; largo = 9; misura = $misure[3] } })
-    $testa = '{0,5}{1,9}{2,10}{3,12}{4,11}' -f 'epoca', 'loss', 'val loss', 'differenza', "temp. $($segno.gradi)"
+    $testa = '{0,5}{1,9}{2,10}{3,12}{4,11}' -f 'epoca', 'loss', 'val loss', 'differenza', "val$($segno.meno)loss"
     foreach ($colonna in $altre) { $testa += $colonna.titolo.PadLeft($colonna.largo) }
     $righe.Add((Format-Tinta 'tenue' $testa))
     $parziale = $memoria.lossParziale
@@ -669,10 +669,11 @@ function Get-RigheEpoche($d, [int]$altezza, [int]$larghezza = 0) {
         $confrontabile = $prima -and $prima.corsa -eq $epoca.corsa
         $differenza = if ($confrontabile) { Format-Segno ($epoca.val - $prima.val) 3 } else { '-' }
         $peggiora = $confrontabile -and [math]::Round($epoca.val - $prima.val, 3) -gt 0
-        $gradi = if ($null -ne $epoca.valori.t2m_mae_celsius) { Format-Numero $epoca.valori.t2m_mae_celsius 3 } else { '' }
+        # Se cresce di epoca in epoca mentre la loss scende, la rete sta imparando a memoria.
+        $distacco = Format-Segno ($epoca.val - $epoca.loss) 3
         $riga = '{0,5}{1,9}{2,10}' -f $epoca.numero, (Format-Numero $epoca.loss 3), (Format-Numero $epoca.val 3)
         $riga += if ($peggiora) { Format-Tinta 'attenzione' ('{0,12}' -f "$($segno.su) $differenza") } else { '{0,12}' -f $differenza }
-        $riga += '{0,11}' -f $gradi
+        $riga += '{0,11}' -f $distacco
         foreach ($colonna in $altre) {
             $valore = $epoca.valori[$colonna.misura.chiave]
             $riga += $(if ($null -ne $valore) { Format-Numero $valore $colonna.misura.decimali } else { '' }).PadLeft($colonna.largo)

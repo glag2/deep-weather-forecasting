@@ -20,8 +20,7 @@ against station measurements. The hardest cases, snowfall and mountain weather, 
 
 | | |
 |---|---|
-| **Accuracy** | **42% lower temperature error** and **55% lower rain Brier score** than persistence, on two held-out years evaluated only once |
-| **Against ECMWF IFS** | On par for day-1 temperature at 423 Alpine stations; the operational physical model leads from day 2 |
+| **Measured against ECMWF** | On par with ECMWF's operational IFS model on day 1 at 423 Alpine stations: 1.89 °C vs 1.88 °C temperature error, and 5% lower rain Brier score |
 | **Custom architecture** | ~13.9 M parameters, no pretrained weights: windowed plus compressed global attention shared by three resolutions |
 | **Real-time by design** | Every operational input exists at issue time, with its true delay and gaps reproduced during training |
 | **Uncertainty included** | Spread for temperature, cloud and wind; probabilities for rain and for 1, 10 and 20 mm of snowfall (water equivalent) in 24 h |
@@ -30,33 +29,27 @@ against station measurements. The hardest cases, snowfall and mountain weather, 
 
 ## Results
 
-Temperature error by forecast day on the held-out period, October 2023 to September 2025:
+The benchmark is **IFS, the operational physical model of ECMWF**, one of the world's leading weather
+services. Both models forecast the same 53 days (6 October to 27 November 2026) and are judged
+against the same measurements at 423 stations in the eastern Alps. Lower is better.
 
-![Temperature error by forecast day: WindowGist stays below persistence and climatology on all five days, over the whole domain and over the Dolomites](image/README/risultati_temperatura.png)
+![Error of WindowGist and ECMWF IFS by forecast day: equal on day 1, then IFS is ahead for both temperature and rain](image/README/confronto_ecmwf.png)
 
-Average over days 1-5 on the whole domain (104,661 grid cells), against ERA5; lower is better:
+- **Day 1: on par.** Temperature error is practically the same (+0.3%) and the rain score is 5%
+  better; neither difference is statistically significant.
+- **Days 2-5: IFS is ahead.** Over the five days its temperature error is 13% lower and its rain
+  score is also better. The rain gap is statistically significant, the temperature gap is not yet.
 
-| | WindowGist | Persistence | Climatology |
-|---|---:|---:|---:|
-| Temperature, MAE | **1.27 °C** | 2.17 °C | 2.35 °C |
-| Rain yes/no in 6 h, Brier score | **0.127** | 0.281 | 0.156 |
-| Rain amount, MAE | **1.02 mm** | 1.52 mm | 1.28 mm |
-| Cloud cover, MAE | **23.2 points** | 30.3 points | 26.7 points |
+IFS runs on a supercomputer; WindowGist is trained and run on a laptop. These figures come from the
+November 2026 model (10.6 M parameters, regional grid only). The network shown above adds the global
+grid, to see the weather coming from outside the domain, and is **currently training**.
 
-- **Snow in the Dolomites:** forecasts of at least 1 mm of fresh snow (water equivalent) in 24 h
-  beat climatology for four days, with a Brier skill score of 0.58 on day 1 and 0.24 on day 3.
-- **1 km detail:** at independent stations that the 1 km analysis does not use, the 1 km output cuts
-  the temperature error by 15% on day 1 and 11% on day 2, compared with the 28 km grid.
+**Next target: AIFS**, ECMWF's own AI model. When training ends, the new network will be compared with
+both IFS and AIFS on the same dates, and the results published here.
 
-These figures come from the November 2026 model (10.6 M parameters, regional grid; the 1 km result
-from its variant with the 1 km input). The network shown above adds the global grid and is
-**currently training**; its results will be published here when the run ends.
+### Known limits
 
-### Where it falls short
-
-- **ECMWF IFS is better beyond day 1** at the stations: over days 1-5 its temperature error is lower
-  on average, though the gap is not statistically significant with only 53 forecasts.
-- **Wind is the weakest variable:** from day 3 it no longer beats climatology.
+- **Wind** is the weakest variable beyond day 2.
 - **Heavy snow is underestimated by the ERA5 training target itself**, compared with local
   snow observations.
 

@@ -1,76 +1,150 @@
-# Deep Weather Forecasting
+# WindowGist: 5-day regional weather forecasting, built from scratch
 
-A compact neural weather model for **regional forecasts in the Alps**, with a focus on the
-weak spots of numerical prediction: **snow** and **mountain terrain**. It forecasts every 6 hours
-for 5 days over the Euro-Atlantic domain at 0.25°, with particular attention to the Dolomites.
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB) ![PyTorch](https://img.shields.io/badge/PyTorch-from%20scratch-EE4C2C) ![License: non-commercial](https://img.shields.io/badge/License-non--commercial-informational)
 
-The research is independent and ongoing. "State of the art" is the goal, not a result already
-shown: the numbers below say where the model stands and where it does not.
+**A probabilistic neural weather model that learns from 24 years of reanalysis, forecasts from
+real-time observations and analyses only, and trains on a laptop's integrated GPU.**
 
-## Examples
+![Animated architecture of WindowGist: three grids of real inputs become tokens, pass through four attention blocks and produce 20 forecast lead times](image/README/architettura.gif)
 
-Mean ERA5 fields of the kind the model is trained on (2022-2025, 12 UTC, 60N-30N, 17W-25E).
-The captions inside the images are in Italian.
+*One network reads three nested grids at once (the globe at 2°, Europe and the North Atlantic at
+0.25°, the eastern Alps at 1 km) plus 1,501 weather stations, and forecasts every 6 hours up to
+5 days ahead. The maps are real data of 12 March 2026; the attention lines are illustrative.*
 
-| 2 m air temperature | Total cloud cover |
-|:---:|:---:|
-| <img src="image/heatmap_t2m_mean_20220101_20251231_12z_lat60N_30N_lon17W_25E.png" width="420" alt="Mean 2 m temperature over Europe and the Mediterranean"> | <img src="image/heatmap_tcc_mean_20220101_20251231_12z_lat60N_30N_lon17W_25E.png" width="420" alt="Mean total cloud cover over Europe and the Mediterranean"> |
+Large AI weather models are trained on data-centre hardware. This project asks how far a compact
+network, with careful data work and honest evaluation, can go on a single consumer machine. It covers
+the whole chain: data ingestion, model design, training, real-time operation and verification
+against station measurements. The hardest cases, snowfall and mountain weather, are the focus.
 
-A sample ERA5 field (2 m temperature, 1 December 2023):
+## Highlights
 
-<img src="image/README/1730719737389.png" width="360" alt="ERA5 2 m temperature field over Europe, North Africa and the Middle East">
-
-## What it does
-
-- **Model:** `window_gist` (WindowGist), about 10.6 million parameters, with global attention over
-  the domain so that a forecast at day 3 can use information thousands of kilometres away.
-- **Outputs:** temperature, rain, snow (with the probability of fresh snow of at least
-  1, 10 and 20 mm in 24 h), cloud cover and wind. Probabilistic heads, so each forecast says
-  how sure it is.
-- **Training:** 24 years of ERA5 with rolling-origin validation (no fold mixes future and past).
-- **Operation:** at forecast time it receives **only data that exists in real time**: ECMWF IFS
-  analyses (bias-corrected towards the ERA5 climate), NASA IMERG rain, Meteosat clouds,
-  satellite snow and about 1,500 weather stations.
-
-## Results so far
-
-| Check | Outcome |
+| | |
 |---|---|
-| Reserved period (Oct 2023 - Sep 2025), against persistence | temperature error **-42%**, rain Brier score **-55%**; snow beats persistence for three days |
-| Against ECMWF IFS at 423 stations in the eastern Alps | on par on day 1, **IFS ahead afterwards** |
-| Prospective verification (daily forecasts judged on later observations) | running until 30 April 2027 |
+| **Accuracy** | **42% lower temperature error** and **55% lower rain Brier score** than persistence, on two held-out years evaluated only once |
+| **Against ECMWF IFS** | On par for day-1 temperature at 423 Alpine stations; the operational physical model leads from day 2 |
+| **Custom architecture** | ~13.9 M parameters, no pretrained weights: windowed plus compressed global attention shared by three resolutions |
+| **Real-time by design** | Every operational input exists at issue time, with its true delay and gaps reproduced during training |
+| **Uncertainty included** | Spread for temperature, cloud and wind; probabilities for rain and for 1, 10 and 20 mm of snowfall (water equivalent) in 24 h |
+| **Runs on a laptop** | Full training within a 4.8 GiB GPU memory cap, with mid-epoch checkpoints to resume after a crash |
+| **Tested** | 2,000+ test functions, including property-based tests of the data pipeline |
 
-Limits that matter: the model does not assimilate observations the way operational systems do;
-the grid is about 25 km while a station measures a point; and a comparison with commercial
-weather services has not been measured, so none is claimed.
+## Results
 
-## Quick start
+Temperature error by forecast day on the held-out period, October 2023 to September 2025:
 
-Python 3.12, [`uv`](https://docs.astral.sh/uv/), a free Copernicus CDS account, no GPU needed.
+![Temperature error by forecast day: WindowGist stays below persistence and climatology on all five days, over the whole domain and over the Dolomites](image/README/risultati_temperatura.png)
 
-```bash
-uv sync --extra notebooks
-uv run python scripts/check_cds_access.py     # token, licences, last available ERA5 date
-uv run python scripts/download_era5.py        # resumable
-uv run python scripts/ingest_era5.py
-uv run python scripts/train_model.py --fold 0
-uv run python scripts/evaluate_model.py --fold 0 --split test
-uv run python scripts/predict_forecast.py --fold 0
+Average over days 1-5 on the whole domain (104,661 grid cells), against ERA5; lower is better:
+
+| | WindowGist | Persistence | Climatology |
+|---|---:|---:|---:|
+| Temperature, MAE | **1.27 °C** | 2.17 °C | 2.35 °C |
+| Rain yes/no in 6 h, Brier score | **0.127** | 0.281 | 0.156 |
+| Rain amount, MAE | **1.02 mm** | 1.52 mm | 1.28 mm |
+| Cloud cover, MAE | **23.2 points** | 30.3 points | 26.7 points |
+
+- **Snow in the Dolomites:** forecasts of at least 1 mm of fresh snow (water equivalent) in 24 h
+  beat climatology for four days, with a Brier skill score of 0.58 on day 1 and 0.24 on day 3.
+- **1 km detail:** at independent stations that the 1 km analysis does not use, the 1 km output cuts
+  the temperature error by 15% on day 1 and 11% on day 2, compared with the 28 km grid.
+
+These figures come from the November 2026 model (10.6 M parameters, regional grid; the 1 km result
+from its variant with the 1 km input). The network shown above adds the global grid and is
+**currently training**; its results will be published here when the run ends.
+
+### Where it falls short
+
+- **ECMWF IFS is better beyond day 1** at the stations: over days 1-5 its temperature error is lower
+  on average, though the gap is not statistically significant with only 53 forecasts.
+- **Wind is the weakest variable:** from day 3 it no longer beats climatology.
+- **Heavy snow is underestimated by the ERA5 training target itself**, compared with local
+  snow observations.
+
+## How it works
+
+1. **Tokens.** A temporal mixer blends 21 past times, then every grid is cut into 4 × 4 patches of
+   256 channels. Stations enter as points, at their exact position and elevation, by cross-attention.
+2. **Attention at two scales.** Each of the four blocks looks closely through a shifted 8 × 8 window,
+   then globally through compressed keys and values. Dense attention would be too expensive;
+   convolutions alone would not reach the weather systems that matter days ahead.
+3. **Physically sensible outputs.** Snow is a fraction of precipitation, so it can never exceed it.
+   Rain separates *will it rain* from *how much*. Temperature, cloud and wind are learned as changes
+   from the same hour of the last input day.
+
+Design rationale: [docs/window_gist_architettura.md](docs/window_gist_architettura.md).
+
+## The data
+
+![Real input layers stacked one by one: terrain, ERA5, ECMWF analysis, satellite rain, clouds, snow, stations and the 1 km analysis](image/README/dati_strati.gif)
+
+Eight public sources with different grids, formats and delays become one aligned dataset: 760 channels
+on the regional grid and 35,120 training windows from 2002 to January 2026. ERA5 is the training
+history and target. In operation the model receives ECMWF analyses, satellite rain, clouds and snow,
+stations and a 1 km Alpine analysis. **Forecasts from other models are never used as inputs**, so
+ECMWF stays a fair benchmark.
+
+![The three nested grids: global at 2 degrees, regional at 0.25 degrees with the stations, Alpine at 1 km](image/README/dati_griglie.png)
+
+<details>
+<summary><b>More on the data: coverage, delays, forecast window and channels</b></summary>
+
+![Time coverage and real-time delay of each source, with the training, validation and test split](image/README/dati_fonti.png)
+
+![Input times per source and output lead times of one forecast](image/README/dati_finestra.png)
+
+![Input channels by group and by grid](image/README/dati_canali.png)
+
+</details>
+
+## Engineering and method
+
+- **Leak-free evaluation.** Splits are strictly chronological, and the two held-out years were opened
+  once, after the recipe was frozen.
+- **Statistics that respect the weather.** Comparisons are paired and use block-jackknife confidence
+  intervals, because errors on nearby days are correlated. Rejected experiments are documented too.
+- **Reproducible runs.** Each checkpoint records a fingerprint of its configuration and data.
+- **Training performance.** Moving from CPU to the integrated GPU made training about 11 times faster;
+  batching the Muon optimizer's orthogonalization cut that stage from 3.1 s to 0.035 s per step.
+- **Real operation.** A supervised pipeline collected live data and issued daily forecasts during a
+  real-time trial in November and December 2026.
+
+**Stack:** Python, PyTorch (Intel XPU), xarray, Zarr, Dask, Polars, Pydantic, pytest, Hypothesis, uv.
+
+## Getting started
+
+Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
+
+```powershell
+git clone https://github.com/glag2/deep-weather-forecasting.git
+cd deep-weather-forecasting
+uv sync
+uv run pytest -q tests
 ```
 
-Credentials are read from `CDSAPI_URL` and `CDSAPI_KEY` (environment or an uncommitted `.env`).
-Tests: `uv run pytest tests -q`; lint: `uv run ruff check src tests scripts`.
+Training also needs the datasets, which are not in the repository because of their size, and free
+Copernicus CDS and NASA Earthdata accounts, with credentials in an uncommitted `.env` file:
 
-## Documentation
+```powershell
+uv run python scripts/train_model.py --config configs/h_6h_5g_grezzi_globale.yaml --fold 94 --device xpu
+```
 
-Most of the detailed documentation is in Italian.
+## Find your way around
 
-- [`docs/WINDOWGIST.md`](docs/WINDOWGIST.md): the current model recipe, inputs, training and results.
-- [`docs/OPERATIVITA.md`](docs/OPERATIVITA.md): real-time operation and data sources.
-- [`docs/SCRIPT.md`](docs/SCRIPT.md): every script, by purpose.
-- [`docs/presentazione/`](docs/presentazione/README.md): slide deck in English.
-- [`agent/todo.md`](agent/todo.md): current plan and decisions.
+| Path | Contents |
+|---|---|
+| [src/dwf/](src/dwf/) | the package; the network is in [models/window_gist/](src/dwf/models/window_gist/) |
+| [scripts/](scripts/) | download, training, evaluation and operation, indexed in [docs/SCRIPT.md](docs/SCRIPT.md) |
+| [configs/](configs/) | one YAML file per experiment |
+| [docs/WINDOWGIST.md](docs/WINDOWGIST.md) | full model recipe and results |
+| [docs/OPERATIVITA.md](docs/OPERATIVITA.md) | real-time operation, data sources and licences |
+| [docs/STORIA_DEL_PROGETTO.md](docs/STORIA_DEL_PROGETTO.md) | project history, decisions and lessons learned |
+| [agent/research/](agent/research/) | dated reports of experiments, including the rejected ones |
+
+The detailed documentation is in Italian.
 
 ## Licence
 
-See [LICENSE](LICENSE). ERA5 data is subject to the Copernicus licence.
+Code: free for non-commercial use, under the terms in [LICENSE](LICENSE). Data: ERA5 under the Copernicus licence; ECMWF open data and
+GeoSphere Austria INCA under CC BY 4.0; IMERG and satellite snow from NASA; stations from ARPAV,
+GeoSphere Austria, MeteoSwiss, DWD and the Province of Bolzano. Details in
+[docs/OPERATIVITA.md](docs/OPERATIVITA.md).

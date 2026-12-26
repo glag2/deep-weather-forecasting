@@ -26,7 +26,7 @@ against station measurements. The hardest cases, snowfall and mountain weather, 
 | **Real-time by design** | Every operational input exists at issue time, with its true delay and gaps reproduced during training |
 | **Uncertainty included** | Spread for temperature, cloud and wind; probabilities for rain and for 1, 10 and 20 mm of snowfall (water equivalent) in 24 h |
 | **Runs on a laptop** | Full training within a 4.8 GiB GPU memory cap, with mid-epoch checkpoints to resume after a crash |
-| **Tested** | 2,000+ test functions, including property-based tests of the data pipeline |
+| **Tested** | 1,800+ test functions covering data, model, training and operation |
 
 ## Results
 
@@ -108,7 +108,7 @@ ECMWF stays a fair benchmark.
 - **Real operation.** A supervised pipeline collected live data and issued daily forecasts during a
   real-time trial in November and December 2026.
 
-**Stack:** Python, PyTorch (Intel XPU), xarray, Zarr, Dask, Polars, Pydantic, pytest, Hypothesis, uv.
+**Stack:** Python, PyTorch (Intel XPU), xarray, Zarr, Dask, Polars, Pydantic, pytest, uv.
 
 ## Getting started
 

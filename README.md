@@ -5,11 +5,12 @@
 **A probabilistic neural weather model that learns from 24 years of reanalysis, forecasts from
 real-time observations and analyses only, and trains on a laptop's integrated GPU.**
 
-![Animated architecture of WindowGist: three grids of real inputs become tokens, pass through four attention blocks and produce 20 forecast lead times](image/README/architettura.gif)
+![One real training step, layer by layer: on the left every layer with its operation, tensor shapes and weights; on the right the three input grids, the attention weights, the outputs, the loss and the gradients](image/README/architettura.gif)
 
-*One network reads three nested grids at once (the globe at 2°, Europe and the North Atlantic at
-0.25°, the eastern Alps at 1 km) plus 1,501 weather stations, and forecasts every 6 hours up to
-5 days ahead. The maps are real data of 12 March 2026; the attention lines are illustrative.*
+*One real training step of the network now in training (13.9 M weights), operation by operation: the
+inputs on three nested grids and 1,501 weather stations, the four shared transformer blocks, the
+forecasts, the loss, the gradients and the update. Every map, weight and curve is computed by the
+model, not drawn.*
 
 Large AI weather models are trained on data-centre hardware. This project asks how far a compact
 network, with careful data work and honest evaluation, can go on a single consumer machine. It covers

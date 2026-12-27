@@ -116,7 +116,7 @@ Diapositive in inglese, GIF con dati reali e note del relatore: elenco delle fig
 proprio script, regole del contenuto e comandi per ricostruire tutto in
 [presentazione/README.md](presentazione/README.md). In breve: un script per figura
 (`gif_titolo.py`, `gif_problema.py`, `diagramma_idea.py`, `gif_dati.py`, `gif_verifica.py`,
-`traccia_rete.py` + `gif_architettura.py`, `grafico_addestramento.py` + `gif_addestramento.py`,
+`traccia_rete.py` + `gif_architettura.py`, `traccia_tre_griglie.py` + `gif_passo_tecnico.py` (GIF del README), `grafico_addestramento.py` + `gif_addestramento.py`,
 `grafici_risultati.py`, `retroprevisioni.py` + `confronto_ifs.py`, `gif_innesto.py`,
 `grafico_traiettorie.py`), stile comune
 in `grafica.py`, testi in `contenuti.py` e `note_relatore.py`, poi `costruisci_presentazione.py`

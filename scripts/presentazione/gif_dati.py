@@ -1,13 +1,13 @@
-"""GIF dei dati: gli strati reali che WindowGist riceve, impilati sulla stessa geografia e poi fusi.
+"""GIF dei dati: gli strati reali che WindowGist riceve, impilati sulla stessa geografia.
 
 Un istante reale (predefinito 12/03/2026 00 UTC, validazione del fold 94) sulle Alpi: rilievo e
 campi statici ERA5, temperatura a 2 m di ERA5 (solo addestramento, in grigio) e dell'analisi IFS
 (tempo reale, `era5_slots_ifs_oper_quota.zarr`), pioggia osservata NASA IMERG Late a 6 ore,
-frazione nuvolosa Meteosat, neve da satellite MODIS/VIIRS del giorno e le 1.470 stazioni (qui
+frazione nuvolosa Meteosat, neve da satellite MODIS/VIIRS del giorno e le 1.501 stazioni (qui
 quelle del riquadro). L'ultimo strato e' INCA: la temperatura a 2 m di
 INCA-v1 a 1 km (`inca_pdi_6h.zarr`) sul suo riquadro attorno a PDI, col rilievo INCA in ombra.
-Gli strati cadono uno sull'altro; i sei della griglia da 28 km si fondono nell'ingresso a griglia
-(687 canali, docs/WINDOWGIST.md sezione 0), stazioni e INCA restano ingressi a parte. Accanto a
+Gli strati cadono uno sull'altro e restano separati, come i canali nella rete; una graffa unisce i
+sei della griglia da 28 km (760 canali), stazioni e INCA sono ingressi a parte. Accanto a
 ogni strato in tempo reale il ritardo misurato (docs/OPERATIVITA.md, sezione 3); INCA e la neve da
 satellite non ne hanno uno misurato (~1 giorno era di Suomi NPP, fermo dal 02/11/2026; NOAA-20, in
 esercizio, non e' misurato). Le scritte sono ferme dal primo fotogramma: si muovono solo fogli,
@@ -46,7 +46,6 @@ from grafica import (
     TERRA,
     TESTO,
     TESTO_TENUE,
-    PDI,
     campi_statici,
     figura_cm,
     griglia,
@@ -77,11 +76,9 @@ GRIGI_ERA5 = LinearSegmentedColormap.from_list(
     "grigi_era5", [TESTO_TENUE, GRIGIO_MEDIO, GRIGIO_CHIARO, PANNELLO_SCURO]
 )
 FOTOGRAMMI_CADUTA = 12
-FOTOGRAMMI_FUSIONE = 22
 DURATA_MS = 80
 PAUSA_STRATO_MS = 1300
-FERMO_PILA_MS = 3000
-FERMO_FUSIONE_MS = 4000
+FERMO_PILA_MS = 5000
 
 
 def riquadro(latitudini: np.ndarray, longitudini: np.ndarray) -> tuple[slice, slice]:
@@ -173,7 +170,7 @@ def disegna_strato(dati: dict[str, object], tipo: str) -> np.ndarray:
         MARE(np.full_like(terra, 0.5 + 0.5 * scurisci))[..., :3] * (1 - terra[..., None])
         + np.array(TERRA(scurisci)[:3]) * terra[..., None]
     )
-    if tipo in ("rilievo", "fusione") or scurisci:
+    if tipo == "rilievo" or scurisci:
         luce = ombreggiatura(dati["quota"], 20_000.0)
         valore = np.clip(
             0.12 + 0.6 * np.sqrt(np.clip(dati["quota"], 0, None) / 3200.0) + 0.3 * (luce - 0.5),
@@ -183,9 +180,7 @@ def disegna_strato(dati: dict[str, object], tipo: str) -> np.ndarray:
         valore = scurisci + (1 - scurisci) * valore
         base = base * (1 - terra[..., None]) + TERRA(valore)[..., :3] * terra[..., None]
     asse.imshow(base, extent=estensione, origin="upper", interpolation="bilinear")
-    composito = tipo == "fusione"
-    if tipo in ("era5", "ifs") or composito:
-        # Il composito e' l'ingresso in esercizio: temperatura dell'analisi IFS, non di ERA5.
+    if tipo in ("era5", "ifs"):
         asse.imshow(
             dati["t2m_era5" if tipo == "era5" else "t2m_ifs"],
             cmap=GRIGI_ERA5 if tipo == "era5" else TEMPERATURA,
@@ -194,9 +189,9 @@ def disegna_strato(dati: dict[str, object], tipo: str) -> np.ndarray:
             extent=estensione,
             origin="upper",
             interpolation="bilinear",
-            alpha=0.3 if composito else 0.92,
+            alpha=0.92,
         )
-    if tipo == "pioggia" or composito:
+    if tipo == "pioggia":
         asse.imshow(
             np.clip(dati["pioggia"], 0, 12),
             cmap=PIOGGIA,
@@ -206,7 +201,7 @@ def disegna_strato(dati: dict[str, object], tipo: str) -> np.ndarray:
             origin="upper",
             interpolation="bilinear",
         )
-    if tipo == "nuvole" or composito:
+    if tipo == "nuvole":
         asse.imshow(
             dati["nuvole"],
             cmap=NUVOLE,
@@ -215,15 +210,14 @@ def disegna_strato(dati: dict[str, object], tipo: str) -> np.ndarray:
             extent=estensione,
             origin="upper",
             interpolation="bilinear",
-            alpha=0.55 if composito else 1.0,
+            alpha=1.0,
         )
-    if tipo == "neve" or composito:
+    if tipo == "neve":
         neve = dati["neve"]
-        if not composito:
-            # Dove le nuvole coprono il suolo il satellite non vede la neve: velo scuro.
-            velo = np.zeros((*neve.shape, 4))
-            velo[np.isnan(neve)] = (*to_rgb(OMBRA_NUVOLE), 0.35)
-            asse.imshow(velo, extent=estensione, origin="upper", interpolation="nearest")
+        # Dove le nuvole coprono il suolo il satellite non vede la neve: velo scuro.
+        velo = np.zeros((*neve.shape, 4))
+        velo[np.isnan(neve)] = (*to_rgb(OMBRA_NUVOLE), 0.35)
+        asse.imshow(velo, extent=estensione, origin="upper", interpolation="nearest")
         asse.imshow(
             np.nan_to_num(neve),
             cmap=NEVE,
@@ -278,7 +272,6 @@ def disegna_strato(dati: dict[str, object], tipo: str) -> np.ndarray:
         )
         asse.add_patch(Polygon(angoli, closed=True, fill=False, edgecolor=ACCENTO, linewidth=1.8))
     asse.contour(lon, lat, terra, levels=[0.5], colors=[COSTA], linewidths=0.6, alpha=0.8)
-    asse.plot(PDI[1], PDI[0], "o", color=ACCENTO, markersize=3.5)
     asse.set_xlim(estensione[0], estensione[1])
     asse.set_ylim(estensione[2], estensione[3])
     asse.set_aspect("auto")
@@ -319,10 +312,9 @@ def main() -> None:
         ),
         ("inca", "INCA \u00b7 GeoSphere Austria", "", "", "own 1-km input"),
     ]
-    # Stazioni e INCA non si fondono con la griglia: sono ingressi a parte.
+    # Stazioni e INCA non stanno nella griglia: sono ingressi a parte.
     indice_stazioni = len(strati) - 2
     fogli = [disegna_strato(dati, tipo) for tipo, *_ in strati]
-    foglio_fuso = disegna_strato(dati, "fusione")
 
     fig = figura_cm(LARGHEZZA_CM, ALTEZZA_CM, dpi=DPI)
     asse = fig.add_axes((0, 0, 1, 1))
@@ -335,7 +327,6 @@ def main() -> None:
     larghezza_foglio, altezza_foglio, inclinazione, origine_x = 7.8, 2.6, 0.85, 0.25
     # I sei fogli della griglia vicini, stazioni e INCA staccati sopra: tre ingressi.
     basi = [0.3 + 0.8 * indice for indice in range(indice_stazioni)] + [5.85, 7.0]
-    base_fusa = basi[2]
     # Riga del nome di ogni strato; la seconda riga sta 0,55 cm sotto.
     righe = [0.7, 1.5, 2.3, 3.1, 3.9, 5.05, 6.78, 8.3]
     x_nomi, y_griglia = 9.9, 5.63
@@ -405,7 +396,7 @@ def main() -> None:
     scritta(
         x_nomi,
         y_griglia,
-        "ONE 28-KM GRID INPUT  \u00b7  687 CHANNELS",
+        "ONE 28-KM GRID INPUT  \u00b7  760 CHANNELS",
         11,
         ACCENTO_SCURO,
         "semibold",
@@ -434,25 +425,7 @@ def main() -> None:
             solid_capstyle="round",
         )
         guide.append(guida)
-    # Il foglio fuso sta sopra i sei della griglia e sotto stazioni e INCA.
-    immagine_fusa = asse.imshow(
-        foglio_fuso,
-        extent=(0, 1, 0, 1),
-        origin="upper",
-        interpolation="bilinear",
-        zorder=1.7 + indice_stazioni,
-        alpha=0.0,
-    )
-    ombra_fusa = Polygon(
-        np.zeros((4, 2)),
-        closed=True,
-        facecolor=TESTO,
-        edgecolor="none",
-        alpha=0.0,
-        zorder=1.65 + indice_stazioni,
-    )
-    asse.add_patch(ombra_fusa)
-    # Segno dello strato che arriva; graffa delle sei righe della griglia durante la fusione.
+    # Segno dello strato che arriva; graffa delle sei righe della griglia a pila completa.
     segno = FancyBboxPatch(
         (x_nomi - 0.27, 0.0),
         0.08,
@@ -474,16 +447,7 @@ def main() -> None:
         solid_capstyle="round",
     )
 
-    def ancora(indice: int, y_foglio: float) -> tuple[float, float]:
-        """Punto del lato destro di un foglio dove arriva la linea dell'etichetta: a meta' della
-        parte che i fogli sopra lasciano vedere."""
-        visibile = altezza_foglio
-        if indice < len(basi) - 1:
-            visibile = min(basi[indice + 1] - basi[indice], altezza_foglio)
-        y = y_foglio + visibile / 2
-        return origine_x + larghezza_foglio + inclinazione * visibile / 2 / altezza_foglio + 0.08, y
-
-    def posiziona(indice: int, y: float, alfa: float, immagine=None) -> None:
+    def posiziona(indice: int, y: float, alfa: float) -> None:
         trasformazione = Affine2D(
             np.array(
                 [
@@ -493,9 +457,8 @@ def main() -> None:
                 ]
             )
         )
-        bersaglio = immagini[indice] if immagine is None else immagine
-        bersaglio.set_transform(trasformazione + asse.transData)
-        bersaglio.set_alpha(alfa)
+        immagini[indice].set_transform(trasformazione + asse.transData)
+        immagini[indice].set_alpha(alfa)
         angoli = np.array(
             [
                 (origine_x, y),
@@ -504,13 +467,18 @@ def main() -> None:
                 (origine_x + inclinazione, y + altezza_foglio),
             ]
         )
-        ombra = ombre[indice] if immagine is None else ombra_fusa
-        ombra.set_xy(angoli + np.array([0.1, -0.12]))
-        ombra.set_alpha(0.1 * alfa)
+        ombre[indice].set_xy(angoli + np.array([0.1, -0.12]))
+        ombre[indice].set_alpha(0.1 * alfa)
 
-    def collega(indice: int, punto: tuple[float, float], alfa: float) -> None:
-        guide[indice].set_data([punto[0], x_nomi - 0.4], [punto[1], righe[indice]])
-        guide[indice].set_alpha(alfa)
+    def collega(indice: int) -> None:
+        """Linea orizzontale dal bordo del foglio gia' posato al nome del suo strato."""
+        salita = righe[indice] - basi[indice]
+        coperto = basi[indice + 1] - basi[indice] if indice + 1 < len(basi) else altezza_foglio
+        if not 0 < salita < coperto:
+            raise SystemExit(f"riga {indice} fuori dalla parte visibile del suo foglio")
+        bordo = origine_x + larghezza_foglio + inclinazione * salita / altezza_foglio
+        guide[indice].set_data([bordo + 0.12, x_nomi - 0.4], [righe[indice]] * 2)
+        guide[indice].set_alpha(1.0)
 
     def evidenzia(corrente: int | None) -> None:
         segno.set_alpha(0.0 if corrente is None else 1.0)
@@ -528,39 +496,16 @@ def main() -> None:
             avanzamento = morbido((passo + 1) / FOTOGRAMMI_CADUTA)
             y = basi[corrente] + (1 - avanzamento) * 3.5
             posiziona(corrente, y, avanzamento)
-            collega(corrente, ancora(corrente, y), avanzamento)
+            if passo == FOTOGRAMMI_CADUTA - 1:
+                collega(corrente)
             fotogrammi.append(immagine_della_figura(fig))
             durate.append(DURATA_MS)
         durate[-1] += PAUSA_STRATO_MS
     evidenzia(None)
+    graffa.set_alpha(1.0)
     inizio_pila = len(fotogrammi)
     fotogrammi.append(immagine_della_figura(fig))
     durate.append(FERMO_PILA_MS)
-    x_fusa = origine_x + larghezza_foglio + inclinazione / 2 + 0.08
-    y_fusa = base_fusa + altezza_foglio / 2
-    for indice in range(indice_stazioni):
-        guide[indice].set_color(ACCENTO)
-    for passo in range(FOTOGRAMMI_FUSIONE):
-        avanzamento = morbido((passo + 1) / FOTOGRAMMI_FUSIONE)
-        for indice in range(indice_stazioni):
-            y = (1 - avanzamento) * basi[indice] + avanzamento * base_fusa
-            posiziona(indice, y, 1.0 - avanzamento)
-            # Le linee delle sei righe convergono sul foglio fuso: il segno della fusione.
-            x_partenza, y_partenza = ancora(indice, basi[indice])
-            collega(
-                indice,
-                (
-                    (1 - avanzamento) * x_partenza + avanzamento * x_fusa,
-                    (1 - avanzamento) * y_partenza + avanzamento * y_fusa,
-                ),
-                1.0,
-            )
-        # Il foglio fuso e' il composito reale degli stessi strati, non un'immagine di repertorio.
-        posiziona(0, base_fusa, avanzamento, immagine_fusa)
-        graffa.set_alpha(avanzamento)
-        fotogrammi.append(immagine_della_figura(fig))
-        durate.append(DURATA_MS)
-    durate[-1] = FERMO_FUSIONE_MS
     # Si parte dalla pila completa: e' quella che mostrano anteprime, editor e PDF.
     fotogrammi = fotogrammi[inizio_pila:] + fotogrammi[:inizio_pila]
     durate = durate[inizio_pila:] + durate[:inizio_pila]

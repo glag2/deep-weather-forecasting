@@ -5,7 +5,7 @@
 **A probabilistic neural weather model that learns from 24 years of reanalysis, forecasts from
 real-time observations and analyses only, and trains on a laptop's integrated GPU.**
 
-![One real training step, layer by layer: on the left every layer with its operation, tensor shapes and weights; on the right the three input grids, the attention weights, the outputs, the loss and the gradients](image/README/architettura.gif)
+![One real training step, layer by layer: on the left every layer with its operation, tensor shapes and weights; on the right the three input grids, the attention weights, the outputs, the loss and the gradients](image/README/training_step.gif)
 
 *One real training step of the network now in training (13.9 M weights), operation by operation: the
 inputs on three nested grids and 1,501 weather stations, the four shared transformer blocks, the
@@ -69,7 +69,7 @@ Design rationale: [docs/window_gist_architettura.md](docs/window_gist_architettu
 
 ## The data
 
-![Real input layers stacked one by one: terrain, ERA5, ECMWF analysis, satellite rain, clouds, snow, stations and the 1 km analysis](image/README/dati_strati.gif)
+![Real input layers stacked one by one: terrain, ERA5, ECMWF analysis, satellite rain, clouds, snow, stations and the 1 km analysis](image/README/input_layers.gif)
 
 Eight public sources with different grids, formats and delays become one aligned dataset: 760 channels
 on the regional grid and 35,120 training windows from 2002 to January 2026. ERA5 is the training

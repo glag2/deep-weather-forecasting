@@ -212,7 +212,7 @@ class Animazione:
             (
                 "norm",
                 "RMSNorm",
-                "scale only, before each branch",
+                "x̂ = γ ⊙ x / √mean(x²), one per residual step",
                 f"{self.pesi('blocks.0.attention_norm', 'blocks.0.ffn_norm'):,}",
             ),
             (
@@ -227,11 +227,11 @@ class Animazione:
                 f"{interrogazioni:,} queries × {chiavi:,} keys, all grids",
                 f"{self.pesi('blocks.0.global_branch'):,}",
             ),
-            ("som", "Residual sum", "x + local(x) + global(x), same input", ""),
+            ("som", "Residual sum", "x + local(x̂) + global(x̂), in parallel", ""),
             (
                 "ffn",
                 "SwiGLU",
-                "x + W₃(SiLU(W₁x) ⊙ W₂x), 256 → 1024 → 256",
+                "x + W₃(SiLU(W₁x̂) ⊙ W₂x̂), 256 → 1024 → 256",
                 f"{self.pesi('blocks.0.ffn.'):,}",
             ),
             (
@@ -335,6 +335,10 @@ class Animazione:
     def scatta(
         self, attiva: str, *, blocco: int = -1, indietro: bool = False, ms: int = 110
     ) -> None:
+        disegnatore = self.scena.fig.canvas.get_renderer()
+        for scritta in self.scena.asse.texts:
+            if scritta.get_window_extent(disegnatore).x1 > LARGO_SCENA:
+                raise SystemExit(f"scritta troppo lunga: {scritta.get_text()}")
         self.fotogrammi.append(
             np.concatenate([self.colonna(attiva, blocco, indietro), self.scena.pixel()], axis=1)
         )
@@ -515,77 +519,92 @@ class Animazione:
             s.testo(
                 MARGINE,
                 818,
-                "Each output channel (row) is itself plus a weighted sum of the allowed input channels.",
+                "All 760 rows act at once, at every cell. The red line only picks the row drawn in red.",
                 pt=11.5,
             )
             self.scatta("mix")
 
     def patch(self) -> None:
+        """Un blocco 4 x 4 e il suo token, in otto punti: la convoluzione li fa tutti insieme."""
         t = self.t
         ingressi = {
             "regionale": (t["ingresso_t2m_ritardo0"], (-32, 32)),
             "inca": (t["inca_t2m_c"], (-18, 8)),
             "globale": (t["globale_ultimi"][t["globale_nomi"].tolist().index("t2m")], (-2.2, 2.2)),
         }
-        passi = 24
-        for k in range(passi + 5):
-            f = min(1.0, (k + 1) / passi)
+        punti = [(0.2, 0.2), (0.35, 0.7), (0.5, 0.35), (0.7, 0.8), (0.8, 0.3), (0.6, 0.55)]
+        w, lato = 232, 96
+        x_zoom, x_colore, x_token = MARGINE + 256, MARGINE + 384, MARGINE + 456
+        for frazione_riga, frazione_colonna in punti:
             s = self.apri(
                 "Patch embedding",
                 "token = Conv2d(C → 256, kernel 4, stride 4)      + a learned vector for INCA and global",
-                "Every 4 × 4 cells with all their channels become one token of 256 numbers",
+                "All tokens are computed at once; the red box follows one example at a time",
             )
             y = 122
             for nome in GRIGLIE:
                 dati, limiti = ingressi[nome]
                 righe, colonne = (int(v) for v in t[f"forma_token_{nome}"])
-                w, h = 318, 205
-                if nome == "inca":
-                    w = 250
-                if nome == "globale":
-                    h = 162
-                s.testo(
-                    MARGINE,
-                    y,
-                    f"{NOMI[nome]}: {int(t[f'forma_ingresso_{nome}'][0])} channels",
-                    pt=11.5,
-                    peso="semibold",
-                    colore=COLORI[nome],
-                )
-                s.testo(
-                    MARGINE + 360,
-                    y,
-                    f"{righe} × {colonne} = {righe * colonne:,} tokens × 256",
-                    pt=11.5,
-                    peso="semibold",
-                    colore=COLORI[nome],
-                )
+                canali = int(t[f"forma_ingresso_{nome}"][0])
+                h = w * dati.shape[0] / dati.shape[1]
+                r, k = int(frazione_riga * righe), int(frazione_colonna * colonne)
                 token = t["token_patch"] if nome == "regionale" else t[f"token_ingresso_{nome}"]
-                fatti = max(1, round(f * righe))
+                for x, scritta in (
+                    (MARGINE, f"{NOMI[nome]}: {canali} channels"),
+                    (x_token, f"{righe} × {colonne} = {righe * colonne:,} tokens"),
+                ):
+                    s.testo(x, y, scritta, pt=11.5, peso="semibold", colore=COLORI[nome])
                 s.mappa(dati, MARGINE, y + 14, w, h, scala=TEMPERATURA, limiti=limiti)
-                parziale = np.ones((righe, colonne, 3), dtype=np.float32)
-                parziale[:fatti] = token[:fatti]
-                s.mappa(parziale, MARGINE + 360, y + 14, w, h)
-                passo = h / righe
-                for x in (MARGINE, MARGINE + 360):
-                    s.scatola(
-                        x,
-                        y + 14 + (fatti - 1) * passo,
-                        w,
-                        max(passo, 3),
-                        bordo=ACCENTO,
-                        spessore=1.6,
-                        z=6,
-                    )
-                y += h + 42
+                s.mappa(token, x_token, y + 14, w, h)
+                cella = w / dati.shape[1]
+                s.scatola(
+                    MARGINE + 4 * k * cella - 3,
+                    y + 14 + 4 * r * cella - 3,
+                    4 * cella + 6,
+                    4 * cella + 6,
+                    bordo=ACCENTO,
+                    spessore=2,
+                    z=6,
+                )
+                s.scatola(
+                    x_token + k * w / colonne - 3,
+                    y + 14 + r * h / righe - 3,
+                    w / colonne + 6,
+                    h / righe + 6,
+                    bordo=ACCENTO,
+                    spessore=2,
+                    z=6,
+                )
+                blocco = dati[4 * r : 4 * r + 4, 4 * k : 4 * k + 4]
+                centro = y + 14 + h / 2
+                s.mappa(
+                    blocco,
+                    x_zoom,
+                    centro - lato / 2,
+                    lato,
+                    lato,
+                    scala=TEMPERATURA,
+                    limiti=limiti,
+                    bordo=ACCENTO,
+                )
+                s.testo(x_zoom + lato + 16, centro, "→", pt=14, ha="center")
+                s.mappa(token[r : r + 1, k : k + 1], x_colore, centro - 20, 40, 40, bordo=ACCENTO)
+                s.testo(
+                    x_zoom, centro + lato / 2 + 14, f"4 × 4 × {canali}", pt=11, colore=TESTO_TENUE
+                )
+                s.testo(x_colore + 20, centro + 34, "256", pt=11, ha="center", colore=TESTO_TENUE)
+                y += h + 46
+            s.testo(
+                MARGINE, y + 4, "Left: temperature, one of the channels.", pt=11, colore=TESTO_TENUE
+            )
             s.testo(
                 MARGINE,
-                848,
-                "Token colours: 3 main directions of the 256 numbers, grid by grid. Regional grid padded to 264 × 404.",
+                y + 26,
+                "Token colours: 3 main directions of the 256 numbers, grid by grid.",
                 pt=11,
                 colore=TESTO_TENUE,
             )
-            self.scatta("patch")
+            self.scatta("patch", ms=700)
 
     def stazioni(self) -> None:
         t = self.t
@@ -600,7 +619,7 @@ class Animazione:
         r0, c0 = cy - celle_y * 0.46, cx - lato_x / scala / 2
         campo = t["ingresso_t2m_ritardo0"]
         for testa in range(8):
-            for ripetizione in range(4):
+            for _ in range(1):
                 s = self.apri(
                     "Station cross-attention",
                     "logit = q·k / √32 − d² / (2 s²)      softmax over the stations and a null key",
@@ -634,11 +653,10 @@ class Animazione:
                 )
                 valori = pesi[testa, :-1]
                 grandi = dentro & (valori > 0.02 * valori.max())
-                crescita = min(1.0, (ripetizione + 1) / 2)
                 s.asse.scatter(
                     x[grandi],
                     y[grandi],
-                    s=crescita * 170 * valori[grandi] / max(valori.max(), 1e-9) + 6,
+                    s=170 * valori[grandi] / max(valori.max(), 1e-9) + 6,
                     color=ACCENTO,
                     alpha=0.75,
                     zorder=5,
@@ -710,11 +728,11 @@ class Animazione:
                         ha="center",
                         colore=TESTO_TENUE,
                     )
-                self.scatta("staz")
+                self.scatta("staz", ms=600)
 
     def norma(self) -> None:
         t = self.t
-        for k in range(12):
+        for _ in range(1):
             s = self.apri(
                 "Tokens enter the block",
                 "x̂ = γ ⊙ x / √mean(x²)      then local and global attention read the same x̂",
@@ -732,18 +750,15 @@ class Animazione:
                     colore=COLORI[nome],
                 )
                 s.mappa(t[f"token_ingresso_{nome}"], MARGINE, y + 14, w, h)
-                mostrate = min(1.0, (k + 1) / 9)
                 for asse_verticale, totale, estensione in ((True, colonne, w), (False, righe, h)):
                     for bordo in range(8, totale, 8):
-                        if bordo / totale > mostrate:
-                            continue
                         p = estensione * bordo / totale
                         if asse_verticale:
                             s.linea([MARGINE + p] * 2, [y + 14, y + 14 + h], TESTO, 0.9)
                         else:
                             s.linea([MARGINE, MARGINE + w], [y + 14 + p] * 2, TESTO, 0.9)
                 y += h + 40
-            self.scatta("norm", blocco=0)
+            self.scatta("norm", blocco=0, ms=1800)
 
     def locale(self) -> None:
         t = self.t
@@ -759,7 +774,7 @@ class Animazione:
             query = max(0, k - zoom) * 2
             s = self.apri(
                 "Local attention, one 8 × 8 window",
-                "A = softmax(q kᵀ / √32)      out = W₀(A v ⊙ σ(W_g x̂))",
+                "A = softmax(q kᵀ / √32)      out = Wₒ(A v ⊙ σ(W_g x̂))",
                 "q and k are RMS-normalised and rotated by 2-D RoPE · mean of the 8 heads",
             )
             s.mappa(token, MARGINE, 112, w, h)
@@ -801,7 +816,7 @@ class Animazione:
                     MARGINE,
                     478 + query * passo,
                     matrice - 60,
-                    passo * 1.6,
+                    passo,
                     bordo=ACCENTO,
                     spessore=1.8,
                     z=8,
@@ -827,10 +842,10 @@ class Animazione:
                 s.testo(
                     MARGINE,
                     832,
-                    "Each token gathers the values v of its window, weighted by its row of A.",
+                    "All 64 tokens of all windows do this at once; the red box picks one query, one row of A.",
                     pt=11.5,
                 )
-            self.scatta("loc", blocco=0)
+            self.scatta("loc", blocco=0, ms=110 if k < zoom else 170)
 
     def globale(self) -> None:
         t = self.t
@@ -859,7 +874,7 @@ class Animazione:
         ):
             tutti = t[f"attenzione_globale0_{chi}"]
             for testa in range(8):
-                for _ in range(2):
+                for _ in range(1):
                     s = self.apri(
                         "Global attention, shared by the three grids",
                         f"q: {sum(self.n_token.values()):,} tokens      k, v: {sum(quante):,}      A = softmax(q kᵀ / √32)",
@@ -886,6 +901,26 @@ class Animazione:
                             h,
                             scala=FREDDO,
                         )
+                    if chi == "regionale":
+                        riga, colonna = (int(v) // 4 for v in t["token_pdi_regionale"])
+                        x, y, w, h = posti[0]
+                        s.scatola(
+                            x + colonna * w / 26,
+                            y + riga * h / 17,
+                            w / 26,
+                            h / 17,
+                            bordo=ACCENTO,
+                            spessore=2,
+                            z=8,
+                        )
+                        s.testo(
+                            UTILE + MARGINE,
+                            648,
+                            "red box: the query",
+                            pt=11,
+                            colore=ACCENTO,
+                            ha="right",
+                        )
                     s.testo(
                         MARGINE, 648, "Where this head's attention goes", pt=11.5, peso="semibold"
                     )
@@ -907,12 +942,12 @@ class Animazione:
                     s.testo(
                         MARGINE,
                         832,
-                        "This is where the grids exchange information: one softmax over all their keys.",
+                        "One softmax over the keys of all grids. It runs in parallel with local attention, on the same x̂.",
                         pt=11.5,
                     )
-                    self.scatta("glo", blocco=0, ms=130)
+                    self.scatta("glo", blocco=0, ms=550)
 
-    def rami(self, blocco: int, quanti: int) -> None:
+    def rami(self, blocco: int, ms: int, quanti: int = 4) -> None:
         """I quattro passi del blocco sulle tre griglie: rami, SwiGLU e token in uscita."""
         t = self.t
         spostate = "shifted by 4 tokens" if blocco % 2 else "not shifted"
@@ -925,7 +960,7 @@ class Animazione:
         h = 136
         larghi = {n: h * t[f"forma_ingresso_{n}"][2] / t[f"forma_ingresso_{n}"][1] for n in GRIGLIE}
         for k in range(quanti):
-            avanzamento = 4 * (k + 1) / (quanti - 3)
+            tappa = min(3, 4 * k // quanti)
             s = self.apri(
                 f"Block {blocco + 1} of 4 on the three grids",
                 "x ← x + local(x̂) + global(x̂)      x ← x + SwiGLU(x̂)",
@@ -936,7 +971,8 @@ class Animazione:
                 s.testo(x, 112, NOMI[nome], pt=11.5, colore=COLORI[nome], peso="semibold")
                 x += larghi[nome] + 12
             for indice, (ramo, etichetta, tavola) in enumerate(colonne):
-                parte = min(1.0, max(0.0, avanzamento - indice))
+                # I due rami di attenzione sono paralleli: compaiono insieme.
+                visibile = indice <= max(1, tappa)
                 y = 134 + indice * (h + 29)
                 s.testo(MARGINE, y + 2, etichetta, pt=11.5, peso="semibold")
                 x = MARGINE
@@ -947,9 +983,7 @@ class Animazione:
                     else:
                         dati = normale(t[f"norma_{ramo}{blocco}_{nome}"])
                         vuoto = np.zeros_like(dati)
-                    fatti = round(parte * len(dati))
-                    vuoto[:fatti] = dati[:fatti]
-                    s.mappa(vuoto, x, y + 15, larghi[nome], h, scala=tavola)
+                    s.mappa(dati if visibile else vuoto, x, y + 15, larghi[nome], h, scala=tavola)
                     x += larghi[nome] + 12
             s.testo(
                 MARGINE,
@@ -964,24 +998,21 @@ class Animazione:
                     "The global tokens end here: only regional and INCA tokens have an output head.",
                     pt=11.5,
                 )
-            attiva = "som" if avanzamento <= 2 else "ffn"
-            self.scatta(attiva, blocco=blocco)
+            attiva = "som" if tappa < 2 else "ffn"
+            self.scatta(attiva, blocco=blocco, ms=ms)
 
     def teste(self) -> None:
         t = self.t
-        passi = 22
         differenza = t["uscita_t2m_c"] - t["ancora_t2m_c"]
         c, ci = int(t["uscita_canali_regionale"]), int(t["uscita_canali_inca"])
         largo = (UTILE - 24) / 3
         alto = largo * 261 / 401
-        for k in range(passi + 8):
-            f = min(1.0, (k + 1) / passi)
+        for tappa in range(4):
             s = self.apri(
                 "Output heads and diurnal anchor",
                 f"256 → {c} × 16 → pixel shuffle → {c} × 261 × 401      256 → {ci} × 16 → {ci} × 172 × 203",
                 f"{c} = 14 numbers × 20 lead times · {ci} = 4 variables × (mean, log σ²) × 20",
             )
-            fatte = max(4, round(f * 66) * 4)
             y = 146
             s.testo(
                 MARGINE,
@@ -991,20 +1022,16 @@ class Animazione:
                 peso="semibold",
                 colore=LAGO,
             )
-            for indice, (dati, limiti, etichetta, intera) in enumerate(
+            for indice, (dati, limiti, etichetta) in enumerate(
                 (
-                    (t["ancora_t2m_c"], (-32, 32), "anchor: same hour, last day", True),
-                    (differenza, (-12, 12), "+ change from the head", False),
-                    (t["uscita_t2m_c"], (-32, 32), "= forecast mean", False),
+                    (differenza, (-12, 12), "change from the head (±12 °C)"),
+                    (t["ancora_t2m_c"], (-32, 32), "+ anchor: same hour, last day"),
+                    (t["uscita_t2m_c"], (-32, 32), "= forecast mean (±32 °C)"),
                 )
             ):
                 x = MARGINE + indice * (largo + 12)
-                parziale = np.full(dati.shape, np.nan, dtype=np.float32)
-                limite = dati.shape[0] if intera else min(fatte, dati.shape[0])
-                parziale[:limite] = dati[:limite]
+                parziale = dati if indice <= tappa else np.full(dati.shape, np.nan)
                 s.mappa(parziale, x, y, largo, alto, scala=TEMPERATURA, limiti=limiti)
-                if not intera and f < 1:
-                    s.linea([x, x + largo], [y + alto * limite / 261] * 2, ACCENTO, 2)
                 s.testo(x, y + alto + 16, etichetta, pt=11, colore=TESTO_TENUE)
             y = 382
             errore = float(np.nanmean(np.abs(t["inca_uscita_t2m_c"] - t["inca_vero_t2m_c"])))
@@ -1026,18 +1053,17 @@ class Animazione:
                 )
             ):
                 x = MARGINE + indice * (w + 20)
-                parziale = np.full(dati.shape, np.nan, dtype=np.float32)
-                limite = dati.shape[0] if indice else max(4, round(f * 43) * 4)
-                parziale[:limite] = dati[:limite]
+                parziale = dati if tappa == 3 else np.full(dati.shape, np.nan)
                 s.mappa(parziale, x, y, w, h, scala=TEMPERATURA, limiti=limiti)
                 s.testo(x, y + h + 16, etichetta, pt=11, colore=TESTO_TENUE)
-            s.testo(
-                MARGINE,
-                y + h + 50,
-                f"Mean absolute error of this window at +36 h: {errore:.1f} °C at 1 km, {float(np.abs(t['uscita_t2m_c'] - t['vero_t2m_c']).mean()):.1f} °C on the regional grid.",
-                pt=11.5,
-            )
-            self.scatta("testa" if f < 0.75 else "anc")
+            if tappa == 3:
+                s.testo(
+                    MARGINE,
+                    y + h + 50,
+                    f"Mean absolute error of this window at +36 h: {errore:.1f} °C at 1 km, {float(np.abs(t['uscita_t2m_c'] - t['vero_t2m_c']).mean()):.1f} °C on the regional grid.",
+                    pt=11.5,
+                )
+            self.scatta("testa" if tappa == 0 else "anc", ms=2200 if tappa == 3 else 900)
 
     def contributi(self) -> list[tuple[str, float, str]]:
         """Quanto ogni termine pesa nella perdita; deve ridare i totali della traccia."""
@@ -1101,7 +1127,7 @@ class Animazione:
             s = self.apri(
                 "Loss",
                 "CRPS(F, y) = ∫ (F(z) − 1[z ≥ y])² dz      in closed form for a Gaussian",
-                "It rewards a mean close to the truth and an honest spread · the grid cell with the median error",
+                "It rewards a mean close to the truth and an honest spread · 2 m temperature, the median-error cell",
             )
             s.scatola(x0, y0, largo, h, colore=PANNELLO, z=1)
             for gradi in range(math.ceil(basso / 10) * 10, int(alto) + 1, 10):
@@ -1130,6 +1156,11 @@ class Animazione:
                     ha="center",
                     colore=TESTO_TENUE,
                 )
+            for dx, etichetta, colore in (
+                (8, "forecast mean ± 1 σ", LAGO),
+                (190, "ERA5, the target", TESTO),
+            ):
+                s.testo(x0 + dx, y0 - 14, etichetta, pt=11, colore=colore, peso="semibold")
             y1, h1, w1 = 402, 170, 330
             m, d, v = float(media[k]), float(sigma[k]), float(vero[k])
             z = np.linspace(z0, z1, 480)
@@ -1139,8 +1170,8 @@ class Animazione:
             s.scatola(MARGINE, y1, w1, h1, colore=PANNELLO, z=1)
             s.asse.fill_between(
                 xs,
-                giu - h1 * curva,
-                giu - h1 * gradino,
+                giu,
+                giu - h1 * (curva - gradino) ** 2,
                 color=ACCENTO,
                 alpha=0.3,
                 linewidth=0,
@@ -1151,7 +1182,7 @@ class Animazione:
             s.testo(
                 MARGINE,
                 y1 - 14,
-                "at the red line: forecast F and step at y",
+                "at the red line: F, step at y; red area = CRPS",
                 pt=11.5,
                 peso="semibold",
             )
@@ -1168,7 +1199,7 @@ class Animazione:
                     )
                 )
             passo = (UTILE - 366) / 20
-            for indice, valore in enumerate(tutti[: k + 1]):
+            for indice, valore in enumerate(tutti):
                 lungo = h1 * valore / max(tutti)
                 s.scatola(
                     MARGINE + 366 + indice * passo,
@@ -1189,7 +1220,7 @@ class Animazione:
             for indice, (etichetta, valore, colore) in enumerate(voci):
                 y = 640 + 28 * indice
                 s.testo(MARGINE, y, etichetta, pt=11)
-                lungo = 360 * valore / massimo * min(1.0, (k + 1) / 10)
+                lungo = 360 * valore / massimo
                 s.scatola(MARGINE + 256, y - 9, lungo, 18, colore=colore, bordo="none")
                 s.testo(UTILE + MARGINE, y, f"{valore:.2f}", pt=11, ha="right")
             s.testo(
@@ -1199,7 +1230,7 @@ class Animazione:
                 pt=11,
                 colore=TESTO_TENUE,
             )
-            self.scatta("perd", ms=130)
+            self.scatta("perd", ms=300)
 
     def indietro(self) -> None:
         t = self.t
@@ -1230,13 +1261,12 @@ class Animazione:
         ]
         massimo = max(v for _, v in moduli)
         for prefisso, dove, blocco, accesi in tappe:
-            for k in range(6):
+            for _ in range(1):
                 s = self.apri(
                     f"Backward pass: gradient {dove}",
                     "‖∂L/∂x‖ for every token" if blocco >= 0 else "‖∂L/∂x‖ for every input cell",
-                    "The chain rule goes back through the same layers, last to first",
+                    "Chain rule, last layer to first · each map has its own colour scale",
                 )
-                f = min(1.0, (k + 1) / 4)
                 y = 124
                 for nome, w, h in (
                     ("regionale", 440, 270),
@@ -1245,11 +1275,7 @@ class Animazione:
                 ):
                     dati = normale(t[f"{prefisso}_{nome}"]) ** 0.6
                     s.testo(MARGINE, y, NOMI[nome], pt=11.5, peso="semibold", colore=COLORI[nome])
-                    vuoto = np.zeros_like(dati)
-                    quante = round(f * len(dati))
-                    if quante:
-                        vuoto[-quante:] = dati[-quante:]
-                    s.mappa(vuoto, MARGINE, y + 14, w, h, scala=CALORE)
+                    s.mappa(dati, MARGINE, y + 14, w, h, scala=CALORE)
                     if nome == "globale" and blocco == 3 and accesi == 1:
                         s.testo(
                             MARGINE + 344, y + 50, "0: no head reads", pt=11, colore=TESTO_TENUE
@@ -1272,34 +1298,37 @@ class Animazione:
                             x + 80, yy - 9, 90 * valore / massimo, 18, colore=ACCENTO, bordo="none"
                         )
                         s.testo(UTILE + MARGINE, yy, f"{valore:.2f}", pt=11, ha="right")
-                self.scatta("ind", blocco=blocco, indietro=True)
+                self.scatta("ind", blocco=blocco, indietro=True, ms=900)
 
     def aggiornamento(self) -> None:
         t = self.t
         norma, taglio = float(t["norma_gradiente"]), float(t["taglio_gradiente"])
         fattore = min(1.0, taglio / norma)
         prima, dopo = t["muon_prima"], t["muon_dopo"]
-        for k in range(30):
+        for k in range(3):
             s = self.apri(
                 "Update of the weights",
                 "g ← g · min(1, 1/‖g‖)      Muon: U Σ Vᵀ → ≈ U Vᵀ (Newton-Schulz)      AdamW",
-                "Muon on the matrices of the blocks (attention head by head), AdamW on all the rest",
+                "Muon, on the momentum of g: block matrices, head by head. AdamW: all the rest",
             )
             s.testo(
-                MARGINE, 124, "1. Clipping: the whole gradient is rescaled", pt=12, peso="semibold"
+                MARGINE,
+                124,
+                "1. Clipping: the whole gradient is multiplied by one number",
+                pt=12,
+                peso="semibold",
             )
-            f = morbido((k - 3) / 7)
-            corrente = norma * (1 + (fattore - 1) * f)
+            corrente = norma * fattore
             s.scatola(MARGINE, 144, 560, 30, colore=GRIGLIA, bordo="none")
             s.scatola(MARGINE, 144, 560 * corrente / norma, 30, colore=ACCENTO, bordo="none", z=3)
             limite = MARGINE + 560 * min(taglio, norma) / norma
             s.linea([limite, limite], [138, 180], TESTO, 2)
             s.testo(limite + 8, 192, f"‖g‖ limit {taglio:g}", pt=11, colore=TESTO_TENUE)
-            s.testo(UTILE + MARGINE, 159, f"‖g‖ was {norma:.2f}", pt=11.5, ha="right")
+            s.testo(UTILE + MARGINE, 159, f"‖g‖ {norma:.2f} → {corrente:.2f}", pt=11.5, ha="right")
             s.testo(
                 MARGINE,
                 240,
-                "2. Muon: singular values of one real gradient (SwiGLU, block 4)",
+                "2. Newton-Schulz on one real gradient (SwiGLU, block 4): singular values",
                 pt=12,
                 peso="semibold",
             )
@@ -1312,9 +1341,8 @@ class Animazione:
                 s.testo(x0 - 6, y, f"{valore:g}", pt=10.5, ha="right", colore=TESTO_TENUE)
             asse = x0 + w * (np.arange(len(prima)) + 0.5) / len(prima)
             s.linea(asse, y0 + h * (1 - prima / cima), ACCENTO, 2.4)
-            quanti = round(len(dopo) * morbido((k - 9) / 11))
-            if quanti > 1:
-                s.linea(asse[:quanti], y0 + h * (1 - dopo[:quanti] / cima), LAGO, 2.4)
+            if k >= 1:
+                s.linea(asse, y0 + h * (1 - dopo / cima), LAGO, 2.4)
             s.scatola(MARGINE + 40, y0 + h + 12, 12, 12, colore=ACCENTO, bordo="none")
             s.testo(
                 MARGINE + 60,
@@ -1324,7 +1352,13 @@ class Animazione:
                 colore=TESTO_TENUE,
             )
             s.scatola(MARGINE + 350, y0 + h + 12, 12, 12, colore=LAGO, bordo="none")
-            s.testo(MARGINE + 370, y0 + h + 18, "after: much more even", pt=11, colore=TESTO_TENUE)
+            s.testo(
+                MARGINE + 370,
+                y0 + h + 18,
+                "after Newton-Schulz: much more even",
+                pt=11,
+                colore=TESTO_TENUE,
+            )
             s.testo(
                 MARGINE,
                 606,
@@ -1342,7 +1376,7 @@ class Animazione:
             )
             passi = np.arange(3000)
             quota = 0.999**passi
-            fino = max(2, round(3000 * morbido((k - 17) / 9)))
+            fino = len(passi) if k == 2 else 0
             xs = MARGINE + UTILE * (1 - passi / 3000)
             s.asse.fill_between(
                 xs[:fino],
@@ -1356,7 +1390,7 @@ class Animazione:
             s.linea([MARGINE, MARGINE + UTILE], [800, 800], GRIGIO_CHIARO, 1)
             s.testo(UTILE + MARGINE, 816, "now", pt=11, ha="right", colore=TESTO_TENUE)
             s.testo(MARGINE, 848, "One epoch: 1,024 of these steps, batch size 1.", pt=11.5)
-            self.scatta("agg", indietro=True, ms=120 if k < 29 else 2500)
+            self.scatta("agg", indietro=True, ms=1300 if k < 2 else 3500)
 
     def costruisci(self) -> None:
         self.ingressi()
@@ -1366,9 +1400,9 @@ class Animazione:
         self.norma()
         self.locale()
         self.globale()
-        self.rami(0, 20)
+        self.rami(0, 700)
         for blocco in (1, 2, 3):
-            self.rami(blocco, 15)
+            self.rami(blocco, 550)
         self.teste()
         self.perdita()
         self.indietro()

@@ -5,12 +5,11 @@
 **A probabilistic neural weather model that learns from 24 years of reanalysis, forecasts from
 real-time observations and analyses only, and trains on a laptop's integrated GPU.**
 
-![One real training step, layer by layer: on the left every layer with its operation, tensor shapes and weights; on the right the three input grids, the attention weights, the outputs, the loss and the gradients](image/README/training_step.gif)
+![What goes into the network, and where: the regional grid with ECMWF analyses, satellites, terrain and sun, the weather stations, the 1 km INCA analysis and the globe, then the tokens, the four blocks and the outputs](image/README/what_goes_in.gif)
 
-*One real training step of the network now in training (13.9 M weights), operation by operation: the
-inputs on three nested grids and 1,501 weather stations, the four shared transformer blocks, the
-forecasts, the loss, the gradients and the update. Every map, weight and curve is computed by the
-model, not drawn.*
+*What goes in, and where. The maps are the real inputs of one forecast, source by source. The strip
+below them follows each source from its grid to the tokens, the four shared blocks and the forecast.
+Click to see it at full size.*
 
 Large AI weather models are trained on data-centre hardware. This project asks how far a compact
 network, with careful data work and honest evaluation, can go on a single consumer machine. It covers
@@ -43,9 +42,10 @@ against the same measurements at 423 stations in the eastern Alps. Lower is bett
 
 IFS runs on a supercomputer; WindowGist is trained and run on a laptop. These figures come from the
 November 2026 model (10.6 M parameters, regional grid only). The network shown above adds the global
-grid, to see the weather coming from outside the domain, and is **currently training**.
+grid, to see the weather coming from outside the domain. It is **still in development** and has no
+score here yet.
 
-**Next target: AIFS**, ECMWF's own AI model. When training ends, the new network will be compared with
+**Next target: AIFS**, ECMWF's own AI model. When the new network is ready, it will be compared with
 both IFS and AIFS on the same dates, and the results published here.
 
 ### Known limits
@@ -56,20 +56,30 @@ both IFS and AIFS on the same dates, and the results published here.
 
 ## How it works
 
+![How the network behaves on one real forecast: the last day seen plus a learned change, all outputs of the same pass beside what happened, the uncertainty, where a token looks, the forecast without each source, and how far back it reads](image/README/how_it_behaves.gif)
+
+*How it behaves, on one real forecast set beside what then happened: how a forecast is built, what
+comes out together, how sure it is, where a token looks, how far the forecast moves without each
+source, and how far back it reads. One case shows behaviour, not skill.*
+
 1. **Tokens.** A temporal mixer blends 21 past times, then every grid is cut into 4 × 4 patches of
    256 channels. Stations enter as points, at their exact position and elevation, by cross-attention.
-2. **Attention at two scales.** Each of the four blocks looks closely through a shifted 8 × 8 window,
-   then globally through compressed keys and values. Dense attention would be too expensive;
-   convolutions alone would not reach the weather systems that matter days ahead.
+2. **Attention at two scales.** Each of the four blocks looks closely through a shifted 8 × 8 window
+   and, in parallel, globally through compressed keys and values. Dense attention would be too
+   expensive; convolutions alone would not reach the weather systems that matter days ahead.
 3. **Physically sensible outputs.** Snow is a fraction of precipitation, so it can never exceed it.
    Rain separates *will it rain* from *how much*. Temperature, cloud and wind are learned as changes
    from the same hour of the last input day.
 
+![One real training step, layer by layer: on the left every layer with its operation, tensor shapes and weights; on the right the three input grids, the attention weights, the outputs, the loss and the gradients](image/README/training_step.gif)
+
+*One real training step of the same network (13.9 M weights), operation by operation: the inputs,
+the four shared blocks, the forecasts, the loss, the gradients and the update. Every map, weight and
+curve is computed by the model, not drawn.*
+
 Design rationale: [docs/window_gist_architettura.md](docs/window_gist_architettura.md).
 
 ## The data
-
-![Real input layers stacked one by one: terrain, ERA5, ECMWF analysis, satellite rain, clouds, snow, stations and the 1 km analysis](image/README/input_layers.gif)
 
 Eight public sources with different grids, formats and delays become one aligned dataset: 760 channels
 on the regional grid and 35,120 training windows from 2002 to January 2026. ERA5 is the training

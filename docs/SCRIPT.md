@@ -102,6 +102,11 @@ in `grafica.py`, testi in `contenuti.py` e `note_relatore.py`, poi `costruisci_p
 (ODP intermedio) ed `esporta.ps1` (PowerPoint, anteprime e PDF delle note);
 `punto_della_situazione.py` scrive con le stesse figure il punto della situazione in italiano.
 
+Le due GIF grandi del README (`image/README/`) nascono da una previsione vera: `previsione_vera.py`
+(la rete in NumPy di `rete_numpy.py`, senza scheda video) salva ingressi, uscite, attenzioni e prove
+senza una fonte; `gif_ingressi.py` (che cosa entra e dove) e `gif_comportamento.py` (come si comporta)
+le disegnano con `tela.py` e `scene_comuni.py`.
+
 ## Satellite (nuvole e neve, ingressi del modello congelato)
 
 `download_meteosat_cloud_masks.py`, `download_meteosat_cloud_masks_direct.py`,

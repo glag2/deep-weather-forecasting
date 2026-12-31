@@ -739,7 +739,9 @@ def scena_globale(dati: Dati) -> Iterator[Fotogramma]:
     base.testo(
         1872, 158, "250 to 850: level in hPa. White box: set to zero", 21, TESTO_TENUE, ancora="rs"
     )
-    for posto, attesa in enumerate(attese(INGRESSI, 260, 2400)):
+    # Un istante ogni due: con tutti il file supera i 10 MB e GitHub non lo serve piu' come immagine.
+    istanti = range(0, INGRESSI, 2)
+    for posto, attesa in zip(istanti, attese(len(istanti), 520, 2400), strict=True):
         tela = base.copia()
         istante(tela, 948, 190, dati, posto)
         getto = np.hypot(campi[0, posto], campi[1, posto])
